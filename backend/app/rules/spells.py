@@ -315,6 +315,25 @@ def granted_spell_ids_for_choices(
     )
 
 
+def granted_spell_grades(db: Session, base_class_id: UUID, choice_ids: Iterable[UUID]) -> dict[UUID, int]:
+    """Spell id -> grade for this class's `BaseClassSpellGrant`s that fix
+    the grade themselves (`grade` set: the Göttlicher Jäger's domain spells,
+    known at their domain grade whether or not the spell is on the Jäger's
+    list). Callers lay this over the class list's grades, so a granted
+    spell is shown, cast and slot-counted at the grade its grant names.
+    Not level-gated: a spell the character knows was granted at or below
+    their class level already."""
+    return dict(
+        db.execute(
+            select(BaseClassSpellGrant.spell_id, BaseClassSpellGrant.grade).where(
+                BaseClassSpellGrant.base_class_id == base_class_id,
+                _choice_or_class_wide(choice_ids),
+                BaseClassSpellGrant.grade.is_not(None),
+            )
+        ).all()
+    )
+
+
 def _choice_or_class_wide(choice_ids: Iterable[UUID]):
     """A `BaseClassSpellGrant` filter: granted by one of `choice_ids`, or by
     the class itself (`option_choice_id` null)."""

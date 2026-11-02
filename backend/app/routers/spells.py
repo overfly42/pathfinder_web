@@ -82,10 +82,10 @@ def get_granted_spells_by_choice(db: Annotated[Session, Depends(get_db)]) -> dic
     `/api/spells-by-class`'s grade-0 spells are shown for arcane-prepared
     casters — see `SpellsStep.tsx`.
 
-    `grade` is resolved the same way `routers/characters.py`'s spell-pick
-    validation does (`root.effective_spell_list_class_id`'s own
-    `base_class_spells` rows) since `BaseClassSpellGrant` itself only stores
-    the granting class level, not the spell's grade for that class. Falls
+    `grade` is the grant's own `grade` when it fixes one (the Göttlicher
+    Jäger's domain spells); otherwise it's resolved the same way
+    `routers/characters.py`'s spell-pick validation does
+    (`root.effective_spell_list_class_id`'s own `base_class_spells` rows). Falls
     back to `root.id`'s own rows when that lookup misses and the class
     redirects (`spell_list_source_id` set) — a `BaseClassSpellGrant` is
     itself always an already-granted spell, same reasoning as the other two
@@ -112,7 +112,9 @@ def get_granted_spells_by_choice(db: Annotated[Session, Depends(get_db)]) -> dic
         choice_name = choice_names.get(grant.option_choice_id) if grant.option_choice_id else CLASS_WIDE_GRANT_KEY
         if root is None or choice_name is None:
             continue
-        grade = grade_by_class_and_spell.get(root.effective_spell_list_class_id, {}).get(grant.spell_id)
+        grade = grant.grade
+        if grade is None:
+            grade = grade_by_class_and_spell.get(root.effective_spell_list_class_id, {}).get(grant.spell_id)
         if grade is None and root.spell_list_source_id is not None:
             grade = grade_by_class_and_spell.get(root.id, {}).get(grant.spell_id)
         if grade is None:

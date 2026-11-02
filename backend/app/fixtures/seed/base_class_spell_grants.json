@@ -4093,5 +4093,4973 @@
     "option_choice_id": null,
     "spell_id": "5c02945d-1aff-5c2a-8a16-c57344da2e82",
     "level": 16
+  },
+  {
+    "id": "b0d328a4-b877-5939-9197-36d66189373e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f9268937-e542-50c1-bd07-975b80dd2420",
+    "spell_id": "7be5604d-98fc-501d-a377-0690e6936af5",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "1ccdd06e-1fd5-57fc-8fab-646632129c51",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f9268937-e542-50c1-bd07-975b80dd2420",
+    "spell_id": "6c9009d2-8385-5109-a7c0-6c44b7ecaa64",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "c7cbf42c-60d0-5f31-a0ca-ab6b45d74541",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f9268937-e542-50c1-bd07-975b80dd2420",
+    "spell_id": "39c91b52-6dd9-5dbc-9c34-3b6232d2dc50",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "75f1e872-ed74-5c57-bbc5-43687f17bd75",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f9268937-e542-50c1-bd07-975b80dd2420",
+    "spell_id": "ae827af4-194d-57f5-b57b-99cf5e68913c",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "768c784c-be5d-52bc-841e-ea2ad6e8749d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f9268937-e542-50c1-bd07-975b80dd2420",
+    "spell_id": "16939d56-c751-5f7a-b5d3-3a7a0f50871c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "87745dfb-a0fa-5edc-bc10-45742fe104c2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f9268937-e542-50c1-bd07-975b80dd2420",
+    "spell_id": "53e2fba4-6d70-540b-977a-cdc1399c5851",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "890c7d89-fdba-52da-b05b-ed20d19902a6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b31f447d-b904-52f7-a9d9-9e0c2715162f",
+    "spell_id": "a34e7d18-a955-5925-9648-d4a51d93de73",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "3e892459-b2bc-5c7f-8972-922c76657fa7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b31f447d-b904-52f7-a9d9-9e0c2715162f",
+    "spell_id": "2995b6c7-1dfe-5c77-be7c-afb660c11110",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "b1355328-eac3-5286-97d8-04ec4a8d9044",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b31f447d-b904-52f7-a9d9-9e0c2715162f",
+    "spell_id": "e557e256-51b0-5d5b-8198-af3db2bb5bb2",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "22da548e-9087-51c7-8807-ce0dd0522826",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b31f447d-b904-52f7-a9d9-9e0c2715162f",
+    "spell_id": "c5380388-ebed-57cf-a2cf-330688fb8591",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "d925c6f8-bb00-5402-8106-ea3f2a4a30d5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b31f447d-b904-52f7-a9d9-9e0c2715162f",
+    "spell_id": "e27fbadf-dcca-567c-8fc9-a29c6fe4f4e9",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "9b5d8262-5519-5b06-b819-c86971e57b0c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b31f447d-b904-52f7-a9d9-9e0c2715162f",
+    "spell_id": "4ee49e3c-ce7e-570e-b163-937bb4ff4787",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "8e085b29-dcb3-5b6d-ba25-034f9955bb38",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6648899b-8203-5f0d-bb1e-e7b11fbefd07",
+    "spell_id": "979075a6-60b6-5fca-9a04-16543ea5e042",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "ab8d215a-f912-5ea0-a9f7-a2c20474e39e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6648899b-8203-5f0d-bb1e-e7b11fbefd07",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0252ec05-40a6-50ee-a983-a2e11bc67826",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6648899b-8203-5f0d-bb1e-e7b11fbefd07",
+    "spell_id": "6bdbc619-fa6c-5b23-addf-d9265c2c1beb",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "d7844f03-e216-5356-8095-e7c9019ce038",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6648899b-8203-5f0d-bb1e-e7b11fbefd07",
+    "spell_id": "cbe8097a-1d46-5466-96ee-0bde2b856b00",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "016f6cda-f763-5a51-977c-c22d9647e3ff",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6648899b-8203-5f0d-bb1e-e7b11fbefd07",
+    "spell_id": "b505c94d-2c76-504f-b6b7-670f7c98338e",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "d0deca09-8ff9-56b7-a8a0-c3b606c75784",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6648899b-8203-5f0d-bb1e-e7b11fbefd07",
+    "spell_id": "bf95bff4-c550-5724-91b4-1c494b16db53",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "1948f45a-67e8-5732-bd6f-9aaeb0a8af8f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7a97477e-5fa4-5baf-a70a-84b3a54d2c04",
+    "spell_id": "6951a79c-84b4-58ca-b779-9532c30a615c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "3943f491-a55a-5aef-bd90-f7a007104133",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7a97477e-5fa4-5baf-a70a-84b3a54d2c04",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "dfb3c1f6-9dfa-5442-8ef3-16a3e608df4f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7a97477e-5fa4-5baf-a70a-84b3a54d2c04",
+    "spell_id": "ddd340bf-f3cb-5a69-a04b-c5a52b57e46f",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5ca3127d-d74e-59c1-a396-b13de3d2c725",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7a97477e-5fa4-5baf-a70a-84b3a54d2c04",
+    "spell_id": "72c44b17-23e6-56b6-8b77-fd9dc9e56129",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "b8967a12-01bc-5d92-8e24-78750f4f5d6c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7a97477e-5fa4-5baf-a70a-84b3a54d2c04",
+    "spell_id": "7a637ae3-3510-5473-b400-870fd9522959",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "f8150579-0e80-5a5e-8d6b-c56d65a96588",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7a97477e-5fa4-5baf-a70a-84b3a54d2c04",
+    "spell_id": "e5455cb0-b9f4-5a8d-9ff6-77166e40c086",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "cfcb940e-e31a-5010-ac0c-b838ae73b4fc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d9d0d6fe-7714-5b9d-bedb-b909e4e9723f",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "03f57986-c580-5455-8fe5-ad3f03986f62",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d9d0d6fe-7714-5b9d-bedb-b909e4e9723f",
+    "spell_id": "5998fdbd-b279-5949-8ef8-1895ad625cdc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "54df0a27-b3bb-5b20-a3d8-005f12ad6b35",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d9d0d6fe-7714-5b9d-bedb-b909e4e9723f",
+    "spell_id": "cfe922a6-d7b8-5a69-8cb7-e6697a1c229d",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "3991d85d-b92d-5217-8711-cbc0c0fb8ac2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d9d0d6fe-7714-5b9d-bedb-b909e4e9723f",
+    "spell_id": "2cb8d215-115e-5f82-862d-73de5cb54b2b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "45e2bede-a416-5a61-adcf-8e79598ea382",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d9d0d6fe-7714-5b9d-bedb-b909e4e9723f",
+    "spell_id": "b99182fa-fccb-525d-adae-0c0cc0bf0b27",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "aba979d1-5370-55a6-a8ec-1e47a4c00491",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d9d0d6fe-7714-5b9d-bedb-b909e4e9723f",
+    "spell_id": "2ff31e31-0ebb-5189-900c-619ebeebbd7f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "2e337d78-a576-54de-8046-22e9b38b5089",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "de263d7e-377b-5070-a2aa-a1c882e9f3ce",
+    "spell_id": "05631fa9-c6e8-58d8-ac43-cb88f19bb7ba",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "bb1ed193-6c2a-53ca-bf6e-53301ee38ab3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "de263d7e-377b-5070-a2aa-a1c882e9f3ce",
+    "spell_id": "15b55593-7549-5055-af72-e5dd512c50a1",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "32a4c491-7200-5744-9951-3fd1f251c9e8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "de263d7e-377b-5070-a2aa-a1c882e9f3ce",
+    "spell_id": "2b08bc17-dda7-5b04-9fda-03392b569692",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5e20933f-7c29-5873-a5ca-4d415e560911",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "de263d7e-377b-5070-a2aa-a1c882e9f3ce",
+    "spell_id": "1b2af063-7fc9-592a-9714-7fe3f6444076",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "e908a1a0-1068-57d3-967b-dd76d8e2f3cf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "de263d7e-377b-5070-a2aa-a1c882e9f3ce",
+    "spell_id": "517d2058-7a92-5273-a2bc-c6fea0d7e652",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "7d03c3c0-1b88-5db5-af2c-66f77a1c593e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "de263d7e-377b-5070-a2aa-a1c882e9f3ce",
+    "spell_id": "0ecbf1d1-3536-5d06-b2d5-a17f40043481",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "25043ba9-9ec8-5b4a-bb07-9de4ee28645b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0df04fb5-09f2-5d4c-b5ee-04cee87a7191",
+    "spell_id": "bd65b722-ca88-584c-b4e1-2aa84c0d1496",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "ab3ad17c-710b-54df-9973-6d35ffc4a20a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0df04fb5-09f2-5d4c-b5ee-04cee87a7191",
+    "spell_id": "e7d7552b-ff37-5787-a1fa-cbaeb7fa14d5",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "afb119a6-6859-5be8-b26b-28c725693c54",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0df04fb5-09f2-5d4c-b5ee-04cee87a7191",
+    "spell_id": "c5745193-d67e-5d40-a5f6-2c6700ab0fbf",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "05c15180-e5f5-57ee-a634-3929f6ea028e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0df04fb5-09f2-5d4c-b5ee-04cee87a7191",
+    "spell_id": "f6c0120e-714d-53d4-b703-0b00297aa116",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "35ab9b5f-f240-550c-8b3e-17fd026b03b7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0df04fb5-09f2-5d4c-b5ee-04cee87a7191",
+    "spell_id": "b09a3afe-4e92-5863-935f-5d8fea0f2bdd",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "55d694c3-9eec-5055-9e3d-08a937f7ce97",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0df04fb5-09f2-5d4c-b5ee-04cee87a7191",
+    "spell_id": "57a7cc62-b366-5e22-9be9-b52d15b994bc",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "f0299cc4-f1c0-5b13-ac2d-b39460aec2e3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "c2d3858a-7930-5d16-ba6c-a449e64243ab",
+    "spell_id": "e7d19662-d2a6-5534-8ef9-a4eafaa110aa",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "fe37ebca-50af-5a3b-b1ff-880146ec639f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "c2d3858a-7930-5d16-ba6c-a449e64243ab",
+    "spell_id": "09f000d2-8ed3-5452-b67a-9cf25d624f34",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "f93aaaa6-1089-5837-8f6d-2fecab124bab",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "c2d3858a-7930-5d16-ba6c-a449e64243ab",
+    "spell_id": "e5e82ad5-fa64-5b4f-b7c5-857b13effa73",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "f933f9e5-9f81-5ddc-a8b2-c792c7b95cde",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "c2d3858a-7930-5d16-ba6c-a449e64243ab",
+    "spell_id": "d778803d-ffc2-5a79-8596-56b4b2db408e",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "1da2c931-f47b-5f71-8dec-31078755474c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "c2d3858a-7930-5d16-ba6c-a449e64243ab",
+    "spell_id": "6aec8a6f-2cf3-58e6-b587-45ee289a96bb",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "2204a631-de87-50c8-b240-81d18bb900c1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "c2d3858a-7930-5d16-ba6c-a449e64243ab",
+    "spell_id": "56ebac1a-9e0f-5472-9abe-28bc0d46c24f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "84616b78-0702-572d-8b62-d7e6b6acbf2c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aefb0848-f588-5628-8bbb-0f21de9c3ee8",
+    "spell_id": "f9652792-6f91-52b0-b761-1a30e6f0f1ac",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "4e3d04c1-ccec-5597-b96c-5d097c07ad1e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aefb0848-f588-5628-8bbb-0f21de9c3ee8",
+    "spell_id": "6ba2ade7-7775-5750-b566-0814b99e6189",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "30f5f311-ebac-5bef-83eb-16791c940197",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aefb0848-f588-5628-8bbb-0f21de9c3ee8",
+    "spell_id": "bb71e1a5-c367-56b5-a319-13bafa38ba07",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "7fb343a7-9bf3-53e1-9bc4-d9eea8d2d57e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aefb0848-f588-5628-8bbb-0f21de9c3ee8",
+    "spell_id": "c5380388-ebed-57cf-a2cf-330688fb8591",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "1cb044aa-c9cb-5df0-987d-99bc67c1e96c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aefb0848-f588-5628-8bbb-0f21de9c3ee8",
+    "spell_id": "e27fbadf-dcca-567c-8fc9-a29c6fe4f4e9",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "4e65f539-e64f-566e-b326-65b42224c3a9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aefb0848-f588-5628-8bbb-0f21de9c3ee8",
+    "spell_id": "d89cc8bc-5f72-5f9d-9768-eebabdae24e5",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "4fe8e598-fd67-53e4-92eb-5c908876b6cd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6bb01d43-3818-5bc1-826e-38b23e296fd2",
+    "spell_id": "07576baf-65a3-5e3c-a0be-9d679fabdb62",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "4fbb4c3f-ac4f-5d6f-a035-2158bb599139",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6bb01d43-3818-5bc1-826e-38b23e296fd2",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "91fc65a0-7fea-5046-896a-445b5d35855a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6bb01d43-3818-5bc1-826e-38b23e296fd2",
+    "spell_id": "ce99d1b2-ac7c-5505-8515-b176ed2bf079",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "2c078f72-1dcb-5a6d-94ea-501c3d50eea6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6bb01d43-3818-5bc1-826e-38b23e296fd2",
+    "spell_id": "78d41162-a340-5e4b-ba94-3d875b130083",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "88441c21-3961-5448-bdab-dfd0e9ed9520",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6bb01d43-3818-5bc1-826e-38b23e296fd2",
+    "spell_id": "f563a5da-26a3-5b48-b6ec-f614e4683083",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "08f55634-f02b-5ebd-b11c-179ad198ef0e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6bb01d43-3818-5bc1-826e-38b23e296fd2",
+    "spell_id": "3f0ad862-86d8-5149-a1e9-8e3c1072756f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "8009efc3-c787-57e1-b97c-3973b5aa7462",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7aec0dd0-86f3-5345-984b-10564d3bc015",
+    "spell_id": "63d47bfd-3a5f-5361-b2f1-f62c30b09803",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "51ecc38e-31b8-5395-89ba-b165945185c5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7aec0dd0-86f3-5345-984b-10564d3bc015",
+    "spell_id": "2ccebeea-918a-52c7-a228-ca2b86879951",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "7e7d1e10-3d08-57d2-bba4-e59bafa13a6f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7aec0dd0-86f3-5345-984b-10564d3bc015",
+    "spell_id": "2b08bc17-dda7-5b04-9fda-03392b569692",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "3dabf963-76a0-5496-a7ca-d0ec6698648b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7aec0dd0-86f3-5345-984b-10564d3bc015",
+    "spell_id": "d9aee272-e1da-5028-893f-cf6eb8224254",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "fd7c6f5d-003d-56e0-a0e4-6db7334634bb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7aec0dd0-86f3-5345-984b-10564d3bc015",
+    "spell_id": "8484c586-d05a-57e4-b147-735d69f5c41f",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "828bfc9a-f3f7-527c-a618-1c1721ceb9dd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7aec0dd0-86f3-5345-984b-10564d3bc015",
+    "spell_id": "d564750c-4fed-5883-b546-00120f813460",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "dbbaa119-ea14-54e9-bbbf-bd0ae3f33c64",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d8b68b58-5875-5558-9c3c-d8ec69a3b06a",
+    "spell_id": "75de2d74-9be5-5d66-a216-07532d86e0b4",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "40f6f8d0-9b58-5211-878d-2570d3480b0a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d8b68b58-5875-5558-9c3c-d8ec69a3b06a",
+    "spell_id": "99648052-f1a1-563f-849a-b532899f77e9",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "1ea82254-22e2-560c-ab40-93c9cfe8a2c6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d8b68b58-5875-5558-9c3c-d8ec69a3b06a",
+    "spell_id": "e93f18f2-14e6-5397-8cc9-9b9d664c728d",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "189edfef-35c0-5aff-aade-da373217b0a4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d8b68b58-5875-5558-9c3c-d8ec69a3b06a",
+    "spell_id": "b50cbd3f-126f-57a2-a219-d695a16b282e",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "83627a98-bdc5-5f1f-824b-f276e7e80dff",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d8b68b58-5875-5558-9c3c-d8ec69a3b06a",
+    "spell_id": "ccecef74-e118-5d5b-ad9e-3a5868453d72",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "f3903362-0bde-5c04-a9ab-00f4325e9b82",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d8b68b58-5875-5558-9c3c-d8ec69a3b06a",
+    "spell_id": "a193cd82-bdbe-50d2-b2c9-87717f5b950e",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "8553691f-30e4-553c-a9c1-9f38a8c1a135",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7340e002-b3c4-543a-81e0-3374b23ac367",
+    "spell_id": "ced7dda5-77df-53f3-8028-bde2dc433fd2",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "2a6890b0-ce0a-51b5-ba75-5d75df300834",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7340e002-b3c4-543a-81e0-3374b23ac367",
+    "spell_id": "a716f3e3-2af1-5863-9817-497254cdd082",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "52f5b430-276d-5058-ad46-4e1743f22117",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7340e002-b3c4-543a-81e0-3374b23ac367",
+    "spell_id": "46fc2734-bd7a-52b1-86cb-7886562f19fb",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "ab6079f3-84db-563d-9eb5-1121e69b0a0c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7340e002-b3c4-543a-81e0-3374b23ac367",
+    "spell_id": "78d41162-a340-5e4b-ba94-3d875b130083",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "5e4d5df4-ad4d-56e8-a58a-63283ce95cc2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7340e002-b3c4-543a-81e0-3374b23ac367",
+    "spell_id": "43177acd-011f-5e61-a021-2459b55a9497",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "0b1dac86-e92e-5802-8ed9-d1129f75270b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7340e002-b3c4-543a-81e0-3374b23ac367",
+    "spell_id": "a50a0224-b424-5303-9750-2fe2bb010de0",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "d6c5daa0-f174-52ac-ae20-db46f85efc48",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "51217aff-7b03-50c3-b507-6137764cc723",
+    "spell_id": "537f5dc6-5ba4-5eeb-994a-c9fd588dc129",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "e0188179-8ff1-5cd7-8183-2104c56057ce",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "51217aff-7b03-50c3-b507-6137764cc723",
+    "spell_id": "d0f2c4d7-79f9-524d-8030-40963140e56f",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "9fd223aa-dd84-5a68-a9bb-8903b20f2734",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "51217aff-7b03-50c3-b507-6137764cc723",
+    "spell_id": "39c91b52-6dd9-5dbc-9c34-3b6232d2dc50",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "a8c1f7ec-21fa-5964-bb62-6cd7838a56d0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "51217aff-7b03-50c3-b507-6137764cc723",
+    "spell_id": "abddd4e8-e2ef-5f47-9598-9825c0ed1357",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "9ace9e76-8904-518e-ad4a-157ed99bab1f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "51217aff-7b03-50c3-b507-6137764cc723",
+    "spell_id": "77ee4183-09a9-5c7b-a61c-855912e7a9c0",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "b5d2b920-0000-5b0e-aa8b-a03a45dde4f1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "51217aff-7b03-50c3-b507-6137764cc723",
+    "spell_id": "3f0ad862-86d8-5149-a1e9-8e3c1072756f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "bc2d85dc-a17f-5739-a49d-a99ff345bbf1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7c7ab6d8-635b-5379-a2b9-9fe5188d3e93",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "c15d3649-1657-5a04-b797-6e3edd1eb974",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7c7ab6d8-635b-5379-a2b9-9fe5188d3e93",
+    "spell_id": "59ec3bc5-54d7-51e6-85b5-9bc1313d2acd",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "b6d09af9-68c8-509d-9a8b-2b3278aaf1e9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7c7ab6d8-635b-5379-a2b9-9fe5188d3e93",
+    "spell_id": "e9570991-e53b-5f82-9e3b-ced12ecc9436",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5fc24740-9f2e-5057-8d0d-faca1e4aac75",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7c7ab6d8-635b-5379-a2b9-9fe5188d3e93",
+    "spell_id": "523b4972-2d59-59ca-a1a8-767eb50733a8",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "2a6725c4-6499-5da4-990e-2123b4b35fb7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7c7ab6d8-635b-5379-a2b9-9fe5188d3e93",
+    "spell_id": "69bc60c6-0645-51d9-8041-40e2e5b8a3cf",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "24b89d35-018d-5ddb-bd88-c3294f8a14fb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7c7ab6d8-635b-5379-a2b9-9fe5188d3e93",
+    "spell_id": "630cf885-4cd8-5f7f-844b-f28d2dbc5af4",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "3c0c6ba9-40fc-5e69-b898-70a5c61fda75",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e514e244-fe97-55b3-af7d-896a333a489b",
+    "spell_id": "37c945e5-0848-58d7-9396-b24ca204f064",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "210ed77a-fef8-51dd-8286-dd46bafa88de",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e514e244-fe97-55b3-af7d-896a333a489b",
+    "spell_id": "17935f45-b319-55e5-baab-4536eab2dfaf",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "4dc480cf-5612-51a6-b4f4-17a48f873ce2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e514e244-fe97-55b3-af7d-896a333a489b",
+    "spell_id": "003a94e6-e56a-5785-b922-4065e3169556",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "b61f518c-efbe-5c53-b406-ace3e9e92f3f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e514e244-fe97-55b3-af7d-896a333a489b",
+    "spell_id": "194bdbe8-71c2-5ba2-9981-6ae2ea13dc33",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "43871870-3c8e-5279-b812-a812f3c63e7b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e514e244-fe97-55b3-af7d-896a333a489b",
+    "spell_id": "0658f91b-6fc0-5767-b81c-9a2ef94113fd",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "dd30e7a0-cf62-5432-86ed-35f7d9bbd415",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e514e244-fe97-55b3-af7d-896a333a489b",
+    "spell_id": "ab1f9262-a60e-533b-8111-e2c2be954e86",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "60d960fe-07e9-5384-a113-0eef67ba7ae2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "41b8c405-d1f8-5dc3-ac74-00112cfde27a",
+    "spell_id": "624d355d-66e7-56b3-8d6f-1e0a36a37455",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "eda1ec94-d9c5-579b-b089-b2ba0d9e4f15",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "41b8c405-d1f8-5dc3-ac74-00112cfde27a",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "055885c7-eccf-5ccd-93e1-4f1d2362ceb9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "41b8c405-d1f8-5dc3-ac74-00112cfde27a",
+    "spell_id": "d104b2b5-8a79-5e44-8df8-505cfcdf2f23",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "2a328026-97f5-5056-8e8b-449352714b01",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "41b8c405-d1f8-5dc3-ac74-00112cfde27a",
+    "spell_id": "f65b29ca-6e02-55a4-bab0-11dcfa27faa4",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "91aa789f-b15c-5d5c-8f5c-680b6b4e2a85",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "41b8c405-d1f8-5dc3-ac74-00112cfde27a",
+    "spell_id": "2fefe948-ff42-5e15-acbe-fa581033ac25",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "af051bbd-6150-53a3-b6d3-a62007b8bcbd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "41b8c405-d1f8-5dc3-ac74-00112cfde27a",
+    "spell_id": "b757a606-9dff-5c63-975f-071aff5ece35",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "cae54b05-3710-5492-a246-46d7d8daf3fb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a9b3d317-e7c0-56b7-aeb7-813460c90f72",
+    "spell_id": "78f60ab7-eca8-5fa5-8ac9-c3ab3f103757",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "12495362-f4a8-5f38-a446-68258b147486",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a9b3d317-e7c0-56b7-aeb7-813460c90f72",
+    "spell_id": "630d626a-8f69-585f-a1ad-601b52d18039",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "ca95e502-4592-5321-ac13-02581c13ac66",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a9b3d317-e7c0-56b7-aeb7-813460c90f72",
+    "spell_id": "4a301930-4cc7-58aa-848a-2f7630e8b65f",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "1ec9dd2b-cd92-5110-8591-4ed25e93cac3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a9b3d317-e7c0-56b7-aeb7-813460c90f72",
+    "spell_id": "8fe3e44d-b9b5-5d24-957a-7c952db5adef",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "de154233-be26-5d04-bcaa-c1b9749a7d50",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a9b3d317-e7c0-56b7-aeb7-813460c90f72",
+    "spell_id": "31a02aa1-521a-5796-a829-c19a5fcec886",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "907113b8-5084-535b-ac4a-d23aba31f461",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a9b3d317-e7c0-56b7-aeb7-813460c90f72",
+    "spell_id": "cb25600a-f788-52b2-8ad6-8f3bf021e423",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "d55dd99e-43d1-54b2-b3c2-1c59a1d420b2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "54f15c26-49b0-56cd-977e-177e0cb00447",
+    "spell_id": "cb1d75a7-6c6c-51cc-9811-df5630fa5442",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "4136fd73-f1a9-55be-90f0-8eca8160c339",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "54f15c26-49b0-56cd-977e-177e0cb00447",
+    "spell_id": "fdc22533-da0f-53ec-b6bf-2c9b7527c586",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "8eb900bf-5ac2-58fd-84ad-06e66af1dedc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "54f15c26-49b0-56cd-977e-177e0cb00447",
+    "spell_id": "9d9e5756-1788-5f98-9503-d64f83816611",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "31d04493-d40c-5fa5-bb59-702cfbb3f67b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "54f15c26-49b0-56cd-977e-177e0cb00447",
+    "spell_id": "afe707a1-5fba-5919-b539-e564b3bd18a6",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "9bfd38af-ca7c-50a8-ad6c-da69e80cd6b4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "54f15c26-49b0-56cd-977e-177e0cb00447",
+    "spell_id": "2d1ee235-3d51-51bf-ade7-76f8943ba3d4",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "08e674a2-9aa6-5792-9e0b-80103bc44a78",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "54f15c26-49b0-56cd-977e-177e0cb00447",
+    "spell_id": "7e1c750c-0b79-5962-8ef8-582cc756fc40",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "0faedba9-5874-5158-bed3-ca0d628b3c9f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "431aed05-b5b5-57a7-9290-6f4b6f13d177",
+    "spell_id": "7b5ad0c1-e338-5ef4-af58-85686bed8fa6",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "8dfc0ca7-ea2e-5327-bb8b-db74188ca4c7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "431aed05-b5b5-57a7-9290-6f4b6f13d177",
+    "spell_id": "676915de-fcd8-5963-b908-df2b3c4dd08d",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0552e205-7eaf-5ec7-9ff8-3a174d890b63",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "431aed05-b5b5-57a7-9290-6f4b6f13d177",
+    "spell_id": "62f1d1f5-9053-56f2-8799-22e55f1d8d0c",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "22f6fa4b-3f2b-54f5-97a3-183e315f2dbe",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "431aed05-b5b5-57a7-9290-6f4b6f13d177",
+    "spell_id": "7cb0aa22-9113-5409-8846-8f18e1f900eb",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "1676c439-e9f6-5fdb-aee5-5a8898c7e633",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "431aed05-b5b5-57a7-9290-6f4b6f13d177",
+    "spell_id": "e20ae2e2-799a-59dc-bd21-a7402be39e23",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "366a87b2-a59a-565e-a8b4-abfd66b0f761",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "431aed05-b5b5-57a7-9290-6f4b6f13d177",
+    "spell_id": "a50a0224-b424-5303-9750-2fe2bb010de0",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "7d48306a-d13e-5c87-bf9a-43b3d877f14c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "424912ae-d43c-5d8e-9f96-6c265420b89c",
+    "spell_id": "412300af-26ed-53cb-aa0b-07f7c0ab5816",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "9ad28fda-465a-5ee4-bb61-f89d781b337e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "424912ae-d43c-5d8e-9f96-6c265420b89c",
+    "spell_id": "4fdd6cf2-9b8b-5789-8918-be97baa144cd",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "a5c34a24-f2ae-5559-b817-f6debcbf7fad",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "424912ae-d43c-5d8e-9f96-6c265420b89c",
+    "spell_id": "de0c7fc6-98b4-5180-8425-dbedbfeeaa52",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "310e7814-1692-55c9-83a7-bdb543d89fc7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "424912ae-d43c-5d8e-9f96-6c265420b89c",
+    "spell_id": "e7f62812-7a39-56e1-a095-851f6013f87d",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "28cbac70-676d-5e14-8c3e-600ed90ec341",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "424912ae-d43c-5d8e-9f96-6c265420b89c",
+    "spell_id": "93b2e874-bf52-5495-9303-4946b25d87a7",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "a40330d4-fb25-5beb-859e-96b6dd7faaeb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "424912ae-d43c-5d8e-9f96-6c265420b89c",
+    "spell_id": "31c14d76-4c4b-59f6-8f39-aace6b19751c",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "f30bf9dc-560b-517a-9c6e-b8879a8c3f76",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "300bfa74-1f3c-544e-9d37-086f43c779eb",
+    "spell_id": "554a8b40-a977-555e-9878-c6b14ec14c67",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "afd4c731-fc7a-5906-9780-a35fdf088f94",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "300bfa74-1f3c-544e-9d37-086f43c779eb",
+    "spell_id": "09f000d2-8ed3-5452-b67a-9cf25d624f34",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "8cf13c66-aa04-5200-b7b3-41d85bb44b43",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "300bfa74-1f3c-544e-9d37-086f43c779eb",
+    "spell_id": "bb71e1a5-c367-56b5-a319-13bafa38ba07",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "1ca69997-7101-5e18-8577-5d58bb1691a4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "300bfa74-1f3c-544e-9d37-086f43c779eb",
+    "spell_id": "55dcff81-df00-5952-8e12-89b5432b14c3",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "febe249a-2f20-5869-acad-91f4bc03ac83",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "300bfa74-1f3c-544e-9d37-086f43c779eb",
+    "spell_id": "0658f91b-6fc0-5767-b81c-9a2ef94113fd",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "20cd35b7-4752-522b-b6a2-994d945a2ad9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "300bfa74-1f3c-544e-9d37-086f43c779eb",
+    "spell_id": "ab1f9262-a60e-533b-8111-e2c2be954e86",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "60b7c602-da52-5e42-916f-a93af23c92d4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "64e558ac-c26c-50df-9803-43d3ac27f07b",
+    "spell_id": "2326a1e5-e377-5982-ae64-e852527ea549",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "40e2fc1a-99db-5048-8283-58a5cf75ebb1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "64e558ac-c26c-50df-9803-43d3ac27f07b",
+    "spell_id": "3fd9f792-bc45-5046-b8b7-91739ef6a709",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "4a627e02-7f08-58f8-95ce-3f2735c2cf05",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "64e558ac-c26c-50df-9803-43d3ac27f07b",
+    "spell_id": "46fc2734-bd7a-52b1-86cb-7886562f19fb",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "dbff560d-2e6c-5d52-83d0-474eea99167b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "64e558ac-c26c-50df-9803-43d3ac27f07b",
+    "spell_id": "b09a3afe-4e92-5863-935f-5d8fea0f2bdd",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "6c12d1cf-d329-5d3a-a1bc-3e332e84c2bc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "64e558ac-c26c-50df-9803-43d3ac27f07b",
+    "spell_id": "77ee4183-09a9-5c7b-a61c-855912e7a9c0",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "7d49f8b6-684c-56a4-b738-ec2137ba2b6f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "64e558ac-c26c-50df-9803-43d3ac27f07b",
+    "spell_id": "57a7cc62-b366-5e22-9be9-b52d15b994bc",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "eccb040a-d180-5deb-ba8c-ab984191f6fa",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aff9c3eb-180c-57e3-8f0c-b9e5a6dd0bb4",
+    "spell_id": "02b2b44d-660a-5896-9efa-fac7c3de9bdd",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "18e40ad8-405d-5d46-bd9a-6da9c067a8e2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aff9c3eb-180c-57e3-8f0c-b9e5a6dd0bb4",
+    "spell_id": "a7b61860-7519-5b23-b77d-d6bb04bbbeac",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "be691ea5-3063-52e2-a131-61915a5a0982",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aff9c3eb-180c-57e3-8f0c-b9e5a6dd0bb4",
+    "spell_id": "39c91b52-6dd9-5dbc-9c34-3b6232d2dc50",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "74c47450-4312-5bbb-97a0-ed89043e6ddd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aff9c3eb-180c-57e3-8f0c-b9e5a6dd0bb4",
+    "spell_id": "55dcff81-df00-5952-8e12-89b5432b14c3",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "e959d82f-fd2d-5217-9936-3af024392044",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aff9c3eb-180c-57e3-8f0c-b9e5a6dd0bb4",
+    "spell_id": "43177acd-011f-5e61-a021-2459b55a9497",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "3e2bf4d4-5c08-5e75-a223-fa83b41f5117",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "aff9c3eb-180c-57e3-8f0c-b9e5a6dd0bb4",
+    "spell_id": "0ecbf1d1-3536-5d06-b2d5-a17f40043481",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "3eb014ac-3de4-5876-9970-c0f2c76b05ce",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d463872b-e6ab-58bd-9a8d-f6adbf964b4b",
+    "spell_id": "5b034691-09aa-50e2-971a-293f841e4385",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "6386f68b-3214-5dbf-a6cd-49e98908990b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d463872b-e6ab-58bd-9a8d-f6adbf964b4b",
+    "spell_id": "0aba6f41-7003-5fa4-a6d0-7a5b6d061cac",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0306ff9b-9268-5439-95e4-43fa9c6f78fe",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d463872b-e6ab-58bd-9a8d-f6adbf964b4b",
+    "spell_id": "fc84c443-6cdd-59bf-a528-e1ef5156f47a",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "049340ed-6803-57fc-bc95-9b3cc54228fb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d463872b-e6ab-58bd-9a8d-f6adbf964b4b",
+    "spell_id": "944f2ab9-8518-52ed-8094-c13aa84727d1",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "5917e29d-aa38-5040-905e-0af80ea3b3aa",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d463872b-e6ab-58bd-9a8d-f6adbf964b4b",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "40325509-b7bc-5a9a-b53e-f00b3563f7d6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d463872b-e6ab-58bd-9a8d-f6adbf964b4b",
+    "spell_id": "5195663d-201d-5fc4-adeb-8117e46e6d02",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "39de1034-0ed0-5880-b5b4-7aa50b7a844c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "86705d98-c9e7-53d8-b464-62151c715c2d",
+    "spell_id": "4ee0c3d7-a89a-53eb-898a-7a62a03c58f6",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "8176e215-f7e8-5990-8029-c83d15fef0f7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "86705d98-c9e7-53d8-b464-62151c715c2d",
+    "spell_id": "1df28c5e-0764-5a4e-9a3d-7ad00d0a4bf0",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "9c7efc05-4696-5cbf-a5ec-c02dffd55908",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "86705d98-c9e7-53d8-b464-62151c715c2d",
+    "spell_id": "01aa7e20-9dde-5add-8992-747406c76bde",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "e17fe3d8-b816-5df4-9173-7db26783f85c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "86705d98-c9e7-53d8-b464-62151c715c2d",
+    "spell_id": "7cb0aa22-9113-5409-8846-8f18e1f900eb",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "81c109f8-4fd3-5220-abf7-d796141e370f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "86705d98-c9e7-53d8-b464-62151c715c2d",
+    "spell_id": "e20ae2e2-799a-59dc-bd21-a7402be39e23",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "0e24a2d0-fc17-5ddb-936f-d8d88e6a8d56",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "86705d98-c9e7-53d8-b464-62151c715c2d",
+    "spell_id": "bf95bff4-c550-5724-91b4-1c494b16db53",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "aa908a69-a322-55ed-914e-bd58ba036255",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "31de9071-f652-5ec2-b065-a979aeb1083b",
+    "spell_id": "93bf2dfe-4202-5f2f-9516-0d3c8c156946",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "2bafd9ee-200e-57d6-80c6-ee64fe7bdb3b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "31de9071-f652-5ec2-b065-a979aeb1083b",
+    "spell_id": "c43eaf3b-f65b-5bfd-bafc-06110eaf6d55",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "90006f8e-94ad-503e-ab36-86917c41174b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "31de9071-f652-5ec2-b065-a979aeb1083b",
+    "spell_id": "c09298f3-9453-5fc2-be0f-b719359f1a70",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "d2054263-5985-5405-adc6-cab36aab03ef",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "31de9071-f652-5ec2-b065-a979aeb1083b",
+    "spell_id": "4f5d09f3-7bb8-594f-aeee-d32ca4eb493b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "7d96cae3-c332-5590-8fdf-07afc02bd2db",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "31de9071-f652-5ec2-b065-a979aeb1083b",
+    "spell_id": "55dda4a7-f148-57cb-a110-cc47dcc588d3",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "14305c6c-3c70-596d-a1c4-36d77997138a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "31de9071-f652-5ec2-b065-a979aeb1083b",
+    "spell_id": "d89cc8bc-5f72-5f9d-9768-eebabdae24e5",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "a58dc755-9a9b-5d4f-b82a-107ea59bded8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9d7527be-3d01-5e73-8f5c-f17133133312",
+    "spell_id": "924b9de6-1862-54e3-bc80-bdb6b2b8b605",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "68e6a0a1-6bea-589f-ac40-396ce9a0bf90",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9d7527be-3d01-5e73-8f5c-f17133133312",
+    "spell_id": "010f452f-85c7-5888-b959-f94d2b2dbc7d",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "e9919b94-f587-5107-af95-b492c534ec94",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9d7527be-3d01-5e73-8f5c-f17133133312",
+    "spell_id": "89ed5d39-7933-59d8-ab60-3d0e72fbb243",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "a754ed40-f145-57c3-9e4d-78f2fd8d8e05",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9d7527be-3d01-5e73-8f5c-f17133133312",
+    "spell_id": "3148e61a-9148-5ed7-82de-8c40dcbfaaaf",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "a45211a6-b5fd-554f-968c-2e92121a46c8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9d7527be-3d01-5e73-8f5c-f17133133312",
+    "spell_id": "416f6474-dd45-5a22-ad3d-b24649fb8b11",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "5cc36e82-354e-5c88-b06a-ba8f852528da",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9d7527be-3d01-5e73-8f5c-f17133133312",
+    "spell_id": "53e2fba4-6d70-540b-977a-cdc1399c5851",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "17fb0434-9bb4-5c9c-9bd3-6678326db072",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d744fd99-6509-5139-83e5-fcbd7c94c4a0",
+    "spell_id": "186efd84-0aef-5587-8772-c0223397e083",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "324706fe-db80-51ce-bc1f-f7571689bd3a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d744fd99-6509-5139-83e5-fcbd7c94c4a0",
+    "spell_id": "2897559a-3aa6-5bf1-8b38-8830c9b51593",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "4eab25fc-0ada-5366-9616-5584b001d1ec",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d744fd99-6509-5139-83e5-fcbd7c94c4a0",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "dd9bb6a6-b9c0-57ad-ad71-47cceb630656",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d744fd99-6509-5139-83e5-fcbd7c94c4a0",
+    "spell_id": "4f5d09f3-7bb8-594f-aeee-d32ca4eb493b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "756eaced-571f-58f5-a744-4b99d39cb000",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d744fd99-6509-5139-83e5-fcbd7c94c4a0",
+    "spell_id": "c2c4f93f-e5a6-5a4c-8886-158da0c4b5e4",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "878c957d-5a91-5f21-90f5-71478d6c411e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d744fd99-6509-5139-83e5-fcbd7c94c4a0",
+    "spell_id": "9e905e45-6637-5d7f-8854-5dd9289f5f7b",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "5a98e524-8fd0-581a-9949-78e5f13bca57",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8befe2bc-4b3f-5c64-85c8-a8998e5fb905",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "57ae7e53-ed15-50ce-81d5-a86a8c5ddec1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8befe2bc-4b3f-5c64-85c8-a8998e5fb905",
+    "spell_id": "c5c962ad-1b8b-5bde-b93f-579cc56359cc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "1827ec21-19ef-599a-8f7e-583989e3bce8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8befe2bc-4b3f-5c64-85c8-a8998e5fb905",
+    "spell_id": "03ee6267-7881-5f9a-8c3b-ba89c1c3ace1",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "b999fe12-27e9-593e-8ede-0dc50ca56cb3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8befe2bc-4b3f-5c64-85c8-a8998e5fb905",
+    "spell_id": "021d5447-bee6-58e5-946b-e172e87c17fa",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "92635e33-3703-52bc-a708-08fe975bbc00",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8befe2bc-4b3f-5c64-85c8-a8998e5fb905",
+    "spell_id": "ebcf000c-e692-5301-a8a2-263c89ae796c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "953b7b9e-23a4-5b96-ac11-0d62b8917dbc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8befe2bc-4b3f-5c64-85c8-a8998e5fb905",
+    "spell_id": "66bad6b6-543c-547f-aa56-a9d6cb81ee9f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "d18d8769-697f-51d5-bff9-36351c797a43",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "daf34766-9955-5277-8867-91d005d40254",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "e655676f-e2fd-57ba-bb98-bf6840f22ad3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "daf34766-9955-5277-8867-91d005d40254",
+    "spell_id": "c5c962ad-1b8b-5bde-b93f-579cc56359cc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "f17eb085-ba99-5647-9338-7afe5396f576",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "daf34766-9955-5277-8867-91d005d40254",
+    "spell_id": "86f4587e-d245-5218-b985-1f48745fdc99",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "8577270d-9555-55b5-832c-868495d26099",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "daf34766-9955-5277-8867-91d005d40254",
+    "spell_id": "91d4e76a-8161-50b8-bbbc-7103e74a4355",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "c34dd9c4-e7fa-5f56-af41-e84988c45bcb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "daf34766-9955-5277-8867-91d005d40254",
+    "spell_id": "ebcf000c-e692-5301-a8a2-263c89ae796c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "013ef74c-c48d-57c3-b6aa-eb11f3a7c166",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "daf34766-9955-5277-8867-91d005d40254",
+    "spell_id": "69bc60c6-0645-51d9-8041-40e2e5b8a3cf",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "09e720d8-d34f-527d-8ca4-534638793e45",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e09903cb-0d4a-5b6a-8411-bff705a4af49",
+    "spell_id": "c59d2e72-074a-500d-a4b2-29b6553367b3",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "92c3ade7-6210-5a96-b233-56dcd361b97a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e09903cb-0d4a-5b6a-8411-bff705a4af49",
+    "spell_id": "6b159f55-3e07-53b3-b398-be72df8c57eb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "eb2bc1cd-6f71-5110-8eb5-1954c4d150f4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e09903cb-0d4a-5b6a-8411-bff705a4af49",
+    "spell_id": "62f1d1f5-9053-56f2-8799-22e55f1d8d0c",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "835e9f6e-d0e3-58e6-bf77-8e3644b0430e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e09903cb-0d4a-5b6a-8411-bff705a4af49",
+    "spell_id": "31a74a49-f972-5aa4-8b0a-7b017f2ba1a7",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "cd8f4f5b-dcf6-5db3-86a4-577e57b1dfbf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e09903cb-0d4a-5b6a-8411-bff705a4af49",
+    "spell_id": "dc4eeae8-bdab-5c4c-ac3b-e94987853fa7",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "111fed0f-b0a1-5d0f-b74f-e715e5afed41",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e09903cb-0d4a-5b6a-8411-bff705a4af49",
+    "spell_id": "7e1c750c-0b79-5962-8ef8-582cc756fc40",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "14ba59e6-6963-558c-816c-27664c2b810f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "1480d56b-4a5b-5d45-ba60-d16b9341cd66",
+    "spell_id": "f9652792-6f91-52b0-b761-1a30e6f0f1ac",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "79752458-cb2a-502c-8a90-958c721455f9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "1480d56b-4a5b-5d45-ba60-d16b9341cd66",
+    "spell_id": "d0f8b62d-2426-5ce6-bcd1-c79e9d1246d1",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "c89e792d-56f8-5c49-9333-526aa121d928",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "1480d56b-4a5b-5d45-ba60-d16b9341cd66",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "f60dbdd3-fedb-561c-84c1-9c82cabbc42f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "1480d56b-4a5b-5d45-ba60-d16b9341cd66",
+    "spell_id": "643efc51-3eff-5986-a1cb-ce8693b1dc8d",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "cf70b806-4a4d-5aac-a9ea-fa7cbe0621fe",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "1480d56b-4a5b-5d45-ba60-d16b9341cd66",
+    "spell_id": "6c0112f7-e593-56ff-9eef-e5944be46169",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "deccc48e-7ff2-5e6d-bf69-6827c97a388f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "1480d56b-4a5b-5d45-ba60-d16b9341cd66",
+    "spell_id": "0985d3d5-70ca-5895-bb50-d57026b08818",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "b5ea7eea-ef7d-56eb-bed7-5fd3426e5608",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d12a7dc0-e5e9-5644-881c-06b703f3a482",
+    "spell_id": "ced7dda5-77df-53f3-8028-bde2dc433fd2",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "9a1fbfc9-f0de-5492-8b5d-4017480a2943",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d12a7dc0-e5e9-5644-881c-06b703f3a482",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "bf564db2-ea24-5f02-a81a-ac9ea07974d5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d12a7dc0-e5e9-5644-881c-06b703f3a482",
+    "spell_id": "e2fb9206-bbc0-585a-bf81-3cd048036aae",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "ecb76d14-c358-59e7-a29d-4376b56afaa5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d12a7dc0-e5e9-5644-881c-06b703f3a482",
+    "spell_id": "78d41162-a340-5e4b-ba94-3d875b130083",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "4336be8e-af6f-51d3-b6ca-4c205dc70734",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d12a7dc0-e5e9-5644-881c-06b703f3a482",
+    "spell_id": "f563a5da-26a3-5b48-b6ec-f614e4683083",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "aa28613c-d33c-5cb0-a358-014ba786152e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d12a7dc0-e5e9-5644-881c-06b703f3a482",
+    "spell_id": "8e493e62-5c67-5e73-a0e7-4ee091c343db",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "dd7248c3-d5fe-5f3e-b9f8-a4676f410b79",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "57d37ce2-6fe1-509f-834f-abb459717b8e",
+    "spell_id": "7b5ad0c1-e338-5ef4-af58-85686bed8fa6",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "ab2c133a-5209-5830-ac56-fe938e6c8de0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "57d37ce2-6fe1-509f-834f-abb459717b8e",
+    "spell_id": "676915de-fcd8-5963-b908-df2b3c4dd08d",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "ee60bbbb-daea-55a5-8238-0532e97586dc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "57d37ce2-6fe1-509f-834f-abb459717b8e",
+    "spell_id": "62f1d1f5-9053-56f2-8799-22e55f1d8d0c",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "4a49c3e3-d4cc-5649-a31e-4260713b0ad2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "57d37ce2-6fe1-509f-834f-abb459717b8e",
+    "spell_id": "25b32036-dce4-56e3-8391-5bcac022732a",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "f7909be8-203c-5aaa-9536-07dc92b09de5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "57d37ce2-6fe1-509f-834f-abb459717b8e",
+    "spell_id": "e20ae2e2-799a-59dc-bd21-a7402be39e23",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "ba42062a-2c82-569c-933e-9e3f5b3802cb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "57d37ce2-6fe1-509f-834f-abb459717b8e",
+    "spell_id": "53e2fba4-6d70-540b-977a-cdc1399c5851",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "490e4ad7-30f4-5d39-9e2b-f073c5141eda",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "003a78e8-44f7-5dc5-abb6-b7820ad4dff6",
+    "spell_id": "186efd84-0aef-5587-8772-c0223397e083",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "981958db-e8ca-5ef5-8073-d9ae46e047b0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "003a78e8-44f7-5dc5-abb6-b7820ad4dff6",
+    "spell_id": "2897559a-3aa6-5bf1-8b38-8830c9b51593",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "05d7d79e-e46b-579e-9161-0a52bc4d45c1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "003a78e8-44f7-5dc5-abb6-b7820ad4dff6",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "ddd408e4-baed-55de-ba44-2d4642382fcc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "003a78e8-44f7-5dc5-abb6-b7820ad4dff6",
+    "spell_id": "9e905e45-6637-5d7f-8854-5dd9289f5f7b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "59dbe871-400d-558b-84eb-21f7f0a658e5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "003a78e8-44f7-5dc5-abb6-b7820ad4dff6",
+    "spell_id": "c2c4f93f-e5a6-5a4c-8886-158da0c4b5e4",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "505b0773-e65e-575d-a8aa-109d02c61567",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "003a78e8-44f7-5dc5-abb6-b7820ad4dff6",
+    "spell_id": "d353c011-36ca-5d86-b72d-2b5f2cbb36ec",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "edb54499-1776-5e42-b140-a6e4be95b13a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f1e84331-b382-5ca3-9a1d-854e633315b8",
+    "spell_id": "7be5604d-98fc-501d-a377-0690e6936af5",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b965dd21-07d8-5846-ab65-a24b2b5e7db3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f1e84331-b382-5ca3-9a1d-854e633315b8",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "7a1ee647-1616-51a7-94b5-f70a3aa120fa",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f1e84331-b382-5ca3-9a1d-854e633315b8",
+    "spell_id": "e5e82ad5-fa64-5b4f-b7c5-857b13effa73",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "ef68a07f-6130-5374-8f4b-9ab5ae0413be",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f1e84331-b382-5ca3-9a1d-854e633315b8",
+    "spell_id": "78d41162-a340-5e4b-ba94-3d875b130083",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "6a190878-96c5-544a-a07c-09cd4e9be8f1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f1e84331-b382-5ca3-9a1d-854e633315b8",
+    "spell_id": "f563a5da-26a3-5b48-b6ec-f614e4683083",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "3143ee5e-1a6c-5a19-9b03-23ea902f78f4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f1e84331-b382-5ca3-9a1d-854e633315b8",
+    "spell_id": "8e493e62-5c67-5e73-a0e7-4ee091c343db",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "2f8d2e56-a619-5eae-873c-b8cbb0a93b92",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ff0c8c5f-8a2e-5f3e-aa4f-308308454658",
+    "spell_id": "7be5604d-98fc-501d-a377-0690e6936af5",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "08eaa1e0-581e-5986-b7c7-51015625330b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ff0c8c5f-8a2e-5f3e-aa4f-308308454658",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "762fa543-4f6d-5d33-82d6-44d6c86ddd1e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ff0c8c5f-8a2e-5f3e-aa4f-308308454658",
+    "spell_id": "e5e82ad5-fa64-5b4f-b7c5-857b13effa73",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "a498eb95-6ac7-5ee8-931a-46d13d1426de",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ff0c8c5f-8a2e-5f3e-aa4f-308308454658",
+    "spell_id": "f65b29ca-6e02-55a4-bab0-11dcfa27faa4",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "7829266b-c38a-56fd-9b81-24cb89aeea81",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ff0c8c5f-8a2e-5f3e-aa4f-308308454658",
+    "spell_id": "2fefe948-ff42-5e15-acbe-fa581033ac25",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "fc8da9f2-bac9-51a7-a99d-70cc531e7251",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ff0c8c5f-8a2e-5f3e-aa4f-308308454658",
+    "spell_id": "8e493e62-5c67-5e73-a0e7-4ee091c343db",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "6890438f-2044-543e-a94c-83de47736697",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9a2d86f0-8229-542a-8dd2-b1e8c691c571",
+    "spell_id": "40cead93-60ed-5b0b-b44b-620eb41b63f0",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b6369593-3ba7-543d-9e83-2b3a15d148d6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9a2d86f0-8229-542a-8dd2-b1e8c691c571",
+    "spell_id": "17935f45-b319-55e5-baab-4536eab2dfaf",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "41668b39-14c7-5a4b-92c8-f807c71c0f08",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9a2d86f0-8229-542a-8dd2-b1e8c691c571",
+    "spell_id": "003a94e6-e56a-5785-b922-4065e3169556",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5d530aa7-9317-5402-8559-2a6ce4a78c96",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9a2d86f0-8229-542a-8dd2-b1e8c691c571",
+    "spell_id": "518d2a97-fd73-50e6-863e-4cc8abe4cceb",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "f6751b7d-9f0d-532d-a78a-0cbbed91c058",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9a2d86f0-8229-542a-8dd2-b1e8c691c571",
+    "spell_id": "0658f91b-6fc0-5767-b81c-9a2ef94113fd",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "effad849-0ebd-56e5-b495-8f9b1e93ccce",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9a2d86f0-8229-542a-8dd2-b1e8c691c571",
+    "spell_id": "beaf47c8-f1dd-5bb6-9a2e-04cbad032b31",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "98225bfb-1088-58e5-be1c-2b35bbf74423",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb273cd3-6f56-53fa-87ea-925026722e8b",
+    "spell_id": "bd65b722-ca88-584c-b4e1-2aa84c0d1496",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "dfa598d8-ac6f-516d-a263-6725cf2f8d0b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb273cd3-6f56-53fa-87ea-925026722e8b",
+    "spell_id": "e7d7552b-ff37-5787-a1fa-cbaeb7fa14d5",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "c461cb27-d6fc-5d9c-b96a-87e0d9789008",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb273cd3-6f56-53fa-87ea-925026722e8b",
+    "spell_id": "c5745193-d67e-5d40-a5f6-2c6700ab0fbf",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "30603c32-fcb3-5b4b-80d7-17aafd8294cd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb273cd3-6f56-53fa-87ea-925026722e8b",
+    "spell_id": "f6c0120e-714d-53d4-b703-0b00297aa116",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "3ba086cf-84dc-5e4d-bf91-c92d7dcb7acd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb273cd3-6f56-53fa-87ea-925026722e8b",
+    "spell_id": "b09a3afe-4e92-5863-935f-5d8fea0f2bdd",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "ccbd2327-542c-5eef-a951-6e28e2cb3503",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb273cd3-6f56-53fa-87ea-925026722e8b",
+    "spell_id": "57a7cc62-b366-5e22-9be9-b52d15b994bc",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "e328f1e5-78f4-5111-993d-b2f727bd38f0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0135d44f-649f-526d-ab3a-c56b6d86baad",
+    "spell_id": "7be5604d-98fc-501d-a377-0690e6936af5",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "5d0bafae-9542-52c0-82f1-1aff74a27382",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0135d44f-649f-526d-ab3a-c56b6d86baad",
+    "spell_id": "09f000d2-8ed3-5452-b67a-9cf25d624f34",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "e0b96225-3e8c-5af5-9060-66da71cea4d7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0135d44f-649f-526d-ab3a-c56b6d86baad",
+    "spell_id": "39c91b52-6dd9-5dbc-9c34-3b6232d2dc50",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "30cee8bb-84c7-51b2-ada6-346ffe1b9738",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0135d44f-649f-526d-ab3a-c56b6d86baad",
+    "spell_id": "ae827af4-194d-57f5-b57b-99cf5e68913c",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "9580bb9f-dfb3-57b3-a6a2-61c63c19bac8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0135d44f-649f-526d-ab3a-c56b6d86baad",
+    "spell_id": "16939d56-c751-5f7a-b5d3-3a7a0f50871c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "21d22073-2d4a-5e8b-ba92-876dc190c800",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0135d44f-649f-526d-ab3a-c56b6d86baad",
+    "spell_id": "382aa6ff-7940-59d8-8611-d2ba9a2bd248",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "1f42f6e0-fbcf-54af-9c89-faa9431298f7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f68cde67-ba44-5429-88b2-aefa4f5dd590",
+    "spell_id": "515faec1-bdb2-5877-ae79-78c2a053db1c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "032a9457-35e6-5b6c-b4f9-a75e3e0cd89a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f68cde67-ba44-5429-88b2-aefa4f5dd590",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "59993a52-6159-572f-89a9-80f6b4c87cb7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f68cde67-ba44-5429-88b2-aefa4f5dd590",
+    "spell_id": "9d9e5756-1788-5f98-9503-d64f83816611",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "c085384e-3c9d-5a7f-ba91-c34b7514fcbd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f68cde67-ba44-5429-88b2-aefa4f5dd590",
+    "spell_id": "72c44b17-23e6-56b6-8b77-fd9dc9e56129",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "547170f9-7758-522d-a2f9-ba448fd46ab5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f68cde67-ba44-5429-88b2-aefa4f5dd590",
+    "spell_id": "7a637ae3-3510-5473-b400-870fd9522959",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "f4367b87-accc-5be5-a6b2-2a56d1b8452d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f68cde67-ba44-5429-88b2-aefa4f5dd590",
+    "spell_id": "8e493e62-5c67-5e73-a0e7-4ee091c343db",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "9d61c2f6-391d-5d8f-9306-77c97216f8ef",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "72a37051-20d8-5029-87ec-bb6eb4203e51",
+    "spell_id": "515faec1-bdb2-5877-ae79-78c2a053db1c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "74ca64d6-519b-5b63-b7d3-ae18d1a077b1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "72a37051-20d8-5029-87ec-bb6eb4203e51",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "07d96d53-2a4b-58e7-8ebb-c9d7fe9a9cca",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "72a37051-20d8-5029-87ec-bb6eb4203e51",
+    "spell_id": "9d9e5756-1788-5f98-9503-d64f83816611",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "02aa6c34-b61d-59d1-841b-2c1fad97c953",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "72a37051-20d8-5029-87ec-bb6eb4203e51",
+    "spell_id": "78d41162-a340-5e4b-ba94-3d875b130083",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "84a32c3d-2422-5448-af25-91b40c746c60",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "72a37051-20d8-5029-87ec-bb6eb4203e51",
+    "spell_id": "f563a5da-26a3-5b48-b6ec-f614e4683083",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "dc273ec4-044f-5740-ada5-bbef8bf90fe3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "72a37051-20d8-5029-87ec-bb6eb4203e51",
+    "spell_id": "8e493e62-5c67-5e73-a0e7-4ee091c343db",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "9a9fa7f2-ffd3-5480-a2a1-f429c81f7e33",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7ed6059f-941b-59ac-9e8c-4a9e675a6975",
+    "spell_id": "537f5dc6-5ba4-5eeb-994a-c9fd588dc129",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "3c501f69-ebca-5383-883c-0281d2d235b8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7ed6059f-941b-59ac-9e8c-4a9e675a6975",
+    "spell_id": "d0f2c4d7-79f9-524d-8030-40963140e56f",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "820cdc1f-8c07-507e-a369-a6dd3871cdd8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7ed6059f-941b-59ac-9e8c-4a9e675a6975",
+    "spell_id": "063b49d8-3124-5961-b7b8-ef12eed23ba9",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "d38cc9d6-f8c7-5e0b-b2da-8fd3734be567",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7ed6059f-941b-59ac-9e8c-4a9e675a6975",
+    "spell_id": "abddd4e8-e2ef-5f47-9598-9825c0ed1357",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "0c2bbb1f-329e-50b3-83c3-f8bd03204926",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7ed6059f-941b-59ac-9e8c-4a9e675a6975",
+    "spell_id": "31a02aa1-521a-5796-a829-c19a5fcec886",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "a9038326-fe03-5c5f-887c-6888db526323",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7ed6059f-941b-59ac-9e8c-4a9e675a6975",
+    "spell_id": "3f0ad862-86d8-5149-a1e9-8e3c1072756f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "c2c40c91-01db-5611-93c9-b9113fb88041",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04aeec85-ba00-5626-9a29-77027384a8b2",
+    "spell_id": "d85f0426-a4b3-5b88-aed4-c4002912284f",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "37d29f3a-fad4-5f05-b99b-e2bac4b7aa1d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04aeec85-ba00-5626-9a29-77027384a8b2",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "8ebb0109-7804-51c9-ae4b-84c81345623b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04aeec85-ba00-5626-9a29-77027384a8b2",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "4e50f488-db91-5929-abdd-caf60a41c952",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04aeec85-ba00-5626-9a29-77027384a8b2",
+    "spell_id": "cbe8097a-1d46-5466-96ee-0bde2b856b00",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "aa0afb08-cd7e-5a1f-a46d-c5cfa7c2b8f3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04aeec85-ba00-5626-9a29-77027384a8b2",
+    "spell_id": "b505c94d-2c76-504f-b6b7-670f7c98338e",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "d2261f4c-4a6d-571e-9ae8-aa61ab2784ea",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04aeec85-ba00-5626-9a29-77027384a8b2",
+    "spell_id": "1dbbb90c-4e56-5e05-92eb-330a917b6ac8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "833b73ab-2cab-5f75-be8a-0bf8235b1380",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "91657a2a-2d9c-5523-af8f-13fdeb62cd47",
+    "spell_id": "d85f0426-a4b3-5b88-aed4-c4002912284f",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "00b83f81-e3fa-5803-98aa-d509930af3f0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "91657a2a-2d9c-5523-af8f-13fdeb62cd47",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "8edc4198-1aec-55aa-9336-f3c05b7febbd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "91657a2a-2d9c-5523-af8f-13fdeb62cd47",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "9053f7a5-a18b-5f98-9645-2a810d941014",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "91657a2a-2d9c-5523-af8f-13fdeb62cd47",
+    "spell_id": "72c44b17-23e6-56b6-8b77-fd9dc9e56129",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "84073f95-149f-5d1c-9090-5ca74690b607",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "91657a2a-2d9c-5523-af8f-13fdeb62cd47",
+    "spell_id": "7a637ae3-3510-5473-b400-870fd9522959",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "82dccd68-ed25-5e11-bdf0-42935d30f236",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "91657a2a-2d9c-5523-af8f-13fdeb62cd47",
+    "spell_id": "1dbbb90c-4e56-5e05-92eb-330a917b6ac8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "351173ba-fd74-5165-bc88-757bee4f6f80",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0c556c64-1fa6-5081-81f3-72435b780199",
+    "spell_id": "4ee0c3d7-a89a-53eb-898a-7a62a03c58f6",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "01b6f259-3ab0-51e3-850f-46316d2e13f2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0c556c64-1fa6-5081-81f3-72435b780199",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0f6a331d-eba7-5c1f-9f73-8cc08460ae96",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0c556c64-1fa6-5081-81f3-72435b780199",
+    "spell_id": "063b49d8-3124-5961-b7b8-ef12eed23ba9",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "8476ec8d-c337-57ec-944b-3b5f546be0cf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0c556c64-1fa6-5081-81f3-72435b780199",
+    "spell_id": "cbe8097a-1d46-5466-96ee-0bde2b856b00",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "26a6c805-0c33-5223-82e7-6561194a0722",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0c556c64-1fa6-5081-81f3-72435b780199",
+    "spell_id": "b505c94d-2c76-504f-b6b7-670f7c98338e",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "50529619-5cb0-51b7-8c11-95bbfea7f553",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0c556c64-1fa6-5081-81f3-72435b780199",
+    "spell_id": "1dbbb90c-4e56-5e05-92eb-330a917b6ac8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "c15e6bdc-0630-5369-b338-53ac88811ba9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f25dcefe-74d1-5a6b-91c1-ec3c73a9cd58",
+    "spell_id": "93bf2dfe-4202-5f2f-9516-0d3c8c156946",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "0190fc5d-8efe-5c79-9e65-82fe4e22eabb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f25dcefe-74d1-5a6b-91c1-ec3c73a9cd58",
+    "spell_id": "c43eaf3b-f65b-5bfd-bafc-06110eaf6d55",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "c1cd497b-0e45-5b2d-8fd7-4c3126bbca6b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f25dcefe-74d1-5a6b-91c1-ec3c73a9cd58",
+    "spell_id": "fdc22533-da0f-53ec-b6bf-2c9b7527c586",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "115215ed-8029-5a58-ab60-37e7fdb7c9a1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f25dcefe-74d1-5a6b-91c1-ec3c73a9cd58",
+    "spell_id": "4f5d09f3-7bb8-594f-aeee-d32ca4eb493b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "a13df6c1-81b0-5119-80c7-bbb855667f43",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f25dcefe-74d1-5a6b-91c1-ec3c73a9cd58",
+    "spell_id": "55dda4a7-f148-57cb-a110-cc47dcc588d3",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "fb1e5b53-586d-547b-94f6-5b615e02506c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "f25dcefe-74d1-5a6b-91c1-ec3c73a9cd58",
+    "spell_id": "d89cc8bc-5f72-5f9d-9768-eebabdae24e5",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "fe0bd11b-e359-563f-958c-3608a3c8b2cb",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fa3ea568-58cc-5a7e-9967-2f4eb11658cf",
+    "spell_id": "ced7dda5-77df-53f3-8028-bde2dc433fd2",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "cd269d49-9dab-5fbb-a235-841ed67f7c8d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fa3ea568-58cc-5a7e-9967-2f4eb11658cf",
+    "spell_id": "a1bff5fe-4e24-5c98-af72-da3650ff5a86",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "ca098e48-1e79-5f9d-bea6-73294e2252db",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fa3ea568-58cc-5a7e-9967-2f4eb11658cf",
+    "spell_id": "46fc2734-bd7a-52b1-86cb-7886562f19fb",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "38735f10-d879-51a8-963a-3dbfc2dff5a8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fa3ea568-58cc-5a7e-9967-2f4eb11658cf",
+    "spell_id": "78d41162-a340-5e4b-ba94-3d875b130083",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "cd844b43-5ebf-550e-a7bc-8d404fccc207",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fa3ea568-58cc-5a7e-9967-2f4eb11658cf",
+    "spell_id": "43177acd-011f-5e61-a021-2459b55a9497",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "33e833d5-1bf5-5ed4-8c99-afadf1337a78",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fa3ea568-58cc-5a7e-9967-2f4eb11658cf",
+    "spell_id": "53e2fba4-6d70-540b-977a-cdc1399c5851",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "474c3ffd-e1c6-5ec8-a775-710e2e18c637",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b552cc4f-8a94-594b-8c40-069149d39ff9",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "be278741-1cbc-5925-86fe-fd3efe6b0df0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b552cc4f-8a94-594b-8c40-069149d39ff9",
+    "spell_id": "c5c962ad-1b8b-5bde-b93f-579cc56359cc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "2be43611-23af-5102-a7f3-fe56e7623883",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b552cc4f-8a94-594b-8c40-069149d39ff9",
+    "spell_id": "03ee6267-7881-5f9a-8c3b-ba89c1c3ace1",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "b0b60e4a-d68e-50cb-a581-d32b053069d0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b552cc4f-8a94-594b-8c40-069149d39ff9",
+    "spell_id": "021d5447-bee6-58e5-946b-e172e87c17fa",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "70e4ed7e-ac7f-529e-a571-59d68de5ae95",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b552cc4f-8a94-594b-8c40-069149d39ff9",
+    "spell_id": "ebcf000c-e692-5301-a8a2-263c89ae796c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "f862169b-c1c3-5c79-9dc7-1c1c9a6f094b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b552cc4f-8a94-594b-8c40-069149d39ff9",
+    "spell_id": "66bad6b6-543c-547f-aa56-a9d6cb81ee9f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "25d44d32-b84f-5d1b-9e35-1d868b496d0e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "12534a70-a2ab-5b4e-a4d4-a74a074295af",
+    "spell_id": "e7d19662-d2a6-5534-8ef9-a4eafaa110aa",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b76cb20a-030a-5b64-bc84-217e4cf037af",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "12534a70-a2ab-5b4e-a4d4-a74a074295af",
+    "spell_id": "a7b61860-7519-5b23-b77d-d6bb04bbbeac",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "8dc72919-1995-5181-91c9-cfc7817badd6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "12534a70-a2ab-5b4e-a4d4-a74a074295af",
+    "spell_id": "39c91b52-6dd9-5dbc-9c34-3b6232d2dc50",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "c6932d7b-15ed-585c-8bfd-bcc312392aab",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "12534a70-a2ab-5b4e-a4d4-a74a074295af",
+    "spell_id": "55dcff81-df00-5952-8e12-89b5432b14c3",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "d7bdfd12-a103-5362-b31a-230cfb4f883a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "12534a70-a2ab-5b4e-a4d4-a74a074295af",
+    "spell_id": "43177acd-011f-5e61-a021-2459b55a9497",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "60f464c4-6786-55a5-ba27-2c35c17ebf54",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "12534a70-a2ab-5b4e-a4d4-a74a074295af",
+    "spell_id": "56ebac1a-9e0f-5472-9abe-28bc0d46c24f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "8196101c-4d4f-58e1-80b0-c44b77343426",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ef534e22-2fda-57f6-9119-ba30375c04da",
+    "spell_id": "515faec1-bdb2-5877-ae79-78c2a053db1c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "5ad65ffb-1dcc-54db-83d9-01033211223c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ef534e22-2fda-57f6-9119-ba30375c04da",
+    "spell_id": "fdc22533-da0f-53ec-b6bf-2c9b7527c586",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "9ba5400a-48f3-5918-869d-4400abae084a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ef534e22-2fda-57f6-9119-ba30375c04da",
+    "spell_id": "9d9e5756-1788-5f98-9503-d64f83816611",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "ef2b0147-14c2-5d5b-84ed-5118657d1a89",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ef534e22-2fda-57f6-9119-ba30375c04da",
+    "spell_id": "c5affe87-d163-5647-992c-8f6ae4d9531f",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "2c9c556e-8043-558a-8084-b4aaeebecc61",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ef534e22-2fda-57f6-9119-ba30375c04da",
+    "spell_id": "2d1ee235-3d51-51bf-ade7-76f8943ba3d4",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "0906053d-7eb3-5cfa-a394-89f049d07d8f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ef534e22-2fda-57f6-9119-ba30375c04da",
+    "spell_id": "7e1c750c-0b79-5962-8ef8-582cc756fc40",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "ed7d282d-6bf2-5ac6-9daf-24cf62d19fe5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a5108d6-4b10-5fd9-bb53-22703b5be282",
+    "spell_id": "c59d2e72-074a-500d-a4b2-29b6553367b3",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "a8ae37e1-fae5-578e-b966-fe94e95591a1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a5108d6-4b10-5fd9-bb53-22703b5be282",
+    "spell_id": "df99b6d4-3a18-59e8-b894-51934fcc2925",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "51c3f482-b06f-5f75-a858-f437e5e4b5f0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a5108d6-4b10-5fd9-bb53-22703b5be282",
+    "spell_id": "62f1d1f5-9053-56f2-8799-22e55f1d8d0c",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "d1514a9b-2faa-5390-b354-a67a924683ca",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a5108d6-4b10-5fd9-bb53-22703b5be282",
+    "spell_id": "31a74a49-f972-5aa4-8b0a-7b017f2ba1a7",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "db395516-0ec4-5720-b539-2ac2e5b8b90e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a5108d6-4b10-5fd9-bb53-22703b5be282",
+    "spell_id": "dc4eeae8-bdab-5c4c-ac3b-e94987853fa7",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "5dd9d87f-b7c5-5ab4-b37b-b1fdbb2741f7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a5108d6-4b10-5fd9-bb53-22703b5be282",
+    "spell_id": "0bd23e39-659e-5c54-9e1d-70f6ba5062fa",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "a370f73c-506d-52c3-8979-79273c9928d0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "238c4cd0-4dfc-5b48-9465-140ef25823d9",
+    "spell_id": "e7d19662-d2a6-5534-8ef9-a4eafaa110aa",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b9bec22f-f46a-56b5-b3f9-f9060c411acf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "238c4cd0-4dfc-5b48-9465-140ef25823d9",
+    "spell_id": "010f452f-85c7-5888-b959-f94d2b2dbc7d",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "73db6eeb-1c2d-5eb2-965e-560d4ffd2f00",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "238c4cd0-4dfc-5b48-9465-140ef25823d9",
+    "spell_id": "dd192001-f6d6-5ae8-893c-daea2feec79a",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "d5db36de-bc39-5267-b629-3d85b0b2eac7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "238c4cd0-4dfc-5b48-9465-140ef25823d9",
+    "spell_id": "d778803d-ffc2-5a79-8596-56b4b2db408e",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "7c5d4fcb-be86-595f-8dd4-ba1f73ff3999",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "238c4cd0-4dfc-5b48-9465-140ef25823d9",
+    "spell_id": "6aec8a6f-2cf3-58e6-b587-45ee289a96bb",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "9fa412b1-d4a1-5501-9994-e3746c875771",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "238c4cd0-4dfc-5b48-9465-140ef25823d9",
+    "spell_id": "56ebac1a-9e0f-5472-9abe-28bc0d46c24f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "bebe380c-6af3-5f69-9637-3802db80b350",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5d46b6a8-2709-5eb8-83d3-f9b29943f3c8",
+    "spell_id": "5b034691-09aa-50e2-971a-293f841e4385",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "1722ccca-d9b5-5763-a6cf-396a55d8d7e6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5d46b6a8-2709-5eb8-83d3-f9b29943f3c8",
+    "spell_id": "ed2225eb-27aa-54be-a65e-9b0c3d83802e",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "f1e7f766-464b-5e50-b431-dda014cb73f7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5d46b6a8-2709-5eb8-83d3-f9b29943f3c8",
+    "spell_id": "9d9e5756-1788-5f98-9503-d64f83816611",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "a601de43-0292-521c-99b0-375926cf6525",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5d46b6a8-2709-5eb8-83d3-f9b29943f3c8",
+    "spell_id": "944f2ab9-8518-52ed-8094-c13aa84727d1",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "d2ee2554-748f-53d6-87a6-5d597c091ad3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5d46b6a8-2709-5eb8-83d3-f9b29943f3c8",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "129fc2fa-d29b-5a12-ac7d-57b8e637aa13",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5d46b6a8-2709-5eb8-83d3-f9b29943f3c8",
+    "spell_id": "8e08060d-cfe6-5b02-8d30-fcefdde90b23",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "595cdcd6-5d67-5a44-b292-0945747663d3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4f86f305-c299-527d-bf77-f3569263a9dc",
+    "spell_id": "a7d476dc-677c-515b-b165-b7e8b3f001b7",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b9062c06-0227-535c-98cc-60ddb001593a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4f86f305-c299-527d-bf77-f3569263a9dc",
+    "spell_id": "0aba6f41-7003-5fa4-a6d0-7a5b6d061cac",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "8d9504ba-8b98-5966-97fc-de58438ec673",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4f86f305-c299-527d-bf77-f3569263a9dc",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "decc6530-76fc-50ee-a70d-8f5f16a48482",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4f86f305-c299-527d-bf77-f3569263a9dc",
+    "spell_id": "944f2ab9-8518-52ed-8094-c13aa84727d1",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "4dddf9c4-96d1-5ce4-9579-692d748bdfa4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4f86f305-c299-527d-bf77-f3569263a9dc",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "aba065c4-d00f-5312-9848-8344f12983bc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4f86f305-c299-527d-bf77-f3569263a9dc",
+    "spell_id": "5195663d-201d-5fc4-adeb-8117e46e6d02",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "2deeb855-04a9-57a8-85a1-0e28e31e8384",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2c093fe0-aca1-5125-b406-fc89131844d5",
+    "spell_id": "d4884711-462a-58f2-b798-af35c043af25",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "66d62250-1a7f-5b39-9d4f-419de3d2e063",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2c093fe0-aca1-5125-b406-fc89131844d5",
+    "spell_id": "6ba2ade7-7775-5750-b566-0814b99e6189",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "65e42b0b-4016-5af1-b186-0f67f71a8a80",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2c093fe0-aca1-5125-b406-fc89131844d5",
+    "spell_id": "99ea499b-27fd-51a6-adfe-7b491f797c7c",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5e3d672e-b9fa-5afb-903d-4373a2f831a0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2c093fe0-aca1-5125-b406-fc89131844d5",
+    "spell_id": "c5380388-ebed-57cf-a2cf-330688fb8591",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "774ad47f-9267-571e-8173-32c62ce7d816",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2c093fe0-aca1-5125-b406-fc89131844d5",
+    "spell_id": "e27fbadf-dcca-567c-8fc9-a29c6fe4f4e9",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "109e1b88-52f1-5a1c-aa44-692599c7cc43",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2c093fe0-aca1-5125-b406-fc89131844d5",
+    "spell_id": "60756fc6-20a3-536b-b5fe-8c3d1cc7d0c4",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "2df7e9a9-b0fc-5b96-ac44-b79c6f7df0d1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8d030823-531a-5718-83e5-e6af507f5287",
+    "spell_id": "554a8b40-a977-555e-9878-c6b14ec14c67",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "053422d6-43d1-54ca-9d9f-d4fce3878030",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8d030823-531a-5718-83e5-e6af507f5287",
+    "spell_id": "2995b6c7-1dfe-5c77-be7c-afb660c11110",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "4c0ee03b-cf63-52dc-8a38-bd25bcec2ec1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8d030823-531a-5718-83e5-e6af507f5287",
+    "spell_id": "e557e256-51b0-5d5b-8198-af3db2bb5bb2",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "e158767b-8fd0-5eec-bddc-550d18a10775",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8d030823-531a-5718-83e5-e6af507f5287",
+    "spell_id": "c5380388-ebed-57cf-a2cf-330688fb8591",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "702fa944-1038-594e-9f48-4e1ef21ed971",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8d030823-531a-5718-83e5-e6af507f5287",
+    "spell_id": "f19dc0e1-9721-586b-be50-8cc534615132",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "4a98b60b-e767-55dd-b1ed-a5f69abac658",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8d030823-531a-5718-83e5-e6af507f5287",
+    "spell_id": "4ee49e3c-ce7e-570e-b163-937bb4ff4787",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "e3d059ea-b93d-5283-ba57-37527ebd86bd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10c2deaf-bfbe-507d-a106-2aa4e666ec08",
+    "spell_id": "e7d19662-d2a6-5534-8ef9-a4eafaa110aa",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b24553bd-8dc6-5b10-97f4-48f08d4318c3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10c2deaf-bfbe-507d-a106-2aa4e666ec08",
+    "spell_id": "6c9009d2-8385-5109-a7c0-6c44b7ecaa64",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "31d621d5-70ae-5a9b-8440-e76e586e2b4d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10c2deaf-bfbe-507d-a106-2aa4e666ec08",
+    "spell_id": "e5e82ad5-fa64-5b4f-b7c5-857b13effa73",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "45dfbc5b-1ad9-503a-991f-c20f3fce195e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10c2deaf-bfbe-507d-a106-2aa4e666ec08",
+    "spell_id": "ae827af4-194d-57f5-b57b-99cf5e68913c",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "0151266e-0738-5b0b-b037-22e74fe62b4e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10c2deaf-bfbe-507d-a106-2aa4e666ec08",
+    "spell_id": "16939d56-c751-5f7a-b5d3-3a7a0f50871c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "4fc295ae-8412-5564-8e82-0a1642dcfdf2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10c2deaf-bfbe-507d-a106-2aa4e666ec08",
+    "spell_id": "074ed451-33d7-5f17-9998-869339f8a13c",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "084e16c2-3aa7-5934-8ca9-ad36e6d3e3f8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "eb333da2-3828-5924-8046-41495f9b43c7",
+    "spell_id": "c59d2e72-074a-500d-a4b2-29b6553367b3",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "98f101d4-57b6-5428-99f0-fb1a6370e961",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "eb333da2-3828-5924-8046-41495f9b43c7",
+    "spell_id": "6b159f55-3e07-53b3-b398-be72df8c57eb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "b428005f-45a6-5083-964f-97716de9c1ea",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "eb333da2-3828-5924-8046-41495f9b43c7",
+    "spell_id": "10840b28-317c-5b21-926c-81af02ed4fca",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "136d8831-9725-5255-a675-0ea3c51ed42d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "eb333da2-3828-5924-8046-41495f9b43c7",
+    "spell_id": "31a74a49-f972-5aa4-8b0a-7b017f2ba1a7",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "44457714-8c36-5e45-8bde-c0932c8f44bf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "eb333da2-3828-5924-8046-41495f9b43c7",
+    "spell_id": "6aec8a6f-2cf3-58e6-b587-45ee289a96bb",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "46a446d4-9720-5b3f-bd11-75f49c1f95af",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "eb333da2-3828-5924-8046-41495f9b43c7",
+    "spell_id": "7e1c750c-0b79-5962-8ef8-582cc756fc40",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "b05550af-d2a7-51ab-8892-f98220852582",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0cd54c4e-ddc7-53c6-b701-294b32d22018",
+    "spell_id": "75de2d74-9be5-5d66-a216-07532d86e0b4",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "96855e75-b146-5c89-abb3-995f01fa91f6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0cd54c4e-ddc7-53c6-b701-294b32d22018",
+    "spell_id": "5ac09b5d-a7f0-53b4-b32e-99f581f6f4d4",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "50602ca0-cbe3-5c9f-bac0-12ea0e341758",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0cd54c4e-ddc7-53c6-b701-294b32d22018",
+    "spell_id": "e93f18f2-14e6-5397-8cc9-9b9d664c728d",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "83aaf99a-2ecf-57f9-9bce-7687a967a376",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0cd54c4e-ddc7-53c6-b701-294b32d22018",
+    "spell_id": "d87e49ab-f651-5548-92bb-c81f96a4a7c4",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "cec3e64e-92bb-5f6b-bb49-b717a94cd7cf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0cd54c4e-ddc7-53c6-b701-294b32d22018",
+    "spell_id": "e27fbadf-dcca-567c-8fc9-a29c6fe4f4e9",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "f7478399-0fcd-5e7d-888d-a79e6e3309da",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "0cd54c4e-ddc7-53c6-b701-294b32d22018",
+    "spell_id": "a193cd82-bdbe-50d2-b2c9-87717f5b950e",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "7e408077-28ee-540b-bcbf-aca762408ba6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "59694032-aca9-5663-888c-e560a5177ce6",
+    "spell_id": "37c945e5-0848-58d7-9396-b24ca204f064",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "7be26f82-61ce-5226-88d7-b19e35410a65",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "59694032-aca9-5663-888c-e560a5177ce6",
+    "spell_id": "91fb702f-311a-5141-a969-97da2aed7822",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0e97382d-075a-5179-9633-4162fd5d1a5b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "59694032-aca9-5663-888c-e560a5177ce6",
+    "spell_id": "003a94e6-e56a-5785-b922-4065e3169556",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "4cadbbdf-bc05-5624-8247-77f988078b4d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "59694032-aca9-5663-888c-e560a5177ce6",
+    "spell_id": "194bdbe8-71c2-5ba2-9981-6ae2ea13dc33",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "c9b40cbb-1d98-586b-8164-6f0ff3c65f7d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "59694032-aca9-5663-888c-e560a5177ce6",
+    "spell_id": "6da0ead0-6a4c-5c6c-98ca-aef20585677e",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "1079b971-b9b5-5e28-944f-1b3d1186500e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "59694032-aca9-5663-888c-e560a5177ce6",
+    "spell_id": "ab1f9262-a60e-533b-8111-e2c2be954e86",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "f9ade912-3bf2-59df-be1c-27665581e7ba",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea6f6225-afe0-5a66-803b-bc83310f587c",
+    "spell_id": "1865a9ac-8bf2-5407-b7ac-d4e6f377ac8d",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "cb422961-a0c2-52cf-9c1f-0f8f985282ef",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea6f6225-afe0-5a66-803b-bc83310f587c",
+    "spell_id": "fdc22533-da0f-53ec-b6bf-2c9b7527c586",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "43a436a9-f19d-5f5a-b183-282a7b3c9049",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea6f6225-afe0-5a66-803b-bc83310f587c",
+    "spell_id": "9d9e5756-1788-5f98-9503-d64f83816611",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "53f95850-cd1f-5dfe-ae76-93b30acd8f4f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea6f6225-afe0-5a66-803b-bc83310f587c",
+    "spell_id": "afe707a1-5fba-5919-b539-e564b3bd18a6",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "608d1505-1837-59d8-8f7d-ad2bf00cb359",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea6f6225-afe0-5a66-803b-bc83310f587c",
+    "spell_id": "c5ace4fb-8d71-5203-9847-8f38b10832d4",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "57659ec8-4405-50ff-83bf-de2a6a0d7308",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea6f6225-afe0-5a66-803b-bc83310f587c",
+    "spell_id": "7e1c750c-0b79-5962-8ef8-582cc756fc40",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "e22a2541-59e2-5f8c-be31-6b8f9149b539",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ccb37545-6c6d-5684-9fae-a9f2b8cb43df",
+    "spell_id": "89829179-756e-57e4-8f4d-ac9669c719bc",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "5dbc8d84-da31-5fb5-9d60-dc1b6a97f757",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ccb37545-6c6d-5684-9fae-a9f2b8cb43df",
+    "spell_id": "09f000d2-8ed3-5452-b67a-9cf25d624f34",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "fa01cd9f-cbaa-5b80-ad15-45216a91fd56",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ccb37545-6c6d-5684-9fae-a9f2b8cb43df",
+    "spell_id": "de0c7fc6-98b4-5180-8425-dbedbfeeaa52",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "fcde0960-fd22-51b0-bb32-0b5a2d1be3b3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ccb37545-6c6d-5684-9fae-a9f2b8cb43df",
+    "spell_id": "d778803d-ffc2-5a79-8596-56b4b2db408e",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "1bbf5a17-455c-579b-a8a5-fb2f0b4bb412",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ccb37545-6c6d-5684-9fae-a9f2b8cb43df",
+    "spell_id": "6aec8a6f-2cf3-58e6-b587-45ee289a96bb",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "8d8fbe82-eecc-5777-a32f-b815fb1845e7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ccb37545-6c6d-5684-9fae-a9f2b8cb43df",
+    "spell_id": "56ebac1a-9e0f-5472-9abe-28bc0d46c24f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "cac41aa2-4263-5d49-bb93-8f8984847f98",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cad33bd2-b708-5ab5-9be8-a2147c24e021",
+    "spell_id": "ced7dda5-77df-53f3-8028-bde2dc433fd2",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "a28734ce-733f-57a1-bbd7-20566aeaabea",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cad33bd2-b708-5ab5-9be8-a2147c24e021",
+    "spell_id": "a716f3e3-2af1-5863-9817-497254cdd082",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "7c01ea31-6a29-5405-9c0b-c1bfe27d63ec",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cad33bd2-b708-5ab5-9be8-a2147c24e021",
+    "spell_id": "3148e61a-9148-5ed7-82de-8c40dcbfaaaf",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "358db15b-f52c-528a-924e-3fbc7efdac04",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cad33bd2-b708-5ab5-9be8-a2147c24e021",
+    "spell_id": "78d41162-a340-5e4b-ba94-3d875b130083",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "0fd05bfa-b734-5f12-b4e1-0fe0fd90ec51",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cad33bd2-b708-5ab5-9be8-a2147c24e021",
+    "spell_id": "43177acd-011f-5e61-a021-2459b55a9497",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "5ef34736-6477-5eb8-b468-8a8a8eddeef5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cad33bd2-b708-5ab5-9be8-a2147c24e021",
+    "spell_id": "afbd5eef-a4d5-5c77-b4f7-6c2e7a6ed0a8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "89882308-2da3-5e8d-99ec-31030b8afc9f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5bb4a543-47c9-5911-a50d-ab89a5370b05",
+    "spell_id": "05631fa9-c6e8-58d8-ac43-cb88f19bb7ba",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "1a2da264-7d13-5ced-8964-d43f631b4e79",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5bb4a543-47c9-5911-a50d-ab89a5370b05",
+    "spell_id": "613992b4-ddc9-5933-a975-3538b2a1bad6",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "bb1139fe-8b62-5b41-b1e3-7eb794e412c3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5bb4a543-47c9-5911-a50d-ab89a5370b05",
+    "spell_id": "9710b2c2-ae4f-521d-a633-d89ce4c921b7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "c071bc18-a3df-5cb1-a8fd-e8547e197f69",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5bb4a543-47c9-5911-a50d-ab89a5370b05",
+    "spell_id": "1b2af063-7fc9-592a-9714-7fe3f6444076",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "6dad8441-98a1-5f49-bcb4-21ad98ccc8f8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5bb4a543-47c9-5911-a50d-ab89a5370b05",
+    "spell_id": "517d2058-7a92-5273-a2bc-c6fea0d7e652",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "1bfcc7bd-ab9a-56e5-8e62-3dbcac30158c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5bb4a543-47c9-5911-a50d-ab89a5370b05",
+    "spell_id": "718017ab-71cb-5941-8dc9-c92b75a8203d",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "99ffe334-3307-5718-bad2-10c7a370df27",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6e3f5c4a-9cf5-5de6-9f46-77a87f24026c",
+    "spell_id": "186efd84-0aef-5587-8772-c0223397e083",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "0725eb16-b4db-58aa-aab0-6c4e4bb63bc5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6e3f5c4a-9cf5-5de6-9f46-77a87f24026c",
+    "spell_id": "2897559a-3aa6-5bf1-8b38-8830c9b51593",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "e715dc90-baeb-5007-a0d3-6c96e5485a8b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6e3f5c4a-9cf5-5de6-9f46-77a87f24026c",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "05014e01-fb2d-53be-afee-c34296648695",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6e3f5c4a-9cf5-5de6-9f46-77a87f24026c",
+    "spell_id": "8355cdd1-72f9-5be1-b3e9-1bc422b83499",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "20b852ad-e43f-5e60-a989-ec8228b8b19c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6e3f5c4a-9cf5-5de6-9f46-77a87f24026c",
+    "spell_id": "c2c4f93f-e5a6-5a4c-8886-158da0c4b5e4",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "9ce5eecd-8cc5-57fc-9ac1-be9fa37a9ed3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6e3f5c4a-9cf5-5de6-9f46-77a87f24026c",
+    "spell_id": "7992868e-c096-5257-97a5-eecc8a1c323f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "c1827e18-f58a-52dd-ac91-c111ac0472e2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4132ceeb-3456-53ac-b3e5-e1829ab43b5a",
+    "spell_id": "f9fe459d-0ed8-53bc-aae1-2171589011ad",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "5744eab5-f437-547e-b04b-faf6d3fb94ff",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4132ceeb-3456-53ac-b3e5-e1829ab43b5a",
+    "spell_id": "c5c962ad-1b8b-5bde-b93f-579cc56359cc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0e4885ce-d993-55fe-82c6-c0421672b8d6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4132ceeb-3456-53ac-b3e5-e1829ab43b5a",
+    "spell_id": "86f4587e-d245-5218-b985-1f48745fdc99",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "56cc6e91-f12f-57c9-9c80-5d61009947a8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4132ceeb-3456-53ac-b3e5-e1829ab43b5a",
+    "spell_id": "bbc8be10-ac7c-5f4d-beee-8b8eec8d5842",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "639b4baa-496d-5ba0-9e06-98396a91eeaf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4132ceeb-3456-53ac-b3e5-e1829ab43b5a",
+    "spell_id": "ebcf000c-e692-5301-a8a2-263c89ae796c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "d99a18dc-8898-57b9-b0a9-4a4984d42a85",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4132ceeb-3456-53ac-b3e5-e1829ab43b5a",
+    "spell_id": "69bc60c6-0645-51d9-8041-40e2e5b8a3cf",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "52903091-3f99-50a9-bec3-b738440db876",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7d31d34b-043b-5afa-be9b-d19d9ce7441e",
+    "spell_id": "f9652792-6f91-52b0-b761-1a30e6f0f1ac",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "89f4d716-cc02-55a4-b4b1-4a99fce85c53",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7d31d34b-043b-5afa-be9b-d19d9ce7441e",
+    "spell_id": "7a47d780-053a-5893-a5e2-10314c6d4c76",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "56d58f36-5b7d-5da9-8019-23eabfa9650e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7d31d34b-043b-5afa-be9b-d19d9ce7441e",
+    "spell_id": "86f4587e-d245-5218-b985-1f48745fdc99",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "ec75016d-7fa2-55e1-ae9e-555e2d7b7fc1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7d31d34b-043b-5afa-be9b-d19d9ce7441e",
+    "spell_id": "643efc51-3eff-5986-a1cb-ce8693b1dc8d",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "5e9e9117-20a9-50de-a994-f5eb60836518",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7d31d34b-043b-5afa-be9b-d19d9ce7441e",
+    "spell_id": "6c0112f7-e593-56ff-9eef-e5944be46169",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "b1dceee4-df09-50e8-a1b4-088703bbe69c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7d31d34b-043b-5afa-be9b-d19d9ce7441e",
+    "spell_id": "0985d3d5-70ca-5895-bb50-d57026b08818",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "51075a25-4947-5a2c-93c6-5ded63fdbd87",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b2f752da-30b4-55ce-8254-47f49853de68",
+    "spell_id": "63d47bfd-3a5f-5361-b2f1-f62c30b09803",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "3523e1f0-ca4f-5af8-9b9d-6b7d8c9591ee",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b2f752da-30b4-55ce-8254-47f49853de68",
+    "spell_id": "2ccebeea-918a-52c7-a228-ca2b86879951",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0325873c-7533-57c3-bb43-4776faa1908e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b2f752da-30b4-55ce-8254-47f49853de68",
+    "spell_id": "2b08bc17-dda7-5b04-9fda-03392b569692",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "faa81a86-a631-5f4d-ad79-706a2aea68e0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b2f752da-30b4-55ce-8254-47f49853de68",
+    "spell_id": "d9aee272-e1da-5028-893f-cf6eb8224254",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "acb50047-1ed3-5a51-998a-55b15827157f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b2f752da-30b4-55ce-8254-47f49853de68",
+    "spell_id": "8484c586-d05a-57e4-b147-735d69f5c41f",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "4d4f75bf-4e0c-5f08-976f-413126d68e52",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "b2f752da-30b4-55ce-8254-47f49853de68",
+    "spell_id": "d564750c-4fed-5883-b546-00120f813460",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "846985b7-04f1-55d0-b9a2-f8a0a6b1122f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e963bcec-492e-56a1-83e5-1136b6bec66a",
+    "spell_id": "924b9de6-1862-54e3-bc80-bdb6b2b8b605",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "f6eea198-2615-5fec-a1a6-adf2a0901d0f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e963bcec-492e-56a1-83e5-1136b6bec66a",
+    "spell_id": "6c9009d2-8385-5109-a7c0-6c44b7ecaa64",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "89077de6-b209-54ad-b70f-4348394e27b9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e963bcec-492e-56a1-83e5-1136b6bec66a",
+    "spell_id": "89ed5d39-7933-59d8-ab60-3d0e72fbb243",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "89552934-2428-588c-8d0c-6ac214ba8451",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e963bcec-492e-56a1-83e5-1136b6bec66a",
+    "spell_id": "3148e61a-9148-5ed7-82de-8c40dcbfaaaf",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "4e5a9921-33d7-53af-8db0-87c0e862ca22",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e963bcec-492e-56a1-83e5-1136b6bec66a",
+    "spell_id": "416f6474-dd45-5a22-ad3d-b24649fb8b11",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "14e2c8ee-801d-5926-9c05-bce07fc3fb2c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "e963bcec-492e-56a1-83e5-1136b6bec66a",
+    "spell_id": "53e2fba4-6d70-540b-977a-cdc1399c5851",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "3954cadf-d511-5336-94a4-de2eeb814329",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6f08b5da-4aa0-5b63-ab98-251721d30cb9",
+    "spell_id": "c79e79b1-c2ed-52a7-af6f-58c8bd709995",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "3555b496-3c3c-5657-aa42-ef16e42a6ddf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6f08b5da-4aa0-5b63-ab98-251721d30cb9",
+    "spell_id": "3fd9f792-bc45-5046-b8b7-91739ef6a709",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "b83ed901-bd62-564f-82e3-7ac38de1090b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6f08b5da-4aa0-5b63-ab98-251721d30cb9",
+    "spell_id": "b6aed49a-effc-5900-a518-06e4ed603c11",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "f219fc26-9e16-5bc6-bd5e-9e109411b7de",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6f08b5da-4aa0-5b63-ab98-251721d30cb9",
+    "spell_id": "b09a3afe-4e92-5863-935f-5d8fea0f2bdd",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "0cade014-ec29-52e7-99e4-3df887432312",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6f08b5da-4aa0-5b63-ab98-251721d30cb9",
+    "spell_id": "77ee4183-09a9-5c7b-a61c-855912e7a9c0",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "1f7b8619-93c6-5aa3-ae6a-46bac12d4076",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6f08b5da-4aa0-5b63-ab98-251721d30cb9",
+    "spell_id": "57a7cc62-b366-5e22-9be9-b52d15b994bc",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "7e426f91-fce5-5d1d-8695-757475ec93c9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d95c6045-17a2-5d4a-86d6-3fda822edbc3",
+    "spell_id": "924b9de6-1862-54e3-bc80-bdb6b2b8b605",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "bfed7f75-e933-5413-8151-cb3c98b97cd3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d95c6045-17a2-5d4a-86d6-3fda822edbc3",
+    "spell_id": "2897559a-3aa6-5bf1-8b38-8830c9b51593",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "543e3756-b6ee-5da5-a50b-4b20a12ff728",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d95c6045-17a2-5d4a-86d6-3fda822edbc3",
+    "spell_id": "89ed5d39-7933-59d8-ab60-3d0e72fbb243",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "76991217-bb4b-5ac7-91e4-cf9951cf8634",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d95c6045-17a2-5d4a-86d6-3fda822edbc3",
+    "spell_id": "4f5d09f3-7bb8-594f-aeee-d32ca4eb493b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "9cb1098b-aaa5-5487-ad9f-c1e5c44ea6b9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d95c6045-17a2-5d4a-86d6-3fda822edbc3",
+    "spell_id": "416f6474-dd45-5a22-ad3d-b24649fb8b11",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "44afb169-f60b-592d-988f-e247233f0ad4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "d95c6045-17a2-5d4a-86d6-3fda822edbc3",
+    "spell_id": "53e2fba4-6d70-540b-977a-cdc1399c5851",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "e4782bc4-4a5b-5490-bd64-d08d87b1be9f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "03dde19f-9383-5549-bf81-b4892e481a5b",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "91d80a10-5fbd-53ce-8c64-be40936af7e6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "03dde19f-9383-5549-bf81-b4892e481a5b",
+    "spell_id": "6973b50b-c0d5-5986-8f19-3ea0fbf31391",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "f3cc862f-223c-506d-b7fb-8d2f4151d6f4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "03dde19f-9383-5549-bf81-b4892e481a5b",
+    "spell_id": "d347b9be-f11d-41c8-bb46-6a0469dbffef",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "f6ab7fc3-3182-5e3c-b1f7-8a43fb933c6b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "03dde19f-9383-5549-bf81-b4892e481a5b",
+    "spell_id": "021d5447-bee6-58e5-946b-e172e87c17fa",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "890c77d0-035e-5e62-9374-be4b595e23b8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "03dde19f-9383-5549-bf81-b4892e481a5b",
+    "spell_id": "ebcf000c-e692-5301-a8a2-263c89ae796c",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "89dc2171-0d39-53ab-a3c3-e4daa04a6741",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "03dde19f-9383-5549-bf81-b4892e481a5b",
+    "spell_id": "66bad6b6-543c-547f-aa56-a9d6cb81ee9f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "4822631d-f721-512b-ba83-f0afe4328cee",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2ffd32f2-4b92-5860-af70-b30886fbcaa6",
+    "spell_id": "05631fa9-c6e8-58d8-ac43-cb88f19bb7ba",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "aeb84fa4-b719-5766-8678-c924353f5641",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2ffd32f2-4b92-5860-af70-b30886fbcaa6",
+    "spell_id": "3fd9f792-bc45-5046-b8b7-91739ef6a709",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "57189373-b35c-5c5e-82f2-876db97f6fbe",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2ffd32f2-4b92-5860-af70-b30886fbcaa6",
+    "spell_id": "2b08bc17-dda7-5b04-9fda-03392b569692",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "1969bc1c-8016-5d31-bfa0-d4c262551468",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2ffd32f2-4b92-5860-af70-b30886fbcaa6",
+    "spell_id": "1b2af063-7fc9-592a-9714-7fe3f6444076",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "18c867d6-eccb-5e51-9bad-dcce42f7ae50",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2ffd32f2-4b92-5860-af70-b30886fbcaa6",
+    "spell_id": "517d2058-7a92-5273-a2bc-c6fea0d7e652",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "82f0c999-e7b5-51e0-9b5b-6cae3c94ad07",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2ffd32f2-4b92-5860-af70-b30886fbcaa6",
+    "spell_id": "c53e10f8-3dbd-5e8f-bdf7-2ac9ee5293e6",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "19545dfb-142d-5fdb-a6bd-075b53275b0a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "66c3babf-c425-5288-968b-701afe5100bc",
+    "spell_id": "4ee0c3d7-a89a-53eb-898a-7a62a03c58f6",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "d0a578cc-cb62-532b-87d1-de3380de7c07",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "66c3babf-c425-5288-968b-701afe5100bc",
+    "spell_id": "1df28c5e-0764-5a4e-9a3d-7ad00d0a4bf0",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "d285fefd-c66a-5771-b248-2d7fa56af47d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "66c3babf-c425-5288-968b-701afe5100bc",
+    "spell_id": "80d9959a-be05-5fdf-85a3-c014ef3f6786",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "031ae7b2-1827-539b-9dfc-ce43b006aaf2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "66c3babf-c425-5288-968b-701afe5100bc",
+    "spell_id": "7cb0aa22-9113-5409-8846-8f18e1f900eb",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "1bc951ba-c478-57e7-8b8f-d1d29a735c05",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "66c3babf-c425-5288-968b-701afe5100bc",
+    "spell_id": "b612f5c9-0022-538a-99aa-9f1349dc9a61",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "55bfbfb1-28e9-5187-8404-99f04a92d79c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "66c3babf-c425-5288-968b-701afe5100bc",
+    "spell_id": "bf95bff4-c550-5724-91b4-1c494b16db53",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "0cb47c58-e63f-57d8-b1d9-d8d1d08499b0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea409a23-9e05-5948-b1c8-fa950853fa4f",
+    "spell_id": "16939d56-c751-5f7a-b5d3-3a7a0f50871c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "05a73d51-d09d-5161-b9ff-35e0f4483a27",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea409a23-9e05-5948-b1c8-fa950853fa4f",
+    "spell_id": "2ccebeea-918a-52c7-a228-ca2b86879951",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "56d1170f-9037-5470-86e0-8fcb8dd0b8e1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea409a23-9e05-5948-b1c8-fa950853fa4f",
+    "spell_id": "2b08bc17-dda7-5b04-9fda-03392b569692",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "e85d1d74-7cb1-56e3-b50c-66e9b9905418",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea409a23-9e05-5948-b1c8-fa950853fa4f",
+    "spell_id": "d9aee272-e1da-5028-893f-cf6eb8224254",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "b3dc70f5-9050-520a-ac6d-2ac43d1c215c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea409a23-9e05-5948-b1c8-fa950853fa4f",
+    "spell_id": "c82d8747-0a96-5241-b205-2069ef50d826",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "e4ad6fc3-a27d-55c1-befb-c611f9695317",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "ea409a23-9e05-5948-b1c8-fa950853fa4f",
+    "spell_id": "d564750c-4fed-5883-b546-00120f813460",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "fe1d3bc1-269f-5055-8558-50bc4d624f74",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8b75a076-1414-5725-9cb3-82f0237c2fd0",
+    "spell_id": "f6d322af-bd17-504b-ac36-9ce7bc6fddbf",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "a722c852-1fe1-5334-8569-2fc0f34b13f5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8b75a076-1414-5725-9cb3-82f0237c2fd0",
+    "spell_id": "5998fdbd-b279-5949-8ef8-1895ad625cdc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "941e1b0a-4875-5bf5-9162-2cdc8304e654",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8b75a076-1414-5725-9cb3-82f0237c2fd0",
+    "spell_id": "cfe922a6-d7b8-5a69-8cb7-e6697a1c229d",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "3556de2a-67b8-5e6a-8465-20c37ede7e3f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8b75a076-1414-5725-9cb3-82f0237c2fd0",
+    "spell_id": "2cb8d215-115e-5f82-862d-73de5cb54b2b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "f5b3eedb-dfa1-5755-a699-8adfed49e547",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8b75a076-1414-5725-9cb3-82f0237c2fd0",
+    "spell_id": "b99182fa-fccb-525d-adae-0c0cc0bf0b27",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "31176c3a-2ada-5712-9a23-b61f13617f0e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "8b75a076-1414-5725-9cb3-82f0237c2fd0",
+    "spell_id": "c2c4f93f-e5a6-5a4c-8886-158da0c4b5e4",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "542fdbbc-4ce1-5ff3-8fc9-26f831af7268",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "652c053d-def0-5237-a1b4-817d60d65ca3",
+    "spell_id": "186efd84-0aef-5587-8772-c0223397e083",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "2bb09274-6319-5993-8efc-8d28dcfabcd1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "652c053d-def0-5237-a1b4-817d60d65ca3",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "9a3d39c5-7852-53dc-aac7-4e9fc738f924",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "652c053d-def0-5237-a1b4-817d60d65ca3",
+    "spell_id": "ae22a75f-d4a0-5b12-9b17-61eeb7a5569b",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "faa1dee8-27cb-5841-a766-f3235484eaca",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "652c053d-def0-5237-a1b4-817d60d65ca3",
+    "spell_id": "72c44b17-23e6-56b6-8b77-fd9dc9e56129",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "efd03e76-dd69-5cdb-a965-478d2e324ff3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "652c053d-def0-5237-a1b4-817d60d65ca3",
+    "spell_id": "7a637ae3-3510-5473-b400-870fd9522959",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "b32c6468-c52d-5c16-864c-082b196c8409",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "652c053d-def0-5237-a1b4-817d60d65ca3",
+    "spell_id": "1dbbb90c-4e56-5e05-92eb-330a917b6ac8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "c82b01fb-ccea-54f7-a943-1b4914c5172b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04ab9659-fa50-50f6-8cc3-e13eeca289b3",
+    "spell_id": "bd65b722-ca88-584c-b4e1-2aa84c0d1496",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "61b5a559-430a-5329-a082-ae95ab17d043",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04ab9659-fa50-50f6-8cc3-e13eeca289b3",
+    "spell_id": "d0e66f78-58d0-5b95-bd2a-2fda47e2ea10",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "573dad05-71b5-5118-b039-2af85bcf36e1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04ab9659-fa50-50f6-8cc3-e13eeca289b3",
+    "spell_id": "27a12212-8f8b-5e64-a55f-4553e2342073",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5284fad1-72a7-5ee5-8232-ff3b0347226b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04ab9659-fa50-50f6-8cc3-e13eeca289b3",
+    "spell_id": "f6c0120e-714d-53d4-b703-0b00297aa116",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "f72ad966-3393-570c-b4d8-b5c3764ba739",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04ab9659-fa50-50f6-8cc3-e13eeca289b3",
+    "spell_id": "b09a3afe-4e92-5863-935f-5d8fea0f2bdd",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "6298e9ae-d3a8-50d4-b51f-88a7ccf799db",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "04ab9659-fa50-50f6-8cc3-e13eeca289b3",
+    "spell_id": "57a7cc62-b366-5e22-9be9-b52d15b994bc",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "d4d6782c-0f4b-50fe-abd0-f3add272fcf8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "07576baf-65a3-5e3c-a0be-9d679fabdb62",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "c47be059-df8c-5f3a-b974-52f81ebf2d66",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "624d355d-66e7-56b3-8d6f-1e0a36a37455",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "57fb7271-cc63-5643-87df-c77edb3d51a3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "979075a6-60b6-5fca-9a04-16543ea5e042",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b997d2bb-3e96-5f33-a69d-0edbfa6486f5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "6951a79c-84b4-58ca-b779-9532c30a615c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "6e3973e3-01d7-5bff-8c20-44a9e2f7a037",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "09f000d2-8ed3-5452-b67a-9cf25d624f34",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "05c67bdc-7723-5c5d-a623-50d0139062b4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "8c5f0f6f-09c0-50eb-ae7a-168d8f6fa76a",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5c0a2182-2c69-53c1-bf90-1f485b1c6821",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "55dcff81-df00-5952-8e12-89b5432b14c3",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "fb16d0a6-04e2-5ab8-9e3f-397ff4e9cc8d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "7c5f44cd-69db-5254-9e8b-266893dc5e22",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "6eba9f58-e518-5414-bb18-94e85fb87a37",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "02a8b576-f5b4-5711-8162-ccc6405e9eb8",
+    "spell_id": "ab1f9262-a60e-533b-8111-e2c2be954e86",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "be593a4d-06bd-525a-b014-a7ca142af632",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "73aba829-4543-5f15-833c-23df8bfde7d9",
+    "spell_id": "a34e7d18-a955-5925-9648-d4a51d93de73",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "4f0f8fb4-5af0-5435-868f-e54ff7928df4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "73aba829-4543-5f15-833c-23df8bfde7d9",
+    "spell_id": "6c9009d2-8385-5109-a7c0-6c44b7ecaa64",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "72b8f77e-f81d-55d0-83c8-ba42cd5187f3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "73aba829-4543-5f15-833c-23df8bfde7d9",
+    "spell_id": "e557e256-51b0-5d5b-8198-af3db2bb5bb2",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "afb8fb22-8a7c-5bfd-8c4e-d9736c7f8db4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "73aba829-4543-5f15-833c-23df8bfde7d9",
+    "spell_id": "c5380388-ebed-57cf-a2cf-330688fb8591",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "8b69a6db-f521-575c-8d26-cdb8daf3cee9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "73aba829-4543-5f15-833c-23df8bfde7d9",
+    "spell_id": "e27fbadf-dcca-567c-8fc9-a29c6fe4f4e9",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "e1c6e5c0-12bd-5e87-8386-4b51721f67fd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "73aba829-4543-5f15-833c-23df8bfde7d9",
+    "spell_id": "b2c4e10a-48b6-566e-b1e9-b2e0b88170bb",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "071588b8-bf44-5472-9f93-9ca5d944234c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb6bf3d5-beee-5e3c-a3aa-ca08b6f11753",
+    "spell_id": "f9652792-6f91-52b0-b761-1a30e6f0f1ac",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "107b2de2-66bd-5771-9334-2ee1df1b2a4f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb6bf3d5-beee-5e3c-a3aa-ca08b6f11753",
+    "spell_id": "8680ea1c-5e9b-53c0-ade6-effc958fd6d9",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "0513b384-e1cc-5168-a7b4-0078e1cfdec4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb6bf3d5-beee-5e3c-a3aa-ca08b6f11753",
+    "spell_id": "04b0a956-4c71-55cb-b0e9-5a3cc3ffbcc5",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "0c13535e-6943-533e-954c-8cea4fafc854",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb6bf3d5-beee-5e3c-a3aa-ca08b6f11753",
+    "spell_id": "c5380388-ebed-57cf-a2cf-330688fb8591",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "e8907d48-4eaf-5506-8b14-0a597b721a62",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb6bf3d5-beee-5e3c-a3aa-ca08b6f11753",
+    "spell_id": "e27fbadf-dcca-567c-8fc9-a29c6fe4f4e9",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "e5441038-83a2-5aea-85d1-f7f222375ea6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "fb6bf3d5-beee-5e3c-a3aa-ca08b6f11753",
+    "spell_id": "d89cc8bc-5f72-5f9d-9768-eebabdae24e5",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "17516e16-0f19-5a7e-974b-154b3bfcc2cc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10269533-94df-5218-ba9e-d9d6342f283b",
+    "spell_id": "fa94ed03-dab3-5ca8-8bf9-86c9e39855b2",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "ae60909c-1e37-5f4a-b46a-06aaa7d7443f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10269533-94df-5218-ba9e-d9d6342f283b",
+    "spell_id": "4fdd6cf2-9b8b-5789-8918-be97baa144cd",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "620258f8-9e4e-5fe9-8e0c-515029a21a65",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10269533-94df-5218-ba9e-d9d6342f283b",
+    "spell_id": "de0c7fc6-98b4-5180-8425-dbedbfeeaa52",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "f3746541-a3e6-5e2f-bf83-f1dd5f6937ef",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10269533-94df-5218-ba9e-d9d6342f283b",
+    "spell_id": "afb17069-f6f8-5ed0-ae8f-937d430f7bbf",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "2db68582-bd7f-5bf4-8086-7b2dbfbad57f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10269533-94df-5218-ba9e-d9d6342f283b",
+    "spell_id": "93b2e874-bf52-5495-9303-4946b25d87a7",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "3dd0c807-bafd-52d0-bb07-d2295bd13867",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "10269533-94df-5218-ba9e-d9d6342f283b",
+    "spell_id": "8431f744-83b2-5826-a02c-46f8e68e9c2e",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "2524f2ed-217a-5d34-adf7-901f7d68e5f7",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cd2594fd-6f1b-5695-abe8-6a5d80fab712",
+    "spell_id": "7b5ad0c1-e338-5ef4-af58-85686bed8fa6",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "03027570-3079-5e75-9814-cfd6bcda5e75",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cd2594fd-6f1b-5695-abe8-6a5d80fab712",
+    "spell_id": "676915de-fcd8-5963-b908-df2b3c4dd08d",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "1cfcf18e-2f07-5f5c-b152-1b68c491eb26",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cd2594fd-6f1b-5695-abe8-6a5d80fab712",
+    "spell_id": "01aa7e20-9dde-5add-8992-747406c76bde",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "822219a2-b6a6-59b4-a793-587a270cad02",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cd2594fd-6f1b-5695-abe8-6a5d80fab712",
+    "spell_id": "7cb0aa22-9113-5409-8846-8f18e1f900eb",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "33ba9259-d007-5e3f-887a-c8147fea0d02",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cd2594fd-6f1b-5695-abe8-6a5d80fab712",
+    "spell_id": "e20ae2e2-799a-59dc-bd21-a7402be39e23",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "e31de65e-96fc-52d5-90f0-15040ab2068f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "cd2594fd-6f1b-5695-abe8-6a5d80fab712",
+    "spell_id": "5195663d-201d-5fc4-adeb-8117e46e6d02",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "2b8d8f2c-d268-5d52-948e-0b6e165ea28a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5dea0d45-6660-5f24-9c08-483a296396b8",
+    "spell_id": "c59d2e72-074a-500d-a4b2-29b6553367b3",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "acbb298c-f310-5dfd-803b-cc4c2e740333",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5dea0d45-6660-5f24-9c08-483a296396b8",
+    "spell_id": "eaff2347-0d13-5148-b8b2-14c8ef604d0d",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "c20b9805-d7d5-5dd9-8435-badd133f8a4d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5dea0d45-6660-5f24-9c08-483a296396b8",
+    "spell_id": "e2fb9206-bbc0-585a-bf81-3cd048036aae",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "0249ed54-57f5-545f-866b-38fc8286b2da",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5dea0d45-6660-5f24-9c08-483a296396b8",
+    "spell_id": "e7f62812-7a39-56e1-a095-851f6013f87d",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "b5af1b7b-b0eb-5b40-acfc-958d1d848d80",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5dea0d45-6660-5f24-9c08-483a296396b8",
+    "spell_id": "6aec8a6f-2cf3-58e6-b587-45ee289a96bb",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "762de0b8-6508-5484-98bc-934375b70ccf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5dea0d45-6660-5f24-9c08-483a296396b8",
+    "spell_id": "31c14d76-4c4b-59f6-8f39-aace6b19751c",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "dec22b5e-abec-5139-90ec-8243d57a8fd2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2e12576d-8774-5424-9e5b-8ab984218fef",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "25e04af0-b5eb-54f1-a7ca-0f511fb3ba78",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2e12576d-8774-5424-9e5b-8ab984218fef",
+    "spell_id": "c5c962ad-1b8b-5bde-b93f-579cc56359cc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "c6450e7d-46f5-53f9-a974-997c6ff96c6c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2e12576d-8774-5424-9e5b-8ab984218fef",
+    "spell_id": "86f4587e-d245-5218-b985-1f48745fdc99",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "e7ac01df-faba-5f48-955a-d88845ddeb78",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2e12576d-8774-5424-9e5b-8ab984218fef",
+    "spell_id": "91d4e76a-8161-50b8-bbbc-7103e74a4355",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "dd58689b-298f-5327-8b52-41a72572102b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2e12576d-8774-5424-9e5b-8ab984218fef",
+    "spell_id": "0b11d3cf-6c34-5465-adb1-d724fad5a419",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "a8d6e14a-8197-5aaf-9924-c8111493507b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "2e12576d-8774-5424-9e5b-8ab984218fef",
+    "spell_id": "4c400e47-1b33-5bbb-9a2b-f72257f8062e",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "153c7740-839a-580d-b9e8-154721b48a14",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "11f51ef8-d3f6-59e1-bc36-5683a307e78f",
+    "spell_id": "2326a1e5-e377-5982-ae64-e852527ea549",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "950506a4-788e-5bda-8463-ce539169cf1b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "11f51ef8-d3f6-59e1-bc36-5683a307e78f",
+    "spell_id": "88dd4a45-eba5-59a4-b632-a0c0ecd50508",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "2b4ff8a6-0b6a-539e-92fb-5557e6406004",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "11f51ef8-d3f6-59e1-bc36-5683a307e78f",
+    "spell_id": "b6aed49a-effc-5900-a518-06e4ed603c11",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "424baf80-d5e1-5197-9977-e14b397658df",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "11f51ef8-d3f6-59e1-bc36-5683a307e78f",
+    "spell_id": "b09a3afe-4e92-5863-935f-5d8fea0f2bdd",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "06ab5b8b-c0e8-538b-9f9b-d88fb43b4094",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "11f51ef8-d3f6-59e1-bc36-5683a307e78f",
+    "spell_id": "77ee4183-09a9-5c7b-a61c-855912e7a9c0",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "67c8beea-c2cc-52d6-bf93-6cda7e7d8bb1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "11f51ef8-d3f6-59e1-bc36-5683a307e78f",
+    "spell_id": "57a7cc62-b366-5e22-9be9-b52d15b994bc",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "847ea34c-b869-5f5a-b375-59d62bca3e90",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7576d3c6-afb3-5b88-a738-3611aebf5522",
+    "spell_id": "537f5dc6-5ba4-5eeb-994a-c9fd588dc129",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "eb790c89-869f-512b-9bca-da8f9d192042",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7576d3c6-afb3-5b88-a738-3611aebf5522",
+    "spell_id": "6ba2ade7-7775-5750-b566-0814b99e6189",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "96d60b76-b8a8-5c10-b216-ed40a9225307",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7576d3c6-afb3-5b88-a738-3611aebf5522",
+    "spell_id": "39c91b52-6dd9-5dbc-9c34-3b6232d2dc50",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "af681408-1c9b-5c8e-bce7-1ed6f998d67d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7576d3c6-afb3-5b88-a738-3611aebf5522",
+    "spell_id": "abddd4e8-e2ef-5f47-9598-9825c0ed1357",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "59b126f3-18fa-5329-ab4f-de0198d27061",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7576d3c6-afb3-5b88-a738-3611aebf5522",
+    "spell_id": "778066a8-c3e0-58db-838d-5b467bcbfc12",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "91bb0bb6-52fe-5788-9ab0-3355675b940d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "7576d3c6-afb3-5b88-a738-3611aebf5522",
+    "spell_id": "3f0ad862-86d8-5149-a1e9-8e3c1072756f",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "262f0f77-24f9-5bb3-9e96-0a8faddf32bd",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "510abc4e-2994-5c6f-b48d-1ce8132ec1f1",
+    "spell_id": "93bf2dfe-4202-5f2f-9516-0d3c8c156946",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "7e4a9764-54ee-5927-8982-1639b36a4f2c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "510abc4e-2994-5c6f-b48d-1ce8132ec1f1",
+    "spell_id": "4ce4aa34-6326-5009-a9a7-c6072efd49a8",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "7d9af2fb-8eee-5a04-86d1-4547bd698c19",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "510abc4e-2994-5c6f-b48d-1ce8132ec1f1",
+    "spell_id": "c09298f3-9453-5fc2-be0f-b719359f1a70",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "2383fa60-c3b6-5b33-947c-db67ee2be971",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "510abc4e-2994-5c6f-b48d-1ce8132ec1f1",
+    "spell_id": "4f5d09f3-7bb8-594f-aeee-d32ca4eb493b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "c9fb5b9b-9dfe-5e31-a1a4-41db1c12f4f9",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "510abc4e-2994-5c6f-b48d-1ce8132ec1f1",
+    "spell_id": "55dda4a7-f148-57cb-a110-cc47dcc588d3",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "f345c282-1074-5866-836a-1e06236923c8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "510abc4e-2994-5c6f-b48d-1ce8132ec1f1",
+    "spell_id": "d89cc8bc-5f72-5f9d-9768-eebabdae24e5",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "f5821e51-a3be-59a6-9f3b-1e5eb0d67553",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "213138e0-5be2-579e-9d7b-cd2ae18d3f66",
+    "spell_id": "16939d56-c751-5f7a-b5d3-3a7a0f50871c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "b921d118-6adf-51e0-bc7d-aad055d19e41",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "213138e0-5be2-579e-9d7b-cd2ae18d3f66",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "4474cb31-114a-5e90-b4a2-0a5bfaa824d5",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "213138e0-5be2-579e-9d7b-cd2ae18d3f66",
+    "spell_id": "89ed5d39-7933-59d8-ab60-3d0e72fbb243",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "4e7269ac-0288-543b-bb35-5a0fd74d32a0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "213138e0-5be2-579e-9d7b-cd2ae18d3f66",
+    "spell_id": "cbe8097a-1d46-5466-96ee-0bde2b856b00",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "b967bf98-5d8f-5f8e-899d-d77e8c98d1a6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "213138e0-5be2-579e-9d7b-cd2ae18d3f66",
+    "spell_id": "b505c94d-2c76-504f-b6b7-670f7c98338e",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "a5be5d10-1809-5390-97ab-670b70bbc269",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "213138e0-5be2-579e-9d7b-cd2ae18d3f66",
+    "spell_id": "1dbbb90c-4e56-5e05-92eb-330a917b6ac8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "bb79bc12-3987-52ef-b66b-0b7f55c87d7c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a6a1a6c-e7c2-550f-bf2e-eb846ca99052",
+    "spell_id": "16939d56-c751-5f7a-b5d3-3a7a0f50871c",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "0c6a4b27-e62c-5832-88ba-f99b3cad9203",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a6a1a6c-e7c2-550f-bf2e-eb846ca99052",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "811b4703-2d0b-51c3-9ea1-aaf6bd2806ad",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a6a1a6c-e7c2-550f-bf2e-eb846ca99052",
+    "spell_id": "89ed5d39-7933-59d8-ab60-3d0e72fbb243",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "296a66df-4d93-57d1-9138-a21c33e2fa61",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a6a1a6c-e7c2-550f-bf2e-eb846ca99052",
+    "spell_id": "f65b29ca-6e02-55a4-bab0-11dcfa27faa4",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "8daee88d-f291-5faa-9010-0da3d7b876ee",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a6a1a6c-e7c2-550f-bf2e-eb846ca99052",
+    "spell_id": "2fefe948-ff42-5e15-acbe-fa581033ac25",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "94e897b3-ae80-5503-9d35-c3d8f2c41f83",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "5a6a1a6c-e7c2-550f-bf2e-eb846ca99052",
+    "spell_id": "1dbbb90c-4e56-5e05-92eb-330a917b6ac8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "4cb810e8-2f5c-52aa-9db9-baa59fc85b68",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a57e81eb-a82c-5746-958e-3c5df4522870",
+    "spell_id": "4ee0c3d7-a89a-53eb-898a-7a62a03c58f6",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "dfc0e7bf-2856-5e5b-9425-a9d654312e2d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a57e81eb-a82c-5746-958e-3c5df4522870",
+    "spell_id": "462ab9ab-41ca-5392-ac04-1d459fa34884",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "5003dfe3-4361-5786-a4db-4bc38f6c4a6c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a57e81eb-a82c-5746-958e-3c5df4522870",
+    "spell_id": "01aa7e20-9dde-5add-8992-747406c76bde",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "cb63d6cf-a3bd-5593-bf27-8e76f066a205",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a57e81eb-a82c-5746-958e-3c5df4522870",
+    "spell_id": "3de02040-25ae-5c00-8f0b-19b00b57bc89",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "89cd4e6f-f12f-5030-ae21-47e290ad0eca",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a57e81eb-a82c-5746-958e-3c5df4522870",
+    "spell_id": "e20ae2e2-799a-59dc-bd21-a7402be39e23",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "f7b17ca0-d93b-5dfe-8ed3-410481c71674",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "a57e81eb-a82c-5746-958e-3c5df4522870",
+    "spell_id": "bf95bff4-c550-5724-91b4-1c494b16db53",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "182b4015-21f8-5db8-b930-b8f62aaa5e74",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "20e0f2c4-1b6c-5f15-b4c2-c58fc3a080da",
+    "spell_id": "624d355d-66e7-56b3-8d6f-1e0a36a37455",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "7e67c527-ff72-52bf-89d1-90a6cac25b79",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "20e0f2c4-1b6c-5f15-b4c2-c58fc3a080da",
+    "spell_id": "fc8350d8-a754-56c5-acd9-90da709869cb",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "375143fa-7313-5708-a9e7-e953f23de0ef",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "20e0f2c4-1b6c-5f15-b4c2-c58fc3a080da",
+    "spell_id": "a59261ba-1891-5354-a59d-0dfcff5dc187",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "4e51a7ba-1c14-5a86-a9a5-ebfdb647fbac",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "20e0f2c4-1b6c-5f15-b4c2-c58fc3a080da",
+    "spell_id": "f65b29ca-6e02-55a4-bab0-11dcfa27faa4",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "e1585742-740f-569f-9372-6b498bb6b7bf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "20e0f2c4-1b6c-5f15-b4c2-c58fc3a080da",
+    "spell_id": "778066a8-c3e0-58db-838d-5b467bcbfc12",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "fa15b247-10ba-5fe1-b04b-c5e2dc4c3a6e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "20e0f2c4-1b6c-5f15-b4c2-c58fc3a080da",
+    "spell_id": "1dbbb90c-4e56-5e05-92eb-330a917b6ac8",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "763ebfde-ace4-5806-98a9-4437731ba89e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "01a17336-f95d-57c1-a602-a11a4a0d8836",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "e4e93ba4-e99c-5ae7-88d7-acc34d7f7ea8",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "01a17336-f95d-57c1-a602-a11a4a0d8836",
+    "spell_id": "5998fdbd-b279-5949-8ef8-1895ad625cdc",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "963517c8-92ea-5bdc-8258-a022e2e27184",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "01a17336-f95d-57c1-a602-a11a4a0d8836",
+    "spell_id": "cfe922a6-d7b8-5a69-8cb7-e6697a1c229d",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "5e83482f-7f65-5012-9785-56e0033d65d3",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "01a17336-f95d-57c1-a602-a11a4a0d8836",
+    "spell_id": "2cb8d215-115e-5f82-862d-73de5cb54b2b",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "8f788d63-8d31-5c39-bc56-b30fed3e3cc0",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "01a17336-f95d-57c1-a602-a11a4a0d8836",
+    "spell_id": "3de02040-25ae-5c00-8f0b-19b00b57bc89",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "162b14da-c705-5087-bafd-bb22377118ca",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "01a17336-f95d-57c1-a602-a11a4a0d8836",
+    "spell_id": "0bd23e39-659e-5c54-9e1d-70f6ba5062fa",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "ebeb1869-9015-5bf9-86b4-29b8dd2e7a72",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "16e8a037-b02f-5b6f-bb35-77361f1b53a4",
+    "spell_id": "47eb5796-5854-5b81-81a0-5484783b1e8a",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "d3695d23-4925-5764-8379-fbe77e3907f4",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "16e8a037-b02f-5b6f-bb35-77361f1b53a4",
+    "spell_id": "630d626a-8f69-585f-a1ad-601b52d18039",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "dfe29635-882f-592c-b212-d6dc73241fdf",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "16e8a037-b02f-5b6f-bb35-77361f1b53a4",
+    "spell_id": "bb71e1a5-c367-56b5-a319-13bafa38ba07",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "19e7cb67-b1a4-5f54-b6ed-f4e7c38b4290",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "16e8a037-b02f-5b6f-bb35-77361f1b53a4",
+    "spell_id": "55dcff81-df00-5952-8e12-89b5432b14c3",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "3d222099-9273-5d9a-9108-20bfaf04bfce",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "16e8a037-b02f-5b6f-bb35-77361f1b53a4",
+    "spell_id": "0658f91b-6fc0-5767-b81c-9a2ef94113fd",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "4f801015-4daa-5db3-9abb-67ecb608e0ac",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "16e8a037-b02f-5b6f-bb35-77361f1b53a4",
+    "spell_id": "ab1f9262-a60e-533b-8111-e2c2be954e86",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "bc9a2d08-a397-5fcf-9f6e-7e6df01d776e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9b06e7d0-eb8c-53a1-8035-8d8364155b81",
+    "spell_id": "78f60ab7-eca8-5fa5-8ac9-c3ab3f103757",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "cfcaa674-424f-5b65-81e8-2fa0fad2298a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9b06e7d0-eb8c-53a1-8035-8d8364155b81",
+    "spell_id": "630d626a-8f69-585f-a1ad-601b52d18039",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "04711e4e-3b46-563a-b4c6-63f16bfd653f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9b06e7d0-eb8c-53a1-8035-8d8364155b81",
+    "spell_id": "db0ab1b3-285b-587f-aa5c-b89a06e518cb",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "54d5e261-f4bf-5729-8b98-e08f65f31231",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9b06e7d0-eb8c-53a1-8035-8d8364155b81",
+    "spell_id": "a7fe73d8-00a9-5f02-8c00-29e87cdb9c94",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "8d55f69b-701e-5b7a-b2c7-bc1fe39ed86a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9b06e7d0-eb8c-53a1-8035-8d8364155b81",
+    "spell_id": "31a02aa1-521a-5796-a829-c19a5fcec886",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "e7ddc301-80de-517e-96ec-24827e0d388e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "9b06e7d0-eb8c-53a1-8035-8d8364155b81",
+    "spell_id": "0985d3d5-70ca-5895-bb50-d57026b08818",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "540fd017-cb49-53c0-bb5c-117add2c723b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "749eec9e-d6e8-5b26-98ef-8465d4305540",
+    "spell_id": "02b2b44d-660a-5896-9efa-fac7c3de9bdd",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "1e507539-de95-55c2-9634-f734f5abbc62",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "749eec9e-d6e8-5b26-98ef-8465d4305540",
+    "spell_id": "630d626a-8f69-585f-a1ad-601b52d18039",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "a991612c-cafb-5f8e-81cb-f68fc60b2a5f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "749eec9e-d6e8-5b26-98ef-8465d4305540",
+    "spell_id": "4a301930-4cc7-58aa-848a-2f7630e8b65f",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "58a97236-cf95-5984-a459-6fcf323dbafc",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "749eec9e-d6e8-5b26-98ef-8465d4305540",
+    "spell_id": "8fe3e44d-b9b5-5d24-957a-7c952db5adef",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "0d3da0c7-d989-5a26-aebd-bd86d9184e99",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "749eec9e-d6e8-5b26-98ef-8465d4305540",
+    "spell_id": "43177acd-011f-5e61-a021-2459b55a9497",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "4b85cd2d-d3fc-5419-8d61-c470d794e778",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "749eec9e-d6e8-5b26-98ef-8465d4305540",
+    "spell_id": "cb25600a-f788-52b2-8ad6-8f3bf021e423",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "921006b2-6e7c-5564-b58a-cc0a924a8541",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "990cb6eb-cfff-52b8-8421-01479964f650",
+    "spell_id": "75de2d74-9be5-5d66-a216-07532d86e0b4",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "5a45ed73-cffc-51a4-8c4d-efd6f2011f94",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "990cb6eb-cfff-52b8-8421-01479964f650",
+    "spell_id": "99648052-f1a1-563f-849a-b532899f77e9",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "14bc7a36-4347-5c02-a61c-663a65ac676b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "990cb6eb-cfff-52b8-8421-01479964f650",
+    "spell_id": "e93f18f2-14e6-5397-8cc9-9b9d664c728d",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "3c0a6b0d-6de8-53dd-9df1-d69b8665bd85",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "990cb6eb-cfff-52b8-8421-01479964f650",
+    "spell_id": "b50cbd3f-126f-57a2-a219-d695a16b282e",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "dcaae8e7-92bf-5ed7-9cee-92e56d984533",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "990cb6eb-cfff-52b8-8421-01479964f650",
+    "spell_id": "81268bb8-6e74-5a6c-872f-61c7d235b38f",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "10f994cc-47ee-5551-aaea-7e2103294674",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "990cb6eb-cfff-52b8-8421-01479964f650",
+    "spell_id": "a193cd82-bdbe-50d2-b2c9-87717f5b950e",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "2bc0c697-8fa1-5045-a123-b3db17b3e014",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "06f29e80-0688-53df-80e8-52e879e0932e",
+    "spell_id": "02b2b44d-660a-5896-9efa-fac7c3de9bdd",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "f424f249-032f-571b-918d-b5cd25cfe08a",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "06f29e80-0688-53df-80e8-52e879e0932e",
+    "spell_id": "a7b61860-7519-5b23-b77d-d6bb04bbbeac",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "f4224561-b9a6-531a-a8a0-7cfcd4957662",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "06f29e80-0688-53df-80e8-52e879e0932e",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "924dc50b-c432-5f1b-aed0-e6adb1bd9b44",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "06f29e80-0688-53df-80e8-52e879e0932e",
+    "spell_id": "55dcff81-df00-5952-8e12-89b5432b14c3",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "982ce400-ff9f-5c56-9f56-0820d6084f0b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "06f29e80-0688-53df-80e8-52e879e0932e",
+    "spell_id": "43177acd-011f-5e61-a021-2459b55a9497",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "d88020e9-7cf4-5197-a484-ce65649a93ba",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "06f29e80-0688-53df-80e8-52e879e0932e",
+    "spell_id": "214d6b2c-a4b9-5c03-9883-8d0e6ecc4d92",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "3742526d-b3d8-5fea-972b-9503186c9c44",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6615a1e1-daac-5109-9958-2ad30f07e5ee",
+    "spell_id": "7e1b4e70-db0d-5197-ae49-32cedd77c83b",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "96354157-d548-5ae5-809a-d849cc2514e1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6615a1e1-daac-5109-9958-2ad30f07e5ee",
+    "spell_id": "59ec3bc5-54d7-51e6-85b5-9bc1313d2acd",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "849ba1fe-b878-57a3-bd70-1dafe641a25c",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6615a1e1-daac-5109-9958-2ad30f07e5ee",
+    "spell_id": "e9570991-e53b-5f82-9e3b-ced12ecc9436",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "dbf409e0-fdf6-598b-8745-43b21c584923",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6615a1e1-daac-5109-9958-2ad30f07e5ee",
+    "spell_id": "523b4972-2d59-59ca-a1a8-767eb50733a8",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "03b5d115-81aa-5d5e-9115-182c9e321373",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6615a1e1-daac-5109-9958-2ad30f07e5ee",
+    "spell_id": "69bc60c6-0645-51d9-8041-40e2e5b8a3cf",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "8553fe48-1424-5447-9b9d-c3a7d6f2f45f",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "6615a1e1-daac-5109-9958-2ad30f07e5ee",
+    "spell_id": "fa3a5777-c637-5f87-8ac6-5629df61012e",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "c4674536-b2b3-5996-a893-555019a4811e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "da923417-eb7c-579c-b95a-4728c90040c6",
+    "spell_id": "46df1721-7ca9-5afd-ba65-d3790723e349",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "1f3f9353-d650-5049-95da-93df043769d6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "da923417-eb7c-579c-b95a-4728c90040c6",
+    "spell_id": "59ec3bc5-54d7-51e6-85b5-9bc1313d2acd",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "7b31d443-44fa-5a4c-82aa-c0b3360de980",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "da923417-eb7c-579c-b95a-4728c90040c6",
+    "spell_id": "e9570991-e53b-5f82-9e3b-ced12ecc9436",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "abee4710-d3bd-5060-94f5-92f7f16ff63b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "da923417-eb7c-579c-b95a-4728c90040c6",
+    "spell_id": "59e1c604-7e40-5ba2-98f0-c74c5242bd64",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "ded3bbb6-8b53-5fbf-a403-30bb769614c6",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "da923417-eb7c-579c-b95a-4728c90040c6",
+    "spell_id": "69bc60c6-0645-51d9-8041-40e2e5b8a3cf",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "da2ae960-82a1-5857-8ea4-bf0778baa64b",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "da923417-eb7c-579c-b95a-4728c90040c6",
+    "spell_id": "630cf885-4cd8-5f7f-844b-f28d2dbc5af4",
+    "level": 18,
+    "grade": 6
+  },
+  {
+    "id": "5a6e7e42-9fee-5cd7-9bb0-9c576117fa7d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4dc81199-ec51-5fb8-afdf-eb7ac6d80482",
+    "spell_id": "f9652792-6f91-52b0-b761-1a30e6f0f1ac",
+    "level": 3,
+    "grade": 1
+  },
+  {
+    "id": "717a8fe8-830d-5967-88f2-a36b8c24d2a2",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4dc81199-ec51-5fb8-afdf-eb7ac6d80482",
+    "spell_id": "a7b61860-7519-5b23-b77d-d6bb04bbbeac",
+    "level": 6,
+    "grade": 2
+  },
+  {
+    "id": "680265d6-b0d4-5bd1-a7e9-7902d6e3eea1",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4dc81199-ec51-5fb8-afdf-eb7ac6d80482",
+    "spell_id": "c5c90096-da11-5c2b-9c94-8cdfec2b7bd7",
+    "level": 9,
+    "grade": 3
+  },
+  {
+    "id": "daf61513-2611-5b1b-8f96-2e5ac4f0cd1e",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4dc81199-ec51-5fb8-afdf-eb7ac6d80482",
+    "spell_id": "643efc51-3eff-5986-a1cb-ce8693b1dc8d",
+    "level": 12,
+    "grade": 4
+  },
+  {
+    "id": "aedd32cc-81a4-50cb-b1ff-ed71707872ab",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4dc81199-ec51-5fb8-afdf-eb7ac6d80482",
+    "spell_id": "6c0112f7-e593-56ff-9eef-e5944be46169",
+    "level": 15,
+    "grade": 5
+  },
+  {
+    "id": "e02ade1b-ae70-5b5f-8a8e-02bfd3e8f235",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "option_choice_id": "4dc81199-ec51-5fb8-afdf-eb7ac6d80482",
+    "spell_id": "8355cdd1-72f9-5be1-b3e9-1bc422b83499",
+    "level": 18,
+    "grade": 6
   }
 ]

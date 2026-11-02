@@ -189,3 +189,74 @@ def test_domain_is_picked_at_the_level_up_to_3rd(client: TestClient, db_session:
     assert response.status_code == 201, response.text
     sheet = client.get(f"/api/characters/{sheet['id']}").json()
     assert "Verliehene Fähigkeiten (Domäne des Krieges)" in _features(sheet)
+
+
+RASCHER_RUECKZUG = "515faec1-bdb2-5877-ae79-78c2a053db1c"
+GEGENSTAND_AUFSPUEREN = "fdc22533-da0f-53ec-b6bf-2c9b7527c586"
+FLIEGEN = "9d9e5756-1788-5f98-9503-d64f83816611"
+LANGE_SCHRITTE = "cb1d75a7-6c6c-51cc-9811-df5630fa5442"
+ERFORSCHUNG = {"divine_hunter_domain": ["Unterdomäne der Erforschung"]}
+
+
+def _known_grades(sheet: dict) -> dict[str, int]:
+    return {spell["key"]: spell["grade"] for grade in sheet["spellsKnown"] for spell in grade["spells"]}
+
+
+def test_domain_spells_are_known_at_their_domain_grade(client: TestClient, db_session: Session) -> None:
+    known = _known_grades(_sheet(client, db_session, "Göttlicher Jäger", 7, options=ERFORSCHUNG))
+    # Grade 1 from 3rd, grade 2 from 6th; the subdomain swaps Lange Schritte
+    # for Rascher Rückzug. Gegenstand aufspüren is Kleriker grade 3, but the
+    # domain's grade 2 counts.
+    assert known[RASCHER_RUECKZUG] == 1
+    assert known[GEGENSTAND_AUFSPUEREN] == 2
+    assert FLIEGEN not in known and LANGE_SCHRITTE not in known
+
+    granted = client.get("/api/granted-spells-by-choice").json()["Jäger"]["Unterdomäne der Erforschung"]
+    assert [(s["name"], s["grade"], s["level"]) for s in granted][:3] == [
+        ("Rascher Rückzug", 1, 3),
+        ("Gegenstand aufspüren", 2, 6),
+        ("Fliegen", 3, 9),
+    ]
+
+
+def test_domain_spell_is_cast_from_its_domain_grade(client: TestClient, db_session: Session) -> None:
+    sheet = _sheet(client, db_session, "Göttlicher Jäger", 7, options=ERFORSCHUNG)
+    jaeger_id = next(c["id"] for c in client.get("/api/classes").json() if c["name"] == "Jäger")
+
+    def slots(sheet: dict, grade: int) -> int:
+        return next(g for g in sheet["spellbook"] if g["grade"] == grade)["slotsAvailable"]
+
+    before = slots(sheet, 2)
+    response = client.post(f"/api/characters/{sheet['id']}/spells/{GEGENSTAND_AUFSPUEREN}/cast", json={"base_class_id": jaeger_id})
+    assert response.status_code == 200, response.text
+    assert slots(client.get(f"/api/characters/{sheet['id']}").json(), 2) == before - 1
+
+
+def test_level_up_to_9th_adds_the_grade_3_domain_spell(client: TestClient, db_session: Session) -> None:
+    sheet = _sheet(client, db_session, "Göttlicher Jäger", 8, options=ERFORSCHUNG)
+    jaeger_id = next(c["id"] for c in client.get("/api/classes").json() if c["name"] == "Jäger")
+
+    response = client.post(
+        f"/api/characters/{sheet['id']}/level-up",
+        json={"target": {"mode": "existing", "base_class_id": jaeger_id}, "hit_points": 5, "favored_class_bonus": "hp"},
+    )
+    assert response.status_code == 201, response.text
+    assert _known_grades(client.get(f"/api/characters/{sheet['id']}").json())[FLIEGEN] == 3
+
+
+def test_backfill_adds_domain_spells_to_existing_characters(client: TestClient, db_session: Session) -> None:
+    from app.models import Character
+    from scripts.backfill_granted_spells import backfill_granted_spells
+
+    sheet = _sheet(client, db_session, "Göttlicher Jäger", 7, options=ERFORSCHUNG)
+    character = db_session.get(Character, UUID(sheet["id"]))
+    for level in character.levels:
+        level.spells[:] = [s for s in level.spells if str(s.spell_id) not in (RASCHER_RUECKZUG, GEGENSTAND_AUFSPUEREN)]
+    db_session.commit()
+    assert RASCHER_RUECKZUG not in _known_grades(client.get(f"/api/characters/{sheet['id']}").json())
+
+    added = {spell_id for name, spell_id in backfill_granted_spells(db_session) if name == character.name}
+    assert added == {RASCHER_RUECKZUG, GEGENSTAND_AUFSPUEREN}
+    by_level = {str(s.spell_id): level.level for level in character.levels for s in level.spells}
+    assert (by_level[RASCHER_RUECKZUG], by_level[GEGENSTAND_AUFSPUEREN]) == (3, 6)
+    assert backfill_granted_spells(db_session) == []

@@ -186,6 +186,7 @@ from .rules.speed import (
 from .rules.progression import ability_mod, max_hit_points
 from .rules.spells import (
     find_open_spontaneous_grade,
+    granted_spell_grades,
     granted_spell_ids_for_choices,
     known_grades,
     remaining_spontaneous_slots_by_grade,
@@ -1826,6 +1827,14 @@ def _build_prepared_spell_grades(
         if root.spell_list_source_id is not None:
             class_spell_rows += db.scalars(select(BaseClassSpell).where(BaseClassSpell.base_class_id == root.id)).all()
         grade_by_spell_id = {row.spell_id: row.grade for row in class_spell_rows}
+        # A grant that fixes its own grade (the Göttlicher Jäger's domain
+        # spells, mostly off the Jäger's list) wins over the list's grade.
+        chosen_choice_ids = {
+            option.choice_id
+            for option in character.class_options
+            if option.base_class_id == root.id and option.choice_id is not None
+        }
+        grade_by_spell_id.update(granted_spell_grades(db, root.id, chosen_choice_ids))
         all_grades = sorted({row.grade for row in class_spell_rows})
         accessible_grades = known_grades(db, root.id, class_level)
         casting_mod = ability_mods.get(root.effective_casting_ability or "", 0)

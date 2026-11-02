@@ -105,6 +105,7 @@ from ..rules.spells import (
     consume_spontaneous_slot,
     find_open_spontaneous_grade,
     granted_option_choice_spells,
+    granted_spell_grades,
     granted_spell_ids_for_choices,
     known_grades,
     remaining_spontaneous_slots_by_grade,
@@ -1451,11 +1452,12 @@ def _character_granted_ability_ids(db: Session, character: Character) -> Counter
 
 def _resolve_prepared_class_spell(
     db: Session, character: Character, base_class_id: UUID, spell_id: UUID
-) -> tuple[BaseClass, int, BaseClassSpell]:
+) -> tuple[BaseClass, int, int]:
     """Shared prepare/cast validation: resolves the root class, the
-    character's level in it, and the `BaseClassSpell` row (for its grade) —
-    raising the same 422s `add_to_spellbook` already uses for an unknown
-    class/spell. Callers still need their own caster-type-specific legality
+    character's level in it, and the spell's grade for that class (its
+    `BaseClassSpell` row, or the grade a chosen option's grant fixes — the
+    Göttlicher Jäger's domain spells, `granted_spell_grades`) — raising the
+    same 422s `add_to_spellbook` already uses for an unknown class/spell. Callers still need their own caster-type-specific legality
     check (spellbook membership for arcane-prepared, grade-list membership
     for divine-prepared)."""
     root = db.get(BaseClass, base_class_id)
@@ -1464,6 +1466,15 @@ def _resolve_prepared_class_spell(
     class_level = sum(1 for level in character.levels if level.base_class_id == root.id)
     if class_level == 0:
         raise HTTPException(status_code=422, detail="This character isn't taking that class")
+
+    chosen_choice_ids = {
+        option.choice_id
+        for option in character.class_options
+        if option.base_class_id == root.id and option.choice_id is not None
+    }
+    granted_grade = granted_spell_grades(db, root.id, chosen_choice_ids).get(spell_id)
+    if granted_grade is not None:
+        return root, class_level, granted_grade
 
     # `effective_spell_list_class_id`, not `root.id`: a class whose spell
     # *selection* is drawn from another class's list wholesale (Mystiker ->
@@ -1489,7 +1500,7 @@ def _resolve_prepared_class_spell(
         )
     if class_spell is None:
         raise HTTPException(status_code=422, detail=f"Spell not on {root.name}'s spell list")
-    return root, class_level, class_spell
+    return root, class_level, class_spell.grade
 
 
 def _find_prep_row(
@@ -1525,13 +1536,13 @@ def prepare_spell(
     `body.slot_grade` (roadmap "Zauber in einem höheren Slot vorbereiten"
     concept) lets this prepare into a slot of a *higher* grade than the
     spell's own — PF1e RAW allows this for prepared casters, never the
-    reverse. Defaults to the spell's own grade (`class_spell.grade`) when
+    reverse. Defaults to the spell's own grade (`spell_grade`) when
     omitted, the ordinary case."""
     character = db.get(Character, character_id)
     if character is None:
         raise HTTPException(status_code=404, detail="Character not found")
 
-    root, class_level, class_spell = _resolve_prepared_class_spell(db, character, body.base_class_id, spell_id)
+    root, class_level, spell_grade = _resolve_prepared_class_spell(db, character, body.base_class_id, spell_id)
     class_def = _class_def(root.name) or {}
     spell_type = class_def.get("spellType")
     if spell_type not in ("arcane-prepared", "divine-prepared"):
@@ -1545,11 +1556,11 @@ def prepare_spell(
         )
         if not known:
             raise HTTPException(status_code=422, detail="Spell isn't in the spellbook")
-    elif class_spell.grade != 0 and class_spell.grade not in known_grades(db, root.id, class_level):
-        raise HTTPException(status_code=422, detail=f"Grade {class_spell.grade} not yet accessible for {root.name}")
+    elif spell_grade != 0 and spell_grade not in known_grades(db, root.id, class_level):
+        raise HTTPException(status_code=422, detail=f"Grade {spell_grade} not yet accessible for {root.name}")
 
-    slot_grade = body.slot_grade if body.slot_grade is not None else class_spell.grade
-    if slot_grade < class_spell.grade:
+    slot_grade = body.slot_grade if body.slot_grade is not None else spell_grade
+    if slot_grade < spell_grade:
         raise HTTPException(
             status_code=422, detail="Can't prepare a spell into a slot lower than its own grade"
         )
@@ -1668,7 +1679,7 @@ def cast_spell(
     if character is None:
         raise HTTPException(status_code=404, detail="Character not found")
 
-    root, class_level, class_spell = _resolve_prepared_class_spell(db, character, body.base_class_id, spell_id)
+    root, class_level, spell_grade = _resolve_prepared_class_spell(db, character, body.base_class_id, spell_id)
     class_def = _class_def(root.name) or {}
     if class_def.get("spellType") == "spontaneous":
         known = any(
@@ -1678,16 +1689,16 @@ def cast_spell(
         )
         if not known:
             raise HTTPException(status_code=422, detail="Spell isn't known")
-        if class_spell.grade != 0:
+        if spell_grade != 0:
             casting_mod = _character_ability_mods(db, character).get(root.effective_casting_ability or "", 0)
             granted_ability_ids = _character_granted_ability_ids(db, character)
             remaining_by_grade = remaining_spontaneous_slots_by_grade(
                 db, character, root.id, class_level, casting_mod, granted_ability_ids
             )
-            open_grade = find_open_spontaneous_grade(remaining_by_grade, class_spell.grade)
+            open_grade = find_open_spontaneous_grade(remaining_by_grade, spell_grade)
             if open_grade is None:
                 raise HTTPException(
-                    status_code=422, detail=f"No free grade {class_spell.grade}+ slots left today"
+                    status_code=422, detail=f"No free grade {spell_grade}+ slots left today"
                 )
             consume_spontaneous_slot(db, character, root.id, open_grade)
     else:
@@ -1696,7 +1707,7 @@ def cast_spell(
         if row is None or row.prepared_count == 0:
             raise HTTPException(status_code=422, detail="No prepared copies of this spell left to cast today")
 
-        is_cantrip = class_spell.grade == 0
+        is_cantrip = spell_grade == 0
         if not is_cantrip:
             if row.used_count >= row.prepared_count:
                 raise HTTPException(status_code=422, detail="No prepared copies of this spell left to cast today")

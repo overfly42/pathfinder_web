@@ -35,8 +35,9 @@ Per archetype:
   Kleriker domain's grants two levels later ("Jägerstufe -2"). The Tiere
   domain's 4th-level companion is replaced by its PRD substitute (two +1
   ability increases for the companion, text). The domain spells added to
-  the known spells are text: a domain spell off the Jäger's list would have
-  no grade to cast it at. Außerweltlicher Gefährte replaces Jägertaktiken.
+  the known spells are `build_divine_hunter_domain_spells.py`'s (run it after
+  `import_kleriker_unterdomaenen.py`). Außerweltlicher Gefährte replaces
+  Jägertaktiken.
 - **Rudelführer**: Rudelbindung replaces "Tiergefährte (Jäger)" with its
   own trigger, companion slot (the Druide's species) and level source
   (`build_companion_level_sources.py`, Jäger level) — one companion at the

@@ -143,7 +143,14 @@ class BaseClassSpellGrant(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     `option_choice_id` is null for a class-wide fixed spell (no class
     currently needs that shape, but the column matches
     `BaseClassAbilityGrant`'s optionality for consistency) and set for the
-    bloodline/domain/etc. that grants this specific spell at this level."""
+    bloodline/domain/etc. that grants this specific spell at this level.
+
+    `grade` is null when the spell keeps its grade from the class's own list
+    (`BaseClassSpell`). It is set when the grant fixes the grade itself: the
+    Göttlicher Jäger's domain spells are known at their domain grade, and
+    most of them aren't on the Jäger's list at all
+    (`scripts/build_divine_hunter_domain_spells.py`). Set wins over the
+    list's grade (`rules/spells.py`'s `granted_spell_grades`)."""
 
     __tablename__ = "base_class_spell_grants"
     __table_args__ = (UniqueConstraint("base_class_id", "option_choice_id", "spell_id", "level"),)
@@ -154,6 +161,7 @@ class BaseClassSpellGrant(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     )
     spell_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_spells.id"))
     level: Mapped[int] = mapped_column(Integer)
+    grade: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class CharacterSpell(Base, UUIDPrimaryKeyMixin, TimestampMixin):

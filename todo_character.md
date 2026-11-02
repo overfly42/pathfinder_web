@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Domänenzauber | Domäne (Göttlicher Jäger) | Die Domänenzauber werden nicht in die bekannten Zauber eingetragen: Grad 1 Rascher Rückzug (ersetzt Lange Schritte durch die Unterdomäne), Grad 2 Gegenstand aufspüren; ab Stufe 9 Grad 3 Fliegen. | Spielwerte | Im Importskript bewusst als Text belassen (`scripts/import_jaeger_archetypes.py`); der Archetyp nennt aber die Grade (Grad 1 ab 3., Grad 2 ab 6., …). |
 | Bewegungsrate +3 m | Verliehene Fähigkeiten (Domäne der Reisen) | Bogen zeigt 9 m statt 12 m. | Spielwerte | Wirkt sich auch auf den Sprungbonus bei Akrobatik aus. |
 | Luftüberlegenheit | Schulfähigkeit (Sekundärklasse Magier), Elementarmagieschule der Luft | Fehlt ganz: +3 Verbesserungsbonus auf Fliegen (+2, +1 je 5 Stufen), Federfall nach Belieben. | Spielwerte | Ab Stufe 7 bekommt der Charakter über die Sekundärklasse die Schulfähigkeiten der 1. Stufe; keine davon steht auf dem Bogen. |
 | Blendender Blitz | Schulfähigkeit (Sekundärklasse Magier), Elementarmagieschule der Luft | Fehlt ganz: Elektrizitätsschaden im 1,5-m-Umkreis, Anwendungen pro Tag. | Spielwerte | Als aktivierbare Fähigkeit mit Tageszähler wie andere Schulkräfte. |
@@ -99,3 +98,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Genaues Ausmanövrieren**: Ausmanövrieren als Talent bei Knaar, Hinweis bei Parzival.
 - **Gesinnung (Göttlicher Jäger)**: wird bei der Gesinnungswahl geprüft.
 - **Bonus für den Meister (Falke)**: +3 Wahrnehmung bei Tageslicht als Hinweis an Knaars Wahrnehmung.
+- **Domänenzauber (Göttlicher Jäger)**: stehen in den bekannten Zaubern, mit ihrem Domänengrad (Knaar: Rascher Rückzug Grad 1, Gegenstand aufspüren Grad 2, ab Stufe 9 Fliegen Grad 3).
