@@ -25,9 +25,19 @@ its source counts Magier level, which the Sekundärklasse sets to the
 character level. The Magier's 1st-level "Schule der Magie" is the existing
 `school` option group, already flagged as the Sekundärklasse's initial pick.
 
+The Magier's "Schulfähigkeit" (7th) and "Mächtige Schulfähigkeit" (19th)
+tiers are a descriptive row each plus, per `school` choice, the school's
+own 1st-level resp. 8th-level powers (`option_group_key` "school"; the
+school's overview row, named like the choice, isn't a power and stays
+out). The powers' handlers count Magier level, which the Sekundärklasse
+sets to the character level ("effektive Magierstufe entspricht seiner
+Charakterstufe"). A school without an 8th-level power (Bannzauber and
+its subschools: theirs comes at 6th) gets nothing at 19th. The "no extra
+effect at 20th" rule stays text in the 7th-level row.
+
 Abilities without anything computable (Verhaltenskodex, the Druide's
-Tiergestalt tiers, the Magier's school powers, Zaubertrick, Entdeckung) are
-descriptive rows with the PRD text.
+Tiergestalt tiers, Zaubertrick, Entdeckung) are descriptive rows with the
+PRD text.
 
 Run with the project venv active (writes fixture JSON only), then rebuild
 the level sources and seed:
@@ -90,6 +100,8 @@ MAGIER_TIERS = [
      "Mit der 19. Stufe erhält er die Schulfähigkeit der 8. Stufe seiner gewählten Schule."),
 ]
 EXISTING_ABILITY_BY_CLASS_LEVEL = {("Druide", 3): TIEREMPATHIE_ABILITY_ID, ("Magier", 3): VERTRAUTER_MAGIER_ABILITY_ID}
+# Sekundärklasse tier -> the Magier level whose school powers it grants.
+MAGIER_SCHOOL_POWER_TIERS = {7: 1, 19: 8}
 
 
 def uid(*parts: str) -> str:
@@ -135,6 +147,34 @@ def main() -> None:
                 }
             )
             print(f"{class_name} {level}: {name or ability_id}")
+
+    # The chosen school's own powers at the "Schulfähigkeit" tiers.
+    magier_id = class_ids["Magier"]
+    school_group_id = next(
+        g["id"] for g in load("base_class_option_groups.json") if g["base_class_id"] == magier_id and g["key"] == "school"
+    )
+    ability_names = {a["id"]: a["name"] for a in abilities}
+    class_grants = load("base_class_ability_grants.json")
+    for choice in [c for c in load("base_class_option_choices.json") if c["group_id"] == school_group_id]:
+        for tier, magier_level in MAGIER_SCHOOL_POWER_TIERS.items():
+            for grant in class_grants:
+                if grant["option_choice_id"] != choice["id"] or grant["level"] != magier_level:
+                    continue
+                if ability_names[grant["ability_id"]] == choice["name"]:  # the school's overview
+                    continue
+                grants.append(
+                    {
+                        "id": uid("secondary-school-grant", choice["id"], str(tier), grant["ability_id"]),
+                        "secondary_base_class_id": magier_id,
+                        "character_level": tier,
+                        "ability_id": grant["ability_id"],
+                        "effective_level_offset": 0,
+                        "effective_level_divisor": 1,
+                        "effective_level_minimum": None,
+                        "option_group_key": "school",
+                        "option_choice_id": choice["id"],
+                    }
+                )
     save("base_class_abilities.json", abilities)
     save("base_secondary_class_ability_grants.json", grants)
 

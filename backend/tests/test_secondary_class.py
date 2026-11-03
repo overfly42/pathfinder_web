@@ -383,3 +383,35 @@ def test_cannot_take_a_real_level_in_ones_own_secondary_class(client: TestClient
     )
     assert response.status_code == 422
     assert "Sekundärklasse" in response.json()["detail"]
+
+
+def test_secondary_class_magier_grants_the_chosen_schools_powers_from_7th(client: TestClient, db_session: Session) -> None:
+    """"Ab der 7. Stufe erhält er die Schulfähigkeiten der 1. Stufe seiner
+    gewählten Schule", at effective Magier level = character level:
+    Luftüberlegenheit's +2 (+1 per 5 Magier levels) is +3 at 7th."""
+
+    def sheet(level: int) -> dict:
+        payload = _character_payload(
+            _create_user(client),
+            _elf_race_id(client, db_session),
+            db_session,
+            classes=[{"class_name": "Waldläufer", "level": level}],
+            secondary_class_name="Magier",
+            secondary_class_options={"school": ["Elementarmagieschule der Luft"]},
+        )
+        response = client.post("/api/characters", json=payload)
+        assert response.status_code == 201, response.text
+        return client.get(f"/api/characters/{response.json()['id']}").json()
+
+    def fliegen_breakdown(sheet: dict) -> dict[str, int]:
+        skill = next(s for s in sheet["skills"] if s["label"] == "Fliegen")
+        return {entry["label"]: entry["value"] for entry in skill["breakdown"]}
+
+    at_6 = sheet(6)
+    assert "Luftüberlegenheit" not in {f["name"] for f in at_6["classFeatures"]}
+    at_7 = sheet(7)
+    features = {f["name"] for f in at_7["classFeatures"]}
+    assert {"Luftüberlegenheit", "Blendender Blitz", "Schulfähigkeit (Sekundärklasse Magier)"} <= features
+    assert "Zyklon" not in features and "Elementarmagieschule der Luft" not in features
+    assert fliegen_breakdown(at_7)["Luftüberlegenheit"] == 3
+
