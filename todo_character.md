@@ -16,8 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Bestiensinne | Alternatives Volksmerkmal (Halb-Ork) | +2 auf Wahrnehmung fehlt. | Spielwerte | |
-| Geübter Kletterer | Alternatives Volksmerkmal (Halb-Ork) | +1 auf Akrobatik und Klettern fehlt. | Spielwerte | |
 | Wissen (Gewölbekunde) | Klassenfertigkeiten (Göttlicher Jäger) | Bleibt Klassenfertigkeit, obwohl der Archetyp sie gegen Wissen (Religion) tauscht. | Spielwerte | Derzeit ohne Auswirkung, solange Knaar keine Ränge darin hat. |
 | Waffenvertrautheit (Halb-Orks) | Volksmerkmal | Umgang mit Krummschwert, Zweihändiger Axt und orkischen Waffen (als Kriegswaffen) wird nicht berechnet. | Spielwerte | Bei Knaar ohne Auswirkung: Als Jäger beherrscht er Kriegswaffen ohnehin; relevant nur bei orkischen exotischen Waffen. |
 | Orkblut | Volksmerkmal | Zählt nicht als Mensch und Ork bei Voraussetzungen (Talente, Wesenszüge, Gegenstände). | Spielwerte | Wirkt nur auf die Auswahl, nicht auf Zahlen. |
@@ -99,3 +97,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Luftüberlegenheit (Sekundärklasse Magier)**: Die Sekundärklasse vergibt ab Stufe 7 die Schulkräfte der 1. Stufe der gewählten Schule (ab 19 die der 8. Stufe); +3 Verbesserungsbonus auf Fliegen wird berechnet. Federfall, Schweben (ab Magierstufe 5) und Fliegen (ab 10) stehen als nach Belieben aktivierbare Zauber unter den Optionen, mit ihrem echten Grad statt als Grad 0 und ohne Zauberplatz.
 - **Blendender Blitz (Sekundärklasse Magier)**: Aktion mit Tageszähler (IN-Modifikator + 3) und SG (10 + ½ Magierstufe + IN-Modifikator), Schaden als Zusammenfassung am Klassenmerkmal und auf der Aktionskarte (Knaar: 4/Tag, SG 14, 1W6+3 Elektrizität). Reflexwurf und Blindheit bleiben beim Spieler.
 - **Reaktionsschnell (Wesenszug)**: +2 Wesenszugbonus auf Initiative wird berechnet (Knaar: +3 statt +1). Verbesserte Initiative (+4) ebenso, falls jemand das Talent nimmt.
+- **Bestiensinne, Geübter Kletterer (Halb-Ork)**: +2 auf Wahrnehmung bzw. +1 auf Akrobatik und Klettern werden berechnet und stehen in der Aufschlüsselung (Knaar: Wahrnehmung +15, Akrobatik +3, Klettern +6).

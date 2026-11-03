@@ -54,6 +54,7 @@ from uuid import UUID
 from .context import CharacterContext
 from .feats import INBEGRIFF_DES_KATZENVOLKES, SCHARFE_KRALLEN_MANIFESTATION
 from .modifiers import Modifier, ModifierTarget, NaturalAttack
+from .skill_ids import AKROBATIK_SKILL_ID, KLETTERN_SKILL_ID
 
 # attribute=None means the player picks which attribute at character
 # creation (e.g. Human's "Anpassungsfähig") — see module docstring above for
@@ -76,6 +77,13 @@ EINSCHUECHTERND = UUID("342e6626-6d77-47d5-a129-3a3ccc017088")
 # `BaseSkill.id` for Einschüchtern (`base_skills.json`) — the one skill
 # Einschüchternd's Volksbonus targets.
 _EINSCHUECHTERN_SKILL_ID = "3c60b6e1-8c58-4ed0-9c3a-5e003b9da1cf"
+
+# Halb-Ork alternate racial traits (`race_ability_grants.json`,
+# `is_alternate=True`): "Bestiensinne" (replaces Orkische Wildheit, +2 on
+# Wahrnehmung) and "Geübter Kletterer" (replaces Einschüchternd, +1 on
+# Akrobatik and Klettern). Both say just "einen Bonus", so untyped.
+HALBORK_BESTIENSINNE = UUID("9d4cb38d-bec5-4053-9c31-04bd68b527b8")
+HALBORK_GEUEBTER_KLETTERER = UUID("30336a27-22b7-484f-8112-0d16658d638b")
 
 GESCHAERFTE_SINNE = UUID("ed23acb8-348e-49b3-86f8-c7aaf7cdfdc1")
 # `BaseSkill.id` for Wahrnehmung (`base_skills.json`) — the one skill
@@ -259,6 +267,16 @@ HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     ),
     GESCHAERFTE_SINNE: functools.partial(
         _skill_bonus, source="Geschärfte Sinne", skill_id=_WAHRNEHMUNG_SKILL_ID, value=2
+    ),
+    HALBORK_BESTIENSINNE: functools.partial(
+        _skill_bonus, source="Bestiensinne", skill_id=_WAHRNEHMUNG_SKILL_ID, value=2, bonus_type="untyped"
+    ),
+    HALBORK_GEUEBTER_KLETTERER: functools.partial(
+        _multi_skill_bonus,
+        source="Geübter Kletterer",
+        skill_ids=(str(AKROBATIK_SKILL_ID), str(KLETTERN_SKILL_ID)),
+        value=1,
+        bonus_type="untyped",
     ),
     KATZENVOLK_NATUERLICHER_JAEGER: functools.partial(
         _multi_skill_bonus,

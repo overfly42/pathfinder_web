@@ -747,3 +747,28 @@ def test_fixture_character_sheet_is_unaffected(client: TestClient, db_session: S
     assert response.status_code == 200
     body = response.json()
     assert body["name"] == "Elyra Silberauge"
+
+
+def test_halbork_bestiensinne_and_geuebter_kletterer_add_skill_bonuses(client: TestClient, db_session: Session) -> None:
+    """Halb-Ork alternate racial traits: Bestiensinne +2 on Wahrnehmung,
+    Geübter Kletterer +1 on Akrobatik and Klettern."""
+    response = client.post(
+        "/api/characters",
+        json=_character_payload(
+            _create_user(client),
+            _race_id(client, db_session, "Halb-Ork"),
+            db_session,
+            flex_ability="ST",
+            alt_traits=["Bestiensinne", "Geübter Kletterer"],
+        ),
+    )
+    assert response.status_code == 201, response.text
+    body = client.get(f"/api/characters/{response.json()['id']}").json()
+
+    def breakdown(label: str) -> list[dict]:
+        return next(s for s in body["skills"] if s["label"] == label)["breakdown"]
+
+    assert {"label": "Bestiensinne", "value": 2} in breakdown("Wahrnehmung")
+    assert {"label": "Geübter Kletterer", "value": 1} in breakdown("Akrobatik")
+    assert {"label": "Geübter Kletterer", "value": 1} in breakdown("Klettern")
+    assert not any(e["label"] == "Einschüchternd" for e in breakdown("Einschüchtern"))
