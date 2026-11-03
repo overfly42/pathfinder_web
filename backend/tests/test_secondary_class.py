@@ -32,7 +32,7 @@ from app.rules.classes.barbarian import (
 from app.rules.feat_slots import SECONDARY_CLASS_FEATURE_LEVELS, secondary_class_suppressed_feat_count
 from app.rules.secondary_class import secondary_effective_level
 
-from test_characters import _character_payload, _create_user, _elf_race_id, _feat_id
+from test_characters import DEFAULT_ABILITY_SCORES, _character_payload, _create_user, _elf_race_id, _feat_id
 
 
 def test_secondary_effective_level_formula() -> None:
@@ -439,3 +439,30 @@ def test_secondary_class_luftueberlegenheit_offers_its_at_will_spells(client: Te
     assert activatable_spells(7) >= {"Federfall", "Schweben"}
     assert "Fliegen" not in activatable_spells(9)
     assert activatable_spells(10) >= {"Federfall", "Schweben", "Fliegen"}
+
+
+def test_secondary_class_blendender_blitz_is_an_action_with_daily_uses_and_dc(
+    client: TestClient, db_session: Session
+) -> None:
+    """"täglich in Höhe seines IN-Modifikators +3", "SG 10 + ½ Stufe als
+    Magier + IN-Modifikator", "1W6 ... + 1 Punkt für jeweils zwei Stufen als
+    Magier" — at effective Magier level 7 with IN 14 (+2): 5/day, SG 15,
+    1W6+3."""
+    payload = _character_payload(
+        _create_user(client),
+        _elf_race_id(client, db_session),
+        db_session,
+        classes=[{"class_name": "Waldläufer", "level": 7}],
+        secondary_class_name="Magier",
+        secondary_class_options={"school": ["Elementarmagieschule der Luft"]},
+        ability_scores={**DEFAULT_ABILITY_SCORES, "IN": 12},  # Elf +2 -> 14
+    )
+    response = client.post("/api/characters", json=payload)
+    assert response.status_code == 201, response.text
+    sheet = client.get(f"/api/characters/{response.json()['id']}").json()
+
+    action = next(a for a in sheet["actions"] if a["name"] == "Blendender Blitz")
+    assert (action["usesPerDay"], action["usesRemainingToday"], action["dc"]) == (5, 5, 15)
+    feature = next(f for f in sheet["classFeatures"] if f["name"] == "Blendender Blitz")
+    assert feature["summary"].startswith("1W6+3 Elektrizität")
+

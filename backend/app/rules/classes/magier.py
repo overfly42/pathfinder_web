@@ -5,19 +5,25 @@
   (`HANDLERS`); Luftüberlegenheit's at-will Federfall/Schweben/Fliegen are
   activatable spells (`SPELL_LIKE_ABILITY_HANDLERS`) — not cantrips, they
   keep their own grade; the rest of each power (a swim speed,
-  the natural 20 at 20th, ...) stays text (partial note)."""
+  the natural 20 at 20th, ...) stays text (partial note).
+- Blendender Blitz: uses per day (IN mod + 3, `DAILY_LIMITS`) and Reflex DC
+  (`SAVE_DC_HANDLERS`) make it an action with a daily counter; its damage
+  is the feature's summary (`FEATURE_SUMMARY_HANDLERS`). Rolling the save
+  and the blindness stay with the player."""
 
 from collections.abc import Callable
 from uuid import UUID
 
 from ..context import CharacterContext
 from ..modifiers import Modifier, ModifierTarget
+from ..progression import ability_mod
 from ..skill_ids import FLIEGEN_SKILL_ID, SCHWIMMEN_SKILL_ID
 
 MAGIER_ROOT_CLASS_ID = UUID("3533626c-bcc9-41c6-a16b-0313bd5ddb9c")
 
 LUFTUEBERLEGENHEIT_ID = UUID("cfd6a618-493b-5881-b0e3-e0fff81cb671")
 WASSERUEBERLEGENHEIT_ID = UUID("2be6366a-6cbd-59c6-82da-f13eae7b442e")
+BLENDENDER_BLITZ_ID = UUID("87c53066-7ff5-5db9-9c9f-cdc7a9b4054b")
 
 FEDERFALL_SPELL_ID = UUID("ed2225eb-27aa-54be-a65e-9b0c3d83802e")
 SCHWEBEN_SPELL_ID = UUID("5ae72667-f5b7-5a7d-a70b-85fc130b6015")
@@ -63,4 +69,37 @@ PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
     WASSERUEBERLEGENHEIT_ID: (
         "Atem anhalten, Schwimmbewegungsrate ab der 10. Stufe und natürliche 20 ab der 20. Stufe nicht berechnet"
     ),
+}
+
+
+def _int_mod(context: CharacterContext) -> int:
+    return ability_mod(context.ability_scores.get("IN", 10))
+
+
+def _blendender_blitz_uses_per_day(context: CharacterContext) -> int:
+    """"täglich in Höhe seines IN-Modifikators +3"."""
+    return _int_mod(context) + 3
+
+
+def _blendender_blitz_dc(context: CharacterContext) -> int:
+    """"SG 10 + ½ Stufe als Magier + IN-Modifikator des Magiers"."""
+    return 10 + magier_level(context) // 2 + _int_mod(context)
+
+
+def _blendender_blitz_summary(context: CharacterContext) -> str:
+    """"1W6 Punkte Elektrizitätsschaden + 1 Punkt für jeweils zwei Stufen als
+    Magier und blendet sie zusätzlich für 1W4 Runden"."""
+    bonus = magier_level(context) // 2
+    damage = f"1W6+{bonus}" if bonus else "1W6"
+    return f"{damage} Elektrizität im 1,5-m-Umkreis, geblendet 1W4 Runden (Reflex SG {_blendender_blitz_dc(context)})"
+
+
+DAILY_LIMITS: dict[UUID, Callable[[CharacterContext], int]] = {
+    BLENDENDER_BLITZ_ID: _blendender_blitz_uses_per_day,
+}
+SAVE_DC_HANDLERS: dict[UUID, Callable[[CharacterContext], int]] = {
+    BLENDENDER_BLITZ_ID: _blendender_blitz_dc,
+}
+FEATURE_SUMMARY_HANDLERS: dict[UUID, Callable[[CharacterContext], str]] = {
+    BLENDENDER_BLITZ_ID: _blendender_blitz_summary,
 }
