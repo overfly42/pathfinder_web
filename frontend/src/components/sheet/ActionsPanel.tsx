@@ -54,6 +54,7 @@ export function ActionsPanel({ actions, roundLabel, onActionClick }: ActionsPane
                   </span>
                 )}
               </div>
+              {action.summary && <div className="feature-summary">{action.summary}</div>}
               {/* Full text (real rule text, e.g. Kampfrausch's whole paragraph) stays intact in the
                   data and in `title` — only the display is clamped, same pattern as
                   RealEffectsPanel's AvailableEffectSeal. */}

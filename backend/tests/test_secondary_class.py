@@ -463,6 +463,7 @@ def test_secondary_class_blendender_blitz_is_an_action_with_daily_uses_and_dc(
 
     action = next(a for a in sheet["actions"] if a["name"] == "Blendender Blitz")
     assert (action["usesPerDay"], action["usesRemainingToday"], action["dc"]) == (5, 5, 15)
+    assert action["summary"].startswith("1W6+3 Elektrizität")
     feature = next(f for f in sheet["classFeatures"] if f["name"] == "Blendender Blitz")
     assert feature["summary"].startswith("1W6+3 Elektrizität")
 

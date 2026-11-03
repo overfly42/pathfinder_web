@@ -316,6 +316,9 @@ export interface ActionOption {
    *  ability instead of a spell. `undefined`/`null` for every other daily-limited ability rather
    *  than a guessed value. */
   dc?: number | null;
+  /** Same computed read-out as the ability's `classFeatures` entry `summary` (e.g. Blendender
+   *  Blitz's "1W6+3 Elektrizität ..."), repeated on its action card. */
+  summary?: string | null;
   /** Present for a `sourceType: 'class_ability'` entry whose ability is both `is_persistent_effect`
    *  (needs the full `ActivateEffectModal` for duration/target-item, e.g. Kampfrausch, Kampfmagus's
    *  Arkaner Vorrat) *and* daily-pool-limited — deliberately a different pair from

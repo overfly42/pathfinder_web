@@ -1445,8 +1445,7 @@ def _build_class_features(
     for entry in entries:
         ability_id = UUID(entry["key"])
         entry["isSecondary"] = ability_id in secondary_ability_ids
-        summary_handler = FEATURE_SUMMARY_HANDLERS.get(ability_id)
-        entry["summary"] = summary_handler(context) if summary_handler is not None else None
+        entry["summary"] = _feature_summary(ability_id, context)
     return entries
 
 
@@ -2192,6 +2191,15 @@ def _build_activatable_class_abilities(
     return results
 
 
+def _feature_summary(ability_id: UUID, context: CharacterContext) -> str | None:
+    """The same computed read-out `_build_class_features` shows on the
+    feature (`FEATURE_SUMMARY_HANDLERS`, e.g. Blendender Blitz's "1W6+3
+    Elektrizität ..."), repeated on the ability's action card, where it's
+    needed at the table."""
+    handler = FEATURE_SUMMARY_HANDLERS.get(ability_id)
+    return handler(context) if handler is not None else None
+
+
 def _build_actions(
     db: Session, character: Character, granted_ability_ids: Counter[UUID], gear: list[dict], context: CharacterContext
 ) -> list[dict]:
@@ -2267,6 +2275,7 @@ def _build_actions(
                     "defaultDurationRounds": ability.default_duration_rounds,
                     "dailyLimitRemaining": max(0, remaining) if remaining is not None else None,
                     "dailyLimitTotal": DAILY_LIMITS[ability.id](context) if remaining is not None else None,
+                    "summary": _feature_summary(ability.id, context),
                     **options.get(ability.id, {}),
                 }
             )
@@ -2334,6 +2343,7 @@ def _build_actions(
                 # (`rules/handlers.py`'s own docstring); `None` for every
                 # other daily-limited ability rather than a guessed value.
                 "dc": SAVE_DC_HANDLERS[ability.id](context) if ability.id in SAVE_DC_HANDLERS else None,
+                "summary": _feature_summary(ability.id, context),
             }
             for ability in instant_abilities
         ]
