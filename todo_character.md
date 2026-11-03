@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Reaktionsschnell | Wesenszug | +2 Wesenszugbonus auf Initiative fehlt (Bogen zeigt +1). | Spielwerte | |
 | Bestiensinne | Alternatives Volksmerkmal (Halb-Ork) | +2 auf Wahrnehmung fehlt. | Spielwerte | |
 | Geübter Kletterer | Alternatives Volksmerkmal (Halb-Ork) | +1 auf Akrobatik und Klettern fehlt. | Spielwerte | |
 | Wissen (Gewölbekunde) | Klassenfertigkeiten (Göttlicher Jäger) | Bleibt Klassenfertigkeit, obwohl der Archetyp sie gegen Wissen (Religion) tauscht. | Spielwerte | Derzeit ohne Auswirkung, solange Knaar keine Ränge darin hat. |
@@ -98,4 +97,5 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Domänenzauber (Göttlicher Jäger)**: stehen in den bekannten Zaubern, mit ihrem Domänengrad (Knaar: Rascher Rückzug Grad 1, Gegenstand aufspüren Grad 2, ab Stufe 9 Fliegen Grad 3).
 - **Bewegungsrate +3 m (Domäne der Reisen)**: wird berechnet, auch für die Unterdomänen Erforschung und Handel (Knaar: 12 m, Sprungbonus bei Akrobatik +4).
 - **Luftüberlegenheit (Sekundärklasse Magier)**: Die Sekundärklasse vergibt ab Stufe 7 die Schulkräfte der 1. Stufe der gewählten Schule (ab 19 die der 8. Stufe); +3 Verbesserungsbonus auf Fliegen wird berechnet. Federfall, Schweben (ab Magierstufe 5) und Fliegen (ab 10) stehen als nach Belieben aktivierbare Zauber unter den Optionen, mit ihrem echten Grad statt als Grad 0 und ohne Zauberplatz.
-- **Blendender Blitz (Sekundärklasse Magier)**: Aktion mit Tageszähler (IN-Modifikator + 3) und SG (10 + ½ Magierstufe + IN-Modifikator), Schaden als Zusammenfassung am Klassenmerkmal (Knaar: 4/Tag, SG 14, 1W6+3 Elektrizität). Reflexwurf und Blindheit bleiben beim Spieler.
+- **Blendender Blitz (Sekundärklasse Magier)**: Aktion mit Tageszähler (IN-Modifikator + 3) und SG (10 + ½ Magierstufe + IN-Modifikator), Schaden als Zusammenfassung am Klassenmerkmal und auf der Aktionskarte (Knaar: 4/Tag, SG 14, 1W6+3 Elektrizität). Reflexwurf und Blindheit bleiben beim Spieler.
+- **Reaktionsschnell (Wesenszug)**: +2 Wesenszugbonus auf Initiative wird berechnet (Knaar: +3 statt +1). Verbesserte Initiative (+4) ebenso, falls jemand das Talent nimmt.

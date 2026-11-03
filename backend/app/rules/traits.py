@@ -112,10 +112,21 @@ def _begabt(context: CharacterContext) -> list[Modifier]:
 # (`DYNAMIC_CLASS_SKILL_GRANT_TRAIT_IDS`).
 PERSONIFIZIERTE_WEISHEIT = UUID("327e4d26-cd7e-5a21-8f4d-02654904b640")
 
+# `base_traits.json`'s "Reaktionsschnell": "Du erhältst einen Wesenszugbonus
+# von +2 auf deine Initiativewürfe."
+REAKTIONSSCHNELL = UUID("bbd0da3e-07e6-5d9f-807b-3d7075e62cf1")
+
+
+def _reaktionsschnell(context: CharacterContext) -> list[Modifier]:
+    del context
+    return [Modifier(source="Reaktionsschnell", type="trait", value=2, target=ModifierTarget.INITIATIVE)]
+
+
 HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     GEWITZTES_WORTSPIEL: _gewitztes_wortspiel,
     FOKUSSIERTER_VERSTAND: _fokussierter_verstand,
     BEGABT: _begabt,
+    REAKTIONSSCHNELL: _reaktionsschnell,
 }
 
 # Trigger id -> skill ids it makes a class skill regardless of the

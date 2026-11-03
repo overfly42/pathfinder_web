@@ -70,7 +70,8 @@ def test_character_sheet_has_full_shape(client: TestClient, db_session: Session)
     # +1 from Ausweichen (dodge bonus, always stacks) — the character's only
     # other AC source (`_feat_selection(ausweichen_id)` above).
     assert body["armorClass"] == 10 + dex_mod + 1
-    assert body["initiative"] == abilities_by_key["GE"]["mod"]
+    # +2 from Reaktionsschnell (trait bonus).
+    assert body["initiative"] == f"+{dex_mod + 2}"
 
     assert body["hp"]["current"] == body["hp"]["max"]
 
@@ -513,6 +514,24 @@ def test_begabt_adds_trait_bonus_and_class_skill_status_to_auftreten(
     assert {"label": "Klassenfertigkeit", "value": 3} in breakdown
     assert {"label": "Begabt", "value": 1} in breakdown
     assert sum(entry["value"] for entry in breakdown) == 4
+
+
+def test_initiative_adds_verbesserte_initiative_and_reaktionsschnell(client: TestClient, db_session: Session) -> None:
+    """Verbesserte Initiative's untyped +4 and Reaktionsschnell's +2 trait
+    bonus both add to GE (Elf: 12 + 2 -> +2)."""
+    create_response = client.post(
+        "/api/characters",
+        json=_character_payload(
+            _create_user(client),
+            _elf_race_id(client, db_session),
+            db_session,
+            feats=[_feat_selection(_feat_id(client, db_session, "Verbesserte Initiative"))],
+            trait_ids=[_trait_id(client, db_session, "Reaktionsschnell")],
+        ),
+    )
+    assert create_response.status_code == 201
+    body = client.get(f"/api/characters/{create_response.json()['id']}").json()
+    assert body["initiative"] == "+8"
 
 
 def test_kosmopolit_grants_class_skill_status_to_both_chosen_skills(

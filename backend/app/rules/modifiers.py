@@ -108,6 +108,10 @@ class ModifierTarget(StrEnum):
     # rule that dodge bonuses also apply to CMD isn't modeled here, only
     # this one ability's explicit "RK- und KMV-Bonus" grant is.
     CMD = "cmd"
+    # Initiative (`sheet.py`'s `dex_mod + …`) — first producers are
+    # Verbesserte Initiative (`rules/feats.py`) and the Reaktionsschnell
+    # trait (`rules/traits.py`). Single slot, no `target_id`.
+    INITIATIVE = "initiative"
 
 
 @dataclass

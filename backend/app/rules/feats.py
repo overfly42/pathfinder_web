@@ -41,6 +41,10 @@ HEFTIGER_ANGRIFF = UUID("4696cb39-3218-4f95-9d61-d0cef28b4ac0")
 # auch den Bonus dieses Talents verlieren."
 AUSWEICHEN = UUID("2249f151-0809-4c55-80cc-76920111782e")
 
+# `base_feats.json`'s "Verbesserte Initiative": "Du erhältst einen Bonus von
+# +4 auf Initiativewürfe." — no bonus type named, so untyped.
+VERBESSERTE_INITIATIVE = UUID("7b13b13a-dc99-46ec-8949-129287074a70")
+
 # `base_feats.json`'s "Waffenfinesse" (Weapon Finesse) row id. Not a
 # `HANDLERS` entry: it doesn't add a modifier, it swaps which ability score
 # (`Dex` instead of `Str`) an attack roll uses, and only for weapons the
@@ -367,6 +371,9 @@ HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     EINSCHUECHTERNDE_KRAFT: _einschuechternde_kraft,
     EISENHAUT: functools.partial(_natural_armor_bonus, source="Eisenhaut", value=1),
     AUSWEICHEN: _ausweichen,
+    VERBESSERTE_INITIATIVE: lambda context: [
+        Modifier(source="Verbesserte Initiative", type="untyped", value=4, target=ModifierTarget.INITIATIVE)
+    ],
     KRANICHSTIL: _kranichstil,
     VERBESSERTE_NATUERLICHE_RUESTUNG: _verbesserte_natuerliche_ruestung,
 }

@@ -601,7 +601,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         "armorClassBreakdown": armor_class_breakdown,
         "armorClassFlatFooted": armor_class_flat_footed,
         "armorClassFlatFootedBreakdown": armor_class_flat_footed_breakdown,
-        "initiative": _fmt(dex_mod),
+        "initiative": _fmt(dex_mod + stacked.get((ModifierTarget.INITIATIVE, None), 0)),
         "speed": format_meters(total_speed),
         "climbSpeed": format_meters(climb_speed) if climb_speed else None,
         "swimSpeed": format_meters(swim_speed) if swim_speed else None,
