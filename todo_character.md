@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Bewegungsrate +3 m | Verliehene Fähigkeiten (Domäne der Reisen) | Bogen zeigt 9 m statt 12 m. | Spielwerte | Wirkt sich auch auf den Sprungbonus bei Akrobatik aus. |
 | Luftüberlegenheit | Schulfähigkeit (Sekundärklasse Magier), Elementarmagieschule der Luft | Fehlt ganz: +3 Verbesserungsbonus auf Fliegen (+2, +1 je 5 Stufen), Federfall nach Belieben. | Spielwerte | Ab Stufe 7 bekommt der Charakter über die Sekundärklasse die Schulfähigkeiten der 1. Stufe; keine davon steht auf dem Bogen. |
 | Blendender Blitz | Schulfähigkeit (Sekundärklasse Magier), Elementarmagieschule der Luft | Fehlt ganz: Elektrizitätsschaden im 1,5-m-Umkreis, Anwendungen pro Tag. | Spielwerte | Als aktivierbare Fähigkeit mit Tageszähler wie andere Schulkräfte. |
 | Reaktionsschnell | Wesenszug | +2 Wesenszugbonus auf Initiative fehlt (Bogen zeigt +1). | Spielwerte | |
@@ -99,3 +98,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Gesinnung (Göttlicher Jäger)**: wird bei der Gesinnungswahl geprüft.
 - **Bonus für den Meister (Falke)**: +3 Wahrnehmung bei Tageslicht als Hinweis an Knaars Wahrnehmung.
 - **Domänenzauber (Göttlicher Jäger)**: stehen in den bekannten Zaubern, mit ihrem Domänengrad (Knaar: Rascher Rückzug Grad 1, Gegenstand aufspüren Grad 2, ab Stufe 9 Fliegen Grad 3).
+- **Bewegungsrate +3 m (Domäne der Reisen)**: wird berechnet, auch für die Unterdomänen Erforschung und Handel (Knaar: 12 m, Sprungbonus bei Akrobatik +4).

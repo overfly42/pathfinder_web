@@ -260,3 +260,10 @@ def test_backfill_adds_domain_spells_to_existing_characters(client: TestClient, 
     by_level = {str(s.spell_id): level.level for level in character.levels for s in level.spells}
     assert (by_level[RASCHER_RUECKZUG], by_level[GEGENSTAND_AUFSPUEREN]) == (3, 6)
     assert backfill_granted_spells(db_session) == []
+
+
+def test_travel_domain_adds_3_m_speed_from_3rd(client: TestClient, db_session: Session) -> None:
+    assert _sheet(client, db_session, "Göttlicher Jäger", 2)["speed"] == "9 m"
+    sheet = _sheet(client, db_session, "Göttlicher Jäger", 3, options=ERFORSCHUNG)
+    assert sheet["speed"] == "12 m"
+    assert _sheet(client, db_session, "Göttlicher Jäger", 3, options={"divine_hunter_domain": ["Domäne der Reisen"]})["speed"] == "12 m"
