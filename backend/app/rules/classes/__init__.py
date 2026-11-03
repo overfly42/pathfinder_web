@@ -77,6 +77,7 @@ from .kleriker import HANDLERS as _KLERIKER_HANDLERS
 from .kleriker import PARTIAL_EFFECT_NOTES as _KLERIKER_PARTIAL_EFFECT_NOTES
 from .magier import HANDLERS as _MAGIER_HANDLERS
 from .magier import PARTIAL_EFFECT_NOTES as _MAGIER_PARTIAL_EFFECT_NOTES
+from .magier import SPELL_LIKE_ABILITY_HANDLERS as _MAGIER_SPELL_LIKE_ABILITY_HANDLERS
 from .moench import DAILY_LIMITS as _MOENCH_DAILY_LIMITS
 from .moench import HANDLERS as _MOENCH_HANDLERS
 from .moench import SAVE_DC_HANDLERS as _MOENCH_SAVE_DC_HANDLERS
@@ -212,6 +213,11 @@ FEATURE_SUMMARY_HANDLERS: dict[UUID, Callable[[CharacterContext], str]] = {
     **_PALADIN_FEATURE_SUMMARY_HANDLERS,
     **_TIERGEFAEHRTE_FEATURE_SUMMARY_HANDLERS,
     **_VERTRAUTER_FEATURE_SUMMARY_HANDLERS,
+}
+# Spells a class ability makes castable at will — see `rules/handlers.py`'s
+# `SPELL_LIKE_ABILITY_HANDLERS` docstring.
+SPELL_LIKE_ABILITY_HANDLERS: dict[UUID, Callable[[CharacterContext], frozenset[UUID]]] = {
+    **_MAGIER_SPELL_LIKE_ABILITY_HANDLERS,
 }
 
 # Merged the same way as `HANDLERS` above, but a plain id set rather than a

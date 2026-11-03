@@ -116,6 +116,7 @@ from .classes import DAILY_LIMIT_UNIT_LABEL as _CLASS_DAILY_LIMIT_UNIT_LABEL
 from .classes import DAILY_LIMITS as _CLASS_DAILY_LIMITS
 from .classes import EFFECT_OPTION_LIMITS as _CLASS_EFFECT_OPTION_LIMITS
 from .classes import FEATURE_SUMMARY_HANDLERS as _CLASS_FEATURE_SUMMARY_HANDLERS
+from .classes import SPELL_LIKE_ABILITY_HANDLERS as _CLASS_SPELL_LIKE_ABILITY_HANDLERS
 from .classes import HANDLERS as _CLASS_HANDLERS
 from .classes import NATURAL_ATTACK_HANDLERS as _CLASS_NATURAL_ATTACK_HANDLERS
 from .classes import ON_END as _CLASS_ON_END
@@ -265,14 +266,15 @@ FEATURE_SUMMARY_HANDLERS: dict[UUID, Callable[[CharacterContext], str]] = {
     **_CLASS_FEATURE_SUMMARY_HANDLERS,
 }
 
-# Which spell id a granted ability id makes castable as a spell-like ability,
-# or `None` if its granting condition isn't currently met (e.g. Lichtbringer's
-# INT >= 10 gate) — `sheet.py`'s `_build_activatable_spells` folds the
-# resolved spell id into the same `activatableSpells` list a character's own
-# known persistent-effect spells populate. Only race abilities contribute
-# today.
-SPELL_LIKE_ABILITY_HANDLERS: dict[UUID, Callable[[CharacterContext], UUID | None]] = {
+# Which spell ids a race or class ability id makes castable at will, empty
+# while its granting condition isn't met (e.g. Lichtbringer's INT >= 10 gate)
+# — a set, since one ability can grant several spells, more as levels rise
+# (Luftüberlegenheit: Federfall, Schweben from Magier 5th, Fliegen from 10th).
+# `sheet.py`'s `_build_activatable_spells` lists the resolved spells in
+# `activatableSpells`.
+SPELL_LIKE_ABILITY_HANDLERS: dict[UUID, Callable[[CharacterContext], frozenset[UUID]]] = {
     **_RACE_SPELL_LIKE_ABILITY_HANDLERS,
+    **_CLASS_SPELL_LIKE_ABILITY_HANDLERS,
 }
 
 # An extra (dice, damage-type) pair a granted ability id adds to melee

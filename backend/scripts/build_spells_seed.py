@@ -171,6 +171,8 @@ def main() -> None:
         }
         if old_row is not None and old_row.get("is_persistent_effect"):
             spell_row["is_persistent_effect"] = True
+        if old_row is not None and old_row.get("duration_rounds_per_level") is not None:
+            spell_row["duration_rounds_per_level"] = old_row["duration_rounds_per_level"]
         final_spells_by_id[spell_id] = spell_row
         touched_ids.add(spell_id)
         included += 1

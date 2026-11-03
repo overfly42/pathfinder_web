@@ -415,3 +415,27 @@ def test_secondary_class_magier_grants_the_chosen_schools_powers_from_7th(client
     assert "Zyklon" not in features and "Elementarmagieschule der Luft" not in features
     assert fliegen_breakdown(at_7)["Luftüberlegenheit"] == 3
 
+
+def test_secondary_class_luftueberlegenheit_offers_its_at_will_spells(client: TestClient, db_session: Session) -> None:
+    """Luftüberlegenheit's "nach Belieben Federfall", "Ab der 5. Stufe ...
+    Schweben", "Ab der 10. Stufe ... Fliegen" are activatable spells, not
+    cantrips: they keep their grade and cost no spell slot."""
+
+    def activatable_spells(level: int) -> set[str]:
+        payload = _character_payload(
+            _create_user(client),
+            _elf_race_id(client, db_session),
+            db_session,
+            classes=[{"class_name": "Waldläufer", "level": level}],
+            secondary_class_name="Magier",
+            secondary_class_options={"school": ["Elementarmagieschule der Luft"]},
+        )
+        response = client.post("/api/characters", json=payload)
+        assert response.status_code == 201, response.text
+        sheet = client.get(f"/api/characters/{response.json()['id']}").json()
+        return {s["name"] for s in sheet["activatableSpells"]}
+
+    assert not activatable_spells(6) & {"Federfall", "Schweben", "Fliegen"}
+    assert activatable_spells(7) >= {"Federfall", "Schweben"}
+    assert "Fliegen" not in activatable_spells(9)
+    assert activatable_spells(10) >= {"Federfall", "Schweben", "Fliegen"}

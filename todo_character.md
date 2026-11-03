@@ -98,4 +98,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Bonus für den Meister (Falke)**: +3 Wahrnehmung bei Tageslicht als Hinweis an Knaars Wahrnehmung.
 - **Domänenzauber (Göttlicher Jäger)**: stehen in den bekannten Zaubern, mit ihrem Domänengrad (Knaar: Rascher Rückzug Grad 1, Gegenstand aufspüren Grad 2, ab Stufe 9 Fliegen Grad 3).
 - **Bewegungsrate +3 m (Domäne der Reisen)**: wird berechnet, auch für die Unterdomänen Erforschung und Handel (Knaar: 12 m, Sprungbonus bei Akrobatik +4).
-- **Luftüberlegenheit (Sekundärklasse Magier)**: Die Sekundärklasse vergibt ab Stufe 7 die Schulkräfte der 1. Stufe der gewählten Schule (ab 19 die der 8. Stufe); +3 Verbesserungsbonus auf Fliegen wird berechnet. Federfall/Schweben nach Belieben bleiben Text.
+- **Luftüberlegenheit (Sekundärklasse Magier)**: Die Sekundärklasse vergibt ab Stufe 7 die Schulkräfte der 1. Stufe der gewählten Schule (ab 19 die der 8. Stufe); +3 Verbesserungsbonus auf Fliegen wird berechnet. Federfall, Schweben (ab Magierstufe 5) und Fliegen (ab 10) stehen als nach Belieben aktivierbare Zauber unter den Optionen, mit ihrem echten Grad statt als Grad 0 und ohne Zauberplatz.

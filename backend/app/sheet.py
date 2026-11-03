@@ -701,7 +701,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         "effectsActive": [],
         "activeEffects": _build_active_effects(db, character, context)
         + _build_item_granted_effects(db, items, gear_by_slot),
-        "activatableSpells": _build_activatable_spells(db, context, race_ability_ids),
+        "activatableSpells": _build_activatable_spells(db, context, {*race_ability_ids, *granted_ability_ids}),
         "activatableClassAbilities": _build_activatable_class_abilities(db, character, context, granted_ability_ids),
         "activatableFeats": _build_activatable_feats(db, character),
         "externalClassAbilities": _build_external_class_abilities(db),
@@ -2029,10 +2029,11 @@ def _spell_components_payload(component: BaseSpellComponent | None) -> dict | No
     }
 
 
-def _build_activatable_spells(db: Session, context: CharacterContext, race_ability_ids: set[UUID]) -> list[dict]:
-    """Spells a race ability grants as an at-will spell-like ability
+def _build_activatable_spells(db: Session, context: CharacterContext, ability_ids: set[UUID]) -> list[dict]:
+    """Spells a race or class ability grants at will
     (`rules/handlers.py`'s `SPELL_LIKE_ABILITY_HANDLERS`, e.g. Elf's
-    Lichtbringer, gated on INT >= 10), flagged `is_persistent_effect` — the
+    Lichtbringer, gated on INT >= 10, or Luftüberlegenheit's Federfall/
+    Schweben/Fliegen), flagged `is_persistent_effect` — the
     subset a player can freely activate as a tracked `CharacterEffect` via
     `POST .../effects` with no slot/preparation cost, since a spell-like
     ability isn't cast from a spellbook/known-spell list at all and has
@@ -2064,10 +2065,10 @@ def _build_activatable_spells(db: Session, context: CharacterContext, race_abili
     (`BaseClassAbility.default_duration_rounds`'s own docstring explains why
     those two need separate fields)."""
     all_spell_ids: set[UUID] = set()
-    for ability_id in race_ability_ids:
+    for ability_id in ability_ids:
         handler = SPELL_LIKE_ABILITY_HANDLERS.get(ability_id)
-        if handler is not None and (spell_id := handler(context)) is not None:
-            all_spell_ids.add(spell_id)
+        if handler is not None:
+            all_spell_ids |= handler(context)
     if not all_spell_ids:
         return []
     spells = db.scalars(
