@@ -333,7 +333,9 @@ def test_halbork_favored_class_bonus_reaches_the_companion(client: TestClient, d
     assert wolf["hp"]["max"] == plain_wolf["hp"]["max"] + 2
 
 
-GENAUER_SCHLAG_NOTE = "Genauer Schlag: +1W6 Präzisionsschaden beim gemeinsamen Flankieren mit"
+GENAUER_SCHLAG = "Genauer Schlag beim gemeinsamen Flankieren mit"
+GENAUER_SCHLAG_EFFECT = ": +1W6 Präzisionsschaden"
+AUSMANOEVRIEREN = "Ausmanövrieren beim gemeinsamen Flankieren mit"
 
 
 def _equip(client: TestClient, character_id: str, slot: str, item_name: str) -> dict:
@@ -348,32 +350,55 @@ def _attack(sheet: dict, name: str) -> dict:
     return next(a for a in sheet["weaponAttacks"] if a["name"] == name)
 
 
-def _melee_notes(sheet: dict) -> list[str]:
+def _natural_notes(sheet: dict) -> list[str]:
     return [a.get("note", "") for a in sheet["weaponAttacks"] if a["hand"].startswith("Naturangriff")]
+
+
+def _feat(client: TestClient, name: str) -> str:
+    return next(f["id"] for f in client.get("/api/feats").json() if f["name"] == name)
+
+
+DEX_13 = {"ST": 10, "GE": 13, "KO": 13, "IN": 10, "WE": 10, "CH": 8}
 
 
 def test_genauer_schlag_names_the_companion_sharing_it(client: TestClient, db_session: Session) -> None:
     # Jägertaktiken (3rd): the companion has the Jäger's teamwork feats,
     # so the wolf flanks with Genauer Schlag without picking it.
-    feat_id = next(f["id"] for f in client.get("/api/feats").json() if f["name"] == "Genauer Schlag")
-    scores = {"ST": 10, "GE": 13, "KO": 13, "IN": 10, "WE": 10, "CH": 8}
-    master = _jaeger(client, db_session, 3, ability_scores=scores, feats=[{"feat_id": feat_id}])
+    master = _jaeger(client, db_session, 3, ability_scores=DEX_13, feats=[{"feat_id": _feat(client, "Genauer Schlag")}])
     wolf = _companion(client, master, "Wolf")
 
     sword = _equip(client, master["id"], "hauptwaffe", "Langschwert")
-    assert f"{GENAUER_SCHLAG_NOTE} Wolf" in _attack(sword, "Langschwert")["note"]
+    assert f"{GENAUER_SCHLAG} Wolf{GENAUER_SCHLAG_EFFECT}" in _attack(sword, "Langschwert")["note"]
     # Melee only: a bow gets no reminder.
     bow = _equip(client, master["id"], "hauptwaffe", "Kurzbogen")
-    assert GENAUER_SCHLAG_NOTE not in _attack(bow, "Kurzbogen").get("note", "")
-    assert _melee_notes(wolf) and all(f"{GENAUER_SCHLAG_NOTE} {master['name']}" in n for n in _melee_notes(wolf))
+    assert GENAUER_SCHLAG not in _attack(bow, "Kurzbogen").get("note", "")
+    notes = _natural_notes(wolf)
+    assert notes and all(f"{GENAUER_SCHLAG} {master['name']}{GENAUER_SCHLAG_EFFECT}" in n for n in notes)
 
 
-def test_genauer_schlag_note_without_and_with_a_partner() -> None:
-    from app.rules.feats import GENAUER_SCHLAG, teamwork_melee_attack_notes
+def test_genaues_ausmanoevrieren_shares_ausmanoevrieren_only(client: TestClient, db_session: Session) -> None:
+    # At 2nd level (no Jägertaktiken yet): the companion gets Ausmanövrieren
+    # if the Jäger chose it, but not his other teamwork feats.
+    feats = [{"feat_id": _feat(client, "Ausmanövrieren")}, {"feat_id": _feat(client, "Genauer Schlag")}]
+    master = _jaeger(client, db_session, 2, ability_scores=DEX_13, feats=feats)
+    wolf = _companion(client, master, "Wolf")
 
-    own = frozenset({GENAUER_SCHLAG})
+    sword = _equip(client, master["id"], "hauptwaffe", "Langschwert")
+    note = _attack(sword, "Langschwert")["note"]
+    assert f"{AUSMANOEVRIEREN} Wolf: Flankierungsbonus +4 statt +2" in note
+    assert f"{GENAUER_SCHLAG} einem Verbündeten mit demselben Talent" in note
+    notes = _natural_notes(wolf)
+    assert notes and all(f"{AUSMANOEVRIEREN} {master['name']}" in n and GENAUER_SCHLAG not in n for n in notes)
+
+
+def test_teamwork_note_without_and_with_a_partner() -> None:
+    from app.rules.feats import GENAUER_SCHLAG as FEAT, teamwork_melee_attack_notes
+
+    own = frozenset({FEAT})
     assert teamwork_melee_attack_notes(frozenset(), [("Parzival Petz", own)]) == []
     assert teamwork_melee_attack_notes(own, [("Horus", frozenset()), ("Parzival Petz", own)]) == [
-        f"{GENAUER_SCHLAG_NOTE} Parzival Petz"
+        f"{GENAUER_SCHLAG} Parzival Petz{GENAUER_SCHLAG_EFFECT}"
     ]
-    assert teamwork_melee_attack_notes(own, []) == [f"{GENAUER_SCHLAG_NOTE} einem Verbündeten mit demselben Talent"]
+    assert teamwork_melee_attack_notes(own, []) == [
+        f"{GENAUER_SCHLAG} einem Verbündeten mit demselben Talent{GENAUER_SCHLAG_EFFECT}"
+    ]

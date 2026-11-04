@@ -108,7 +108,7 @@ from .rules.companions import (
     trick_limits,
     trick_unavailable_reason,
 )
-from .rules.classes.jaeger import JAEGERTAKTIKEN_ID
+from .rules.classes.jaeger import companion_shared_feat_ids
 from .rules.context import CharacterContext
 from .rules.favored_class_bonuses import pick_counts as favored_class_bonus_pick_counts
 from .rules.feat_slots import base_feat_count
@@ -1020,9 +1020,9 @@ def teamwork_partners(
     companions — as (name, feat ids), for teamwork feats that need an ally
     with the same feat (`rules/feats.py`'s `teamwork_melee_attack_notes`).
 
-    Jägertaktiken: "Ein Jäger verleiht seinem Tiergefährten automatisch alle
-    seine Gemeinschaftstalente" — an animal companion of a master with that
-    feature also counts as having the master's feats, picked or not."""
+    An animal companion also counts as having the master's feats its
+    master's class features share with it, picked or not (the Jäger's
+    Jägertaktiken and Genaues Ausmanövrieren, `companion_shared_feat_ids`)."""
     if character.master_character_id is not None:
         master = db.get(Character, character.master_character_id)
         master_ability_ids = context.master_granted_ability_ids
@@ -1033,11 +1033,10 @@ def teamwork_partners(
         return frozenset(context.feat_ids), []
     links = db.scalars(select(CharacterCompanion).where(CharacterCompanion.master_character_id == master.id)).all()
     master_feat_ids = frozenset(master.feat_ids)
-    shares_feats = JAEGERTAKTIKEN_ID in master_ability_ids
+    shared_feat_ids = companion_shared_feat_ids(master_ability_ids, master_feat_ids)
 
     def feats_of(feat_ids: Iterable[UUID], track: str | None) -> frozenset[UUID]:
-        extra = master_feat_ids if track == "animal_companion" and shares_feats else frozenset()
-        return frozenset(feat_ids) | extra
+        return frozenset(feat_ids) | (shared_feat_ids if track == "animal_companion" else frozenset())
 
     own_track = next((link.track for link in links if link.companion_character_id == character.id), None)
     partners = [] if master.id == character.id else [(master.name, master_feat_ids)]

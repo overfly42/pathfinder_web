@@ -15,6 +15,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from uuid import UUID
 
+from .classes.jaeger import AUSMANOEVRIEREN_FEAT_ID
 from .classes.kampfmagus import ZUSAETZLICHER_ARKANER_VORRAT_FEAT_ID
 from .classes.moench import DRACHENMACHT_ABILITY_ID
 from .context import CharacterContext
@@ -74,9 +75,18 @@ WAFFENFINESSE = UUID("6f0fd239-157e-567a-b1d8-f5c4c529eeec")
 # Genauer Schlag (Expertenregeln S. 160): "+1W6 Punkte Präzisionsschaden"
 # with each melee hit while both flank the same target; precision damage,
 # so not multiplied on a critical hit.
+#
+# Ausmanövrieren (Expertenregeln S. 156): "Bonus von +4 auf Angriffswürfe
+# beim Flankieren" — the flanking bonus rises from +2 to +4; a critical hit
+# against the flanked target provokes an attack of opportunity from the ally.
 GENAUER_SCHLAG = UUID("6bb5d1f4-f7a7-5968-96e4-c5c3fa071da4")
+AUSMANOEVRIEREN = AUSMANOEVRIEREN_FEAT_ID
 TEAMWORK_MELEE_ATTACK_NOTES: dict[UUID, tuple[str, str]] = {
     GENAUER_SCHLAG: ("Genauer Schlag", "+1W6 Präzisionsschaden"),
+    AUSMANOEVRIEREN: (
+        "Ausmanövrieren",
+        "Flankierungsbonus +4 statt +2; ein kritischer Treffer provoziert einen Gelegenheitsangriff des Verbündeten",
+    ),
 }
 
 
@@ -92,7 +102,7 @@ def teamwork_melee_attack_notes(
             continue
         names = [name for name, feat_ids in partners if feat_id in feat_ids]
         ally = " oder ".join(names) if names else "einem Verbündeten mit demselben Talent"
-        notes.append(f"{label}: {effect} beim gemeinsamen Flankieren mit {ally}")
+        notes.append(f"{label} beim gemeinsamen Flankieren mit {ally}: {effect}")
     return notes
 
 # `base_feats.json`'s "Waffenfokus" (Weapon Focus) row id (GRW S. 131: "+1

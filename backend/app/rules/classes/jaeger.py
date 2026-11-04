@@ -389,6 +389,29 @@ PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
 }
 
 
+# Ausmanövrieren (`base_feats.json`), the teamwork feat Genaues
+# Ausmanövrieren lets the Jäger pick and shares with the companion
+# (`rules/feats.py` reads it as AUSMANOEVRIEREN).
+AUSMANOEVRIEREN_FEAT_ID = UUID("a2ea3b31-c4b2-515d-a737-395011ba8993")
+
+
+def companion_shared_feat_ids(
+    master_granted_ability_ids: Iterable[UUID], master_feat_ids: frozenset[UUID]
+) -> frozenset[UUID]:
+    """The master's feats an animal companion also has without picking them:
+    all of them with Jägertaktiken ("verleiht seinem Tiergefährten
+    automatisch alle seine Gemeinschaftstalente" — the non-teamwork ones
+    change nothing where this is read), Ausmanövrieren with Genaues
+    Ausmanövrieren ("Sollte er sich für Ausmanövrieren entscheiden, erhält
+    auch sein Tiergefährte dieses Talent")."""
+    ability_ids = set(master_granted_ability_ids)
+    if JAEGERTAKTIKEN_ID in ability_ids:
+        return master_feat_ids
+    if GENAUES_AUSMANOEVRIEREN_ID in ability_ids:
+        return master_feat_ids & {AUSMANOEVRIEREN_FEAT_ID}
+    return frozenset()
+
+
 def master_bonus_tricks(master_granted_ability_ids: Counter[UUID]) -> int:
     """"erlernt der Tiergefährte … einen zusätzlichen Bonustrick" — one per
     Bonustricks grant (7th, 13th, 19th)."""

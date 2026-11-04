@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Ausmanövrieren | Talent (über Genaues Ausmanövrieren) | +4 statt +2 Angriffsbonus beim Flankieren. | Hinweis | Am Angriff als situativer Bonus. |
 | Dunkelsicht | Volksmerkmal | 18 m, keine eigene Sinnes-Anzeige auf dem Bogen. | Hinweis | Gilt genauso für Dämmersicht und Geruchssinn bei Parzival und Horus (gemeinsame „Sinne“-Zeile). |
 | Röntgenblick | Unterdomäne der Erforschung (ersetzt Flinkfuß) | Wie Hellsehen durch Oberflächen. | Nur Beschreibung | Ohne Tageslimit; Wirkungsdauer steht im Text. |
 | Tierseele | Talent | Tierzauber dürfen auch Knaar betreffen. | Nur Beschreibung | |
@@ -103,4 +102,5 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Reaktionsschnell (Wesenszug)**: +2 Wesenszugbonus auf Initiative wird berechnet (Knaar: +3 statt +1). Verbesserte Initiative (+4) ebenso, falls jemand das Talent nimmt.
 - **Bestiensinne, Geübter Kletterer (Halb-Ork)**: +2 auf Wahrnehmung bzw. +1 auf Akrobatik und Klettern werden berechnet und stehen in der Aufschlüsselung (Knaar: Wahrnehmung +15, Akrobatik +3, Klettern +6).
 - **Klassenfertigkeiten (Göttlicher Jäger)**: Wissen (Gewölbekunde) wird von der Klassenfertigkeitenliste des Jägers gestrichen, Wissen (Religion) kommt hinzu. Bei Knaar bleibt Gewölbekunde trotzdem Klassenfertigkeit, weil die Sekundärklasse Magier sie auf ihrer Liste hat.
-- **Genauer Schlag (Gemeinschaftstalent)**: Hinweis an jedem Nahkampfangriff (Waffen und natürliche Angriffe), mit dem Namen des Meisters bzw. der Gefährten, die das Talent ebenfalls haben (Knaar: „+1W6 Präzisionsschaden beim gemeinsamen Flankieren mit Parzival Petz“, bei Parzival umgekehrt). Ein Tiergefährte mit Jägertaktiken zählt mit den Gemeinschaftstalenten des Jägers, auch ohne eigene Wahl.
+- **Genauer Schlag (Gemeinschaftstalent)**: Hinweis an jedem Nahkampfangriff (Waffen und natürliche Angriffe), mit dem Namen des Meisters bzw. der Gefährten, die das Talent ebenfalls haben (Knaar: „Genauer Schlag beim gemeinsamen Flankieren mit Parzival Petz: +1W6 Präzisionsschaden“, bei Parzival umgekehrt). Ein Tiergefährte mit Jägertaktiken zählt mit den Gemeinschaftstalenten des Jägers, auch ohne eigene Wahl.
+- **Ausmanövrieren (Gemeinschaftstalent)**: derselbe Hinweis am Nahkampfangriff (Flankierungsbonus +4 statt +2, kritischer Treffer provoziert Gelegenheitsangriff des Verbündeten). Über Genaues Ausmanövrieren zählt der Tiergefährte als Partner, auch ohne eigene Wahl (Knaar nennt Parzival Petz, Parzival nennt Knaar).
