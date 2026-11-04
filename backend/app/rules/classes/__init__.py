@@ -55,6 +55,7 @@ from .hexenmeister import HANDLERS as _HEXENMEISTER_HANDLERS
 from .hexenmeister import SAVE_DC_HANDLERS as _HEXENMEISTER_SAVE_DC_HANDLERS
 from .jaeger import APPLIED_OUTSIDE_HANDLERS_IDS as _JAEGER_APPLIED_OUTSIDE_HANDLERS_IDS
 from .jaeger import CLASS_SKILL_GRANTS as _JAEGER_CLASS_SKILL_GRANTS
+from .jaeger import CLASS_SKILL_REMOVALS as _JAEGER_CLASS_SKILL_REMOVALS
 from .jaeger import COMPANION_EFFECT_IDS as _JAEGER_COMPANION_EFFECT_IDS
 from .jaeger import DAILY_LIMIT_UNIT_LABEL as _JAEGER_DAILY_LIMIT_UNIT_LABEL
 from .jaeger import DAILY_LIMITS as _JAEGER_DAILY_LIMITS
@@ -249,6 +250,12 @@ COMPANION_EFFECT_IDS: frozenset[UUID] = _JAEGER_COMPANION_EFFECT_IDS
 CLASS_SKILL_GRANTS: dict[UUID, frozenset[UUID]] = {
     **_JAEGER_CLASS_SKILL_GRANTS,
     **_KLERIKER_CLASS_SKILL_GRANTS,
+}
+# A granted class ability striking skills from one class's own class-skill
+# list (the Göttlicher Jäger's Wissen (Gewölbekunde)): ability id -> (root
+# class id whose list loses them, skill ids).
+CLASS_SKILL_REMOVALS: dict[UUID, tuple[UUID, frozenset[UUID]]] = {
+    **_JAEGER_CLASS_SKILL_REMOVALS,
 }
 # The sheet's "Teilweise" badge text for a class ability whose effect is
 # only partly computed — the class half of `rules/handlers.py`'s

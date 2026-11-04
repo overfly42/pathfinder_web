@@ -111,6 +111,7 @@ from uuid import UUID
 
 from .classes import APPLIED_OUTSIDE_HANDLERS_IDS as _CLASS_APPLIED_OUTSIDE_HANDLERS_IDS
 from .classes import CLASS_SKILL_GRANTS as _CLASS_CLASS_SKILL_GRANTS
+from .classes import CLASS_SKILL_REMOVALS as _CLASS_CLASS_SKILL_REMOVALS
 from .classes import COMPANION_EFFECT_IDS as _CLASS_COMPANION_EFFECT_IDS
 from .classes import DAILY_LIMIT_UNIT_LABEL as _CLASS_DAILY_LIMIT_UNIT_LABEL
 from .classes import DAILY_LIMITS as _CLASS_DAILY_LIMITS
@@ -199,6 +200,20 @@ def granted_class_skill_ids(context: CharacterContext) -> frozenset[UUID]:
         if (skill_id := context.trait_skill_choices.get(trait_id)) is not None:
             granted.add(skill_id)
     return frozenset(granted)
+
+
+def removed_class_skill_ids(context: CharacterContext) -> dict[UUID, frozenset[UUID]]:
+    """Skill ids struck from a class's own class-skill list by a granted
+    class ability (the Göttlicher Jäger's Wissen (Gewölbekunde)), keyed by
+    that class's root id. `sheet.py` drops them from that class's list
+    before unioning the other classes' lists and `granted_class_skill_ids`,
+    so a grant from anywhere else still wins."""
+    removed: dict[UUID, set[UUID]] = {}
+    for ability_id in context.granted_ability_ids:
+        if (entry := _CLASS_CLASS_SKILL_REMOVALS.get(ability_id)) is not None:
+            root_class_id, skill_ids = entry
+            removed.setdefault(root_class_id, set()).update(skill_ids)
+    return {root_id: frozenset(ids) for root_id, ids in removed.items()}
 
 # How many rounds/uses per day a daily-limited ability id grants, computed
 # per character (`rules/daily_limits.py`'s `CharacterAbilityUsage` tracks

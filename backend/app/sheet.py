@@ -163,6 +163,7 @@ from .rules.handlers import (
     granted_class_skill_ids,
     has_mechanical_effect,
     partial_effect_note,
+    removed_class_skill_ids,
     situational_skill_notes,
 )
 from .rules.items import equipped_item_modifiers
@@ -1230,14 +1231,20 @@ def _build_skills(
         # CharacterClassOption picks yet - composition is real data, this
         # computation is still open (same "not yet enforced" state as every
         # other option-gated pool in this codebase, see todos.md).
-        class_skill_ids = set(
-            db.scalars(
-                select(BaseClassSkill.skill_id).where(
+        # A class ability can strike a skill from its own class's list
+        # (Göttlicher Jäger: Wissen (Gewölbekunde)) — only that class's
+        # row is dropped, another class listing the skill still counts.
+        removed_by_root_id = removed_class_skill_ids(context)
+        class_skill_ids = {
+            skill_id
+            for base_class_id, skill_id in db.execute(
+                select(BaseClassSkill.base_class_id, BaseClassSkill.skill_id).where(
                     BaseClassSkill.base_class_id.in_(level_counts_by_root_id),
                     BaseClassSkill.option_choice_id.is_(None),
                 )
             ).all()
-        )
+            if skill_id not in removed_by_root_id.get(base_class_id, frozenset())
+        }
     # A trait/feat can make a skill a class skill regardless of the
     # character's actual classes (e.g. "Begabt" and Auftreten) — folded in
     # unconditionally, not gated behind `level_counts_by_root_id` above.

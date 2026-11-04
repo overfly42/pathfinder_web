@@ -9,12 +9,16 @@ from uuid import UUID
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from app.rules.classes.jaeger import GOETTLICHER_JAEGER_KLASSENFERTIGKEITEN_ID, WISSEN_RELIGION_SKILL_ID
+from app.rules.classes.jaeger import (
+    GOETTLICHER_JAEGER_KLASSENFERTIGKEITEN_ID,
+    WISSEN_GEWOELBEKUNDE_SKILL_ID,
+    WISSEN_RELIGION_SKILL_ID,
+)
 from app.rules.context import CharacterContext
 from app.rules.feat_slots import class_bonus_feat_slot_count
 from app.rules.handlers import granted_class_skill_ids
 
-from test_characters import _character_payload, _create_user, _human_race_id
+from test_characters import _character_payload, _create_user, _human_race_id, _to_skill_rank_selections
 
 WILDER_STIER = "16b68d67-1f10-5f8c-948c-3aa9428b6231"
 KAEFER = "39a039a0-1219-5e7f-b72f-500011a84a04"
@@ -112,9 +116,35 @@ def test_goettlicher_jaeger_alignment_skill_and_domain(client: TestClient, db_se
 
     assert {"Domäne (Göttlicher Jäger)", "Außerweltlicher Gefährte", "Verliehene Fähigkeiten (Domäne des Krieges)"} <= set(features)
     assert not {"Gemeinschaftstalente", "Jägertaktiken"} & set(features)
-    assert features["Klassenfertigkeiten (Göttlicher Jäger)"]["partialNote"] == "Wissen (Gewölbekunde) bleibt Klassenfertigkeit"
+    assert features["Klassenfertigkeiten (Göttlicher Jäger)"].get("partialNote") is None
     context = CharacterContext(granted_ability_ids=Counter({GOETTLICHER_JAEGER_KLASSENFERTIGKEITEN_ID: 1}))
     assert WISSEN_RELIGION_SKILL_ID in granted_class_skill_ids(context)
+
+
+def _class_skill_bonus(sheet: dict, label: str) -> int:
+    skill = next(s for s in sheet["skills"] if s["label"] == label)
+    return sum(e["value"] for e in skill.get("breakdown", []) if e["label"] == "Klassenfertigkeit")
+
+
+def test_goettlicher_jaeger_trades_gewoelbekunde_for_religion(client: TestClient, db_session: Session) -> None:
+    # "erhält Wissen (Religion) als Klassenfertigkeit, streicht aber dafür
+    # Wissen (Gewölbekunde) von der Liste seiner Klassenfertigkeiten".
+    ranks = {str(WISSEN_GEWOELBEKUNDE_SKILL_ID): 1, str(WISSEN_RELIGION_SKILL_ID): 1}
+
+    def sheet_for(archetype: str | None) -> dict:
+        return _sheet(
+            client,
+            db_session,
+            archetype,
+            1,
+            alignment="NG",
+            skill_ranks=_to_skill_rank_selections(client, db_session, ranks),
+        )
+
+    plain = sheet_for(None)
+    assert (_class_skill_bonus(plain, "Wissen (Gewölbekunde)"), _class_skill_bonus(plain, "Wissen (Religion)")) == (3, 0)
+    divine = sheet_for("Göttlicher Jäger")
+    assert (_class_skill_bonus(divine, "Wissen (Gewölbekunde)"), _class_skill_bonus(divine, "Wissen (Religion)")) == (0, 3)
 
 
 def test_domain_needs_the_archetype_and_3rd_level(client: TestClient, db_session: Session) -> None:

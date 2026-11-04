@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Wissen (Gewölbekunde) | Klassenfertigkeiten (Göttlicher Jäger) | Bleibt Klassenfertigkeit, obwohl der Archetyp sie gegen Wissen (Religion) tauscht. | Spielwerte | Derzeit ohne Auswirkung, solange Knaar keine Ränge darin hat. |
 | Waffenvertrautheit (Halb-Orks) | Volksmerkmal | Umgang mit Krummschwert, Zweihändiger Axt und orkischen Waffen (als Kriegswaffen) wird nicht berechnet. | Spielwerte | Bei Knaar ohne Auswirkung: Als Jäger beherrscht er Kriegswaffen ohnehin; relevant nur bei orkischen exotischen Waffen. |
 | Orkblut | Volksmerkmal | Zählt nicht als Mensch und Ork bei Voraussetzungen (Talente, Wesenszüge, Gegenstände). | Spielwerte | Wirkt nur auf die Auswahl, nicht auf Zahlen. |
 | Genauer Schlag | Talent (Gemeinschaftstalent) | +1W6 Präzisionsschaden, wenn ein Verbündeter mit demselben Talent denselben Gegner flankiert. | Hinweis | Parzival hat das Talent auch: ein Hinweis am Angriff („+1W6 beim Flankieren mit Parzival“) wäre sinnvoll. |
@@ -98,3 +97,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Blendender Blitz (Sekundärklasse Magier)**: Aktion mit Tageszähler (IN-Modifikator + 3) und SG (10 + ½ Magierstufe + IN-Modifikator), Schaden als Zusammenfassung am Klassenmerkmal und auf der Aktionskarte (Knaar: 4/Tag, SG 14, 1W6+3 Elektrizität). Reflexwurf und Blindheit bleiben beim Spieler.
 - **Reaktionsschnell (Wesenszug)**: +2 Wesenszugbonus auf Initiative wird berechnet (Knaar: +3 statt +1). Verbesserte Initiative (+4) ebenso, falls jemand das Talent nimmt.
 - **Bestiensinne, Geübter Kletterer (Halb-Ork)**: +2 auf Wahrnehmung bzw. +1 auf Akrobatik und Klettern werden berechnet und stehen in der Aufschlüsselung (Knaar: Wahrnehmung +15, Akrobatik +3, Klettern +6).
+- **Klassenfertigkeiten (Göttlicher Jäger)**: Wissen (Gewölbekunde) wird von der Klassenfertigkeitenliste des Jägers gestrichen, Wissen (Religion) kommt hinzu. Bei Knaar bleibt Gewölbekunde trotzdem Klassenfertigkeit, weil die Sekundärklasse Magier sie auf ihrer Liste hat.

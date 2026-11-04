@@ -42,8 +42,8 @@ Archetypes:
   intended progression (every sibling aspect rises by 2 per step).
   Ungezieferempathie: the Tierempathie bonus as a read-out ("nur
   Ungeziefer").
-- Göttlicher Jäger: Wissen (Religion) as a class skill (`CLASS_SKILL_GRANTS`);
-  Wissen (Gewölbekunde) stays one (no removal mechanism, partial note).
+- Göttlicher Jäger: Wissen (Religion) as a class skill (`CLASS_SKILL_GRANTS`)
+  instead of Wissen (Gewölbekunde) (`CLASS_SKILL_REMOVALS`).
 - Wilder Jäger: Wilder Aspekt's twelve aspects use the Tieraspekt handlers,
   without pool or duration. Tiergestalt at Jäger level (the Druide's
   uses-per-day table), animal forms only."""
@@ -61,6 +61,7 @@ from .druide import JAEGER_ROOT_CLASS_ID, tiergestalt_uses_at
 HEIMLICHKEIT_SKILL_ID = UUID("432bdbaa-0286-4203-a117-1dbc4d68056b")
 WAHRNEHMUNG_SKILL_ID = UUID("3d5d4e5f-c749-4346-a53b-2006bca05abb")
 WISSEN_RELIGION_SKILL_ID = UUID("11de822f-9662-476b-9023-d86989ab9d49")
+WISSEN_GEWOELBEKUNDE_SKILL_ID = UUID("960179c4-5aed-4352-8b84-bd78a8c3a10e")
 
 TIERASPEKT_ID = UUID("17999fe9-c02a-5f34-95ee-4923db8c25e3")
 TIERASPEKT_TIERGEFAEHRTE_ID = UUID("6ba798ce-2d84-5387-9649-3d6b5800b087")
@@ -370,6 +371,12 @@ FEATURE_SUMMARY_HANDLERS: dict[UUID, Callable[[CharacterContext], str]] = {
 CLASS_SKILL_GRANTS: dict[UUID, frozenset[UUID]] = {
     GOETTLICHER_JAEGER_KLASSENFERTIGKEITEN_ID: frozenset({WISSEN_RELIGION_SKILL_ID}),
 }
+# "streicht aber dafür Wissen (Gewölbekunde) von der Liste seiner
+# Klassenfertigkeiten" — struck from the Jäger's own list only, so another
+# class with it on its list (Magier) still makes it a class skill.
+CLASS_SKILL_REMOVALS: dict[UUID, tuple[UUID, frozenset[UUID]]] = {
+    GOETTLICHER_JAEGER_KLASSENFERTIGKEITEN_ID: (JAEGER_ROOT_CLASS_ID, frozenset({WISSEN_GEWOELBEKUNDE_SKILL_ID})),
+}
 _HIRSCH_NOTE = "+1,5 m bis zur 7. Stufe nicht berechnet (Bewegungsraten in ganzen Metern); ab der 8. Stufe +3 m/+6 m"
 PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
     TIERASPEKT_ASPECT_IDS["Hirsch"]: _HIRSCH_NOTE,
@@ -379,7 +386,6 @@ PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
     UNGEZIEFERASPEKT_ASPECT_IDS["Skorpion"]: "Ringkampf-Kampfmanöverbonus nicht berechnet",
     UNGEZIEFERASPEKT_ASPECT_IDS["Spinne"]: "Rettungswürfe/Würfe gegen Spinnennetze nicht berechnet",
     UNGEZIEFERASPEKT_ASPECT_IDS["Tausendfüßler"]: "KMV gegen Versetzen/Zerren/Ziehen/Zu-Fall-bringen nicht berechnet",
-    GOETTLICHER_JAEGER_KLASSENFERTIGKEITEN_ID: "Wissen (Gewölbekunde) bleibt Klassenfertigkeit",
 }
 
 
