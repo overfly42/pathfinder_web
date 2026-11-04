@@ -16,8 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Waffenvertrautheit (Halb-Orks) | Volksmerkmal | Umgang mit Krummschwert, Zweihändiger Axt und orkischen Waffen (als Kriegswaffen) wird nicht berechnet. | Spielwerte | Bei Knaar ohne Auswirkung: Als Jäger beherrscht er Kriegswaffen ohnehin; relevant nur bei orkischen exotischen Waffen. |
-| Orkblut | Volksmerkmal | Zählt nicht als Mensch und Ork bei Voraussetzungen (Talente, Wesenszüge, Gegenstände). | Spielwerte | Wirkt nur auf die Auswahl, nicht auf Zahlen. |
 | Genauer Schlag | Talent (Gemeinschaftstalent) | +1W6 Präzisionsschaden, wenn ein Verbündeter mit demselben Talent denselben Gegner flankiert. | Hinweis | Parzival hat das Talent auch: ein Hinweis am Angriff („+1W6 beim Flankieren mit Parzival“) wäre sinnvoll. |
 | Ausmanövrieren | Talent (über Genaues Ausmanövrieren) | +4 statt +2 Angriffsbonus beim Flankieren. | Hinweis | Am Angriff als situativer Bonus. |
 | Dunkelsicht | Volksmerkmal | 18 m, keine eigene Sinnes-Anzeige auf dem Bogen. | Hinweis | Gilt genauso für Dämmersicht und Geruchssinn bei Parzival und Horus (gemeinsame „Sinne“-Zeile). |
@@ -78,6 +76,15 @@ Parzival und Horus haben auf ihrem Bogen dieselben 17 Ausrüstungsplätze wie ei
 | Keine Waffen-, Schild-, Hand- und Ringplätze | Ultimate Equipment (nicht im PRD) | Hauptwaffe, Nebenhand, Schild, Hände und beide Ringplätze sind bei Tieren belegbar, obwohl sie keine Waffen führen und keine Hände haben. | Spielwerte | Ihre Angriffe sind die natürlichen Angriffe der Tierart, die der Bogen bereits berechnet. |
 | Unterschied Vierbeiner / Vogel | Ultimate Equipment (nicht im PRD) | Ein Vogel wie Horus hat einen anderen Körperbau als ein Vierbeiner wie Parzival (Flügel statt Vorderbeine). | Spielwerte | Prüfen, ob die Quelle nach Körperbau unterscheidet. Die Gefährten-Tierarten bräuchten dann eine Angabe zum Körperbau. |
 | Rüstung für Tiere (Rossharnisch) | Ausrüstungskompendium, Rüstungen („Rüstungen für ungewöhnliche Kreaturen“) | Der Rüstungsplatz bleibt. Für nichthumanoide Kreaturen gelten aber eigene Preis- und Gewichtsfaktoren je Größe (z. B. Mittelgroß Kosten ×2); ob die App sie anwendet, ist ungeprüft. | Spielwerte | Halber Rüstungsbonus für sehr kleine Träger und das Verlangsamen durch Rossharnisch sind bereits umgesetzt. |
+
+## Aktuell nicht relevant
+
+Offen, aber bei den drei Charakteren derzeit ohne Auswirkung. Erst umsetzen, wenn sich das ändert.
+
+| Element | Quelle | Was fehlt | Art | Anmerkung |
+| --- | --- | --- | --- | --- |
+| Waffenvertrautheit (Halb-Orks) | Volksmerkmal | Umgang mit Krummschwert, Zweihändiger Axt und orkischen Waffen (als Kriegswaffen) wird nicht berechnet. | Spielwerte | Bei Knaar ohne Auswirkung: Als Jäger beherrscht er Kriegswaffen ohnehin; relevant nur bei orkischen exotischen Waffen. |
+| Orkblut | Volksmerkmal | Zählt nicht als Mensch und Ork bei Voraussetzungen (Talente, Wesenszüge, Gegenstände). | Spielwerte | Wirkt nur auf die Auswahl, nicht auf Zahlen. |
 
 ## Bereits umgesetzt (zur Einordnung)
 
