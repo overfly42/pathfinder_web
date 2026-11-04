@@ -64,6 +64,37 @@ VERBESSERTE_INITIATIVE = UUID("7b13b13a-dc99-46ec-8949-129287074a70")
 # character has this feat, rather than gating it on anything per-attack.
 WAFFENFINESSE = UUID("6f0fd239-157e-567a-b1d8-f5c4c529eeec")
 
+# Teamwork feats whose effect is a reminder on the character's melee attacks
+# (`sheet.py`'s `_build_weapon_attacks`/`_build_natural_attacks`), not a
+# computed number: it only applies while flanking together with an ally who
+# has the same feat. `teamwork_melee_attack_notes` names those allies when
+# they are the character's own master/companions (`app/companions.py`'s
+# `teamwork_partners`); another PC with the feat isn't known to the sheet.
+#
+# Genauer Schlag (Expertenregeln S. 160): "+1W6 Punkte Präzisionsschaden"
+# with each melee hit while both flank the same target; precision damage,
+# so not multiplied on a critical hit.
+GENAUER_SCHLAG = UUID("6bb5d1f4-f7a7-5968-96e4-c5c3fa071da4")
+TEAMWORK_MELEE_ATTACK_NOTES: dict[UUID, tuple[str, str]] = {
+    GENAUER_SCHLAG: ("Genauer Schlag", "+1W6 Präzisionsschaden"),
+}
+
+
+def teamwork_melee_attack_notes(
+    own_feat_ids: frozenset[UUID], partners: list[tuple[str, frozenset[UUID]]]
+) -> list[str]:
+    """One note per `TEAMWORK_MELEE_ATTACK_NOTES` feat the character has,
+    naming every linked partner (name, effective feat ids) with the same
+    feat, or a generic ally when none of them has it."""
+    notes = []
+    for feat_id, (label, effect) in TEAMWORK_MELEE_ATTACK_NOTES.items():
+        if feat_id not in own_feat_ids:
+            continue
+        names = [name for name, feat_ids in partners if feat_id in feat_ids]
+        ally = " oder ".join(names) if names else "einem Verbündeten mit demselben Talent"
+        notes.append(f"{label}: {effect} beim gemeinsamen Flankieren mit {ally}")
+    return notes
+
 # `base_feats.json`'s "Waffenfokus" (Weapon Focus) row id (GRW S. 131: "+1
 # auf Angriffswürfe mit der gewählten Waffe"). Not a `HANDLERS` entry, same
 # reasoning as `WAFFENFINESSE` above: the bonus only applies to the one

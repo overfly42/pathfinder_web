@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Genauer Schlag | Talent (Gemeinschaftstalent) | +1W6 Präzisionsschaden, wenn ein Verbündeter mit demselben Talent denselben Gegner flankiert. | Hinweis | Parzival hat das Talent auch: ein Hinweis am Angriff („+1W6 beim Flankieren mit Parzival“) wäre sinnvoll. |
 | Ausmanövrieren | Talent (über Genaues Ausmanövrieren) | +4 statt +2 Angriffsbonus beim Flankieren. | Hinweis | Am Angriff als situativer Bonus. |
 | Dunkelsicht | Volksmerkmal | 18 m, keine eigene Sinnes-Anzeige auf dem Bogen. | Hinweis | Gilt genauso für Dämmersicht und Geruchssinn bei Parzival und Horus (gemeinsame „Sinne“-Zeile). |
 | Röntgenblick | Unterdomäne der Erforschung (ersetzt Flinkfuß) | Wie Hellsehen durch Oberflächen. | Nur Beschreibung | Ohne Tageslimit; Wirkungsdauer steht im Text. |
@@ -32,7 +31,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 | --- | --- | --- | --- | --- |
 | Celestische Schablone | Außerweltlicher Gefährte (Knaar ist NG) | Steht nur als Hinweistext. Nach der Schablone (Monsterhandbuch) bei 6 TW: Dunkelsicht 18 m, Resistenz gegen Elektrizität, Kälte und Säure 10, SR 5/Böses, ZR = HG + 5, Böses niederstrecken 1/Tag. | Hinweis | Sinne und ZR hätten Platz auf dem Bogen; Resistenzen und SR gibt es dort bisher nicht als Werte. Zahlen vor der Umsetzung gegen das PRD prüfen. |
 | Ergreifen | Besonderer Angriff der Tierart | Am Klauenangriff vermerkt, aber der +4-Bonus auf KMB für Ringkämpfe fehlt. | Hinweis | Am KMB als situativer Bonus. |
-| Genauer Schlag | Talent | Wie bei Knaar: +1W6 beim gemeinsamen Flankieren. | Hinweis | |
 | Dämmersicht, Geruchssinn | Tierart | Keine Sinnes-Anzeige. | Hinweis | Siehe Dunkelsicht bei Knaar. |
 | Elementare Unterart (Luft) | Elementargefährte (Hausregel) | Unterart wird nur genannt. | Nur Beschreibung | |
 | Zauber teilen | Tiergefährte | Zauber auf sich selbst auch auf den Gefährten wirken. | Nur Beschreibung | |
@@ -105,3 +103,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Reaktionsschnell (Wesenszug)**: +2 Wesenszugbonus auf Initiative wird berechnet (Knaar: +3 statt +1). Verbesserte Initiative (+4) ebenso, falls jemand das Talent nimmt.
 - **Bestiensinne, Geübter Kletterer (Halb-Ork)**: +2 auf Wahrnehmung bzw. +1 auf Akrobatik und Klettern werden berechnet und stehen in der Aufschlüsselung (Knaar: Wahrnehmung +15, Akrobatik +3, Klettern +6).
 - **Klassenfertigkeiten (Göttlicher Jäger)**: Wissen (Gewölbekunde) wird von der Klassenfertigkeitenliste des Jägers gestrichen, Wissen (Religion) kommt hinzu. Bei Knaar bleibt Gewölbekunde trotzdem Klassenfertigkeit, weil die Sekundärklasse Magier sie auf ihrer Liste hat.
+- **Genauer Schlag (Gemeinschaftstalent)**: Hinweis an jedem Nahkampfangriff (Waffen und natürliche Angriffe), mit dem Namen des Meisters bzw. der Gefährten, die das Talent ebenfalls haben (Knaar: „+1W6 Präzisionsschaden beim gemeinsamen Flankieren mit Parzival Petz“, bei Parzival umgekehrt). Ein Tiergefährte mit Jägertaktiken zählt mit den Gemeinschaftstalenten des Jägers, auch ohne eigene Wahl.

@@ -331,3 +331,49 @@ def test_halbork_favored_class_bonus_reaches_the_companion(client: TestClient, d
     wolf = _companion(client, master, "Wolf")
     plain_wolf = _companion(client, _jaeger(client, db_session, 2), "Wolf")
     assert wolf["hp"]["max"] == plain_wolf["hp"]["max"] + 2
+
+
+GENAUER_SCHLAG_NOTE = "Genauer Schlag: +1W6 Präzisionsschaden beim gemeinsamen Flankieren mit"
+
+
+def _equip(client: TestClient, character_id: str, slot: str, item_name: str) -> dict:
+    item_id = next(i["id"] for i in client.get("/api/items").json() if i["name"] == item_name)
+    assert client.post(f"/api/characters/{character_id}/gear", json={"item_id": item_id, "quantity": 1}).status_code == 201
+    response = client.put(f"/api/characters/{character_id}/slots/{slot}", json={"item_id": item_id})
+    assert response.status_code == 200, response.text
+    return client.get(f"/api/characters/{character_id}").json()
+
+
+def _attack(sheet: dict, name: str) -> dict:
+    return next(a for a in sheet["weaponAttacks"] if a["name"] == name)
+
+
+def _melee_notes(sheet: dict) -> list[str]:
+    return [a.get("note", "") for a in sheet["weaponAttacks"] if a["hand"].startswith("Naturangriff")]
+
+
+def test_genauer_schlag_names_the_companion_sharing_it(client: TestClient, db_session: Session) -> None:
+    # Jägertaktiken (3rd): the companion has the Jäger's teamwork feats,
+    # so the wolf flanks with Genauer Schlag without picking it.
+    feat_id = next(f["id"] for f in client.get("/api/feats").json() if f["name"] == "Genauer Schlag")
+    scores = {"ST": 10, "GE": 13, "KO": 13, "IN": 10, "WE": 10, "CH": 8}
+    master = _jaeger(client, db_session, 3, ability_scores=scores, feats=[{"feat_id": feat_id}])
+    wolf = _companion(client, master, "Wolf")
+
+    sword = _equip(client, master["id"], "hauptwaffe", "Langschwert")
+    assert f"{GENAUER_SCHLAG_NOTE} Wolf" in _attack(sword, "Langschwert")["note"]
+    # Melee only: a bow gets no reminder.
+    bow = _equip(client, master["id"], "hauptwaffe", "Kurzbogen")
+    assert GENAUER_SCHLAG_NOTE not in _attack(bow, "Kurzbogen").get("note", "")
+    assert _melee_notes(wolf) and all(f"{GENAUER_SCHLAG_NOTE} {master['name']}" in n for n in _melee_notes(wolf))
+
+
+def test_genauer_schlag_note_without_and_with_a_partner() -> None:
+    from app.rules.feats import GENAUER_SCHLAG, teamwork_melee_attack_notes
+
+    own = frozenset({GENAUER_SCHLAG})
+    assert teamwork_melee_attack_notes(frozenset(), [("Parzival Petz", own)]) == []
+    assert teamwork_melee_attack_notes(own, [("Horus", frozenset()), ("Parzival Petz", own)]) == [
+        f"{GENAUER_SCHLAG_NOTE} Parzival Petz"
+    ]
+    assert teamwork_melee_attack_notes(own, []) == [f"{GENAUER_SCHLAG_NOTE} einem Verbündeten mit demselben Talent"]

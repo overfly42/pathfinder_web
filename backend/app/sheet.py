@@ -90,6 +90,7 @@ from .companions import (
     companion_state,
     familiar_species_ids,
     has_companion,
+    teamwork_partners,
     is_first_feat_level,
     pending_levels,
     tricks_payload,
@@ -144,6 +145,7 @@ from .rules.feats import (
     WAFFENFOKUS,
     WAFFENFOKUS_ATTACK_BONUS,
     power_attack_bonus,
+    teamwork_melee_attack_notes,
 )
 from .rules.handlers import (
     COMPANION_EFFECT_IDS,
@@ -556,10 +558,14 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     # folded into their melee bonus.
     any_attack_bonus = stacked.get((ModifierTarget.ANY_ATTACK, None), 0)
     any_damage_bonus = stacked.get((ModifierTarget.ANY_DAMAGE, None), 0)
+    # Teamwork-feat reminders on every melee attack (Genauer Schlag), naming
+    # the master/companions who have the same feat.
+    melee_attack_notes = teamwork_melee_attack_notes(*teamwork_partners(db, character, context))
     weapon_attacks = (
         _build_weapon_attacks(
             items, gear_by_slot, gear, bab, str_mod, dex_mod, melee_attack_bonus, melee_damage_bonus, context,
             granted_ability_ids, any_attack_bonus=any_attack_bonus, any_damage_bonus=any_damage_bonus, size=size,
+            melee_attack_notes=melee_attack_notes,
         )
         + _build_natural_attacks(
             items,
@@ -575,6 +581,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             size=size,
             extra_attacks=companion.natural_attacks if companion else (),
             natural_damage_bonus=stacked.get((ModifierTarget.NATURAL_DAMAGE, None), 0),
+            melee_attack_notes=melee_attack_notes,
         )
         + _build_spell_touch_attacks(db, character, bab, str_mod, dex_mod, context, any_attack_bonus)
     )
@@ -2977,6 +2984,7 @@ def _build_weapon_attacks(
     any_attack_bonus: int = 0,
     any_damage_bonus: int = 0,
     size: str = "Mittelgroß",
+    melee_attack_notes: Iterable[str] = (),
 ) -> list[dict]:
     """Computed attack-bonus/damage-dice readout for whatever's equipped in
     the "hauptwaffe"/"nebenwaffe" paperdoll slots (roadmap.md's Slice-4
@@ -3158,6 +3166,8 @@ def _build_weapon_attacks(
             notes.append("Meisterarbeit (+1 Angriff)")
         if not is_proficient:
             notes.append(f"Nicht geübt ({_fmt(NOT_PROFICIENT_ATTACK_PENALTY)})")
+        if not is_ranged:
+            notes.extend(melee_attack_notes)
         if notes:
             result["note"] = " · ".join(notes)
         results.append(result)
@@ -3247,6 +3257,7 @@ def _build_natural_attacks(
     size: str = "Mittelgroß",
     extra_attacks: Iterable[NaturalAttack] = (),
     natural_damage_bonus: int = 0,
+    melee_attack_notes: Iterable[str] = (),
 ) -> list[dict]:
     """Bite/claw-style natural weapon attacks a character's race/class
     abilities grant (e.g. Halb-Ork's Reißzähne, Entfesselter Barbar's
@@ -3385,6 +3396,7 @@ def _build_natural_attacks(
             "damage": " + ".join(damage_parts),
         }
         notes = [n for n in (attack.note, "Heftiger Angriff aktiv" if power_attack is not None else None) if n]
+        notes.extend(melee_attack_notes)
         if notes:
             result["note"] = "; ".join(notes)
         results.append(result)

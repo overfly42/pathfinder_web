@@ -60,6 +60,7 @@ flags "zu viele Tricks" instead (`tricks_payload`).
 """
 
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from uuid import UUID
 
@@ -107,6 +108,7 @@ from .rules.companions import (
     trick_limits,
     trick_unavailable_reason,
 )
+from .rules.classes.jaeger import JAEGERTAKTIKEN_ID
 from .rules.context import CharacterContext
 from .rules.favored_class_bonuses import pick_counts as favored_class_bonus_pick_counts
 from .rules.feat_slots import base_feat_count
@@ -1008,3 +1010,40 @@ def set_companion_tricks(
         )
         for pick in picks
     )
+
+
+def teamwork_partners(
+    db: Session, character: Character, context: CharacterContext
+) -> tuple[frozenset[UUID], list[tuple[str, frozenset[UUID]]]]:
+    """The character's own effective feat ids and those of everyone linked
+    to it — its master and companions, or a companion's master and fellow
+    companions — as (name, feat ids), for teamwork feats that need an ally
+    with the same feat (`rules/feats.py`'s `teamwork_melee_attack_notes`).
+
+    Jägertaktiken: "Ein Jäger verleiht seinem Tiergefährten automatisch alle
+    seine Gemeinschaftstalente" — an animal companion of a master with that
+    feature also counts as having the master's feats, picked or not."""
+    if character.master_character_id is not None:
+        master = db.get(Character, character.master_character_id)
+        master_ability_ids = context.master_granted_ability_ids
+    else:
+        master = character
+        master_ability_ids = context.granted_ability_ids
+    if master is None:
+        return frozenset(context.feat_ids), []
+    links = db.scalars(select(CharacterCompanion).where(CharacterCompanion.master_character_id == master.id)).all()
+    master_feat_ids = frozenset(master.feat_ids)
+    shares_feats = JAEGERTAKTIKEN_ID in master_ability_ids
+
+    def feats_of(feat_ids: Iterable[UUID], track: str | None) -> frozenset[UUID]:
+        extra = master_feat_ids if track == "animal_companion" and shares_feats else frozenset()
+        return frozenset(feat_ids) | extra
+
+    own_track = next((link.track for link in links if link.companion_character_id == character.id), None)
+    partners = [] if master.id == character.id else [(master.name, master_feat_ids)]
+    for link in links:
+        if link.companion_character_id == character.id:
+            continue
+        if (companion := db.get(Character, link.companion_character_id)) is not None:
+            partners.append((companion.name, feats_of(companion.feat_ids, link.track)))
+    return feats_of(context.feat_ids, own_track), partners
