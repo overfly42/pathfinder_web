@@ -2213,3 +2213,20 @@ def test_personifizierte_weisheit_uses_we_and_makes_a_class_skill(client: TestCl
     assert traits["Personifizierte Weisheit (RN)"]["skillChoiceAbilities"] == ["ST", "GE", "KO"]
     assert traits["Personifizierte Weisheit (RN)"]["hasHandler"] is True
     assert traits["Gewitztes Wortspiel"]["skillChoiceAbilities"] == ["CH"]
+
+
+def test_alt_traits_with_handlers_stay_alt_traits(client: TestClient, db_session: Session) -> None:
+    """A chosen alt-trait with a handler of its own (Geübter Kletterer's
+    skill bonus) is still listed as an alt-trait, not mistaken for the
+    flex ability-score pick."""
+    payload = _character_payload(
+        _create_user(client),
+        _race_id(client, db_session, "Halb-Ork"),
+        db_session,
+        flex_ability="ST",
+        alt_traits=["Gesteigerte Dunkelsicht", "Geübter Kletterer"],
+    )
+    response = client.post("/api/characters", json=payload)
+    assert response.status_code == 201, response.text
+    assert set(response.json()["alt_traits"]) == {"Gesteigerte Dunkelsicht", "Geübter Kletterer"}
+    assert response.json()["flex_ability"] == "ST"

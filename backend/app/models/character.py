@@ -382,22 +382,10 @@ class Character(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         used everywhere else — not a stored column. See `routers/races.py`'s
         `resolve_flex_ability_id` for how a choice gets recorded. An
         ability-score-bonus alternate is always the flex pick, never a
-        flavor alt-trait (see `alt_traits`), so this is exactly the rows
-        with a `HANDLERS` entry."""
+        flavor alt-trait (see `alt_traits`)."""
         for choice in self.racial_choices:
-            handler = HANDLERS.get(choice.ability_id)
-            if handler is None:
-                continue
-            # Every `HANDLERS` entry a race *replacement* choice can resolve
-            # to is `_attribute_bonus` (`rules/race_abilities.py`), which
-            # ignores `context` — an empty one is correct here, not a
-            # shortcut. `HANDLERS` is the merged registry (`rules/handlers.py`)
-            # now, so the explicit `target == SCORE` check guards against a
-            # non-SCORE handler ever being reachable from a `racial_choices`
-            # row, the same defensive check `routers/races.py` needs.
-            modifier = handler(CharacterContext())[0]
-            if modifier.target == ModifierTarget.SCORE and modifier.target_id is not None:
-                return modifier.target_id
+            if (attribute := _flex_attribute(choice.ability_id)) is not None:
+                return attribute
         return None
 
     @property
@@ -405,8 +393,27 @@ class Character(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         """Names of chosen optional alternate racial traits — flavor swaps
         (e.g. Elf's Keen Senses variant), distinct from the mandatory flex
         ability-score pick above. Resolved as every `racial_choices` row
-        *without* a `HANDLERS` entry, the mirror image of `flex_ability`."""
-        return [choice.ability.name for choice in self.racial_choices if choice.ability_id not in HANDLERS]
+        that isn't an ability-score bonus, the mirror image of
+        `flex_ability` — not "has no `HANDLERS` entry": alt-traits like
+        Bestiensinne or an Elf's Dunkelsicht have handlers of their own."""
+        return [choice.ability.name for choice in self.racial_choices if _flex_attribute(choice.ability_id) is None]
+
+
+def _flex_attribute(ability_id: uuid.UUID) -> str | None:
+    """The attribute a racial choice's ability-score bonus goes to, `None`
+    for any other alt-trait. Every flex pick resolves to `_attribute_bonus`
+    (`rules/race_abilities.py`), which ignores `context` — an empty one is
+    correct here, not a shortcut. The explicit `target == SCORE` check
+    matters because `HANDLERS` is the merged registry: skill bonuses
+    (Bestiensinne) and senses (Dunkelsicht) are reachable from a
+    `racial_choices` row too."""
+    handler = HANDLERS.get(ability_id)
+    if handler is None:
+        return None
+    modifier = handler(CharacterContext())[0]
+    if modifier.target == ModifierTarget.SCORE and modifier.target_id is not None:
+        return modifier.target_id
+    return None
 
 
 class CharacterRacialChoice(Base, UUIDPrimaryKeyMixin, TimestampMixin):
