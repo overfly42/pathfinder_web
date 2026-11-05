@@ -144,6 +144,7 @@ from .race_abilities import NATURAL_ATTACK_HANDLERS as _RACE_NATURAL_ATTACK_HAND
 from .race_abilities import PARTIAL_EFFECT_NOTES as _RACE_PARTIAL_EFFECT_NOTES
 from .race_abilities import SPELL_LIKE_ABILITY_HANDLERS as _RACE_SPELL_LIKE_ABILITY_HANDLERS
 from .race_abilities import WEAPON_PROFICIENCY_HANDLERS as _RACE_WEAPON_PROFICIENCY_HANDLERS
+from .senses import HANDLERS as _SENSE_HANDLERS
 from .size import BASE_SIZE_BY_ABILITY as _BASE_SIZE_BY_ABILITY
 from .speed import HANDLERS as _SPEED_HANDLERS
 from .traits import CLASS_SKILL_GRANTS as _TRAIT_CLASS_SKILL_GRANTS
@@ -154,6 +155,7 @@ from .traits import HANDLERS as _TRAIT_HANDLERS
 HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     **_RACE_ABILITY_HANDLERS,
     **_SPEED_HANDLERS,
+    **_SENSE_HANDLERS,
     **_EFFECT_HANDLERS,
     **_CLASS_HANDLERS,
     **_FEAT_HANDLERS,
@@ -444,7 +446,7 @@ def partial_effect_note(ability_id: UUID) -> str | None:
 def resolve_ids(ability_ids: Iterable[UUID], context: CharacterContext) -> list[Modifier]:
     """`readme.md`'s "Request pipeline" step 3: every id resolved exactly
     once, against the same raw `context`, via this single merged registry.
-    An id with no handler (flavor text, e.g. Darkvision, or a race's size
+    An id with no handler (flavor text, or a race's size
     trait today) just passes through with no computed effect."""
     modifiers: list[Modifier] = []
     for ability_id in ability_ids:

@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Dunkelsicht | Volksmerkmal | 18 m, keine eigene Sinnes-Anzeige auf dem Bogen. | Hinweis | Gilt genauso für Dämmersicht und Geruchssinn bei Parzival und Horus (gemeinsame „Sinne“-Zeile). |
 | Röntgenblick | Unterdomäne der Erforschung (ersetzt Flinkfuß) | Wie Hellsehen durch Oberflächen. | Nur Beschreibung | Ohne Tageslimit; Wirkungsdauer steht im Text. |
 | Tierseele | Talent | Tierzauber dürfen auch Knaar betreffen. | Nur Beschreibung | |
 | Böse, chaotische, gute und rechtschaffene Zauber | Klassenmerkmal Jäger | Zauber gegen die Gesinnung der Gottheit sind verboten. | Nur Beschreibung | Bräuchte ein Gottheiten-Modell (gleicher offener Punkt wie beim Kleriker). |
@@ -28,9 +27,8 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Celestische Schablone | Außerweltlicher Gefährte (Knaar ist NG) | Steht nur als Hinweistext. Nach der Schablone (Monsterhandbuch) bei 6 TW: Dunkelsicht 18 m, Resistenz gegen Elektrizität, Kälte und Säure 10, SR 5/Böses, ZR = HG + 5, Böses niederstrecken 1/Tag. | Hinweis | Sinne und ZR hätten Platz auf dem Bogen; Resistenzen und SR gibt es dort bisher nicht als Werte. Zahlen vor der Umsetzung gegen das PRD prüfen. |
+| Celestische Schablone | Außerweltlicher Gefährte (Knaar ist NG) | Steht nur als Hinweistext. Nach der Schablone (Monsterhandbuch) bei 6 TW: Dunkelsicht 18 m, Resistenz gegen Elektrizität, Kälte und Säure 10, SR 5/Böses, ZR = HG + 5, Böses niederstrecken 1/Tag. | Hinweis | Die Dunkelsicht der Schablone ließe sich in die vorhandene „Sinne“-Zeile einhängen, ZR hätte ebenfalls Platz auf dem Bogen; Resistenzen und SR gibt es dort bisher nicht als Werte. Zahlen vor der Umsetzung gegen das PRD prüfen. |
 | Ergreifen | Besonderer Angriff der Tierart | Am Klauenangriff vermerkt, aber der +4-Bonus auf KMB für Ringkämpfe fehlt. | Hinweis | Am KMB als situativer Bonus. |
-| Dämmersicht, Geruchssinn | Tierart | Keine Sinnes-Anzeige. | Hinweis | Siehe Dunkelsicht bei Knaar. |
 | Elementare Unterart (Luft) | Elementargefährte (Hausregel) | Unterart wird nur genannt. | Nur Beschreibung | |
 | Zauber teilen | Tiergefährte | Zauber auf sich selbst auch auf den Gefährten wirken. | Nur Beschreibung | |
 
@@ -39,7 +37,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
 | Verbessertes Entrinnen | Vertrauter | Keine Kennzeichnung am Reflexwurf. | Hinweis | Gilt genauso für Entrinnen bei Tiergefährten. |
-| Dämmersicht | Tierart | Keine Sinnes-Anzeige. | Hinweis | |
 | Zauber teilen | Vertrauter | | Nur Beschreibung | |
 | Empathische Verbindung | Vertrauter | | Nur Beschreibung | |
 | Berührungszauber übermitteln | Vertrauter | | Nur Beschreibung | |
@@ -104,3 +101,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Klassenfertigkeiten (Göttlicher Jäger)**: Wissen (Gewölbekunde) wird von der Klassenfertigkeitenliste des Jägers gestrichen, Wissen (Religion) kommt hinzu. Bei Knaar bleibt Gewölbekunde trotzdem Klassenfertigkeit, weil die Sekundärklasse Magier sie auf ihrer Liste hat.
 - **Genauer Schlag (Gemeinschaftstalent)**: Hinweis an jedem Nahkampfangriff (Waffen und natürliche Angriffe), mit dem Namen des Meisters bzw. der Gefährten, die das Talent ebenfalls haben (Knaar: „Genauer Schlag beim gemeinsamen Flankieren mit Parzival Petz: +1W6 Präzisionsschaden“, bei Parzival umgekehrt). Ein Tiergefährte mit Jägertaktiken zählt mit den Gemeinschaftstalenten des Jägers, auch ohne eigene Wahl.
 - **Ausmanövrieren (Gemeinschaftstalent)**: derselbe Hinweis am Nahkampfangriff (Flankierungsbonus +4 statt +2, kritischer Treffer provoziert Gelegenheitsangriff des Verbündeten). Über Genaues Ausmanövrieren zählt der Tiergefährte als Partner, auch ohne eigene Wahl (Knaar nennt Parzival Petz, Parzival nennt Knaar).
+- **Sinne (Dunkelsicht, Dämmersicht, Geruchssinn)**: eigene „Sinne“-Zeile auf dem Bogen, im Druck und im PDF. Volksmerkmale und die besonderen Fähigkeiten der Tierart zählen, bei mehreren Quellen gilt die größte Reichweite (Gesteigerte Dunkelsicht: 27 m). Knaar: Dunkelsicht 18 m; Parzival: Dämmersicht, Geruchssinn; Horus: Dämmersicht.

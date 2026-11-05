@@ -90,6 +90,16 @@ class ModifierTarget(StrEnum):
     # the mode" shape as CLIMB/SWIM/FLY (roadmap slice 10 step 2a, needed by
     # companion species like the badger; no PC source yet).
     BURROW_SPEED = "burrow_speed"
+    # Senses (`rules/senses.py`) — present only for a character who has the
+    # sense, like the movement modes above. A grant is typed "sense" (only
+    # the longest range counts: Gesteigerte Dunkelsicht's 27 m beats the
+    # base 18 m), a "range increases by X if already present" clause is
+    # untyped and adds on top. A sense without a range carries value 0;
+    # its target key existing is what marks it present. `detail` carries a
+    # drawback to show with it (lichtempfindlich).
+    DARKVISION = "darkvision"
+    LOW_LIGHT_VISION = "low_light_vision"
+    SCENT = "scent"
     # Kampfmanöverbonus (`sheet.py`'s `bab + str_mod + …`) — first producer
     # is the size category's special size modifier (`rules/size.py`).
     CMB = "cmb"

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { formatBreakdown } from '../../lib/breakdown';
 import type { Character } from '../../types/character';
+import { formatSense } from '../../lib/senses';
 import { useClickOutside } from '../../hooks/useClickOutside';
 
 interface VitalsBarProps {
@@ -102,6 +103,19 @@ export function VitalsBar({ character, onApplyHp, onSetTempHp }: VitalsBarProps)
           )}
         </div>
       </div>
+      {character.senses && character.senses.length > 0 && (
+        <div className="vital senses">
+          <div className="k">Sinne</div>
+          <div className="v vital-senses">
+            {character.senses.map((sense, index) => (
+              <span key={sense.key} title={`Quelle: ${sense.sources.join(', ')}`}>
+                {index > 0 && ', '}
+                {formatSense(sense)}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

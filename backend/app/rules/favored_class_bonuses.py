@@ -20,7 +20,7 @@ it doesn't (and `sheet.py` falls back to showing only the pick count and
 description text — Mönch's two-effects-per-pick and Mystiker's/Hexe's "+1
 known spell" are exactly that case: not a single accumulating number, so no
 handler, same "absent handler = flavor-only" convention `race_abilities.py`
-already established for Darkvision).
+already established for flavor-only race abilities).
 
 2026-09-06: originally every constant here was one of Halb-Ork's own
 choices, one per class. Several other races grant a *mechanically identical*

@@ -9,6 +9,7 @@ import { exportCharacterPdf } from '../lib/exportCharacterPdf';
 import { alignmentLabel } from '../lib/alignment';
 import { companionLevelName, formatCompanionBreakdown } from '../lib/companionLevels';
 import type { Character, DescribedEntry, StatEntry } from '../types/character';
+import { formatSense } from '../lib/senses';
 import './CharacterPrintPage.css';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -82,6 +83,9 @@ function PrintableSheet({ character }: { character: Character }) {
         <div><span className="label">Auf dem falschen Fuß</span><span className="value">{character.armorClassFlatFooted}</span></div>
         <div><span className="label">Initiative</span><span className="value">{character.initiative}</span></div>
         <div className="wide"><span className="label">Bewegung</span><span className="value">{movement.join(' · ')}</span></div>
+        {character.senses && character.senses.length > 0 && (
+          <div className="wide"><span className="label">Sinne</span><span className="value">{character.senses.map(formatSense).join(' · ')}</span></div>
+        )}
       </div>
       {character.armorClassBreakdown && character.armorClassBreakdown.length > 0 && (
         <p className="print-note">RK: {formatBreakdown(character.armorClassBreakdown)?.replace(/\n/g, ', ')}</p>

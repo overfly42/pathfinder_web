@@ -609,6 +609,9 @@ export interface Character {
   /** Burrow speed (backend `ModifierTarget.BURROW_SPEED`), `null` without one. Absent for the
    *  two hardcoded mock fixtures. */
   burrowSpeed?: string | null;
+  /** Senses (backend `rules/senses.py`): Dunkelsicht, Dämmersicht, Geruchssinn — empty without
+   *  any. Absent for the two hardcoded mock fixtures. */
+  senses?: Sense[];
   roundLabel: string;
   abilities: AbilityScore[];
   saves: StatEntry[];
@@ -661,3 +664,15 @@ export interface Character {
    *  spells only (any range, including `"Persönlich"`, self-only by definition). */
   externalSpells: ActivatableRef[];
 }
+
+/** One sense on the sheet's "Sinne" line. `range` is `null` for a sense without one
+ *  (Dämmersicht); `note` carries a drawback (lichtempfindlich); `sources` names the granting
+ *  abilities. */
+export interface Sense {
+  key: string;
+  label: string;
+  range: string | null;
+  note: string | null;
+  sources: string[];
+}
+

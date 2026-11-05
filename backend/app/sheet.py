@@ -77,7 +77,12 @@ from .models import (
     CharacterSpellPreparation,
 )
 from .routers.characters import _class_def
-from .routers.races import effective_race_ability_ids, race_ability_score_mods, race_skill_modifiers
+from .routers.races import (
+    effective_race_ability_ids,
+    race_ability_score_mods,
+    race_sense_modifiers,
+    race_skill_modifiers,
+)
 from .rules.class_options import favored_class_bonus_race_choices
 from .companions import (
     allowed_skill_ids,
@@ -178,6 +183,7 @@ from .rules.proficiency import (
 )
 from .rules.feat_slots import SECONDARY_CLASS_FEATURE_LEVELS
 from .rules.secondary_class import secondary_granted_ability_ids_and_levels
+from .rules.senses import SENSE_LABELS, SENSE_TARGETS
 from .rules.speed import (
     class_speed_bonus,
     jump_skill_note,
@@ -432,6 +438,10 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     all_modifiers = (
         character_modifiers(context)
         + race_skill_modifiers(race_ability_ids)
+        # Dunkelsicht/Dämmersicht/Geruchssinn from race and companion species
+        # abilities, plus any a granted class ability adds (`rules/senses.py`).
+        + race_sense_modifiers(race_ability_ids)
+        + [m for target in SENSE_TARGETS for m in granted_ability_modifiers(context, target=target)]
         + granted_ability_modifiers(context, target=ModifierTarget.AC)
         + granted_ability_modifiers(context, target=ModifierTarget.CMD)
         + granted_ability_modifiers(context, target=ModifierTarget.SWIM_SPEED)
@@ -616,6 +626,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         "flySpeed": format_meters(fly_speed) if fly_speed else None,
         "burrowSpeed": format_meters(burrow_speed) if burrow_speed else None,
         "flyManeuverability": fly_maneuverability if fly_speed else None,
+        "senses": _build_senses(groups),
         "roundLabel": "Runde 1",
         "abilities": [
             {
@@ -1493,6 +1504,31 @@ def _build_companion_levels(db: Session, character: Character, context: Characte
             }
         )
     return result
+
+
+def _build_senses(groups: dict[tuple[ModifierTarget, str | None], list[Modifier]]) -> list[dict]:
+    """The sheet's "Sinne" line (`rules/senses.py`): one entry per sense the
+    character has, longest range per `stack()`'s type cap, `range` `None`
+    for a sense without one (Dämmersicht). `note` joins the drawbacks of
+    the counting sources (lichtempfindlich), `sources` names them."""
+    senses = []
+    for target, label in SENSE_LABELS.items():
+        group = groups.get((target, None))
+        if not group:
+            continue
+        counted = contributing(group)
+        range_m = stack(group)
+        details = sorted({m.detail for m in counted if m.detail})
+        senses.append(
+            {
+                "key": target.value,
+                "label": label,
+                "range": format_meters(range_m) if range_m > 0 else None,
+                "note": ", ".join(details) or None,
+                "sources": sorted({m.source for m in counted}),
+            }
+        )
+    return senses
 
 
 def _build_race_abilities(db: Session, race_ability_ids: set[UUID]) -> list[dict]:

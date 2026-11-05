@@ -18,8 +18,9 @@ module and the matching rows in
 `backend/app/fixtures/seed/base_race_abilities.json`. They are never derived
 (no hashing, no lookup by name/description text): a row's id in the JSON
 either equals one of these constants (and gets a handler here) or it
-doesn't (and it's a flavor-only ability, e.g. Darkvision, with no mechanical
-effect modeled yet). If you change an id here, update the JSON row to match,
+doesn't (and it's either registered by a sibling module — senses in
+`senses.py`, speeds in `speed.py` — or a flavor-only ability with no
+mechanical effect modeled yet). If you change an id here, update the JSON row to match,
 and vice versa — nothing enforces the link automatically.
 
 Ability-score bonuses are the main case; they're the same rulebook ability

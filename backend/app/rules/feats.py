@@ -290,8 +290,9 @@ KOSMOPOLIT = UUID("8df9604c-0a73-505e-94c5-b753e3362911")
 # the same "per-attack decision made where the attack itself is built" way
 # `WAFFENFINESSE`/`WAFFENFOKUS` are. "Schneller Spurter" (Volksbonus +3 m,
 # doubled with Spurter) and "Verbesserte Sinne" (Dämmersicht<->Geruchssinn
-# cross-grant) aren't modeled yet — no movement-bonus-by-action-type or
-# senses concept exists in `rules/` today; see `todos.md`.
+# cross-grant) aren't modeled yet — no movement-bonus-by-action-type concept
+# exists, and the cross-grant would need a feat-gated sense handler on top of
+# `rules/senses.py`'s race-ability ones; see `todos.md`.
 INBEGRIFF_DES_KATZENVOLKES = UUID("459485d5-ae02-551b-8077-b1d0964cbf71")
 SCHARFE_KRALLEN_MANIFESTATION = "Scharfe Krallen"
 

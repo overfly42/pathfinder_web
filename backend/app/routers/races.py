@@ -11,6 +11,7 @@ from ..rules.context import CharacterContext
 from ..rules.handlers import HANDLERS, has_mechanical_effect, partial_effect_note
 from ..rules.modifiers import Modifier, ModifierTarget
 from ..rules.race_abilities import ABILITY_ANY_PLUS2
+from ..rules.senses import SENSE_TARGETS
 
 router = APIRouter(prefix="/api/races", tags=["races"])
 
@@ -92,12 +93,26 @@ def race_skill_modifiers(race_ability_ids: set[UUID]) -> list[Modifier]:
     its own `all_modifiers` list *before* `stack_by_target`, same "combine
     before stacking" reasoning that list's own docstring already spells out
     for gear's AC bonus."""
+    return _race_modifiers(race_ability_ids, frozenset({ModifierTarget.SKILL}))
+
+
+def race_sense_modifiers(race_ability_ids: set[UUID]) -> list[Modifier]:
+    """Every sense `Modifier` (`rules/senses.py`: Dunkelsicht, Dämmersicht,
+    Geruchssinn) this character's race abilities — or a companion's species
+    abilities, which `sheet.py` folds into the same set — produce. Same
+    "already-resolved set, alternates included" input as
+    `race_skill_modifiers` above, so Gesteigerte Dunkelsicht or an Elf's
+    Dunkelsicht alt-trait counts and a replaced Dämmersicht doesn't."""
+    return _race_modifiers(race_ability_ids, SENSE_TARGETS)
+
+
+def _race_modifiers(race_ability_ids: set[UUID], targets: frozenset[ModifierTarget]) -> list[Modifier]:
     modifiers: list[Modifier] = []
     for ability_id in race_ability_ids:
         handler = HANDLERS.get(ability_id)
         if handler is None:
             continue
-        modifiers.extend(m for m in handler(_NO_CHARACTER_CONTEXT) if m.target == ModifierTarget.SKILL)
+        modifiers.extend(m for m in handler(_NO_CHARACTER_CONTEXT) if m.target in targets)
     return modifiers
 
 
