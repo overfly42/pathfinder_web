@@ -28,6 +28,9 @@ export interface StatEntry {
   key: string;
   label: string;
   value: string;
+  /** Situational reminder not folded into `value` (KMB: Ergreifen), shown behind an info
+   *  button. */
+  note?: string;
 }
 
 /** One line item in a value-origin breakdown (e.g. "Klassenfertigkeit: +3") —

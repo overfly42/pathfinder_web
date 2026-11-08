@@ -184,6 +184,7 @@ from .rules.proficiency import (
 from .rules.feat_slots import SECONDARY_CLASS_FEATURE_LEVELS
 from .rules.secondary_class import secondary_granted_ability_ids_and_levels
 from .rules.defenses import build_defenses
+from .rules.maneuvers import cmb_notes
 from .rules.senses import SENSE_LABELS, SENSE_TARGETS
 from .rules.speed import (
     class_speed_bonus,
@@ -600,6 +601,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         db, character, level_counts_by_root_id, ability_mods, granted_ability_ids, items
     )
     concentration = _build_concentration(db, level_counts_by_root_id, ability_mods, stacked)
+    cmb = bab + str_mod + melee_attack_bonus + stacked.get((ModifierTarget.CMB, None), 0)
 
     return {
         "id": str(character.id),
@@ -658,7 +660,11 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             {
                 "key": "cmb",
                 "label": "Kampfmanöverbonus (KMB)",
-                "value": _fmt(bab + str_mod + melee_attack_bonus + stacked.get((ModifierTarget.CMB, None), 0)),
+                "value": _fmt(cmb),
+                # Situational maneuver bonuses (Ergreifen), `rules/maneuvers.py`.
+                **({"note": " · ".join(notes)} if (notes := cmb_notes(
+                    [*race_ability_ids, *granted_ability_ids], context, cmb
+                )) else {}),
             },
             {
                 "key": "cmd",

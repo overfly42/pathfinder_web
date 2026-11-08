@@ -6,7 +6,10 @@ function StatGrid({ entries, className }: { entries: StatEntry[]; className?: st
     <div className={className ? `saves ${className}` : 'saves'}>
       {entries.map((entry) => (
         <div className="save" key={entry.key}>
-          <span className="name">{entry.label}</span>
+          <span className="name">
+            {entry.label}
+            {entry.note && <InfoButton label={entry.label} content={entry.note} />}
+          </span>
           <span className="val">{entry.value}</span>
         </div>
       ))}

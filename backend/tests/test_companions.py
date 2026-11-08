@@ -532,3 +532,14 @@ def test_grizzlybaer_house_rule(client: TestClient, db_session: Session) -> None
     assert _attack(advanced, "Biss")["damage"].startswith("1W8")
     assert _attack(advanced, "Klauen")["note"] == "plus Ergreifen"
     assert "Ergreifen" in {r["name"] for r in advanced["raceAbilities"]}
+
+
+def test_grizzly_cmb_notes_ergreifen(client: TestClient, db_session: Session) -> None:
+    """Ergreifen: +4 KMB to start or maintain a grapple, only against smaller
+    foes — a note on the KMB entry, not part of its value."""
+    bear = _companion(client, _druide(client, db_session, 7), "Grizzlybär")
+    cmb = next(c for c in bear["combat"] if c["key"] == "cmb")
+    total = int(cmb["value"])
+    assert cmb["note"].startswith(f"Ergreifen: +{total + 4} (+4) auf Kampfmanöverwürfe, um einen Ringkampf")
+    druide = _druide(client, db_session, 7)
+    assert "note" not in next(c for c in druide["combat"] if c["key"] == "cmb")

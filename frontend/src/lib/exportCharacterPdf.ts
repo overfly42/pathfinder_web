@@ -116,6 +116,9 @@ export async function exportCharacterPdf(character: Character, language: Languag
 
   heading('Rettungswuerfe & Kampfwerte');
   table(['Wert', 'Bonus'], [...character.saves, ...character.combat].map((e) => [e.label, e.value]), { colWidths: { 1: 40 } });
+  for (const entry of [...character.saves, ...character.combat]) {
+    if (entry.note) paragraph(`${entry.label}: ${entry.note}`, 8);
+  }
 
   if (character.weaponAttacks.length) {
     heading('Waffen');

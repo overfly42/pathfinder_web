@@ -26,7 +26,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Ergreifen | Besonderer Angriff der Tierart | Am Klauenangriff vermerkt, aber der +4-Bonus auf KMB für Ringkämpfe fehlt. | Hinweis | Am KMB als situativer Bonus. |
 | Elementare Unterart (Luft) | Elementargefährte (Hausregel) | Unterart wird nur genannt. | Nur Beschreibung | |
 | Zauber teilen | Tiergefährte | Zauber auf sich selbst auch auf den Gefährten wirken. | Nur Beschreibung | |
 
@@ -102,3 +101,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Sinne (Dunkelsicht, Dämmersicht, Geruchssinn)**: eigene „Sinne“-Zeile auf dem Bogen, im Druck und im PDF. Volksmerkmale und die besonderen Fähigkeiten der Tierart zählen, bei mehreren Quellen gilt die größte Reichweite (Gesteigerte Dunkelsicht: 27 m). Knaar: Dunkelsicht 18 m; Parzival: Dämmersicht, Geruchssinn; Horus: Dämmersicht.
 - **Röntgenblick (Unterdomäne der Erforschung)**: Aktion mit Tageszähler (WE-Modifikator + 3, eine Anwendung je Aktivierung). Nach der Aktivierung laufen die 10 Minuten Durchsehen als Effekt mit (vorbelegt 100 Runden) und enden über das Weiterschalten der Zeit. Die Zusammenfassung nennt die maximale Dicke, 18 cm + 3 cm je effektiver Klerikerstufe; beim Göttlichen Jäger ist das die Jägerstufe − 2 (Knaar: 6/Tag, 33 cm).
 - **Celestische Schablone (Außerweltlicher Gefährte)**: Bei einem guten Göttlichen Jäger erhält der Tiergefährte die Celestische, bei einem bösen die Infernalische Schablone, mit HG = Trefferwürfel. Dunkelsicht 18 m steht in der „Sinne“-Zeile; ZR (HG + 5), SR und Energieresistenzen stehen in einer neuen „Verteidigung“-Zeile (Bogen, Druck, PDF); Böses niederstrecken (1/Tag, +CH-Bonus Angriff, +TW Schaden) als Hinweis beim Gefährten. Bei neutraler Gesinnung wird keine Schablone berechnet, weil Wahl und Gottheit noch nicht gespeichert werden (Parzival: Dunkelsicht 18 m, ZR 11, SR 5/Böses, Resistenz Elektrizität/Kälte/Säure 10, Niederstrecken +0/+6).
+- **Ergreifen (Tierart)**: Hinweis am KMB (Info-Knopf, im Druck und PDF als Zeile): +4 auf Kampfmanöverwürfe, um einen Ringkampf zu beginnen oder aufrechtzuerhalten, nur gegen mindestens eine Größenkategorie kleinere Gegner (Parzival: KMB +12, mit Ergreifen +16). Die Kampfwerte und Rettungswürfe können damit allgemein Hinweise tragen.

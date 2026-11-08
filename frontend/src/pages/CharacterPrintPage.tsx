@@ -116,7 +116,12 @@ function PrintableSheet({ character }: { character: Character }) {
 
       <div className="print-cols-2">
         <Section title="Rettungswürfe"><StatBoxes entries={character.saves} /></Section>
-        <Section title="Kampfwerte"><StatBoxes entries={character.combat} /></Section>
+        <Section title="Kampfwerte">
+          <StatBoxes entries={character.combat} />
+          {character.combat.filter((e) => e.note).map((e) => (
+            <p className="print-note" key={e.key}>{e.label}: {e.note}</p>
+          ))}
+        </Section>
       </div>
 
       {character.weaponAttacks.length > 0 && (
