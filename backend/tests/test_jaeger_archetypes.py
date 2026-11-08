@@ -297,3 +297,61 @@ def test_travel_domain_adds_3_m_speed_from_3rd(client: TestClient, db_session: S
     sheet = _sheet(client, db_session, "Göttlicher Jäger", 3, options=ERFORSCHUNG)
     assert sheet["speed"] == "12 m"
     assert _sheet(client, db_session, "Göttlicher Jäger", 3, options={"divine_hunter_domain": ["Domäne der Reisen"]})["speed"] == "12 m"
+
+
+ROENTGENBLICK = "324d26c9-d81c-579e-9f64-070cc6a12607"
+
+
+def test_roentgenblick_uses_wis_and_effective_cleric_level(client: TestClient, db_session: Session) -> None:
+    """Unterdomäne der Erforschung's Röntgenblick: WE mod + 3 uses a day, one
+    per activation; 18 cm + 3 cm per effective cleric level, which for the
+    Göttlicher Jäger is his Jäger level −2 (7 → 5 → 33 cm)."""
+    sheet = _sheet(client, db_session, "Göttlicher Jäger", 7, options=ERFORSCHUNG)
+    wis_mod = int(next(a for a in sheet["abilities"] if a["key"] == "WE")["mod"])
+    assert "33 cm" in _features(sheet)["Röntgenblick"]["summary"]
+
+    action = next(a for a in sheet["actions"] if a.get("sourceId") == ROENTGENBLICK)
+    assert (action["dailyLimitRemaining"], action["dailyLimitTotal"]) == (wis_mod + 3, wis_mod + 3)
+    assert action["defaultDurationRounds"] == 100
+    assert "33 cm" in action["summary"]
+
+    response = client.post(
+        f"/api/characters/{sheet['id']}/effects",
+        json={"source_type": "class_ability", "source_id": ROENTGENBLICK, "duration_remaining": 100},
+    )
+    assert response.status_code == 201, response.text
+    sheet = client.get(f"/api/characters/{sheet['id']}").json()
+    action = next(a for a in sheet["actions"] if a.get("sourceId") == ROENTGENBLICK)
+    assert action["dailyLimitRemaining"] == wis_mod + 2
+
+    # The 10 minutes of looking through count down and then end; the use
+    # stays spent.
+    remaining = client.post(f"/api/characters/{sheet['id']}/advance-time", json={"unit": "minute"}).json()
+    assert [e["duration_remaining"] for e in remaining if e["source_id"] == ROENTGENBLICK] == [90]
+    for _ in range(9):
+        remaining = client.post(f"/api/characters/{sheet['id']}/advance-time", json={"unit": "minute"}).json()
+    assert not any(e["source_id"] == ROENTGENBLICK for e in remaining)
+    sheet = client.get(f"/api/characters/{sheet['id']}").json()
+    action = next(a for a in sheet["actions"] if a.get("sourceId") == ROENTGENBLICK)
+    assert action["dailyLimitRemaining"] == wis_mod + 2
+
+
+def test_domain_cleric_level_by_granting_class() -> None:
+    from app.rules.classes.druide import DRUIDE_ROOT_CLASS_ID, JAEGER_ROOT_CLASS_ID
+    from app.rules.classes.kleriker import KLERIKER_ROOT_CLASS_ID, domain_cleric_level
+
+    ability = UUID(ROENTGENBLICK)
+
+    def level(levels: dict[UUID, int], granting: set[UUID]) -> int:
+        context = CharacterContext(
+            level_counts_by_root_id=levels, granting_root_ids_by_ability={ability: frozenset(granting)}
+        )
+        return domain_cleric_level(context, ability)
+
+    assert level({KLERIKER_ROOT_CLASS_ID: 5}, {KLERIKER_ROOT_CLASS_ID}) == 5
+    assert level({DRUIDE_ROOT_CLASS_ID: 6}, {DRUIDE_ROOT_CLASS_ID}) == 6
+    assert level({JAEGER_ROOT_CLASS_ID: 7}, {JAEGER_ROOT_CLASS_ID}) == 5
+    assert level({JAEGER_ROOT_CLASS_ID: 1}, {JAEGER_ROOT_CLASS_ID}) == 0
+    # Kleriker 3 / Göttlicher Jäger 7: the higher counts, not the sum.
+    both = {KLERIKER_ROOT_CLASS_ID: 3, JAEGER_ROOT_CLASS_ID: 7}
+    assert level(both, {KLERIKER_ROOT_CLASS_ID, JAEGER_ROOT_CLASS_ID}) == 5

@@ -5752,7 +5752,10 @@
   {
     "id": "324d26c9-d81c-579e-9f64-070cc6a12607",
     "name": "Röntgenblick",
-    "description": "(ÜF) Du kannst deine Hand auf jede beliebige Oberfläche legen und sehen, was sich auf der anderen Seite befindet, als würdest du Hellsehen nutzen. Hierzu musst du die Oberfläche mindestens 1 Minute lang berühren. Anschließend kannst du bis zu 10 Minuten hindurchsehen, musst aber den Kontakt halten und darfst keine andere Aktion in dieser Zeit durchführen. Die Oberfläche darf nicht dicker als 18 Zentimeter plus 3 Zentimeter für jeweils eine deiner Stufen als Kleriker sein. Du kannst diese Fähigkeit täglich in Höhe deines WE-Modifikators +3 einsetzen."
+    "description": "(ÜF) Du kannst deine Hand auf jede beliebige Oberfläche legen und sehen, was sich auf der anderen Seite befindet, als würdest du Hellsehen nutzen. Hierzu musst du die Oberfläche mindestens 1 Minute lang berühren. Anschließend kannst du bis zu 10 Minuten hindurchsehen, musst aber den Kontakt halten und darfst keine andere Aktion in dieser Zeit durchführen. Die Oberfläche darf nicht dicker als 18 Zentimeter plus 3 Zentimeter für jeweils eine deiner Stufen als Kleriker sein. Du kannst diese Fähigkeit täglich in Höhe deines WE-Modifikators +3 einsetzen.",
+    "is_persistent_effect": true,
+    "activation_scope": "self",
+    "default_duration_rounds": 100
   },
   {
     "id": "85110509-2f33-58ff-8c20-eca3eb34e3d6",

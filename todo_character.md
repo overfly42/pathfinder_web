@@ -16,7 +16,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Röntgenblick | Unterdomäne der Erforschung (ersetzt Flinkfuß) | Wie Hellsehen durch Oberflächen. | Nur Beschreibung | Ohne Tageslimit; Wirkungsdauer steht im Text. |
 | Tierseele | Talent | Tierzauber dürfen auch Knaar betreffen. | Nur Beschreibung | |
 | Böse, chaotische, gute und rechtschaffene Zauber | Klassenmerkmal Jäger | Zauber gegen die Gesinnung der Gottheit sind verboten. | Nur Beschreibung | Bräuchte ein Gottheiten-Modell (gleicher offener Punkt wie beim Kleriker). |
 | Naturausbildung | Klassenmerkmal Jäger | Jägerstufe zählt als Druiden-/Waldläuferstufe für Talente und Optionen, die den Tiergefährten betreffen. | Nur Beschreibung | Würde erst bei entsprechenden Voraussetzungen relevant. |
@@ -102,3 +101,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Genauer Schlag (Gemeinschaftstalent)**: Hinweis an jedem Nahkampfangriff (Waffen und natürliche Angriffe), mit dem Namen des Meisters bzw. der Gefährten, die das Talent ebenfalls haben (Knaar: „Genauer Schlag beim gemeinsamen Flankieren mit Parzival Petz: +1W6 Präzisionsschaden“, bei Parzival umgekehrt). Ein Tiergefährte mit Jägertaktiken zählt mit den Gemeinschaftstalenten des Jägers, auch ohne eigene Wahl.
 - **Ausmanövrieren (Gemeinschaftstalent)**: derselbe Hinweis am Nahkampfangriff (Flankierungsbonus +4 statt +2, kritischer Treffer provoziert Gelegenheitsangriff des Verbündeten). Über Genaues Ausmanövrieren zählt der Tiergefährte als Partner, auch ohne eigene Wahl (Knaar nennt Parzival Petz, Parzival nennt Knaar).
 - **Sinne (Dunkelsicht, Dämmersicht, Geruchssinn)**: eigene „Sinne“-Zeile auf dem Bogen, im Druck und im PDF. Volksmerkmale und die besonderen Fähigkeiten der Tierart zählen, bei mehreren Quellen gilt die größte Reichweite (Gesteigerte Dunkelsicht: 27 m). Knaar: Dunkelsicht 18 m; Parzival: Dämmersicht, Geruchssinn; Horus: Dämmersicht.
+- **Röntgenblick (Unterdomäne der Erforschung)**: Aktion mit Tageszähler (WE-Modifikator + 3, eine Anwendung je Aktivierung). Nach der Aktivierung laufen die 10 Minuten Durchsehen als Effekt mit (vorbelegt 100 Runden) und enden über das Weiterschalten der Zeit. Die Zusammenfassung nennt die maximale Dicke, 18 cm + 3 cm je effektiver Klerikerstufe; beim Göttlichen Jäger ist das die Jägerstufe − 2 (Knaar: 6/Tag, 33 cm).
