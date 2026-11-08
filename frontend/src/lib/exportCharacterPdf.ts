@@ -101,6 +101,7 @@ export async function exportCharacterPdf(character: Character, language: Languag
     { fontSize: 9 },
   );
   if (character.senses?.length) paragraph(`Sinne: ${character.senses.map(formatSense).join(', ')}`, 8);
+  if (character.defenses?.length) paragraph(`Verteidigung: ${character.defenses.map((d) => d.text).join(', ')}`, 8);
   if (character.armorClassBreakdown?.length) paragraph(`RK: ${oneLine(formatBreakdown(character.armorClassBreakdown))}`, 7.5);
   if (character.armorClassFlatFootedBreakdown?.length) {
     paragraph(`Auf dem falschen Fuss: ${oneLine(formatBreakdown(character.armorClassFlatFootedBreakdown))}`, 7.5);

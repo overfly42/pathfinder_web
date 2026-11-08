@@ -250,6 +250,7 @@ def companion_context_fields(state: "CompanionState") -> dict:
         ),
         "master_class_options": master_class_options(state.master),
         "master_level_counts_by_root_id": master_ctx.level_counts_by_root_id if master_ctx else {},
+        "master_alignment": state.master.alignment,
         "master_active_effects": list(state.master.effects),
         "companion_effective_level": state.effective_level,
     }

@@ -205,6 +205,9 @@ class CharacterContext:
     master_favored_class_bonus_pick_counts: Counter[UUID] = field(default_factory=Counter)
     master_class_options: dict[str, tuple[str, ...]] = field(default_factory=dict)
     master_level_counts_by_root_id: dict[UUID, int] = field(default_factory=dict)
+    # The master's alignment code ("NG", ...) — which template the
+    # Göttlicher Jäger's Außerweltlicher Gefährte gets.
+    master_alignment: str | None = None
     # The master's active effects, for the ones the master holds for the
     # companion (`rules/handlers.py`'s `COMPANION_EFFECT_IDS`, the Jäger's
     # "Tieraspekt (Tiergefährte)").

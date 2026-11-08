@@ -355,3 +355,55 @@ def test_domain_cleric_level_by_granting_class() -> None:
     # Kleriker 3 / Göttlicher Jäger 7: the higher counts, not the sum.
     both = {KLERIKER_ROOT_CLASS_ID: 3, JAEGER_ROOT_CLASS_ID: 7}
     assert level(both, {KLERIKER_ROOT_CLASS_ID, JAEGER_ROOT_CLASS_ID}) == 5
+
+
+def test_ausserweltlicher_gefaehrte_gets_the_celestial_template(client: TestClient, db_session: Session) -> None:
+    """A good Göttlicher Jäger's companion gets the Celestische Schablone with
+    HG = hit dice (Jäger 7 → 6 TW): Dunkelsicht 18 m, ZR 11, SR 5/Böses,
+    resistance 10 against Elektrizität, Kälte and Säure, and Böses
+    niederstrecken with +TW damage as a note."""
+    from test_companions import _companion
+
+    master = _sheet(client, db_session, "Göttlicher Jäger", 7, alignment="NG", options=ERFORSCHUNG)
+    wolf = _companion(client, master, "Wolf")
+    assert wolf["level"] == 6
+    assert [(s["label"], s["range"]) for s in wolf["senses"]] == [("Dunkelsicht", "18 m"), ("Geruchssinn", None)]
+    assert [d["text"] for d in wolf["defenses"]] == [
+        "ZR 11", "SR 5/Böses", "Resistenz Elektrizität 10", "Resistenz Kälte 10", "Resistenz Säure 10",
+    ]
+    assert {source for d in wolf["defenses"] for source in d["sources"]} == {"Celestische Schablone"}
+    notes = wolf["companion"]["masterNotes"]
+    assert "Außerweltlicher Gefährte: Celestische Schablone (HG = Trefferwürfel)" in notes
+    smite = next(n for n in notes if n.startswith("Böses niederstrecken"))
+    assert "+6 Schaden gegen ein böses Ziel" in smite
+    assert master["defenses"] == []
+
+
+def test_otherworldly_template_by_master_alignment() -> None:
+    from app.rules.classes.jaeger import AUSSERWELTLICHER_GEFAEHRTE_ID
+    from app.rules.companions import COMPANION_MODIFIER_HANDLERS, COMPANION_NOTE_HANDLERS
+    from app.rules.modifiers import ModifierTarget
+
+    def modifiers(alignment: str, hit_dice: int):
+        context = CharacterContext(master_alignment=alignment, character_level=hit_dice, ability_scores={"CH": 14})
+        return COMPANION_MODIFIER_HANDLERS[AUSSERWELTLICHER_GEFAEHRTE_ID](context), context
+
+    infernal, context = modifiers("NE", 12)
+    assert {(m.target, m.target_id, m.value) for m in infernal} == {
+        (ModifierTarget.DARKVISION, None, 18),
+        (ModifierTarget.SPELL_RESISTANCE, None, 17),
+        (ModifierTarget.DAMAGE_REDUCTION, "Gutes", 10),
+        (ModifierTarget.ENERGY_RESISTANCE, "Feuer", 15),
+        (ModifierTarget.ENERGY_RESISTANCE, "Kälte", 15),
+    }
+    assert "Gutes niederstrecken 1/Tag (Schnelle Aktion): +2 Angriff, +12 Schaden" in COMPANION_NOTE_HANDLERS[
+        AUSSERWELTLICHER_GEFAEHRTE_ID
+    ](context)[1]
+
+    small, _ = modifiers("LG", 3)
+    assert ModifierTarget.DAMAGE_REDUCTION not in {m.target for m in small}
+    assert {m.value for m in small if m.target is ModifierTarget.ENERGY_RESISTANCE} == {5}
+
+    neutral, context = modifiers("N", 6)
+    assert neutral == []
+    assert "wählen" in COMPANION_NOTE_HANDLERS[AUSSERWELTLICHER_GEFAEHRTE_ID](context)[0]

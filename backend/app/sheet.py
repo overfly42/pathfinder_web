@@ -183,6 +183,7 @@ from .rules.proficiency import (
 )
 from .rules.feat_slots import SECONDARY_CLASS_FEATURE_LEVELS
 from .rules.secondary_class import secondary_granted_ability_ids_and_levels
+from .rules.defenses import build_defenses
 from .rules.senses import SENSE_LABELS, SENSE_TARGETS
 from .rules.speed import (
     class_speed_bonus,
@@ -627,6 +628,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         "burrowSpeed": format_meters(burrow_speed) if burrow_speed else None,
         "flyManeuverability": fly_maneuverability if fly_speed else None,
         "senses": _build_senses(groups),
+        "defenses": build_defenses(groups),
         "roundLabel": "Runde 1",
         "abilities": [
             {

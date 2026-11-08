@@ -100,6 +100,13 @@ class ModifierTarget(StrEnum):
     DARKVISION = "darkvision"
     LOW_LIGHT_VISION = "low_light_vision"
     SCENT = "scent"
+    # Defenses (`rules/defenses.py`), typed `DEFENSE_TYPE` so the highest of
+    # several sources counts. Zauberresistenz is a single slot;
+    # Schadensreduzierung's `target_id` is what overcomes it ("Böses",
+    # "–"), Energieresistenz's the energy type ("Kälte").
+    SPELL_RESISTANCE = "spell_resistance"
+    DAMAGE_REDUCTION = "damage_reduction"
+    ENERGY_RESISTANCE = "energy_resistance"
     # Kampfmanöverbonus (`sheet.py`'s `bab + str_mod + …`) — first producer
     # is the size category's special size modifier (`rules/size.py`).
     CMB = "cmb"

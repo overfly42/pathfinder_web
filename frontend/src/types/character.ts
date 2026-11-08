@@ -612,6 +612,9 @@ export interface Character {
   /** Senses (backend `rules/senses.py`): Dunkelsicht, Dämmersicht, Geruchssinn — empty without
    *  any. Absent for the two hardcoded mock fixtures. */
   senses?: Sense[];
+  /** Defenses (backend `rules/defenses.py`): ZR, SR, Energieresistenzen — empty without any.
+   *  Absent for the two hardcoded mock fixtures. */
+  defenses?: Defense[];
   roundLabel: string;
   abilities: AbilityScore[];
   saves: StatEntry[];
@@ -673,6 +676,15 @@ export interface Sense {
   label: string;
   range: string | null;
   note: string | null;
+  sources: string[];
+}
+
+/** One entry on the sheet's "Verteidigung" line, already formatted by the backend ("ZR 11",
+ *  "SR 5/Böses", "Resistenz Kälte 10"); `sources` names the granting abilities. */
+export interface Defense {
+  key: string;
+  targetId: string | null;
+  text: string;
   sources: string[];
 }
 

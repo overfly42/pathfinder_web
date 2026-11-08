@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from typing import Protocol
 from uuid import UUID
 
-from . import favored_class_bonuses
+from . import creature_templates, favored_class_bonuses
 from .classes import jaeger
 from .context import CharacterContext
 from .modifiers import Modifier, ModifierTarget, SkillNote
@@ -254,6 +254,43 @@ def _paladin_mount_notes(context: CharacterContext) -> list[str]:
     return notes
 
 
+def _otherworldly_template(context: CharacterContext) -> creature_templates.CreatureTemplate | None:
+    """Außerweltlicher Gefährte: a good Jäger's companion gets the celestial
+    template, an evil one's the infernal. A Jäger neutral on the good/evil
+    axis must choose (with a neutral deity) — that choice isn't stored yet,
+    nor is the deity ("oder eines Jägers, der eine gute Gottheit
+    verehrt"), so neither template is computed then."""
+    alignment = context.master_alignment or ""
+    if alignment.endswith("G"):
+        return creature_templates.CELESTIAL
+    if alignment.endswith("E"):
+        return creature_templates.INFERNAL
+    return None
+
+
+def _otherworldly_modifiers(context: CharacterContext) -> list[Modifier]:
+    """"… besitzt der Gefährte einen effektiven HG in Höhe der Anzahl seiner
+    Trefferwürfel" — HG and hit dice are the companion's level count."""
+    template = _otherworldly_template(context)
+    if template is None:
+        return []
+    hit_dice = context.character_level
+    return creature_templates.template_modifiers(template, hit_dice, challenge_rating=hit_dice)
+
+
+def _otherworldly_notes(context: CharacterContext) -> list[str]:
+    template = _otherworldly_template(context)
+    if template is None:
+        return [
+            "Außerweltlicher Gefährte: Celestische oder Infernalische Schablone wählen "
+            "(HG = Trefferwürfel), wird ohne gute oder böse Gesinnung nicht berechnet"
+        ]
+    return [
+        f"Außerweltlicher Gefährte: {template.name} (HG = Trefferwürfel)",
+        creature_templates.smite_note(template, context.character_level, context),
+    ]
+
+
 COMPANION_MODIFIER_HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     KATZENVOLK_DRUIDE_FCB_CHOICE_ID: _companion_hit_points(KATZENVOLK_DRUIDE_FCB_CHOICE_ID),
     favored_class_bonuses.HALBORK_JAEGER: _companion_hit_points(favored_class_bonuses.HALBORK_JAEGER),
@@ -263,6 +300,7 @@ COMPANION_MODIFIER_HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifi
     PALADIN_REITTIER_ABILITY_ID: _mount_intelligence,
     MYSTIKER_REITTIER_ABILITY_ID: _mount_intelligence,
     **jaeger.COMPANION_MODIFIER_HANDLERS,
+    jaeger.AUSSERWELTLICHER_GEFAEHRTE_ID: _otherworldly_modifiers,
 }
 COMPANION_NOTE_HANDLERS: dict[UUID, Callable[[CharacterContext], list[str]]] = {
     WALDLAEUFER_TIERGEFAEHRTE_ABILITY_ID: _waldlaeufer_notes,
@@ -279,9 +317,7 @@ COMPANION_NOTE_HANDLERS: dict[UUID, Callable[[CharacterContext], list[str]]] = {
         "Jägertaktiken: erhält die Gemeinschaftstalente des Jägers, ohne ihre Voraussetzungen zu erfüllen"
     ),
     jaeger.UNTERHOLZ_DURCHQUEREN_ID: _jaeger_notes("Unterholz durchqueren (wie der Jäger)"),
-    jaeger.AUSSERWELTLICHER_GEFAEHRTE_ID: _jaeger_notes(
-        "Außerweltlicher Gefährte: Schablone Celestische oder Infernalische Kreatur (HG = Trefferwürfel)"
-    ),
+    jaeger.AUSSERWELTLICHER_GEFAEHRTE_ID: _otherworldly_notes,
 }
 
 

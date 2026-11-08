@@ -86,6 +86,9 @@ function PrintableSheet({ character }: { character: Character }) {
         {character.senses && character.senses.length > 0 && (
           <div className="wide"><span className="label">Sinne</span><span className="value">{character.senses.map(formatSense).join(' · ')}</span></div>
         )}
+        {character.defenses && character.defenses.length > 0 && (
+          <div className="wide"><span className="label">Verteidigung</span><span className="value">{character.defenses.map((d) => d.text).join(' · ')}</span></div>
+        )}
       </div>
       {character.armorClassBreakdown && character.armorClassBreakdown.length > 0 && (
         <p className="print-note">RK: {formatBreakdown(character.armorClassBreakdown)?.replace(/\n/g, ', ')}</p>

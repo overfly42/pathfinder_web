@@ -116,6 +116,19 @@ export function VitalsBar({ character, onApplyHp, onSetTempHp }: VitalsBarProps)
           </div>
         </div>
       )}
+      {character.defenses && character.defenses.length > 0 && (
+        <div className="vital senses">
+          <div className="k">Verteidigung</div>
+          <div className="v vital-senses">
+            {character.defenses.map((defense, index) => (
+              <span key={`${defense.key}-${defense.targetId ?? ''}`} title={`Quelle: ${defense.sources.join(', ')}`}>
+                {index > 0 && ', '}
+                {defense.text}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
