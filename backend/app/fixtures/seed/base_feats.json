@@ -2709,5 +2709,19 @@
     "description": "Deine enge Bindung zu einem Tier erlaubt dir, schädliche Magie zu ignorieren, welche deine wilde Seite nicht betreffen kann. Du kannst Zauber und Effekte, welche Tiere, Tiergefährten und besondere Reittiere betreffen, auch dich betreffen lassen, selbst wenn sie normalerweise Kreaturen deiner Kreaturenart nicht betreffen. So könntest du Tier verkleinern oder Tierwachstum auf dich selbst wirken, obwohl diese Zauber normalerweise nur auf Tiere wirken. Ein Verbündeter könnte Toten Tiergefährten erwecken auf dich wirken, um dich von den Toten zurückzuholen. Dabei obliegt es dir im Einzelfall zu entscheiden, ob du von solchen Zaubern betroffen werden willst, so dass ein Gegner nicht ohne deine Zustimmung Tier bezaubern oder Tier beherrschen auf dich wirken könnte. Du kannst dich entscheiden, Zauber und Effekte zu ignorieren, welche nicht zugleich auf deine ursprüngliche Kreaturenart und die Kreaturenart Tier wirken.",
     "type": "general",
     "prerequisite_text": "Klassenmerkmal Reittier oder Tiergefährte."
+  },
+  {
+    "id": "14fa6f89-e8ea-5038-af4b-384172798f45",
+    "name": "Schnelle Tiergestalt",
+    "description": "Du opferst Macht, um schneller die Gestalt wechseln zu können. Du kannst deine Tiergestalt mit einer Bewegungsaktion oder einer Schnellen Aktion annehmen. Dir stehen allerdings nur die Tiergestalten eines zwei Stufen niedrigeren Druiden zu, wenn du eine Bewegungsaktion dafür aufwendest bzw. eines vier Stufen niedrigeren Druiden bei Einsatz einer Schnellen Aktion.",
+    "type": "general",
+    "prerequisite_text": "Klassenmerkmal Tiergestalt, ZS 8+."
+  },
+  {
+    "id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "name": "Sprechen in Tiergestalt",
+    "description": "Du sprichst mit der Zunge der Menschen und Tiere. Wenn du eine Tiergestalt annimmst, in der du nicht sprechen kannst (bspw. die eines Tieres), kannst du ganz normal in jeder dir bekannten Sprache sprechen. Dies erlaubt dir, Zauber mit verbalen Komponenten zu wirken, Befehlsworte zu sprechen und zauberwirkende sowie zauberauslösende Gegenstände zu nutzen. Dies gewährt dir jedoch nicht die Fähigkeit, Zauber zu wirken, die Gestik erfordern, solange du nicht auch das Talent In Tiergestalt zaubern besitzt, oder Zauber zu wirken, deren Materialkomponenten mit deiner Gestalt verschmolzen sind.\n\nWenn du Tiergestalt nutzt, um die Gestalt eines Tieres anzunehmen, kannst du Mit Tieren sprechen einsetzen, um mit Tieren der Art deiner angenommenen Gestalt zu kommunizieren. Dies ist eine Zauberähnliche Fähigkeit mit einer Zauberstufe in Höhe deiner Druidenstufe; du kannst sie täglich für eine Anzahl von Minuten in Höhe deiner Stufe als Druide einsetzen, diese Minuten müssen nicht aufeinander folgend sein, werden aber in Einheiten von jeweils einer Minute abgerechnet.",
+    "type": "general",
+    "prerequisite_text": "DRU 6+, Klassenmerkmal Tiergestalt."
   }
 ]

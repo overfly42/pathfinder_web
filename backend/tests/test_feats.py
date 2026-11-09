@@ -29,10 +29,11 @@ def test_list_feats_is_database_backed(client: TestClient, db_session: Session) 
     feats = response.json()
 
     assert (
-        len(feats) == 384
+        len(feats) == 386
     )  # includes the 9 Ork-specific feats (import_ork_feats.py) + Derwischtanz + Zusätzliche Hexerei +
     # Kosmopolit + Inbegriff des Katzenvolkes + Zusätzlicher Arkaner Vorrat + Magisches Erbe + Tierseele +
-    # the 3 monster feats (import_monster_feats.py) + 40 teamwork feats (import_gemeinschaftstalente.py)
+    # the 3 monster feats (import_monster_feats.py) + 40 teamwork feats (import_gemeinschaftstalente.py) +
+    # Schnelle Tiergestalt + Sprechen in Tiergestalt (import_feat_tiergestalt.py)
     assert all({"id", "name", "description", "type"} <= set(feat) for feat in feats)
 
     waffenfokus = next(f for f in feats if f["name"] == "Waffenfokus")
@@ -96,3 +97,25 @@ def test_fertigkeitsfokus_bonus_rises_to_six_at_ten_ranks() -> None:
     )
     values = {modifier.target_id: modifier.value for modifier in HANDLERS[FERTIGKEITSFOKUS](context)}
     assert values == {str(low_skill): 3, str(high_skill): 6}
+
+
+def test_wild_shape_feats_need_wild_shape_and_druid_level(client: TestClient, db_session: Session) -> None:
+    """Schnelle Tiergestalt / Sprechen in Tiergestalt (import_feat_tiergestalt.py):
+    both need the class feature Tiergestalt (Druide from level 4), Sprechen
+    also Druide 6 — or Jäger 6, which with Tiergestalt means a Wilder Jäger
+    (he counts as a druid for these feats). "ZS 8+" isn't modeled."""
+    user_id = _create_user(client)
+    race_id = _human_race_id(client, db_session)
+
+    def eligible(classes: list[dict]) -> set[str]:
+        payload = _character_payload(user_id, race_id, db_session, classes=classes, flex_ability="ST")
+        response = client.post("/api/characters", json=payload)
+        assert response.status_code == 201, response.text
+        return {f["name"] for f in client.get("/api/feats", params={"character_id": response.json()["id"]}).json()}
+
+    wild_shape = {"Schnelle Tiergestalt", "Sprechen in Tiergestalt"}
+    assert not wild_shape & eligible([{"class_name": "Waldläufer", "level": 6}])
+    assert wild_shape & eligible([{"class_name": "Druide", "level": 4}]) == {"Schnelle Tiergestalt"}
+    assert wild_shape <= eligible([{"class_name": "Druide", "level": 6}])
+    assert not wild_shape & eligible([{"class_name": "Jäger", "level": 6}])  # no Tiergestalt
+    assert wild_shape <= eligible([{"class_name": "Jäger", "level": 6, "archetypes": ["Wilder Jäger"]}])

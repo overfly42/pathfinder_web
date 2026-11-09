@@ -88,5 +88,65 @@
     "feat_id": "078f0df2-c5b5-5c26-985d-e3a3ae0a65f1",
     "group_id": "81c60dfb-2d04-53d0-8715-fc728b3414e1",
     "ability_id": "d8473cd2-cdac-5326-961b-ee39d8149d1d"
+  },
+  {
+    "id": "b46e16b1-4147-5e79-bff4-29834940bf2b",
+    "feat_id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "group_id": "41b46113-81eb-5396-8459-3f263b4f479f",
+    "ability_id": "248a0b40-17ab-5124-a2bc-cf50e76692e1"
+  },
+  {
+    "id": "0308495f-aa9c-5d2a-9adf-5fde004dde56",
+    "feat_id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "group_id": "41b46113-81eb-5396-8459-3f263b4f479f",
+    "ability_id": "8487d896-d21d-51b6-a3e6-633f93e58ebb"
+  },
+  {
+    "id": "d5162971-5ead-5992-a905-fd2433675eb7",
+    "feat_id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "group_id": "41b46113-81eb-5396-8459-3f263b4f479f",
+    "ability_id": "1efe331d-877b-5f40-b323-a73632e9fadf"
+  },
+  {
+    "id": "9eff6b0f-8fde-5e09-b110-e8d676d21add",
+    "feat_id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "group_id": "41b46113-81eb-5396-8459-3f263b4f479f",
+    "ability_id": "2d8f2af4-37e2-561a-b88e-acff4ed052be"
+  },
+  {
+    "id": "ae1cfa88-77cf-5b97-8e0c-0daa1a3c1c66",
+    "feat_id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "group_id": "41b46113-81eb-5396-8459-3f263b4f479f",
+    "ability_id": "f46377fe-1b2a-5ba2-bc92-fa313845b92f"
+  },
+  {
+    "id": "37b2ca95-4b49-55bd-bbd1-f0185a9230fc",
+    "feat_id": "14fa6f89-e8ea-5038-af4b-384172798f45",
+    "group_id": "9c388847-1357-5bc1-96d0-09505f1f7545",
+    "ability_id": "248a0b40-17ab-5124-a2bc-cf50e76692e1"
+  },
+  {
+    "id": "f81ce624-27de-5cac-b0d1-d99ab2bd404b",
+    "feat_id": "14fa6f89-e8ea-5038-af4b-384172798f45",
+    "group_id": "9c388847-1357-5bc1-96d0-09505f1f7545",
+    "ability_id": "8487d896-d21d-51b6-a3e6-633f93e58ebb"
+  },
+  {
+    "id": "77341671-07ec-5938-bcca-099d6b745449",
+    "feat_id": "14fa6f89-e8ea-5038-af4b-384172798f45",
+    "group_id": "9c388847-1357-5bc1-96d0-09505f1f7545",
+    "ability_id": "1efe331d-877b-5f40-b323-a73632e9fadf"
+  },
+  {
+    "id": "995c439b-8388-578e-b64c-6d7f4a368e6e",
+    "feat_id": "14fa6f89-e8ea-5038-af4b-384172798f45",
+    "group_id": "9c388847-1357-5bc1-96d0-09505f1f7545",
+    "ability_id": "2d8f2af4-37e2-561a-b88e-acff4ed052be"
+  },
+  {
+    "id": "79ab8d28-d066-553c-bf38-5766b6901e77",
+    "feat_id": "14fa6f89-e8ea-5038-af4b-384172798f45",
+    "group_id": "9c388847-1357-5bc1-96d0-09505f1f7545",
+    "ability_id": "f46377fe-1b2a-5ba2-bc92-fa313845b92f"
   }
 ]

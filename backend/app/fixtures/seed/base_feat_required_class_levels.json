@@ -229,5 +229,19 @@
     "group_id": "d0a44505-2124-49f6-adf3-bf4174fcec8e",
     "base_class_id": "4ed3adcc-31e6-408d-a554-5e76a368df9d",
     "minimum_level": 9
+  },
+  {
+    "id": "2e02d8cc-c68b-5bb8-a8fa-38c72f799620",
+    "feat_id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "group_id": "4e9b1036-a1a9-502d-ba1a-fefe89841b5d",
+    "base_class_id": "2835c712-7129-41fe-a61e-8ef05de2e0cf",
+    "minimum_level": 6
+  },
+  {
+    "id": "35ffe2a4-2b34-5f82-9249-9aa36ec1e531",
+    "feat_id": "2aec7d24-7075-55fa-bb96-b0a1b21ca3b2",
+    "group_id": "4e9b1036-a1a9-502d-ba1a-fefe89841b5d",
+    "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
+    "minimum_level": 6
   }
 ]
