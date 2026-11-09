@@ -177,3 +177,14 @@ def test_companion_bonuses_from_the_master_skip_the_familiar(client: TestClient,
     assert wolf["hp"]["max"] == 5 + 5 + 2 * 2 + 1  # two HD, KO 15, +1 from the master's pick
     assert raven["hp"]["max"] == master["hp"]["max"] // 2
     assert raven["companion"]["masterNotes"] == []
+
+
+def test_improved_evasion_notes_the_reflex_save(client: TestClient, db_session: Session) -> None:
+    """Verbessertes Entrinnen: a reminder on the Reflex save, not its value;
+    the master (a Magier) has none."""
+    master = _magier(client, db_session, 7)
+    falcon = _familiar(client, master, "Falke")
+    saves = {s["key"]: s for s in falcon["saves"]}
+    assert saves["ref"]["note"].startswith("Verbessertes Entrinnen: bei gelungenem Reflexwurf")
+    assert "note" not in saves["fort"] and "note" not in saves["will"]
+    assert all("note" not in s for s in master["saves"])

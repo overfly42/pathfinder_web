@@ -543,3 +543,12 @@ def test_grizzly_cmb_notes_ergreifen(client: TestClient, db_session: Session) ->
     assert cmb["note"].startswith(f"Ergreifen: +{total + 4} (+4) auf Kampfmanöverwürfe, um einen Ringkampf")
     druide = _druide(client, db_session, 7)
     assert "note" not in next(c for c in druide["combat"] if c["key"] == "cmb")
+
+
+def test_companion_evasion_notes_the_reflex_save(client: TestClient, db_session: Session) -> None:
+    """A companion's Entrinnen (effective level 3) becomes Verbessertes
+    Entrinnen (15); only the better note shows."""
+    low = {s["key"]: s for s in _companion(client, _druide(client, db_session, 3), "Wolf")["saves"]}
+    assert low["ref"]["note"].startswith("Entrinnen:")
+    high = {s["key"]: s for s in _companion(client, _druide(client, db_session, 15), "Wolf")["saves"]}
+    assert high["ref"]["note"].startswith("Verbessertes Entrinnen:")

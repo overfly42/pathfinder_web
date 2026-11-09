@@ -33,7 +33,6 @@ Stand: 2026-11-01, geprüft an den Charakterbögen der laufenden App (Dev-DB).
 
 | Element | Quelle | Was fehlt | Art | Anmerkung |
 | --- | --- | --- | --- | --- |
-| Verbessertes Entrinnen | Vertrauter | Keine Kennzeichnung am Reflexwurf. | Hinweis | Gilt genauso für Entrinnen bei Tiergefährten. |
 | Zauber teilen | Vertrauter | | Nur Beschreibung | |
 | Empathische Verbindung | Vertrauter | | Nur Beschreibung | |
 | Berührungszauber übermitteln | Vertrauter | | Nur Beschreibung | |
@@ -102,3 +101,4 @@ Diese Elemente sind auf dem Bogen als „Nur Text“ markiert, werden aber an an
 - **Röntgenblick (Unterdomäne der Erforschung)**: Aktion mit Tageszähler (WE-Modifikator + 3, eine Anwendung je Aktivierung). Nach der Aktivierung laufen die 10 Minuten Durchsehen als Effekt mit (vorbelegt 100 Runden) und enden über das Weiterschalten der Zeit. Die Zusammenfassung nennt die maximale Dicke, 18 cm + 3 cm je effektiver Klerikerstufe; beim Göttlichen Jäger ist das die Jägerstufe − 2 (Knaar: 6/Tag, 33 cm).
 - **Celestische Schablone (Außerweltlicher Gefährte)**: Bei einem guten Göttlichen Jäger erhält der Tiergefährte die Celestische, bei einem bösen die Infernalische Schablone, mit HG = Trefferwürfel. Dunkelsicht 18 m steht in der „Sinne“-Zeile; ZR (HG + 5), SR und Energieresistenzen stehen in einer neuen „Verteidigung“-Zeile (Bogen, Druck, PDF); Böses niederstrecken (1/Tag, +CH-Bonus Angriff, +TW Schaden) als Hinweis beim Gefährten. Bei neutraler Gesinnung wird keine Schablone berechnet, weil Wahl und Gottheit noch nicht gespeichert werden (Parzival: Dunkelsicht 18 m, ZR 11, SR 5/Böses, Resistenz Elektrizität/Kälte/Säure 10, Niederstrecken +0/+6).
 - **Ergreifen (Tierart)**: Hinweis am KMB (Info-Knopf, im Druck und PDF als Zeile): +4 auf Kampfmanöverwürfe, um einen Ringkampf zu beginnen oder aufrechtzuerhalten, nur gegen mindestens eine Größenkategorie kleinere Gegner (Parzival: KMB +12, mit Ergreifen +16). Die Kampfwerte und Rettungswürfe können damit allgemein Hinweise tragen.
+- **Verbessertes Entrinnen (Vertrauter)**: Hinweis am Reflexwurf (Info-Knopf, im Druck und PDF als Zeile). Gilt genauso für Entrinnen und Verbessertes Entrinnen von Schurke, Mönch, Waldläufer und Tiergefährte; wer beides hat, sieht nur den verbesserten Hinweis (Horus: Reflex +8 mit Verbessertes Entrinnen; Parzival hat keines, weil der Elementargefährte es ersetzt).

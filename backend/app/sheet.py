@@ -185,6 +185,7 @@ from .rules.feat_slots import SECONDARY_CLASS_FEATURE_LEVELS
 from .rules.secondary_class import secondary_granted_ability_ids_and_levels
 from .rules.defenses import build_defenses
 from .rules.maneuvers import cmb_notes
+from .rules.save_notes import save_notes
 from .rules.senses import SENSE_LABELS, SENSE_TARGETS
 from .rules.speed import (
     class_speed_bonus,
@@ -602,6 +603,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     )
     concentration = _build_concentration(db, level_counts_by_root_id, ability_mods, stacked)
     cmb = bab + str_mod + melee_attack_bonus + stacked.get((ModifierTarget.CMB, None), 0)
+    notes_by_save = save_notes(granted_ability_ids)
 
     return {
         "id": str(character.id),
@@ -652,6 +654,8 @@ def build_character_sheet(character: Character, db: Session) -> dict:
                     + ability_mods[SAVE_ABILITY[key]]
                     + stacked.get((SAVE_TARGET[key], None), 0)
                 ),
+                # Entrinnen/Verbessertes Entrinnen, `rules/save_notes.py`.
+                **({"note": " · ".join(notes_by_save[key])} if key in notes_by_save else {}),
             }
             for key, label in SAVE_LABELS.items()
         ],

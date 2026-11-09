@@ -21,16 +21,22 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+/** The stat boxes, followed by one line per entry's situational note (Ergreifen, Entrinnen). */
 function StatBoxes({ entries }: { entries: StatEntry[] }) {
   return (
-    <div className="print-stats">
-      {entries.map((entry) => (
-        <div className="print-stat" key={entry.key}>
-          <span className="label">{entry.label}</span>
-          <span className="value">{entry.value}</span>
-        </div>
+    <>
+      <div className="print-stats">
+        {entries.map((entry) => (
+          <div className="print-stat" key={entry.key}>
+            <span className="label">{entry.label}</span>
+            <span className="value">{entry.value}</span>
+          </div>
+        ))}
+      </div>
+      {entries.filter((entry) => entry.note).map((entry) => (
+        <p className="print-note" key={entry.key}>{entry.label}: {entry.note}</p>
       ))}
-    </div>
+    </>
   );
 }
 
@@ -116,12 +122,7 @@ function PrintableSheet({ character }: { character: Character }) {
 
       <div className="print-cols-2">
         <Section title="Rettungswürfe"><StatBoxes entries={character.saves} /></Section>
-        <Section title="Kampfwerte">
-          <StatBoxes entries={character.combat} />
-          {character.combat.filter((e) => e.note).map((e) => (
-            <p className="print-note" key={e.key}>{e.label}: {e.note}</p>
-          ))}
-        </Section>
+        <Section title="Kampfwerte"><StatBoxes entries={character.combat} /></Section>
       </div>
 
       {character.weaponAttacks.length > 0 && (
