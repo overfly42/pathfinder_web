@@ -783,6 +783,40 @@ modifier/bonus-stacking design, real computed AC. Full detail:
     out of scope here — it needs the still-missing Armor Check Penalty
     field (`todos.md`'s "Rüstungsmalus" entry).
 
+- [x] **Besondere Materialien (planned and built 2026-11-09).** Source:
+      Ausrüstungskompendium, "Besondere Materialien"
+      (`scripts/import_materialien_prd.py` → `fixtures/seed/base_materials.json`,
+      `app.seed.material_seed`). Before, a material could only be typed into
+      a gear item's free-text properties and had no effect.
+  - **Data**: `BaseMaterial` catalog (19 materials with full PRD text,
+      price table rows verbatim, `applies_to` item kinds, a "gilt als
+      Meisterarbeit" flag, the PRD's narrower restriction as an informative
+      note) and `CharacterGear.material_id`. `GET /api/materials`;
+      `PATCH .../gear/{item_id}` takes `material_id` (explicit `null`
+      removes it) and rejects a material whose `applies_to` doesn't contain
+      the item's kind (`rules/materials.item_kind`: armor by weight class,
+      shield, weapon, ammunition — the two ammunition rows are "gear" in
+      the item catalog and recognized by id).
+  - **Computation** (`rules/materials.py`, `HANDLERS` keyed by material
+      id): effective armor weight class (Mithral one lighter for movement
+      and class limits, not for proficiency), max. GE bonus, Rüstungsmalus,
+      masterwork from the material (also the weapon's +1 attack), Adamant
+      armor SR 1/2/3, Elysische Bronze the same restricted to magical
+      beasts/monstrous humanoids, Feuer-/Eisgeschmiedeter Stahl and Aalhaut
+      energy resistance 2 (all on the "Verteidigung" line), Greifenmähne +2
+      Fliegen, Alchemistensilber −1 damage on slashing/piercing weapons.
+      Situational weapon effects (overcoming SR, extra damage against
+      creature types, Viridium's disease, ...) are notes on the attack.
+  - **Decisions (2026-11-09)**: one material per item; a material's
+      Rüstungsmalus reduction includes masterwork's 1 (Mithral −3, not −4);
+      Lamellar-Rüstung (Leder) counts as leather armor (Aalhaut,
+      Engelhaut, Schwarzblattstoff allowed — the narrower restriction is
+      never enforced, only shown); the primitive materials (Bronze, Gold,
+      Knochen, Obsidian, Stein) are left out.
+  - **Stays text**: arcane spell failure (no spell failure system yet,
+      `todos.md`), weight (no encumbrance), hardness/hit points, prices
+      (no gold tracking), the "minimum 1 damage" of Alchemistensilber.
+
 ### 5. Effects / Conditions / Time
 Data model decided 2026-08-05. This app is play support, not a simulation:
 it never tries to detect a real-world trigger itself (an ally being in

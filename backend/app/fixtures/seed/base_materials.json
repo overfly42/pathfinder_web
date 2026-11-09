@@ -1,0 +1,442 @@
+[
+  {
+    "id": "1b450b13-1f51-5378-a2d5-23ba4c484ec8",
+    "name": "Aalhaut",
+    "applies_to": [
+      "armor_light",
+      "armor_medium"
+    ],
+    "restriction_note": "Nur Leder-, Fell- oder beschlagene Lederrüstungen.",
+    "counts_as_masterwork": true,
+    "price_modifiers": [
+      {
+        "item": "Leichte Rüstung",
+        "price": "+1.200 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+1.800 GM"
+      }
+    ],
+    "description": "Dieses geschmeidige Material bietet ebenso viel Schutz wie Leder, ist aber wesentlich flexibler und resistent gegenüber Elektrizität. Aus Aalhaut lassen sich Leder-, Fell- oder beschlagene Lederrüstungen herstellen. Der Rüstungsmalus für solch eine Rüstung wird um 1 reduziert (bis zu einem Minimum von 0) und der maximale Geschicklichkeitsbonus erhöht sich um 1. Zusätzlich verleiht das Tragen von Aalhaut dem Träger Elektrizitätsresistenz 2. Eine Rüstung aus Aalhaut gilt immer als Meisterarbeit und die Kosten dafür sind im Preis enthalten.\n\nAalhaut besitzt die gleichen Trefferpunkte und die gleiche Härte wie Leder."
+  },
+  {
+    "id": "c64e3e9c-1fc3-52db-be47-4b37554a5e73",
+    "name": "Adamant",
+    "applies_to": [
+      "armor_light",
+      "armor_medium",
+      "armor_heavy",
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": "Nur Gegenstände mit Metallteilen. Pfeile ja, Kampfstäbe nein.",
+    "counts_as_masterwork": true,
+    "price_modifiers": [
+      {
+        "item": "Munition",
+        "price": "+60 GM pro Gegenstand"
+      },
+      {
+        "item": "Leichte Rüstung",
+        "price": "+5.000 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+10.000 GM"
+      },
+      {
+        "item": "Schwere Rüstung",
+        "price": "+15.000 GM"
+      },
+      {
+        "item": "Waffe",
+        "price": "+3.000 GM"
+      }
+    ],
+    "description": "Dieses extrem harte Metall wird aus Felsen gewonnen, die vom Himmel gefallen sind, und verbessert die Qualität von Waffen oder Rüstungen. Waffen aus Adamant besitzen die natürliche Fähigkeit, die Härte zu umgehen, wenn eine Waffe zerschmettert oder ein Gegenstand angriffen wird Sie ignorieren dabei Härten von weniger als 20. Rüstungen aus Adamant gewähren dem Träger eine Schadensreduzierung von 1/- bei leichten Rüstungen, 2/- bei mittelschweren Rüstungen und 3/- bei schweren Rüstungen. Adamant ist sehr teuer und Rüstungen und Waffen besitzen stets die Qualität Meisterarbeiten (Die Kosten für die Meisterarbeit sind in den unten angegebenen Preisen bereits enthalten.) Daher verleihen Waffen und Munitionsarten aus Adamant einen Verbesserungsbonus von +1 auf Angriffswürfe, während der Rüstungsmalus einer Adamantrüstung im Vergleich zu einer gewöhnlichen Rüstung der gleichen Kategorie um 1 niedriger ist. Gegenstände ohne Metallteile könne nicht aus Adamant hergestellt werden. Man könnte Pfeile aus Adamant herstellen, aber keine Kampfstäbe.\n\nWaffen und Rüstungen, die eigentlich aus Stahl hergestellt werden, aber aus Adamant bestehen, besitzen ein Drittel mehr Trefferpunkte. Adamant besitzt pro 2,5 cm Stärke 40 Trefferpunkte sowie eine Härte von 20."
+  },
+  {
+    "id": "b1437468-eb0c-5b66-b3fa-1acc10734031",
+    "name": "Alchemistensilber",
+    "applies_to": [
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": "Nur Stahlwaffen; nicht mit Adamant, Kaltem Eisen oder Mithral.",
+    "counts_as_masterwork": false,
+    "price_modifiers": [
+      {
+        "item": "Munition",
+        "price": "+2 GM pro Gegenstand"
+      },
+      {
+        "item": "Leichte Waffe",
+        "price": "+20 GM"
+      },
+      {
+        "item": "Einhand-, Zweihand- oder Doppelwaffe",
+        "price": "+90 GM"
+      },
+      {
+        "item": "Zweihandwaffe oder beide Köpfe einer Doppelwaffe",
+        "price": "+180 GM"
+      }
+    ],
+    "description": "Durch einen komplizierten metallurgischen und alchemistischen Vorgang kann Silber an eine Stahlwaffe gebunden werden, sodass sie die Schadensreduzierung von Kreaturen wie Lykanthropen umgeht.\n\nBei einem erfolgreichen Angriff mit einer versilberten Hieb- oder Stichwaffe erleidet der Träger einen Malus von -1 auf den Schadenswurf (Minimum 1 Punkt Schaden). Der alchemistische Vorgang der Versilberung kann nicht auf nichtmetallische Gegenstände angewendet werden und funktioniert nicht bei seltenen Metallen wie Adamant, kaltem Eisen und Mithral.\n\nAlchemistensilber besitzt 10 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 8."
+  },
+  {
+    "id": "fac02010-8915-590e-9ed8-c020b0d6f121",
+    "name": "Blutkristall",
+    "applies_to": [
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": "Nur Stich- oder Hiebwaffen ganz oder teilweise aus Metall.",
+    "counts_as_masterwork": false,
+    "price_modifiers": [
+      {
+        "item": "Munition",
+        "price": "+30 GM pro Gegenstand"
+      },
+      {
+        "item": "Waffe",
+        "price": "+1.500 GM"
+      }
+    ],
+    "description": "Geheimnisvolle Strahlung tief unter der Erdoberfläche verwandelt vormals gewöhnlichen Quarz in blutgieriges Gestein. Trifft ein Angriff mit einer Stich- oder Hiebwaffe aus Blutkristall ein Ziel, das unter dem Effekt Blutung steht, erleidet es 1 weiteren Schadenspunkt durch den Angriff, da der Blutkristall Blut aus der Wunde zieht. Dies gilt auch, wenn die Kreatur schon vor dem Angriff mit einer Blutkristallwaffe Blutungsschaden erlitten hat. Die Stärke des Blutungseffektes wird dadurch nicht erhöht.\n\nNicht gespeiste Blutkristalle weisen eine blassrosa Färbung auf, die immer dunkler und schließlich blutrot wird, je mehr sich die Kristalle vollsaugen. Stich- oder Hiebwaffe, die gänzlich oder teilweise aus Metall bestehen, können aus Blutkristall hergestellt werden. Unbearbeitete Blutkristalle haben einen Wert von 500 GM pro Pfund. Waffen aus Blutkristall besitzen die Hälfte der normalen Trefferpunkte. Rüstungen und Schilde können nicht aus Blutkristall hergestellt werden, da sie an den Wunden ihres eigenen Trägers zehren würden.\n\nBlutkristall besitzt 10 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 10."
+  },
+  {
+    "id": "37cd6023-4c68-58b2-b933-ca019878e864",
+    "name": "Drachenhaut",
+    "applies_to": [
+      "armor_light",
+      "armor_medium",
+      "armor_heavy",
+      "shield"
+    ],
+    "restriction_note": null,
+    "counts_as_masterwork": true,
+    "price_modifiers": [],
+    "description": "Geübte Rüstungsschmiede können mit der Haut von Drachen Rüstungen oder Schilde der Qualität Meisterarbeit herstellen. Ein Drache besitzt genügend Haut, dass man daraus eine einzige Fellrüstung [Meisterarbeit] für eine Kreatur herstellen kann, die eine Größenkategorie kleiner ist als der Drache selbst. Mit ausgewählten Schuppen und Hautteilen kann ein Rüstungsschmied folgende Rüstungen herstellen: einen Bänderpanzer [Meisterarbeit] für eine Kreatur, die zwei Größenkategorien kleiner ist; einen Plattenpanzer [Meisterarbeit] für eine Kreatur, die drei Größenkategorien kleiner ist; eine Brustplatte [Meisterarbeit] bzw. eine Ritterrüstung [Meisterarbeit] für eine Kreatur, die vier Größenkategorien kleiner ist. Sofern der Drache groß oder größer war, bleibt in jedem Falle genügend Drachenhaut übrig, um zusätzlich zur Rüstung einen leichten oder schweren Schild [Meisterarbeit] herzustellen. Falls die Drachenhaut von einem Drachen stammt, der gegen eine bestimmte Art von Energie immun war, so ist die Rüstung ebenfalls gegen diese Art von Energie immun; allerdings verleiht dies dem Träger keinerlei Schutz. Wird der Rüstung oder dem Schild später die Fähigkeit verliehen, den Träger gegen diese Energie zu schützen, werden die Kosten für das Hinzufügen des Schutzes um 25 % verringert.\n\nDa eine Drachenhautrüstung nicht aus Metall besteht, können Druiden sie ohne Einschränkungen tragen.\n\nRüstungen aus Drachenhaut kosten das Doppelte einer Meisterarbeit dieses Rüstungstyps, allerdings dauert ihre Herstellung nicht länger als die einer gewöhnlichen Rüstung dieser Art (alle Ergebnisse für die Fertigkeit Handwerk werden verdoppelt).\n\nDrachenhaut besitzt 10 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 10. Die Haut eines Drachen ist für gewöhnlich zwischen 1,2 und 2,5 cm dick."
+  },
+  {
+    "id": "871e7a12-64e9-53f1-9aab-1133b703d94a",
+    "name": "Eisgeschmiedeter Stahl",
+    "applies_to": [
+      "armor_light",
+      "armor_medium",
+      "armor_heavy",
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": null,
+    "counts_as_masterwork": true,
+    "price_modifiers": [],
+    "description": "Dieses Material besteht aus dem gleichen Stoff wie Feuergeschmiedeter Stahl; der feine Unterschied liegt in der Ausrichtung des Metalls bei der Herstellung. Statt die Wärme vom Träger wegzuführen, leitet sie ihm diese zu. Eisgeschmiedeter Stahl weist ähnliche Eigenschaften wie Feuergeschmiedeter Stahl auf, außer dass die Effekte sich auf Kälte- statt auf Feuerschaden beziehen. Das bedeutet, dass Waffen aus Eisgeschmiedetem Stahl weniger nützlich sind als ihre Gegenstücke aus Feuergeschmiedetem Stahl, da es weniger nichtmagische Kältequellen gibt, die eine Waffe mit genügend Kälteenergie für den Bonusschaden versorgen.\n\nRüstungen und Waffen aus Eisgeschmiedetem Stahl gelten immer als Meisterarbeiten und die Kosten dafür sind im Preis enthalten.\n\nEisgeschmiedeter Stahl kostet genauso viel wie Feuergeschmiedeter Stahl und besitzt die gleichen Trefferpunkte und die gleiche Härte wie Stahl."
+  },
+  {
+    "id": "317b9b1b-6f6d-5d0c-b492-b363fe67c6e1",
+    "name": "Elysische Bronze",
+    "applies_to": [
+      "armor_light",
+      "armor_medium",
+      "armor_heavy",
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": null,
+    "counts_as_masterwork": false,
+    "price_modifiers": [
+      {
+        "item": "Munition",
+        "price": "+20 GM pro Gegenstand"
+      },
+      {
+        "item": "Leichte Rüstung",
+        "price": "+1.000 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+2.000 GM"
+      },
+      {
+        "item": "Schwere Rüstung",
+        "price": "+3.000 GM"
+      },
+      {
+        "item": "Waffe",
+        "price": "+1.000 GM"
+      }
+    ],
+    "description": "Elysische Bronze wurde in fernster Vergangenheit von den Titanen geschaffen und jenen Helden unter den niederen Völkern zum Geschenk gemacht, welche die Monster dieser Zeit erschlugen. Sie hat die bronzene Färbung des ursprünglichen Metalls behalten, ist aber ebenso hart wie Stahl. Eine Waffe aus elysischer Bronze verleiht einen Bonus von +1 auf Waffenschadenswürfe gegen magische Bestien und monströse Humanoide. Dieser Schaden wird bei einem kritischen Treffer vervielfacht. Nachdem eine Kreatur eine Waffe aus elysischer Bronze gegen eine magische Bestie oder einen monströsen Humanoiden eingesetzt hat, erhält der Träger für die nächsten 24 Stunden einen Bonus von +1 gegen diese Art von Kreaturen (z. B. gegen Chimären, aber nicht gegen alle magischen Bestien) oder bis die Waffe einer anderen magischen Bestie oder einem anderen monströsen Humanoiden Schaden zugefügt hat.\n\nRüstungen aus elysischer Bronze schützen den Träger zudem gegen die natürlichen Waffen bzw. waffenlosen Schläge magischer Bestien und monströser Humanoider und bietet die gleiche Schadensreduzierung wie Adamant (1/- bei leichten Rüstungen, 2/- bei mittelschweren Rüstungen oder 3/- bei schweren Rüstungen). Gegen alle anderen Arten von Kreaturen bietet sie diesen Schutz nicht.\n\nElysische Bronze besitzt die gleichen Trefferpunkte und die gleiche Härte wie Stahl."
+  },
+  {
+    "id": "05ac2ccd-33bc-5081-9781-cceb52398a9e",
+    "name": "Engelhaut",
+    "applies_to": [
+      "armor_light",
+      "armor_medium"
+    ],
+    "restriction_note": "Nur Leder-, Fell- oder beschlagene Lederrüstungen.",
+    "counts_as_masterwork": true,
+    "price_modifiers": [
+      {
+        "item": "Leichte Rüstung",
+        "price": "+1.000 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+2.000 GM"
+      }
+    ],
+    "description": "Die konservierte Haut eines Engels behält einen Teil seiner himmlischen Anmut bei und kann in Leder-, Fell- oder beschlagenen Lederrüstungen verarbeitet werden. Engelhaut strahlt eine durchschnittliche Aura des Guten ab, die bösartige Auren überdeckt. Die Stärke einer beliebigen bösen Aura, die der Träger ausstrahlt, wird um 10 Trefferwürfel reduziert. Auren mit weniger als 1 Trefferwürfel können durch solche Mittel wie Böses entdecken nicht entdeckt werden: Die Kreatur wird nicht als böse erkannt, wenngleich dies keine Auswirkungen auf die anderen Aspekte der Gesinnung der Kreatur hat. Eine schwach chaotische Kreatur, die Engelhaut trägt, wird zwar als chaotisch, aber nicht als böse erkannt.\n\nBei Zaubern und übernatürlichen Fähigkeiten, die beim Wirken oder beim Einsatz gegen Kreaturen mit böser Gesinnung besondere Effekte erzielen (selbst heilende Effekte), besteht eine Wahrscheinlichkeit von 20 %, dass der böse Träger stattdessen als neutral gilt. Für anhaltende Effekte wie durch Böses niederstrecken wird dieser Wurf dann durchgeführt, wenn der Effekt gegen die Kreatur erstmalig eingesetzt wird: gilt das Ziel durch den Effekt als neutral, so bleibt es für die gesamte Dauer des Effektes neutral. Wird der anhaltende Effekt auf ein Gebiet angewendet und der Träger verlässt das Gebiet, sollte der Prozentwurf erneut durchgeführt werden. Für permanente magische Gegenstände wie heilige Waffen gilt der Träger immer als böse. Rüstungen aus Engelhaut sind immer Meisterarbeiten und der Preis dafür ist in den unten angegebenen Kosten miteinbezogen.\n\nEngelhaut besitzt 5 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 5."
+  },
+  {
+    "id": "374345a5-43cd-572c-89ad-538e107aaa2b",
+    "name": "Feuergeschmiedeter Stahl",
+    "applies_to": [
+      "armor_light",
+      "armor_medium",
+      "armor_heavy",
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": null,
+    "counts_as_masterwork": true,
+    "price_modifiers": [
+      {
+        "item": "Munition",
+        "price": "+15 GM pro Gegenstand"
+      },
+      {
+        "item": "Leichte Rüstung",
+        "price": "+1.000 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+2.500 GM"
+      },
+      {
+        "item": "Schwere Rüstung",
+        "price": "+3.000 GM"
+      },
+      {
+        "item": "Waffe",
+        "price": "+600 GM"
+      }
+    ],
+    "description": "Bei dem Versuch, schmiedefreundliche Werkzeuge herzustellen, stießen die Zwerge zufällig auf das Geheimnis der Herstellung von Feuergeschmiedetem Stahl. Sie brauchten nicht lange, um dessen einzigartige Eigenschaften auf Waffen und Rüstungen zu übertragen. Feuergeschmiedeter Stahl leitet die Wärme in eine Richtung und kann so den Träger schützen. Wenn er in einer Rüstung verarbeitet wird, leitet der Stahl die Wärme vom Träger weg und bietet damit den Schutz einer Feuerresistenz 2.\n\nEine Waffe aus Feuergeschmiedetem Stahl leitet die Wärme ebenso vom Träger weg, allerdings verleiht sie ihm keinerlei Energieresistenz. Stattdessen absorbiert die Klinge die Wärme und leitet sie in den Teil der Waffe um, der mit dem Feind in Berührung kommt. Ist die Waffe 10 oder mehr Punkten an Feuerschaden ausgesetzt (zum Beispiel durch den Feuerball eines Gegners oder dadurch, dass sie für 1 volle Runde in ein Lagerfeuer gehalten wird), verursacht sie für die nächsten 2 Runden zusätzlich +1W4 Punkte Feuerschaden zu ihrem Waffenschaden. Trägt man eine Rüstung aus Feuergeschmiedetem Stahl und setzt zudem eine Waffe aus Feuergeschmiedetem Stahl ein, erhöht sich dieser Bonusschaden auf 1W6 Punkte Feuerschaden und hält 4 Runden lang an. Dieser Bonusschaden ist nicht mit dem Feuerschaden kumulativ, der durch Waffenverbesserungen wie Aufflammen entsteht.\n\nRüstungen oder Waffen aus Feuergeschmiedetem Stahl gelten immer als Meisterarbeiten und die Kosten dafür sind im Preis enthalten.\n\nFeuergeschmiedeter Stahl besitzt die gleichen Trefferpunkte und dieselbe Härte wie Stahl."
+  },
+  {
+    "id": "61571182-37de-5279-a854-4fb0420155e1",
+    "name": "Greifenmähne",
+    "applies_to": [
+      "armor_light"
+    ],
+    "restriction_note": "Robe, Mantel, Kleidung oder normaler bzw. gesteppter Waffenrock.",
+    "counts_as_masterwork": false,
+    "price_modifiers": [
+      {
+        "item": "Leichte Rüstung",
+        "price": "+200 GM"
+      },
+      {
+        "item": "Sonstige Gegenstände",
+        "price": "+50 GM/Pfd."
+      }
+    ],
+    "description": "Dieser grob gesponnene Stoff, dessen Farbton von goldbraun bis schwarzbraun reicht, wird aus der Mähne löwenartiger magische Bestien gewoben – hauptsächlich Greifen, aber auch Chimären und Mantikoren – und ist außergewöhnlich leicht und reißfest. Das Tragen einer Robe, eines Mantels, Kleidungsstücks oder eines normalen bzw. gesteppten Waffenrocks aus Greifenmähne verleiht einen Kompetenzbonus von +2 auf Fertigkeitswürfe für Fliegen. Erhält ein Gegenstand aus Greifenmähne auf magische Weise die Fähigkeit zu fliegen, sinken die Kosten für das Hinzufügen dieser besonderen magischen Eigenschaft um 10 %. Allerdings werden dadurch nicht die Kosten für etwaige andere Fähigkeiten gesenkt, die der Gegenstand aufweist.\n\nGreifenmähne besitzt doppelt so viele Trefferpunkte wie normaler Stoff und eine Härte von 1."
+  },
+  {
+    "id": "279e2be3-3284-5bf1-848b-bf6cab45fb23",
+    "name": "Grünholz",
+    "applies_to": [
+      "weapon",
+      "shield",
+      "ammunition"
+    ],
+    "restriction_note": "Nur Gegenstände ganz oder größtenteils aus Holz.",
+    "counts_as_masterwork": true,
+    "price_modifiers": [],
+    "description": "Das Geheimnis des Grünholzes liegt in der Art, wie es geschlagen wird. Jedes Stück stammt von einem Baum, den ein Baumhirte zum Leben erweckt hat. Es wird sorgsam mit allen Blättern abgeschnitten, damit der Baum nicht abstirbt. Danach spricht eine Dryade zu dem Holz und formt es, womit sie das frische Grün der Blätter dazu bringt, in die Maserung des Holzes zu sickern. Das daraus entstandene Holz bleibt lebendig, solang es einmal pro Woche mit mindestens 7,5 Litern (plus weiteren 7,5 Litern pro 10 Pfund Gewicht) Wasser benetzt wird und man es eine Stunde lang in Kontakt mit fruchtbarer Erde ruhen lässt. Alle Gegenstände aus Holz oder größtenteils aus Holz (wie ein Bogen oder Speer) können aus Grünholz hergestellt werden und gelten als Meisterarbeiten. Gegenstände, die normalerweise nicht aus Holz oder nur teilweise aus Holz bestehen (wie eine Streitaxt oder ein Streitkolben) können entweder nicht aus Grünholz hergestellt werden oder erhalten keine besonderen Vorzüge durch das Grünholz.\n\nWenn es feucht und in Kontakt mit fruchtbarer Erde ist, heilt das lebende Grünholz den eigenen Schaden mit einer Geschwindigkeit von 1 Trefferpunkt pro Stunde und repariert sogar Risse und lässt fehlende Teile wieder nachwachsen. Erhält die Waffe den Zustand Beschädigt, wird sie im Verlauf der ersten Stunde repariert, die sie im Kontakt mit fruchtbarer Erde verbringt. Gegenstände aus Grünholz erleiden durch Feuer nur ein Viertel des Schadens.\n\nGrünholz kann durch holzformende Magie wie Eisenholz, Holz formen und Holz krümmen verändert oder verbessert werden. Die Dauer eines solchen Effektes auf das Grünholz wird verdoppelt.\n\nUm den Preis eines Gegenstandes aus Grünholz zu bestimmen, wird das ursprüngliche Gewicht verwendet und auf den Preis einer Meisterarbeit dieses Gegenstandes zusätzlich 50 GM pro Pfund hinzugerechnet. Schwarzholz kann nicht zu Grünholz umgewandelt werden.\n\nGrünholz besitzt die gleichen Trefferpunkte und die gleiche Härte wie Holz."
+  },
+  {
+    "id": "89e764fe-7fc7-5a93-ac12-32e17c9f6a28",
+    "name": "Kaltes Eisen",
+    "applies_to": [
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": "Nur Gegenstände mit Metallteilen. Pfeile ja, Kampfstäbe nein.",
+    "counts_as_masterwork": false,
+    "price_modifiers": [],
+    "description": "Dieses Eisen, das tief unter der Erde abgebaut wird und für seine Wirkung gegenüber Dämonen und Feenwesen bekannt ist, wird bei niedrigen Temperaturen geschmiedet, damit seine erlesenen Eigenschaften erhalten bleiben. Waffen aus Kaltem Eisen kosten doppelt soviel wie ihre gewöhnlichen Gegenstücke. Wird eine beliebige magische Verbesserung auf eine Waffe aus Kaltem Eisen gelegt, erhöht sich der Preis zudem um weitere 2.000 GM. Diese Preiserhöhung gilt bei der ersten Verbesserung des Gegenstands, nicht für jede hinzugefügte Eigenschaft einzeln.\n\nGegenstände ohne Metallteile können nicht aus Kaltem Eisen hergestellt werden. Ein Pfeil könnte aus Kaltem Eisen hergestellt werden, ein Kampfstab aber nicht. Eine Doppelwaffe, deren eine Hälfte aus Kaltem Eisen besteht, kostet den 1,5-fachen Normalpreis.\n\nKaltes Eisen besitzt 30 Trefferpunkt pro 2,5 cm Stärke und eine Härte von 10."
+  },
+  {
+    "id": "ebbdfbbf-ad8a-57b6-8d3a-dfceeaf2fb3c",
+    "name": "Lebendstahl",
+    "applies_to": [
+      "armor_light",
+      "armor_medium",
+      "armor_heavy",
+      "shield",
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": "Kaum Vorteile für Gegenstände nicht hauptsächlich aus Metall.",
+    "counts_as_masterwork": false,
+    "price_modifiers": [
+      {
+        "item": "Munition",
+        "price": "+10 GM pro Gegenstand"
+      },
+      {
+        "item": "Leichte Rüstung",
+        "price": "+500 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+1.000 GM"
+      },
+      {
+        "item": "Schwere Rüstung",
+        "price": "+1.500 GM"
+      },
+      {
+        "item": "Waffe",
+        "price": "+500 GM"
+      },
+      {
+        "item": "Schild",
+        "price": "+100 GM"
+      },
+      {
+        "item": "Sonstige Gegenstände",
+        "price": "+250 GM/Pfd."
+      }
+    ],
+    "description": "Einige Bäume entziehen mit ihren Wurzeln dem Boden mächtige Mineralien so, wie andere Wasser. Wenngleich die Sägen und Äxte der Holzfäller stumpf werden und Feuer ihnen nichts ausmacht, erliegen die Bäume dennoch der Zeit oder den Elementen. Wenn man es richtig angeht, finden sich in diesen gefallenen Bäumen Klumpen eines Metalls, das Lebendstahl genannt wird. Dieses grünlich schimmernde Material repariert sich allmählich selbst. Ein Gegenstand aus Lebendstahl regeneriert erlittenen Schaden mit einer Geschwindigkeit von 2 Trefferpunkte pro Tag, bzw. 1 Trefferpunkt pro Tag, wenn er beschädigt ist. Gegenstände, die nicht hauptsächlich aus Metall bestehen, erlangen kaum Vorteile daraus, dass sie teilweise aus Lebendstahl bestehen.\n\nRüstungen und Schilde aus Lebendstahl können Metallwaffen beschädigen, von denen sie getroffen werden. Immer wenn der Träger einer Metallwaffe eine natürliche 1 bei einem Angriffswurf gegen eine Kreatur würfelt, die eine Rüstung oder einen Schild aus Lebendstahl trägt, muss für den Gegenstand ein Zähigkeitswurf gegen SG 20 gelingen, ansonsten erhält er den Zustand Beschädigt. Ist die Waffe bereits beschädigt, wird sie stattdessen zerstört. Lebendstahl kann auf diese Weise allerdings keiner Adamantwaffe schaden.\n\nLebendstahl besitzt 35 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 15."
+  },
+  {
+    "id": "2876165c-4c6f-5ca3-a67c-f4358ab278ab",
+    "name": "Mithral",
+    "applies_to": [
+      "armor_light",
+      "armor_medium",
+      "armor_heavy",
+      "shield",
+      "weapon"
+    ],
+    "restriction_note": "Nur Gegenstände hauptsächlich aus Metall.",
+    "counts_as_masterwork": true,
+    "price_modifiers": [
+      {
+        "item": "Leichte Rüstung",
+        "price": "+1.000 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+4.000 GM"
+      },
+      {
+        "item": "Schwere Rüstung",
+        "price": "+9.000 GM"
+      },
+      {
+        "item": "Schild",
+        "price": "+1.500 GM"
+      },
+      {
+        "item": "Sonstige Gegenstände",
+        "price": "+500 GM/Pfd."
+      }
+    ],
+    "description": "Mithral ist ein seltenes, silberglänzendes Metall, das leichter, aber genauso hart wie Stahl ist. Wenn es wie dieser verarbeitet wird, kann man mit ihm hervorragende Rüstungen und andere Gegenstände herstellen. In Bezug auf Bewegung und andere Einschränkungen sind die meisten Mithralrüstungen um eine Kategorie leichter als gewöhnlich. Schwere Rüstungen gelten als mittelschwer, mittelschwere Rüstungen als leicht, leichte Rüstungen allerdings noch immer als leicht. Diese Minderung verleiht jedoch keine Fertigkeit im Umgang mit den jeweiligen Rüstungen. Ein Charakter, der eine Ritterrüstung aus Mithral trägt, muss im Umgang mit schweren Rüstungen geübt sein, damit er nicht bei allen Angriffswürfen und Fertigkeitswürfen die mit Bewegung zu tun haben, dem Rüstungsmalus unterliegt. Für Rüstungen und Schilde aus Mithral verringert sich die Chance auf einen Zauberpatzer um 10 %, der maximale Geschicklichkeitsbonus erhöht sich um 2 und der Rüstungsmalus verringert sich um 3 (bis zu einem Minimum von 0).\n\nEin Gegenstand aus Mithral wiegt nur halb soviel wie der gleiche Gegenstand aus einem anderen Metall. Bei Waffen ändert das leichtere Gewicht nichts an der Größenkategorie oder der Einfachheit, mit der die Waffe eingesetzt wird (sei es eine leichte, eine Einhand- oder eine Zweihandwaffe). Gegenstände, die nicht hauptsächlich aus Metall bestehen, werden kaum dadurch beeinflusst, wenn man sie teilweise aus Mithral fertigt. (Ein Langschwert kann eine Mithralwaffe sein, ein Kampfstab jedoch nicht.) In Bezug auf die Überwindung von Schadensreduzierung gelten Mithralwaffen als Silbern.\n\nWaffen und Rüstungen aus Mithral gelten immer als Meisterarbeiten und der Preis für diese Qualität ist in den unten genannten Kosten enthalten.\n\nMithral besitzt 30 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 15."
+  },
+  {
+    "id": "88c9d212-c302-5c78-9220-f3f8122d3c60",
+    "name": "Peitschenholz",
+    "applies_to": [
+      "weapon"
+    ],
+    "restriction_note": "Nur Waffen aus Holz oder mit hölzernem Griff (z. B. Äxte, Speere).",
+    "counts_as_masterwork": false,
+    "price_modifiers": [],
+    "description": "Vanarische Holzarbeiter stellen dieses äußerst biegsame Material in einem langwierigen Vorgang her. Im Grunde ist Peitschenholz ein Verbund aus mehreren biegsamen Holzfasern, die miteinander verwoben und verklebt werden, um eine gleichermaßen flexible wie stabile Einheit zu bilden. Nur Waffen aus Holz oder mit hölzernen Griffen (wie Äxte und Speere) können aus Peitschenholz hergestellt werden. Setzt jemand eine Waffe aus Peitschenholz ein, erhält er einen Bonus von +2 auf die KMV, wenn er sich gegen den Versuch eines Gegners wehrt, die Waffe zu zerschmettern. Die Trefferpunkte einer Waffe aus Peitschenholz erhöhen sich um 5. Unter der Wirkung des Zaubers Eisenholz verliert das Peitschenholz seine besonderen Eigenschaften. Waffen aus Peitschenholz sind um 500 GM teurer als gewöhnliche Waffen ihrer Art."
+  },
+  {
+    "id": "ab737d9b-3206-515f-87d9-fc0747d11680",
+    "name": "Schwarzblattstoff",
+    "applies_to": [
+      "armor_light",
+      "armor_medium"
+    ],
+    "restriction_note": "Nur Leder-, Fell- oder Hautrüstungen; keine Schilde oder Metallrüstungen.",
+    "counts_as_masterwork": true,
+    "price_modifiers": [
+      {
+        "item": "Kleidung",
+        "price": "+500 GM"
+      },
+      {
+        "item": "Leichte Rüstung",
+        "price": "+750 GM"
+      },
+      {
+        "item": "Mittelschwere Rüstung",
+        "price": "+1.500 GM"
+      },
+      {
+        "item": "Sonstige Gegenstände",
+        "price": "+375 GM/Pfd."
+      }
+    ],
+    "description": "Schwarzblattstoff ist ein besonders flexibles Material, das durch das Verweben von Blättern und dünnen Rindenstreifen des Schwarzbaums entsteht. Das fertige Gewebe wird anschließend einem besonderen alchemistischen Vorgang unterzogen. Das daraus entstandene Material ist ebenso robust wie gehärtetes Leder, allerdings viel leichter, weshalb es sich ausgezeichnet zur Herstellung von Rüstungen eignet. Bei Rüstungen aus Schwarzblattstoff verringert sich die auf Zauberpatzer um 10 % (bis zu einem Minimum von 5 %), der maximale Geschicklichkeitsbonus erhöht sich um 2 und der Rüstungsmalus verringert sich um 3 (bis zu einem Minimum von 0).\n\nEin Gegenstand aus Schwarzblattstoff wiegt nur halb so viel wie ein gleicher Gegenstand aus Leder, Fell oder Haut. Gegenstände, die nicht hauptsächlich aus Leder, Fell oder Haut bestehen, werden kaum davon beeinflusst, wenn sie zum Teil aus Schwarzblattstoff hergestellt sind. Daher können Waffenröcke, Lederrüstungen, beschlagene Lederrüstungen und Fellrüstungen aus Schwarzblattstoff hergestellt werden (wenngleich auch andere Arten von Leder- oder Fellrüstungen möglich sind). Da Schwarzblattstoff immer flexibel bleibt, kann man es nicht zur Herstellung von steifen Gegenständen wie Schilden und Metallrüstungen verwenden. Rüstungen aus Schwarzblattstoff sind immer Meisterarbeiten und der Preis für diese Qualität ist bereits in den unten aufgeführten Kosten enthalten.\n\nSchwarzblattstoff besitzt 20 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 10."
+  },
+  {
+    "id": "bb42bdf5-d988-5335-9f36-49a469a629cc",
+    "name": "Schwarzholz",
+    "applies_to": [
+      "weapon",
+      "shield",
+      "ammunition"
+    ],
+    "restriction_note": "Nur Gegenstände ganz oder größtenteils aus Holz.",
+    "counts_as_masterwork": true,
+    "price_modifiers": [],
+    "description": "Dieses seltene magische Holz ist ebenso hart wie normales Holz, aber sehr leicht. Jeder Gegenstand, der gänzlich oder teilweise aus Holz besteht (wie ein Bogen oder ein Speer) und aus Schwarzholz hergestellt wird, gilt als Meisterarbeit und wiegt nur die Hälfte eines normalen Holzgegenstandes dieser Art. Gegenstände, die für gewöhnlich nicht oder nur teilweise aus Holz hergestellt werden (wie eine Streitaxt oder ein Streitkolben), können entweder nicht aus Schwarzholz hergestellt werden oder sie erhalten nicht die besonderen Vorzüge durch das Schwarzholz. Der Rüstungsmalus für einen Schild aus Schwarzholz ist im Vergleich zu einem gewöhnlichen Schild seiner Art um 2 geringer. Um den Preis eines Gegenstandes aus Schwarzholz zu bestimmen, wird das ursprüngliche Gewicht verwendet und 10 GM pro Pfund zu dem Preis einer Meisterarbeit dieses Gegenstandes hinzugerechnet.\n\nSchwarzholz besitzt 10 Trefferpunkte pro 2,5 cm Stärke und eine Härte von 5."
+  },
+  {
+    "id": "94c2bd49-095e-50d1-9140-2b5a3d85480d",
+    "name": "Trauerwurz",
+    "applies_to": [
+      "weapon"
+    ],
+    "restriction_note": "Nur Waffen aus Holz oder Nahkampfwaffen mit hölzernem Griff.",
+    "counts_as_masterwork": false,
+    "price_modifiers": [],
+    "description": "Die Wurzel eines Trauertann besitzt merkwürdige Eigenschaften. Wenn mit einer Waffe aus Trauerwurz ein kritischer Treffer bestätigt wird, absorbiert sie einen Teil der Lebenskraft der getroffenen Kreatur. Die getroffene Kreatur ist unverletzt und die Waffe aus Trauerwurz erhält 1 Lebenskraftpunkt. Ein Träger mit einem arkanen oder Ki-Vorrat kann mit einer Schnellen Aktion 1 Lebenskraftpunkt aus der Trauerwurzwaffe ziehen und entweder in 1 Ki-Punkt oder 1 arkanen Vorratspunkt umwandeln. Die meisten Trauerwurzwaffen können nur 1 Lebenskraftpunkt gleichzeitig speichern, allerdings gibt es auch hochwertigeres Trauerwurz. Die mächtigsten Varianten können bis zu 3 Lebenskraftpunkte gleichzeitig bewahren, nicht aufgebrauchte Lebenskraftpunkte lösen sich in jedem Fall bei Anbruch der Dämmerung auf.\n\nMit Trauerwurz kann man eine beliebige Waffe aus Holz oder eine Nahkampfwaffe mit einem hölzernen Griff erschaffen. Die Herstellungskosten einer Trauerwurzwaffe steigen, je größer ihr Speichervorrat ist: der Preis einer Waffe für 1 Lebenskraftpunkt steigt um 1.000 GM, für 2 Lebenskraftpunkte um 2.000 GM und für 3 Lebenskraftpunkte um 4.000 GM."
+  },
+  {
+    "id": "4bdd0219-d1d5-5ef7-819e-f9c718fda365",
+    "name": "Viridium",
+    "applies_to": [
+      "weapon",
+      "ammunition"
+    ],
+    "restriction_note": null,
+    "counts_as_masterwork": false,
+    "price_modifiers": [
+      {
+        "item": "Munition",
+        "price": "+20 GM pro Gegenstand"
+      },
+      {
+        "item": "Waffe",
+        "price": "+200 GM"
+      }
+    ],
+    "description": "Dieses dunkelgrüne Vulkanglas ähnelt Obsidian. Es entsteht, wenn geschmolzenes Gestein mit ungewöhnlichen Spurenelementen aus der Tiefe der Erde durchsetzt wird, deren Ausströmungen für Lebewesen giftig sind. Das Glas kann zu rasiermesserscharfen Stücken zerlegt werden, doch schon wenn wenige Mengen an Viridium in die Blutbahn gelangen, kann es eine zehrende Krankheit auslösen.\n\nJeder erfolgreiche Treffer mit einer Viridiumwaffe führt dazu, dass das Ziel an Lepra erkrankt (ZÄH SG 12, keine Wirkung). Bei einem erfolgreichen kritischen Treffer bricht ein winziges Stück des Viridiums im Opfer ab und hat die gleiche Wirkung wie Grünblutöl (Zähigkeit SG 13, keine Wirkung).\n\nEine Kreatur, die eine Viridiumwaffe bei sich trägt, muss alle 24 Stunden einen Rettungswurf ablegen, ansonsten erkrankt sie an Lepra. Dies gilt nicht, wenn die Waffe in einem außerdimensionalen Raum (wie einem Effizienten Köcher) oder in einer mit Blei ausgelegten Scheide aufbewahrt wird.Schlicke, Pflanzen und Externare sind gegen die tödliche Strahlung des Viridiums immun.\n\nViridiumwaffen besitzen die halbe Härte der Basiswaffe und die Eigenschaft Zerbrechlich. Für zusätzlich +1.000 GM pro Waffe bzw. +20 GM pro Munitionseinheit kann Viridium auf magische Weise gehärtet werden. Dadurch entfällt die Eigenschaft Zerbrechlich, alle anderen Eigenschaften des Gegenstandes bleiben aber unberührt."
+  }
+]

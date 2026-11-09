@@ -5,7 +5,8 @@
   wird auf alle Fertigkeitswürfe angerechnet, die auf Geschicklichkeit oder
   Stärke basieren" — armor's and shield's add up ("Wenn ein Charakter
   gleichzeitig eine Rüstung und einen Schild trägt, gelten beide
-  Rüstungsmali"); masterwork lowers each by 1, never above 0.
+  Rüstungsmali"); masterwork lowers each by 1, a special material by its
+  own amount (`rules/materials.py`, Mithral 3), never above 0.
 - **Ungeübt**: "Ein Charakter, der Rüstungen und/oder Schilde trägt, in deren
   Umgang er nicht geübt ist, muss den Rüstungsmalus … auf alle
   Angriffswürfe rechnen" — per item, against its proficiency feat (picked
@@ -13,6 +14,8 @@
 - **Bewegungsrate**: "Mittelschwere oder schwere Rüstungen verlangsamen ihren
   Träger" — 9 m -> 6 m, 6 m -> 4,5 m (the table's two columns, extended to
   faster speeds by the Pferdeharnisch table: 12 -> 9, 15 -> 10,5, 18 -> 12).
+  Mithral armor counts one class lighter here (`materials.effective_weight_class`),
+  but not for proficiency (`required_proficiency_feat` keeps the armor's own).
   Zwerge keep 6 m — no Zwerg is in the catalog yet; once one is, its
   "Langsam und beständig" belongs in `SPEED_UNAFFECTED_BY_ARMOR_ABILITY_IDS`.
 
@@ -23,6 +26,7 @@ carrying capacity yet.
 from collections.abc import Iterable
 from uuid import UUID
 
+from .materials import check_penalty_reduction
 from .modifiers import Modifier, ModifierTarget
 
 ARMOR_SPEEDS: dict[float, float] = {6: 4.5, 9: 6, 12: 9, 15: 10.5, 18: 12}
@@ -53,10 +57,11 @@ def armored_speed(speed: float) -> float:
 
 
 def check_penalty(item, gear_row) -> int:
-    """One equipped armor/shield's Rüstungsmalus (0 or negative)."""
+    """One equipped armor/shield's Rüstungsmalus (0 or negative), lowered by
+    masterwork or its special material (`rules/materials.py`)."""
     penalty = item.armor_check_penalty or 0
-    if penalty and gear_row.is_masterwork:
-        penalty += 1
+    if penalty:
+        penalty += check_penalty_reduction(gear_row)
     return min(0, penalty)
 
 

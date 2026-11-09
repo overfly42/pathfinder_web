@@ -201,7 +201,9 @@ Kurzfassung als Einstiegspunkt:
       bzw. −2 auf Angriffe. Die "Extras" (Beriemter Panzerhandschuh,
       Rüstungs-/Schildstacheln als Rüstungszusatz) sind nicht im Katalog.
 - [ ] Magische Verzauberung/Material als Berechnung statt Freitext —
-      `roadmap.md`.
+      `roadmap.md`. Der Material-Teil ist erledigt (2026-11-09, roadmap.md
+      Slice 4 „Besondere Materialien“); offen bleibt die Berechnung der
+      Waffeneigenschaften über die Energieschaden-Fälle hinaus.
 - [ ] Wondrous-Item-Katalog mit echter Attributsboni-Wirkung — `roadmap.md`.
 - [ ] Freie Attributseingabe / höheres Punktekauf-Budget (aktuell fest auf
       `{10, 15, 20, 25}` Punkte begrenzt) — `roadmap.md`.

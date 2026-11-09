@@ -185,6 +185,16 @@ from .rules.feat_slots import SECONDARY_CLASS_FEATURE_LEVELS
 from .rules.secondary_class import secondary_granted_ability_ids_and_levels
 from .rules.defenses import build_defenses
 from .rules.maneuvers import cmb_notes
+from .rules.materials import (
+    armor_material_modifiers,
+    effective_weight_class,
+    is_masterwork as material_is_masterwork,
+    item_kind as material_item_kind,
+    material_summary,
+    max_dex_bonus as material_max_dex_bonus,
+    weapon_damage_adjustment as material_damage_adjustment,
+    weapon_notes as material_weapon_notes,
+)
 from .rules.save_notes import save_notes
 from .rules.senses import SENSE_LABELS, SENSE_TARGETS
 from .rules.speed import (
@@ -390,7 +400,8 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         class_granted_proficiency_feat_ids=class_granted_weapon_feat_ids,
         chosen_weapon_ids=chosen_weapon_ids,
         weapon_focus_weapon_ids=weapon_focus_weapon_ids,
-        equipped_armor_weight_class=armor_item.armor_weight_class if armor_item else None,
+        # Mithral counts one class lighter for class limits (`rules/materials.py`).
+        equipped_armor_weight_class=effective_weight_class(armor_item, armor_gear_row) if armor_item else None,
         has_shield_equipped=shield_gear_row is not None and items.get(shield_gear_row.item_id) is not None,
         equipped_weapon_ids=equipped_weapon_ids,
         kensai_chosen_weapon_id=weapon_choice_by_ability_id.get(KENSAI_WEAPON_CHOICE_ABILITY_ID),
@@ -438,6 +449,8 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         context.feat_ids | context.class_granted_proficiency_feat_ids,
         (str(skill_id) for skill_id in db.scalars(select(BaseSkill.id).where(BaseSkill.ability.in_(("ST", "GE"))))),
     )
+    # SR/resistances and skill bonuses of the armor's/shield's special material.
+    gear_ac_modifiers += armor_material_modifiers(equipped_armor)
     all_modifiers = (
         character_modifiers(context)
         + race_skill_modifiers(race_ability_ids)
@@ -533,7 +546,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     # armor is barding, which also grounds a flyer.
     slowed_by_armor = (
         armor_item is not None
-        and armor_item.armor_weight_class in SLOWING_ARMOR
+        and effective_weight_class(armor_item, armor_gear_row) in SLOWING_ARMOR
         and not set(race_ability_ids) & SPEED_UNAFFECTED_BY_ARMOR_ABILITY_IDS
     )
     # A class's fast movement counts before the armor ("Dieser Bonus wird
@@ -2708,6 +2721,18 @@ def _build_gear(db: Session, character: Character) -> list[dict]:
             entry["enhancement"] = f"+{gear_row.enhancement}"
         if gear_row.is_masterwork:
             entry["isMasterwork"] = True
+        # Which special materials the item can be made of (`BaseMaterial.applies_to`),
+        # and the one it is (`rules/materials.py`).
+        if (kind := material_item_kind(item)) is not None:
+            entry["materialKind"] = kind
+        if gear_row.material is not None:
+            entry["material"] = {
+                "id": str(gear_row.material.id),
+                "name": gear_row.material.name,
+                "countsAsMasterwork": gear_row.material.counts_as_masterwork,
+                "effects": material_summary(item, gear_row),
+                "description": gear_row.material.description,
+            }
         if gear_row.properties:
             entry["properties"] = gear_row.properties
         # Structured abilities (roadmap.md's "Magische Verzauberung/Material
@@ -2835,9 +2860,11 @@ def _gear_ac_modifiers(
                 target=ModifierTarget.AC,
             )
         )
-        # Armor's cap, and a shield's own one (Turmschild: +2) — the lower wins.
-        if item.max_dex_bonus is not None and category in ("armor", "shield"):
-            max_dex_bonus = item.max_dex_bonus if max_dex_bonus is None else min(max_dex_bonus, item.max_dex_bonus)
+        # Armor's cap, and a shield's own one (Turmschild: +2) — the lower
+        # wins; a special material raises it (Mithral +2).
+        item_cap = material_max_dex_bonus(item, gear_row)
+        if item_cap is not None and category in ("armor", "shield"):
+            max_dex_bonus = item_cap if max_dex_bonus is None else min(max_dex_bonus, item_cap)
     return modifiers, max_dex_bonus
 
 
@@ -3128,7 +3155,8 @@ def _build_weapon_attacks(
         # magical enhancement bonus (RAW: a weapon with any enhancement is
         # already masterwork) — only contributes once no `enhancement` is
         # active at all, attack roll only, never damage.
-        masterwork_attack_bonus = 1 if gear_row.is_masterwork and enhancement == 0 else 0
+        # A material counting as masterwork (Adamant, Mithral, ...) counts too.
+        masterwork_attack_bonus = 1 if material_is_masterwork(gear_row) and enhancement == 0 else 0
 
         is_ranged = item.weapon_range is not None
         power_attack = (
@@ -3181,6 +3209,8 @@ def _build_weapon_attacks(
                 + (0 if is_ranged else melee_damage_bonus)
                 + power_attack_damage
                 + any_damage_bonus
+                # Alchemistensilber −1 on slashing/piercing (`rules/materials.py`).
+                + material_damage_adjustment(item, gear_row)
             )
             piece = damage_dice + (_fmt(flat_damage) if flat_damage else "")
             if item.damage_type:
@@ -3214,6 +3244,7 @@ def _build_weapon_attacks(
             notes.append("Meisterarbeit (+1 Angriff)")
         if not is_proficient:
             notes.append(f"Nicht geübt ({_fmt(NOT_PROFICIENT_ATTACK_PENALTY)})")
+        notes.extend(material_weapon_notes(item, gear_row))
         if not is_ranged:
             notes.extend(melee_attack_notes)
         if notes:

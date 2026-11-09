@@ -745,7 +745,13 @@ export function CharacterSheetPage() {
     }
   }
 
-  async function handleSaveItemDetail(id: string, enhancement: string, isMasterwork: boolean, properties: string[]) {
+  async function handleSaveItemDetail(
+    id: string,
+    enhancement: string,
+    isMasterwork: boolean,
+    properties: string[],
+    materialId: string | null,
+  ) {
     if (!isRealCharacter) {
       setCharacter((prev) =>
         prev
@@ -760,6 +766,7 @@ export function CharacterSheetPage() {
         enhancement: parseInt(enhancement, 10) || 0,
         is_masterwork: isMasterwork,
         properties,
+        material_id: materialId,
       });
       refetch();
     } catch {

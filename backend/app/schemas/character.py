@@ -577,7 +577,10 @@ class GearUpdate(BaseModel):
     server-side for an item with no `BaseItem.masterwork_price_delta` (that
     field's docstring covers which categories have one) — same "reject at
     the boundary, don't guess" convention as `stored_spell_id`'s
-    category check just above."""
+    category check just above. `material_id` sets the item's one special
+    material (`BaseMaterial`); an explicit `null` removes it, omitting it
+    leaves it unchanged. Rejected for an item kind the material doesn't
+    apply to (`rules/materials.item_kind`)."""
 
     quantity: int | None = None
     enhancement: int | None = None
@@ -585,6 +588,7 @@ class GearUpdate(BaseModel):
     properties: list[str] | None = None
     special_ability_ids: list[UUID] | None = None
     stored_spell_id: UUID | None = None
+    material_id: UUID | None = None
 
     @field_validator("quantity")
     @classmethod

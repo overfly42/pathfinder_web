@@ -228,6 +228,36 @@ class BaseWeaponSpecialAbility(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class BaseMaterial(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+    """Catalog of special materials (Ausrüstungskompendium, "Besondere
+    Materialien"; roadmap.md slice 4) a weapon, armor, shield or ammunition
+    can be made of — composition-only, same convention as
+    `BaseWeaponSpecialAbility`: what a material *does* is resolved by id in
+    `app.rules.materials`, never from a column here.
+
+    `applies_to` is the item kinds a material can be picked for
+    ("armor_light"/"armor_medium"/"armor_heavy" by the armor's own weight
+    class, "shield", "weapon", "ammunition" — `rules/materials.item_kind`),
+    enforced by the gear endpoint. `restriction_note` is the PRD's narrower
+    restriction ("nur Lederrüstungen", "nur Holz") the catalog can't check
+    because `BaseItem` doesn't record what an item is made of — informative
+    only. `counts_as_masterwork` makes every item of that material
+    masterwork, whatever `CharacterGear.is_masterwork` says.
+    `price_modifiers` are the PRD price table rows verbatim
+    (`{"item", "price"}`), display only — the app tracks no gold; materials
+    priced in prose (Kaltes Eisen, Schwarzholz, ...) have none and carry
+    the rule in `description`."""
+
+    __tablename__ = "base_materials"
+
+    name: Mapped[str] = mapped_column(String(255))
+    applies_to: Mapped[list[str]] = mapped_column(JSON, default=list)
+    restriction_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    counts_as_masterwork: Mapped[bool] = mapped_column(Boolean, default=False)
+    price_modifiers: Mapped[list[dict]] = mapped_column(JSON, default=list)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 class CharacterGearSpecialAbility(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     """Which special abilities (`BaseWeaponSpecialAbility`) a specific
     `CharacterGear` row has — a gear item can carry more than one (up to the

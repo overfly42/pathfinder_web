@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { GearItem } from '../../types/character';
+import { apiGet } from '../../api/client';
+import type { GearItem, MaterialOption } from '../../types/character';
 
 const ENHANCEMENT_OPTIONS = ['+0', '+1', '+2', '+3', '+4', '+5'];
 const WEAPON_PROPERTIES = [
@@ -16,13 +17,17 @@ const WEAPON_PROPERTIES = [
 interface ItemDetailModalProps {
   item: GearItem | null;
   onClose: () => void;
-  onSave: (id: string, enhancement: string, isMasterwork: boolean, properties: string[]) => void;
+  onSave: (id: string, enhancement: string, isMasterwork: boolean, properties: string[], materialId: string | null) => void;
 }
 
 export function ItemDetailModal({ item, onClose, onSave }: ItemDetailModalProps) {
   const [enhancement, setEnhancement] = useState('+0');
   const [isMasterwork, setIsMasterwork] = useState(false);
   const [properties, setProperties] = useState<string[]>([]);
+  const [materialId, setMaterialId] = useState<string | null>(null);
+  // The special material catalog, loaded once the first item that can have one is opened.
+  const [materials, setMaterials] = useState<MaterialOption[] | null>(null);
+  const [materialsError, setMaterialsError] = useState(false);
 
   // Re-seed the edit state from the actual item's stored values every time a (different) item
   // is opened, instead of keeping whatever the previous item left behind.
@@ -31,7 +36,20 @@ export function ItemDetailModal({ item, onClose, onSave }: ItemDetailModalProps)
     setEnhancement(item.enhancement ?? '+0');
     setIsMasterwork(item.isMasterwork ?? false);
     setProperties(item.properties ?? []);
+    setMaterialId(item.material?.id ?? null);
   }, [item]);
+
+  const needsMaterials = item?.materialKind != null && materials === null;
+  useEffect(() => {
+    if (!needsMaterials) return;
+    apiGet<MaterialOption[]>('/api/materials')
+      .then(setMaterials)
+      .catch(() => setMaterialsError(true));
+  }, [needsMaterials]);
+
+  const materialOptions = (materials ?? []).filter((m) => item?.materialKind && m.appliesTo.includes(item.materialKind));
+  const selectedMaterial = materialOptions.find((m) => m.id === materialId) ?? null;
+  const masterworkFromMaterial = selectedMaterial?.countsAsMasterwork ?? false;
 
   function toggleProperty(property: string) {
     setProperties((prev) =>
@@ -40,7 +58,7 @@ export function ItemDetailModal({ item, onClose, onSave }: ItemDetailModalProps)
   }
 
   function handleDone() {
-    if (item) onSave(item.id, enhancement, isMasterwork, properties);
+    if (item) onSave(item.id, enhancement, isMasterwork, properties, materialId);
     onClose();
   }
 
@@ -73,16 +91,61 @@ export function ItemDetailModal({ item, onClose, onSave }: ItemDetailModalProps)
             </div>
           </div>
 
+          {item?.materialKind && (
+            <div className="detail-group">
+              <div className="detail-label">Material</div>
+              {materialsError ? (
+                <p className="desc">Materialien konnten nicht geladen werden.</p>
+              ) : (
+                <select
+                  className="material-select"
+                  value={materialId ?? ''}
+                  disabled={materials === null}
+                  onChange={(e) => setMaterialId(e.target.value || null)}
+                >
+                  <option value="">— kein besonderes Material —</option>
+                  {materialOptions.map((m) => (
+                    <option key={m.id} value={m.id}>{m.name}</option>
+                  ))}
+                </select>
+              )}
+              {selectedMaterial && (
+                <div className="material-info">
+                  {selectedMaterial.restrictionNote && <p className="desc">{selectedMaterial.restrictionNote}</p>}
+                  {selectedMaterial.priceModifiers.length > 0 && (
+                    <p className="desc">
+                      Preis: {selectedMaterial.priceModifiers.map((p) => `${p.item} ${p.price}`).join(' · ')}
+                    </p>
+                  )}
+                  {selectedMaterial.description && (
+                    <details>
+                      <summary>Regeltext</summary>
+                      {selectedMaterial.description.split('\n\n').map((paragraph) => (
+                        <p className="desc" key={paragraph}>{paragraph}</p>
+                      ))}
+                    </details>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="detail-group">
             <div className="detail-label">Meisterarbeit</div>
             <div className="chip-row single">
-              <button
-                type="button"
-                className={`chip${isMasterwork ? ' active' : ''}`}
-                onClick={() => setIsMasterwork((prev) => !prev)}
-              >
-                {isMasterwork ? 'Ja' : 'Nein'}
-              </button>
+              {masterworkFromMaterial ? (
+                <button type="button" className="chip active" disabled title="Das Material gilt immer als Meisterarbeit">
+                  Ja (durch {selectedMaterial?.name})
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={`chip${isMasterwork ? ' active' : ''}`}
+                  onClick={() => setIsMasterwork((prev) => !prev)}
+                >
+                  {isMasterwork ? 'Ja' : 'Nein'}
+                </button>
+              )}
             </div>
           </div>
 

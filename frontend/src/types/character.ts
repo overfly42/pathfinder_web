@@ -250,6 +250,32 @@ export interface GearItem {
   isActive?: boolean;
   /** Spell stored in a wand instance (PATCH .../gear/{item_id} with stored_spell_id). */
   storedSpell?: string;
+  /** Which special materials fit this item (`BaseMaterial.appliesTo`): armor_light/medium/heavy,
+   *  shield, weapon, ammunition. Absent when no material can be picked. */
+  materialKind?: string;
+  /** The item's one special material (PATCH .../gear/{item_id} with material_id). */
+  material?: GearMaterial;
+}
+
+/** A gear item's special material with its computed effect lines (backend `rules/materials.py`). */
+export interface GearMaterial {
+  id: string;
+  name: string;
+  countsAsMasterwork: boolean;
+  effects: string[];
+  description: string | null;
+}
+
+/** One row of the special material catalog (`GET /api/materials`). */
+export interface MaterialOption {
+  id: string;
+  name: string;
+  appliesTo: string[];
+  restrictionNote: string | null;
+  countsAsMasterwork: boolean;
+  /** PRD price table rows verbatim, display only. */
+  priceModifiers: { item: string; price: string }[];
+  description: string | null;
 }
 
 /** One physical wand (`CharacterWand`) — own stored spell and own charge counter. */

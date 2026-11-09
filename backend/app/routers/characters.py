@@ -35,6 +35,7 @@ from ..models import (
     BaseFeat,
     BaseFeatRequiredBab,
     BaseItem,
+    BaseMaterial,
     BaseRace,
     BaseSkill,
     BaseSkillSpecialization,
@@ -113,6 +114,7 @@ from ..rules.spells import (
     spontaneous_known_budget,
     total_spell_slots,
 )
+from ..rules.materials import item_kind as material_item_kind
 from ..rules.weapon_abilities import is_togglable
 from ..schemas.character import (
     AdvanceTime,
@@ -1881,6 +1883,15 @@ def update_gear(
         if db.get(BaseSpell, body.stored_spell_id) is None:
             raise HTTPException(status_code=422, detail="Unknown stored_spell_id")
         gear_row.stored_spell_id = body.stored_spell_id
+    if "material_id" in body.model_fields_set:
+        if body.material_id is not None:
+            material = db.get(BaseMaterial, body.material_id)
+            if material is None:
+                raise HTTPException(status_code=422, detail="Unknown material_id")
+            item = db.get(BaseItem, item_id)
+            if item is None or material_item_kind(item) not in material.applies_to:
+                raise HTTPException(status_code=422, detail=f"{material.name} can't be used for this item")
+        gear_row.material_id = body.material_id
     db.commit()
     db.refresh(character)
     return character

@@ -11,7 +11,7 @@ from ..rules.progression import class_bab, class_save_bonus
 from .base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 from .base_class import BaseClass
 from .effect import CharacterAbilityUsage, CharacterEffect
-from .item import CharacterGearSpecialAbility
+from .item import BaseMaterial, CharacterGearSpecialAbility
 from .race import BaseRaceAbility
 from .spell import CharacterSpellPreparation, CharacterSpellSlotUsage
 
@@ -701,8 +701,16 @@ class CharacterGear(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     charges_remaining: Mapped[int | None] = mapped_column(Integer, nullable=True)
     uses_remaining_today: Mapped[int | None] = mapped_column(Integer, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=False)
+    # The one special material this copy is made of (`BaseMaterial`, PRD
+    # "Besondere Materialien"; one per item by decision 2026-11-09 — the PRD
+    # itself only gives an armor the best of several). Its effects are
+    # `rules/materials.py`'s.
+    material_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("base_materials.id"), nullable=True
+    )
 
     special_abilities: Mapped[list["CharacterGearSpecialAbility"]] = relationship(cascade="all, delete-orphan")
+    material: Mapped["BaseMaterial | None"] = relationship()
 
 
 class CharacterWand(Base, UUIDPrimaryKeyMixin, TimestampMixin):

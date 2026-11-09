@@ -22,6 +22,7 @@ from app.seed import (
     condition_seed,
     feat_seed,
     item_seed,
+    material_seed,
     race_seed,
     secondary_class_seed,
     skill_seed,
@@ -60,6 +61,7 @@ _SEED_FUNCTIONS: list[tuple[object, str]] = [
     (item_seed, "seed_items"),
     (item_seed, "seed_item_granted_spells"),
     (weapon_ability_seed, "seed_weapon_abilities"),
+    (material_seed, "seed_materials"),
     (trait_seed, "seed_traits"),
     (condition_seed, "seed_conditions"),
 ]

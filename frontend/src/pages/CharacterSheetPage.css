@@ -435,3 +435,9 @@
 .companion-hp-row input { width: 48px; margin-top: 0; }
 .companion-link { font-family: 'Spectral', serif; font-size: 13px; color: var(--ink); background: var(--parchment-2); border: 1px solid var(--brass-dark); border-radius: 4px; padding: 3px 10px; cursor: pointer; }
 .companion-link:hover { background: var(--parchment-shadow); }
+
+/* Special material picker in the item dialog. */
+.material-select { font-family: 'Spectral', serif; font-size: 14px; padding: 4px 6px; max-width: 100%; }
+.material-info { margin-top: 6px; }
+.material-info .desc { margin: 2px 0; font-size: 13px; color: var(--ink-soft); }
+.material-info details summary { cursor: pointer; font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
