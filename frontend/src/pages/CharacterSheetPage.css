@@ -405,6 +405,11 @@
 .companion-switcher-current { font-family: 'Spectral', serif; font-weight: 600; color: var(--ink); }
 .companion-banner { border: 1px solid var(--parchment-shadow); border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 13px; color: var(--ink-soft); }
 .companion-banner p { margin: 2px 0; }
+.companion-banner > summary { cursor: pointer; list-style: none; position: relative; padding-left: 16px; }
+.companion-banner > summary::-webkit-details-marker { display: none; }
+.companion-banner > summary::before { content: '▸'; position: absolute; left: 0; top: 2px; color: var(--brass-dark); }
+.companion-banner[open] > summary::before { content: '▾'; }
+.companion-banner[open] > summary { margin-bottom: 4px; }
 .companion-archetype { margin: 4px 0; }
 .companion-archetype select { margin-left: 4px; }
 .companion-warning { color: var(--danger); }

@@ -42,19 +42,32 @@ export function CompanionBanner({ character, onChanged }: { character: Character
   const info = character.companion;
   if (!info) return null;
   const hdMismatch = info.expectedHitDice != null && info.expectedHitDice !== info.hitDice;
+  // Folded by default: the headline (and anything needing action) stays visible in the summary,
+  // HD/advancement, archetype, master notes and tricks unfold on click.
   return (
-    <div className="companion-banner">
-      {info.orphaned ? (
-        <p className="companion-warning">
-          Ohne Anspruch: {info.master.name} hat derzeit keinen Anspruch mehr auf diesen Gefährten. Der Gefährte
-          bleibt erhalten; seine Werte richten sich nach seinen aktuellen Trefferwürfeln.
-        </p>
-      ) : (
-        <p>
-          {info.trackLabel} von <strong>{info.master.name}</strong> — {companionLevelName(info.track)}{' '}
-          {info.effectiveLevel}: {formatCompanionBreakdown(info)}
-        </p>
-      )}
+    <details className="companion-banner">
+      <summary>
+        {info.orphaned ? (
+          <p className="companion-warning">
+            Ohne Anspruch: {info.master.name} hat derzeit keinen Anspruch mehr auf diesen Gefährten. Der Gefährte
+            bleibt erhalten; seine Werte richten sich nach seinen aktuellen Trefferwürfeln.
+          </p>
+        ) : (
+          <p>
+            {info.trackLabel} von <strong>{info.master.name}</strong> — {companionLevelName(info.track)}{' '}
+            {info.effectiveLevel}: {formatCompanionBreakdown(info)}
+          </p>
+        )}
+        {info.openHitDice > 0 && (
+          <p className="companion-open">
+            {info.openHitDice} TW mit offenen Entscheidungen (Fertigkeiten, Talente
+            {info.openHitPoints > 0 ? `, ${info.openHitPoints}× Trefferpunkte` : ''}) —{' '}
+            <Link className="companion-link" to={`/levelup/${character.id}`}>
+              jetzt ausfüllen
+            </Link>
+          </p>
+        )}
+      </summary>
       {info.track === 'familiar' ? (
         <p>
           Stufe des Meisters: {info.hitDice} — TP (halbe TP des Meisters), GAB, Rettungswürfe und
@@ -68,15 +81,6 @@ export function CompanionBanner({ character, onChanged }: { character: Character
         </p>
       )}
       {info.track !== 'familiar' && <CompanionArchetypePicker character={character} onChanged={onChanged} />}
-      {info.openHitDice > 0 && (
-        <p className="companion-open">
-          {info.openHitDice} TW mit offenen Entscheidungen (Fertigkeiten, Talente
-          {info.openHitPoints > 0 ? `, ${info.openHitPoints}× Trefferpunkte` : ''}) —{' '}
-          <Link className="companion-link" to={`/levelup/${character.id}`}>
-            jetzt ausfüllen
-          </Link>
-        </p>
-      )}
       {info.masterNotes.length > 0 && (
         <ul className="companion-master-notes">
           {info.masterNotes.map((note) => (
@@ -85,7 +89,7 @@ export function CompanionBanner({ character, onChanged }: { character: Character
         </ul>
       )}
       <CompanionTricks character={character} onChanged={onChanged} />
-    </div>
+    </details>
   );
 }
 
