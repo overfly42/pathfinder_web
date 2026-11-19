@@ -1,0 +1,38 @@
+/* Admin view (roadmap slice 11). Shared tokens/panel/text-input live in theme.css. */
+.admin-wrap { flex: 1 1 auto; display: flex; justify-content: center; padding: 26px 18px 60px; }
+.admin { width: 100%; max-width: 880px; display: flex; flex-direction: column; gap: 20px; }
+
+.admin-list-select { max-width: 360px; }
+
+.admin-message { margin: 0; padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+.admin-message.ok { background: rgba(60,107,71,0.18); border: 1px solid var(--forest-light); color: #cfe3cf; }
+.admin-message.error { background: rgba(126,42,38,0.2); border: 1px solid var(--wax-light); color: #f0c6bd; }
+
+.admin-group + .admin-group { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--parchment-shadow); }
+.admin-group h3 { font-family: 'Cinzel', serif; font-size: 14px; color: var(--brass-dark); margin: 0 0 8px; }
+
+.admin-entries { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.admin-entries li { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+
+.admin-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 auto; }
+.admin-inline .text-input { flex: 1 1 200px; width: auto; padding: 6px 10px; font-size: 14px; }
+
+.admin-btn {
+  font-family: 'Cinzel', serif; font-weight: 600; font-size: 12px;
+  color: #2a1608;
+  background: linear-gradient(180deg, var(--brass-light), var(--brass));
+  border: 1px solid var(--brass-dark); border-radius: 6px;
+  padding: 7px 12px; cursor: pointer; white-space: nowrap;
+}
+.admin-btn:disabled { opacity: 0.5; cursor: default; }
+.admin-link {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font-family: inherit; font-size: 12.5px; color: var(--ink-faint); text-decoration: underline;
+}
+.admin-link:hover { color: var(--brass-dark); }
+
+.admin-note { font-size: 13px; color: var(--ink-soft); margin: 0 0 12px; }
+.admin-empty { color: var(--ink-faint); margin: 0; }
+.admin-freetext + .admin-freetext { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--parchment-shadow); }
+.admin-freetext-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
+.admin-meta { font-size: 12.5px; color: var(--ink-faint); }

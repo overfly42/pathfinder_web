@@ -34,7 +34,7 @@ bestehenden UI-Mocks. Ersetzt `offene_punkte_ui_mocks.md` (Inhalt unten
 
 Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn → 14 → 13 dick).
 
-- [ ] **Admin-Ansicht: Auswahllisten** (Slice 11) — Spezialisierungen von Handwerk/Beruf/
+- [x] **Admin-Ansicht: Auswahllisten** (Slice 11, dünn gebaut 2026-11-19, `/admin`) — Spezialisierungen von Handwerk/Beruf/
       Auftreten anlegen, Freitext-Spezialisierungen in Katalogeinträge überführen;
       schreibt Seed-JSON und Datenbank. Keine Rollen/kein Login: App läuft nur lokal.
 - [ ] **Sprachen** (Slice 12) — siehe Punkt „Charaktersprachen" unten.

@@ -2645,7 +2645,20 @@ Small characters change (values become correct, not a regression).
       - The companion's sheet shows "Tieraspekt des Jägers: …" as a master
         note; the bonuses are computed on it.
 
-### 11. Admin view: choice lists (planned 2026-11-13)
+### 11. Admin view: choice lists (planned 2026-11-13, thin pass built 2026-11-19)
+
+**Built 2026-11-19:** `app/admin_lists.py` (registry `CHOICE_LISTS` +
+add/rename/promote), `routers/admin.py` (`/api/admin/lists/...`),
+`frontend/src/pages/AdminPage.tsx` at `/admin` (button "Verwaltung" on the
+no-character start page), tests in `tests/test_admin_lists.py` (they
+write a temporary copy of the seed file via the overridable
+`get_seed_dir` dependency, never the real fixture). New ids are
+`uuid5(list namespace, "<parent id>|<name>")`; a rename keeps the id, so
+re-adding an old name gets a counter suffix. Promote can either create a
+new entry or map the text onto an existing one (typo case); a level that
+already holds a row for the target gets the ranks added instead of a
+second row. Open: the real DB still has one free-text value
+(Auftreten "Geige", Merro Mercat) to promote by hand.
 
 **Decided 2026-11-13:** the app runs only locally and only while the
 owner plays, so admin and GM pages are plain routes (`/admin`, `/sl`) —

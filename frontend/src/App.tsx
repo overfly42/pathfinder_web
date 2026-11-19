@@ -3,6 +3,7 @@ import { CharacterSheetPage } from './pages/CharacterSheetPage';
 import { CharacterPrintPage } from './pages/CharacterPrintPage';
 import { CreationWizardPage } from './pages/CreationWizardPage';
 import { LevelUpWizardPage } from './pages/LevelUpWizardPage';
+import { AdminPage } from './pages/AdminPage';
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Route path="/print" element={<CharacterPrintPage />} />
       <Route path="/create" element={<CreationWizardPage />} />
       <Route path="/levelup/:characterId" element={<LevelUpWizardPage />} />
+      <Route path="/admin" element={<AdminPage />} />
     </Routes>
   );
 }

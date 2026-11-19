@@ -124,7 +124,10 @@ export function CharacterSheetPage() {
         <div className="main" style={{ justifyContent: 'center' }}>
           <Panel title="Kein Charakter">
             <p style={{ marginBottom: 16 }}>Diesem Nutzer sind noch keine Charaktere zugeordnet.</p>
-            <Link className="btn-levelup" to="/create">+ Neuer Charakter</Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <Link className="btn-levelup" to="/create">+ Neuer Charakter</Link>
+              <Link className="btn-levelup" to="/admin">Verwaltung</Link>
+            </div>
           </Panel>
         </div>
       </div>
