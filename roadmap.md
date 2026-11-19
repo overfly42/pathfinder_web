@@ -2645,7 +2645,129 @@ Small characters change (values become correct, not a regression).
       - The companion's sheet shows "Tieraspekt des Jägers: …" as a master
         note; the bonuses are computed on it.
 
+### 11. Admin view: choice lists (planned 2026-11-13)
+
+**Decided 2026-11-13:** the app runs only locally and only while the
+owner plays, so admin and GM pages are plain routes (`/admin`, `/sl`) —
+no `users.role` column, no login. A role can be added once real auth
+exists (`todos.md` "Auth-/Login-Flow").
+
+Purpose: extend the catalogs behind choice-based abilities — first the
+skill specializations of Handwerk/Beruf/Auftreten
+(`base_skill_specializations`) — so every pick has a stable UUID a later
+handler can key off, instead of free text that can never be wired.
+- **Add/rename entries** of a choice list ("Handwerk (Bögen)").
+- **Promote free text:** list every distinct
+  `CharacterSkillRank.custom_specialization` across characters; one
+  click creates the catalog row and rewrites the affected rank rows to
+  `specialization_id` (clearing the free text) in one transaction.
+- **Write-back:** the admin endpoint writes the seed JSON
+  (`fixtures/seed/base_skill_specializations.json`, UUID5 like every
+  other seed id) **and** upserts the DB row. Only acceptable because the
+  app is local-only and the owner is the developer; it keeps admin
+  additions in git, in the test DB and safe across re-seeds instead of
+  drifting from the fixtures.
+- **Generic page:** "Auswahllisten" driven by a small backend registry
+  (list key → model, seed file, parent FK, display label). A further
+  list is a registry entry, not a new page. Second entry: the language
+  catalog from slice 12.
+- No delete in the thin pass (rows may be referenced; renaming covers
+  typos). Run `backup_db.sh` before the promote action.
+- Tests: add entry (JSON + DB), promote free text (rank rows rewritten,
+  totals unchanged on the sheet).
+
+### 12. Sprachen (planned 2026-11-13)
+
+Closes `todos.md`'s "Charaktersprachen sind gar nicht modelliert"
+(raised with Kosmopolit). PF1e RAW: every race has fixed starting
+languages plus a list of bonus languages; one bonus language per point
+of IN modifier at creation; Sprachenkunde grants one language per rank;
+some classes add a secret language (Druidisch) or extra bonus-language
+options (Druide: Sylvanisch; Kleriker: Abyssisch/Celestisch/
+Infernalisch); humans (and half-elves/half-orcs per their entries) may
+pick any non-secret language; Kosmopolit grants two.
+- **Catalog (composition):** `base_languages` (name, `is_secret`,
+  `source`), seeded from the PRD language list; extendable via the
+  slice-11 admin page. `base_race_languages` (race, language, kind
+  `standard`/`bonus_option`) plus a race-level "any non-secret language"
+  flag for humans & co. Class-granted languages/options as rows keyed by
+  the existing class ability ids (Druide/Kleriker "Bonussprachen"
+  `5f4bd5f8…`/`53c718d4…` stop being text only). Alternate racial traits
+  that swap a language (Menschheit → Celestisch, `todos.md`) as
+  replacement rows next to `RaceAbilityReplacement`.
+- **Character data:** only *chosen* languages are stored —
+  `character_languages` (character, language, `level_id`, source:
+  `int_bonus`/`linguistics_rank`/`feat`). Standard and automatically
+  granted languages are resolved, never stored.
+- **Rules (computation):** `rules/languages.py` computes the slot count
+  (IN mod at creation, Sprachenkunde ranks, Kosmopolit) and the allowed
+  pool; validation in creation/level-up. Still to verify against the
+  PRD: whether a later permanent IN increase grants further bonus
+  languages.
+- **UI:** "Sprachen" line on the sheet; language picker in the creation
+  wizard and in level-up when a Sprachenkunde rank is added. Existing
+  tester characters: the sheet shows "N Sprachen offen" with a picker
+  for unfilled slots (no DB hand-editing).
+- DE/EN localization of language names stays with the general
+  localization item.
+
+### 13. Kreaturen-Katalog & Verwandlung (planned 2026-11-13)
+
+Turns the Druide's Tiergestalt (and Wilder Jäger/Schamane variants, and
+the cast polymorph spells) from a summary text into a real form.
+**Decided 2026-11-13:** concrete creatures only, no free-form
+assembly — but creatures must be importable.
+- **Catalog:** new `base_creatures` (name, creature type Tier/Elementar/
+  Pflanze/…, size, movement modes incl. maneuverability, natural attacks
+  with dice per creature size, senses, special abilities like Ergreifen/
+  Anspringen/Umreißen as ids, `source`). Importer for the PRD monster
+  pages built like the companion importer (a new page is a new input, not
+  a new script shape); read `backend/scripts/README.md` and check the
+  bestiary page shapes first. Companion species stay as they are (a link
+  to `base_creatures` is a later option, not part of this slice).
+- **Spell table (data):** per form spell (Bestiengestalt I–III,
+  Elementargestalt I–IV, Pflanzengestalt I–III) the allowed creature
+  types and sizes, the ability/natural-armor bonuses per size, and which
+  creature abilities it transfers (e.g. Bestiengestalt I: climb/fly/swim
+  up to 9 m, darkvision, low-light vision, scent; II adds grab, pounce,
+  trip). What a form does is computed from creature × spell, not stored
+  per form.
+- **Effect:** one source-independent "Gestalt" effect (Tiergestalt uses
+  and the cast spells alike; picks via `character_effect_options`).
+  Activation offers only creatures the unlocked spell allows. Handler
+  emits the size step (`SIZE_STEP_HANDLERS`), the size bonuses, natural
+  armor (+ the existing "+1/3 Rüstung (Tiergestalt)" favored-class
+  bonus), movement modes, senses and natural attacks. **Gear melds:**
+  armor/shield/item bonuses are suppressed and spellcasting is blocked
+  unless "In Tiergestalt zaubern" — the biggest change in `sheet.py`.
+  Polymorph effects don't stack (a new form replaces the old one).
+- **Thin:** Bestiengestalt I–III with the handful of animals actually
+  used at the table. **Thick:** Elementar-/Pflanzengestalt; feats
+  (Kraftvolle Tiergestalt, Sprechen in Tiergestalt as a minutes/day
+  counter — see `character_todo/Tick.md`).
+
+### 14. Spielleiteransicht — read-only (planned 2026-11-13)
+
+**Decided 2026-11-13:** first step is view-only; changing characters
+from the GM view is a later pass.
+- **Schema:** `campaigns` (name) and `campaign_characters` (campaign,
+  character). Later home for per-group house-rule switches (e.g. the
+  background-skills choice that is a character flag today only because
+  no group entity existed).
+- **Page `/sl`:** pick a campaign; one card per character with AC
+  (touch/flat-footed), HP incl. temporary, saves, initiative,
+  Wahrnehmung, senses, active effects/conditions with remaining
+  duration, companions. Values come from the existing sheet endpoints —
+  no second computation path.
+- **Later (not this slice):** apply damage/healing/conditions to one or
+  several characters (incl. `todos.md`'s "Zustand/Effekt frei
+  hinzufügen"), party-wide time/rest, initiative tracker; monsters/
+  enemies stay out of scope.
+
+Order (decided 2026-11-13): 11 → 12 → 13 thin → 14 → 13 thick.
+
 ## Explicitly out of scope here
 
 Already tracked/deferred elsewhere in `todos.md`: localization content
-(DE/EN), auth/login flow, GM view, full-text compendium search.
+(DE/EN), auth/login flow, full-text compendium search. The GM view is
+slice 14 (read-only first).

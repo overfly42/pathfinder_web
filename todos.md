@@ -30,6 +30,19 @@ bestehenden UI-Mocks. Ersetzt `offene_punkte_ui_mocks.md` (Inhalt unten
       größerer Scope (neue Skill-Katalogeinträge + automatische
       Klassenfertigkeit für alle mit Auftreten/Handwerk als Klassenfertigkeit).
 
+## Als Nächstes eingeplant (2026-11-13)
+
+Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn → 14 → 13 dick).
+
+- [ ] **Admin-Ansicht: Auswahllisten** (Slice 11) — Spezialisierungen von Handwerk/Beruf/
+      Auftreten anlegen, Freitext-Spezialisierungen in Katalogeinträge überführen;
+      schreibt Seed-JSON und Datenbank. Keine Rollen/kein Login: App läuft nur lokal.
+- [ ] **Sprachen** (Slice 12) — siehe Punkt „Charaktersprachen" unten.
+- [ ] **Kreaturen-Katalog & Verwandlung** (Slice 13) — konkrete, importierbare Kreaturen
+      statt freier Zusammenstellung; Gestalt-Effekt für Tiergestalt und Gestalt-Zauber.
+- [ ] **Spielleiter-Ansicht** (Slice 14; Requirements Abschnitt 3) — zunächst nur Ansicht
+      einer Kampagne/Gruppe, Änderungen durch die SL später.
+
 ## Architektur- & Anforderungs-Checkliste
 
 Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
@@ -65,6 +78,7 @@ Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
       größerer Scope (Sprachen-Katalog, Charakter-Sprachen-Tabelle,
       DE/EN-Lokalisierung der Sprachnamen, UI), nicht im Rahmen der
       Kosmopolit-Umsetzung mitgebaut.
+      **2026-11-13 eingeplant:** `roadmap.md` Slice 12 (Sprachen).
 - [ ] **Kleriker-Gesinnung (Gottheiten fehlen).** Aufgeworfen 2026-10-17 beim
       Gesinnungsfeld (`Character.alignment`, `BaseClass.allowed_alignments`,
       `roadmap.md` Slice 10 Schritt 0b): Paladin (RG), Druide (neutraler
@@ -1055,7 +1069,6 @@ Abgleich der bestehenden Mocks (`pathfinder-mock.html` — Charakterbogen,
 ### Später / Ausblick (laut Requirements bewusst nicht MVP)
 
 - [ ] Klassen-/Archetypen-Referenztabelle („Archetypen werden in der Klassen-Tabelle verlinkt", Requirement 2.1)
-- [ ] Spielleiter-Ansicht (Requirements Abschnitt 3: „spätere Erweiterung")
 - [ ] Echte Mehrsprachigkeit DE/EN — aktuell nur ein Sprach-Dropdown ohne übersetzte Inhalte
 - [ ] Auth-/Login-Flow (laut MVP-Abgrenzung, Requirements Abschnitt 7, bewusst ausgeklammert)
 
