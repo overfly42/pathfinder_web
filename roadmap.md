@@ -2689,7 +2689,25 @@ handler can key off, instead of free text that can never be wired.
 - Tests: add entry (JSON + DB), promote free text (rank rows rewritten,
   totals unchanged on the sheet).
 
-### 12. Sprachen (planned 2026-11-13)
+### 12. Sprachen (planned 2026-11-13, catalog built 2026-11-22)
+
+**Built 2026-11-22 (catalog step):** `models/language.py` —
+`base_languages` (22 rows: the Sprachenkunde list plus Felin; Druidisch
+`is_secret`), `base_race_languages` (`standard`/`bonus_option` for the 7
+player races), `base_race_ability_languages` (Spross der Menschheit and
+Bestialisch `removes`, Wasserverbundenheit offers Aqual),
+`base_class_ability_languages` (Druide/Sekundärklasse Druide: Druidisch
+`standard`; Druide Sylvanisch and Kleriker Abyssisch/Celestisch/
+Infernalisch `bonus_option`), `base_races.any_bonus_language` (Mensch).
+Data transcribed from the PRD in `scripts/build_languages_seed.py`
+(names per the Sprachenkunde list: "Gnoll", not "Gnollisch"); seeded by
+`app.seed.language_seed` (after the class-ability seeds). Languages are
+the second admin choice list — the registry now supports flat lists
+without parents. Next: `character_languages`, `rules/languages.py`,
+sheet line and pickers. Not yet data: Mehrsprachigkeit (+1 language at
+start), Findelkind (another race's language), Mystiker "Zungen" (pick a
+language), Linguistische Begabung (trait, +1 language) — slot/pool
+effects for `rules/languages.py` handlers.
 
 Closes `todos.md`'s "Charaktersprachen sind gar nicht modelliert"
 (raised with Kosmopolit). PF1e RAW: every race has fixed starting

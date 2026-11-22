@@ -38,7 +38,8 @@ ChoiceListDep = Annotated[ChoiceList, Depends(_choice_list)]
 
 
 class EntryCreate(BaseModel):
-    parent_id: UUID
+    # None for a flat list without parents (languages).
+    parent_id: UUID | None = None
     name: str
 
 

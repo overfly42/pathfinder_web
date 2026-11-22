@@ -23,6 +23,9 @@ class BaseRace(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     companion_kind: Mapped[str | None] = mapped_column(String(32), nullable=True)
     creature_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
     source: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # Slice 12: the race may pick any non-secret language as a bonus language
+    # (Mensch, Halb-Elf) instead of a fixed `BaseRaceLanguage` option list.
+    any_bonus_language: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
 
 class BaseRaceAbility(Base, UUIDPrimaryKeyMixin, TimestampMixin):

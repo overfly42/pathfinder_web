@@ -9,7 +9,8 @@ and survive a re-seed instead of drifting from the fixtures. That write-back
 is only acceptable because the app runs locally and its owner is the
 developer (see roadmap slice 11).
 
-Ids of new entries are `uuid5(list namespace, "<parent id>|<name>")` — the
+Ids of new entries are `uuid5(list namespace, "<parent id>|<name>")` (just
+`"<name>"` for a flat list without parents, like the languages) — the
 same deterministic style as the importer-built seeds. A rename keeps the id,
 so a later entry that happens to reuse an old name gets a counter suffix in
 its uuid5 input instead of colliding.
@@ -20,13 +21,13 @@ import os
 import tempfile
 import uuid
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from .models import BaseSkill, BaseSkillSpecialization, Character, CharacterLevel, CharacterSkillRank
+from .models import BaseLanguage, BaseSkill, BaseSkillSpecialization, Character, CharacterLevel, CharacterSkillRank
 
 SEED_DIR = Path(__file__).resolve().parent / "fixtures" / "seed"
 
@@ -55,14 +56,18 @@ class FreeTextSource:
 class ChoiceList:
     key: str
     label: str
-    parent_label: str
     model: type
     seed_file: str
-    parent_column: str
     id_namespace: uuid.UUID
-    # The parents an entry may hang under, as (id, name), in display order.
-    parents: Callable[[Session], list[tuple[uuid.UUID, str]]]
+    # Lists whose entries hang under a parent (a specialization under its
+    # skill) name the FK column and the allowed parents, as (id, name) in
+    # display order; a flat list (languages) leaves all three unset.
+    parent_label: str | None = None
+    parent_column: str | None = None
+    parents: Callable[[Session], list[tuple[uuid.UUID, str]]] | None = None
     free_text: FreeTextSource | None = None
+    # Extra columns a new entry gets, in the DB and its seed row.
+    new_entry_defaults: dict = field(default_factory=dict)
 
 
 def _specialization_skills(db: Session) -> list[tuple[uuid.UUID, str]]:
@@ -76,11 +81,11 @@ CHOICE_LISTS: dict[str, ChoiceList] = {
         ChoiceList(
             key="skill_specializations",
             label="Fertigkeits-Spezialisierungen",
-            parent_label="Fertigkeit",
             model=BaseSkillSpecialization,
             seed_file="base_skill_specializations.json",
-            parent_column="skill_id",
             id_namespace=uuid.UUID("5b1e0c7a-3f2d-4c8e-9a6b-7d4f2e1c0b9a"),
+            parent_label="Fertigkeit",
+            parent_column="skill_id",
             parents=_specialization_skills,
             free_text=FreeTextSource(
                 model=CharacterSkillRank,
@@ -88,6 +93,16 @@ CHOICE_LISTS: dict[str, ChoiceList] = {
                 text_column="custom_specialization",
                 id_column="specialization_id",
             ),
+        ),
+        # Slice 12. Admin additions are non-secret (secret ones like Druidisch
+        # only come with an explicit grant, set up in the seed builder).
+        ChoiceList(
+            key="languages",
+            label="Sprachen",
+            model=BaseLanguage,
+            seed_file="base_languages.json",
+            id_namespace=uuid.UUID("7e3b9d21-5a4c-4f0e-8b6d-2c9a1f3e5d70"),
+            new_entry_defaults={"is_secret": False, "source": "Verwaltung"},
         ),
     ]
 }
@@ -125,18 +140,23 @@ def _write_seed(seed_dir: Path, choice_list: ChoiceList, rows: list[dict]) -> No
 # --- reads -----------------------------------------------------------------
 
 
+def _parents(db: Session, choice_list: ChoiceList) -> list[tuple[uuid.UUID, str]]:
+    return choice_list.parents(db) if choice_list.parents is not None else []
+
+
+def _parent_id(choice_list: ChoiceList, row) -> uuid.UUID | None:
+    return getattr(row, choice_list.parent_column) if choice_list.parent_column else None
+
+
 def list_entries(db: Session, choice_list: ChoiceList) -> dict:
-    parents = choice_list.parents(db)
+    """`parents` is empty for a flat list; its entries carry `parentId: null`."""
     rows = db.scalars(select(choice_list.model).order_by(choice_list.model.name)).all()
     return {
         "key": choice_list.key,
         "label": choice_list.label,
         "parentLabel": choice_list.parent_label,
-        "parents": [{"id": str(parent_id), "name": name} for parent_id, name in parents],
-        "entries": [
-            {"id": str(row.id), "parentId": str(getattr(row, choice_list.parent_column)), "name": row.name}
-            for row in rows
-        ],
+        "parents": [{"id": str(parent_id), "name": name} for parent_id, name in _parents(db, choice_list)],
+        "entries": [_entry_dict(choice_list, row) for row in rows],
         "hasFreeText": choice_list.free_text is not None,
     }
 
@@ -148,7 +168,7 @@ def list_free_text(db: Session, choice_list: ChoiceList) -> list[dict]:
         return []
     parent_col = getattr(source.model, source.parent_column)
     text_col = getattr(source.model, source.text_column)
-    parent_names = dict(choice_list.parents(db))
+    parent_names = dict(_parents(db, choice_list))
     rows = db.execute(
         select(parent_col, text_col, Character.name, func.count())
         .join(CharacterLevel, CharacterLevel.id == source.model.level_id)
@@ -185,23 +205,25 @@ def _clean_name(name: str) -> str:
     return cleaned
 
 
-def _check_parent(db: Session, choice_list: ChoiceList, parent_id: uuid.UUID) -> None:
-    if parent_id not in dict(choice_list.parents(db)):
+def _check_parent(db: Session, choice_list: ChoiceList, parent_id: uuid.UUID | None) -> None:
+    if choice_list.parent_column is None:
+        if parent_id is not None:
+            raise ChoiceListError(f"{choice_list.label} has no parent entries")
+        return
+    if parent_id not in dict(_parents(db, choice_list)):
         raise ChoiceListError(f"{choice_list.parent_label} {parent_id} cannot hold entries of this list")
 
 
-def _find_by_name(db: Session, choice_list: ChoiceList, parent_id: uuid.UUID, name: str):
+def _find_by_name(db: Session, choice_list: ChoiceList, parent_id: uuid.UUID | None, name: str):
     model = choice_list.model
-    return db.scalars(
-        select(model).where(
-            getattr(model, choice_list.parent_column) == parent_id,
-            func.lower(model.name) == name.casefold(),
-        )
-    ).first()
+    query = select(model).where(func.lower(model.name) == name.casefold())
+    if choice_list.parent_column:
+        query = query.where(getattr(model, choice_list.parent_column) == parent_id)
+    return db.scalars(query).first()
 
 
-def _new_id(db: Session, choice_list: ChoiceList, parent_id: uuid.UUID, name: str) -> uuid.UUID:
-    base = f"{parent_id}|{name}"
+def _new_id(db: Session, choice_list: ChoiceList, parent_id: uuid.UUID | None, name: str) -> uuid.UUID:
+    base = f"{parent_id}|{name}" if parent_id is not None else name
     candidate = uuid.uuid5(choice_list.id_namespace, base)
     counter = 2
     while db.get(choice_list.model, candidate) is not None:
@@ -211,22 +233,33 @@ def _new_id(db: Session, choice_list: ChoiceList, parent_id: uuid.UUID, name: st
 
 
 def _entry_dict(choice_list: ChoiceList, row) -> dict:
-    return {"id": str(row.id), "parentId": str(getattr(row, choice_list.parent_column)), "name": row.name}
+    parent_id = _parent_id(choice_list, row)
+    return {"id": str(row.id), "parentId": str(parent_id) if parent_id is not None else None, "name": row.name}
 
 
-def _add(db: Session, seed_dir: Path, choice_list: ChoiceList, parent_id: uuid.UUID, name: str):
+def _seed_row(choice_list: ChoiceList, row_id: uuid.UUID, parent_id: uuid.UUID | None, name: str) -> dict:
+    """Same key order as the hand-built seed files: id, parent, name, extras."""
+    seed_row: dict = {"id": str(row_id)}
+    if choice_list.parent_column:
+        seed_row[choice_list.parent_column] = str(parent_id)
+    seed_row["name"] = name
+    return {**seed_row, **choice_list.new_entry_defaults}
+
+
+def _add(db: Session, seed_dir: Path, choice_list: ChoiceList, parent_id: uuid.UUID | None, name: str):
     """Insert into the session and the seed file; the caller commits."""
     row_id = _new_id(db, choice_list, parent_id, name)
-    row = choice_list.model(id=row_id, name=name, **{choice_list.parent_column: parent_id})
+    parent = {choice_list.parent_column: parent_id} if choice_list.parent_column else {}
+    row = choice_list.model(id=row_id, name=name, **parent, **choice_list.new_entry_defaults)
     db.add(row)
     db.flush()
     seed_rows = _read_seed(seed_dir, choice_list)
-    seed_rows.append({"id": str(row_id), choice_list.parent_column: str(parent_id), "name": name})
+    seed_rows.append(_seed_row(choice_list, row_id, parent_id, name))
     _write_seed(seed_dir, choice_list, seed_rows)
     return row
 
 
-def add_entry(db: Session, seed_dir: Path, choice_list: ChoiceList, parent_id: uuid.UUID, name: str) -> dict:
+def add_entry(db: Session, seed_dir: Path, choice_list: ChoiceList, parent_id: uuid.UUID | None, name: str) -> dict:
     name = _clean_name(name)
     _check_parent(db, choice_list, parent_id)
     if _find_by_name(db, choice_list, parent_id, name) is not None:
@@ -241,7 +274,7 @@ def rename_entry(db: Session, seed_dir: Path, choice_list: ChoiceList, entry_id:
     row = db.get(choice_list.model, entry_id)
     if row is None:
         raise ChoiceListError(f"entry {entry_id} not found", status=404)
-    parent_id = getattr(row, choice_list.parent_column)
+    parent_id = _parent_id(choice_list, row)
     clash = _find_by_name(db, choice_list, parent_id, name)
     if clash is not None and clash.id != row.id:
         raise ChoiceListError(f"{name!r} already exists", status=409)
@@ -253,7 +286,7 @@ def rename_entry(db: Session, seed_dir: Path, choice_list: ChoiceList, entry_id:
             seed_row["name"] = name
             break
     else:
-        seed_rows.append({"id": str(entry_id), choice_list.parent_column: str(parent_id), "name": name})
+        seed_rows.append(_seed_row(choice_list, entry_id, parent_id, name))
     _write_seed(seed_dir, choice_list, seed_rows)
     db.commit()
     return _entry_dict(choice_list, row)

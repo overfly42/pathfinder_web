@@ -74,14 +74,15 @@ export function AdminPage() {
 
           {detail && (
             <Panel title={`Auswahllisten · ${detail.label}`} hint="Änderungen landen in Datenbank und Seed-JSON">
-              {detail.parents.map((parent) => (
+              {/* A flat list (no parents) is shown as one group without a heading. */}
+              {(detail.parents.length > 0 ? detail.parents : [null]).map((parent) => (
                 <ParentGroup
-                  key={parent.id}
-                  name={parent.name}
-                  entries={detail.entries.filter((entry) => entry.parentId === parent.id)}
+                  key={parent?.id ?? 'all'}
+                  name={parent?.name ?? null}
+                  entries={detail.entries.filter((entry) => entry.parentId === (parent?.id ?? null))}
                   onAdd={(name) =>
                     run(async () => {
-                      const entry = await apiPost<ChoiceListEntry>(`${base}/entries`, { parent_id: parent.id, name });
+                      const entry = await apiPost<ChoiceListEntry>(`${base}/entries`, { parent_id: parent?.id ?? null, name });
                       return `„${entry.name}" angelegt.`;
                     })
                   }
@@ -135,7 +136,7 @@ function ParentGroup({
   onAdd,
   onRename,
 }: {
-  name: string;
+  name: string | null;
   entries: ChoiceListEntry[];
   onAdd: (name: string) => Promise<void>;
   onRename: (entry: ChoiceListEntry, name: string) => Promise<void>;
@@ -143,7 +144,7 @@ function ParentGroup({
   const [draft, setDraft] = useState('');
   return (
     <section className="admin-group">
-      <h3>{name}</h3>
+      {name && <h3>{name}</h3>}
       <ul className="admin-entries">
         {entries.map((entry) => (
           <EntryRow key={entry.id} entry={entry} onRename={onRename} />
@@ -157,7 +158,7 @@ function ParentGroup({
           void onAdd(draft).then(() => setDraft(''));
         }}
       >
-        <input className="text-input" placeholder={`Neue Spezialisierung für ${name}`} value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <input className="text-input" placeholder={name ? `Neuer Eintrag für ${name}` : 'Neuer Eintrag'} value={draft} onChange={(e) => setDraft(e.target.value)} />
         <button className="admin-btn" type="submit" disabled={!draft.trim()}>Hinzufügen</button>
       </form>
     </section>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fe9df525-c390-5b06-bfc0-43f052e743de",
+    "ability_id": "5f4bd5f8-77b6-5940-8723-529baeebcf55",
+    "language_id": "94bf18c3-17ab-5b59-87ce-d43b6707f26c",
+    "kind": "standard"
+  },
+  {
+    "id": "8238540c-3231-5df0-8cc5-f4599d0e86c6",
+    "ability_id": "5f4bd5f8-77b6-5940-8723-529baeebcf55",
+    "language_id": "6a0147f8-595c-562e-949b-f46c5e0e05d4",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "b3d70dd6-538f-599e-a7a5-e023a851e913",
+    "ability_id": "53c718d4-6f53-530d-8004-aa86adbc1900",
+    "language_id": "8a26571e-1fa2-565a-a020-2d713378b97f",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "758ca2ed-d4bc-5758-990d-d2fde5bf4a4d",
+    "ability_id": "53c718d4-6f53-530d-8004-aa86adbc1900",
+    "language_id": "66d30d93-e668-5f6a-828a-d0da6e37c2ea",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "8717073f-f02c-51ca-acaa-38e4110ce457",
+    "ability_id": "53c718d4-6f53-530d-8004-aa86adbc1900",
+    "language_id": "08ecbe6b-5f03-5daf-bffa-e347f86d7d65",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "a8d4e5bd-378e-5765-bb4a-03a57687e058",
+    "ability_id": "109cdb91-fbbc-540f-a4b0-2da6a94b1cb7",
+    "language_id": "94bf18c3-17ab-5b59-87ce-d43b6707f26c",
+    "kind": "standard"
+  }
+]

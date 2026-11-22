@@ -7,14 +7,16 @@ export interface ChoiceListSummary {
 
 export interface ChoiceListEntry {
   id: string;
-  parentId: string;
+  /** Null in a flat list without parents (languages). */
+  parentId: string | null;
   name: string;
 }
 
 export interface ChoiceListDetail {
   key: string;
   label: string;
-  parentLabel: string;
+  parentLabel: string | null;
+  /** Empty for a flat list: all entries form one group. */
   parents: { id: string; name: string }[];
   entries: ChoiceListEntry[];
   hasFreeText: boolean;

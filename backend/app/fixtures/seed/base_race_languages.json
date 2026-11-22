@@ -1,0 +1,278 @@
+[
+  {
+    "id": "85078d63-8a5a-52c3-b5e7-b4973e5e239b",
+    "race_id": "c3bdea88-535d-41d7-8b0e-32be4ffb2166",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "24b6180b-167e-55cd-9949-b8b5f727780e",
+    "race_id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "5ffa7605-2e6c-5190-b5d5-5a285097c108",
+    "race_id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
+    "language_id": "ee095d20-7898-591d-92c2-55fcb68cfb17",
+    "kind": "standard"
+  },
+  {
+    "id": "115ddcea-3b59-5446-9462-2def9978cfc6",
+    "race_id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
+    "language_id": "dc356064-1528-5c51-8e42-ab8fc9e64ff8",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "5bbec394-df98-545c-9359-07e2eaa03c92",
+    "race_id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
+    "language_id": "b48a3f5e-e16c-50a7-9597-7b54a1166b90",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "a91d3316-ade4-5cf9-9401-74586b7aa613",
+    "race_id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
+    "language_id": "302f03cf-5fc4-5e55-ab79-ef9c0fb12abe",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "4e975448-074b-578f-930d-ccef040f3bb5",
+    "race_id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
+    "language_id": "51a00126-3b10-5b7e-87a2-a38f00243632",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "18bca277-a35f-54d6-9836-f0229df09f69",
+    "race_id": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "794ea40b-1f42-5647-a5e5-916e3731d488",
+    "race_id": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
+    "language_id": "30b6ede3-229c-5c55-a0ee-9536e24517f8",
+    "kind": "standard"
+  },
+  {
+    "id": "4bbf4b7d-e7aa-529d-abb5-3f6649f2286c",
+    "race_id": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
+    "language_id": "9f97cc9f-b1d0-5b8f-99ee-6474089b5500",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "48c240e1-5896-54d7-9d34-af3550640103",
+    "race_id": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
+    "language_id": "0be5804c-6f6f-5dfc-af59-56085187ab0f",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "70977fde-dca1-55ac-951a-fb4a0e7954aa",
+    "race_id": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
+    "language_id": "c1ff7303-9a63-55ad-b538-287255d8d508",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "580dfdf5-9745-57e2-902a-081febbffd31",
+    "race_id": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
+    "language_id": "302f03cf-5fc4-5e55-ab79-ef9c0fb12abe",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "dfd8f0a9-f7e0-53ba-bc0c-ffb5db9e8eba",
+    "race_id": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
+    "language_id": "8a26571e-1fa2-565a-a020-2d713378b97f",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "898bb309-0ec1-5107-83e4-c62c5287a294",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "7e069064-95d8-52c8-8f26-ff34dd4a1f45",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "dc356064-1528-5c51-8e42-ab8fc9e64ff8",
+    "kind": "standard"
+  },
+  {
+    "id": "27458e34-775c-5354-853f-0dac5dcc669f",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "66d30d93-e668-5f6a-828a-d0da6e37c2ea",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "56591950-0f4d-5c7a-ba91-b60e7cb8586d",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "9f97cc9f-b1d0-5b8f-99ee-6474089b5500",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "342bf3a8-7643-556e-ae92-f030f0c34e51",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "c1ff7303-9a63-55ad-b538-287255d8d508",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "fb3f1c9b-7acd-50c7-89ec-ec919545f1ad",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "b48a3f5e-e16c-50a7-9597-7b54a1166b90",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "b0eb9d68-92e0-5888-b056-9326a3411700",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "302f03cf-5fc4-5e55-ab79-ef9c0fb12abe",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "f6844b8e-43f9-595f-bf7a-b31c14423fb6",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "30b6ede3-229c-5c55-a0ee-9536e24517f8",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "83cfcff6-3e68-518e-ad65-6aec6556851c",
+    "race_id": "45790090-5c8f-494e-aefc-b1d3963c169f",
+    "language_id": "6a0147f8-595c-562e-949b-f46c5e0e05d4",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "b2c2fb0b-e7e9-5ee1-a43f-e9c6de7fd73d",
+    "race_id": "3d007d77-60e2-4f01-b682-8a3a129a49da",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "1822536a-5316-50cc-a736-b02233782fc3",
+    "race_id": "3d007d77-60e2-4f01-b682-8a3a129a49da",
+    "language_id": "30b6ede3-229c-5c55-a0ee-9536e24517f8",
+    "kind": "standard"
+  },
+  {
+    "id": "925c94e0-f77f-5db3-8a62-eabc033a43cd",
+    "race_id": "3d007d77-60e2-4f01-b682-8a3a129a49da",
+    "language_id": "86251766-43d6-57ab-ad05-405f68213efd",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "d5005095-2a03-5b67-9b0e-e2b3f1a4c90c",
+    "race_id": "3d007d77-60e2-4f01-b682-8a3a129a49da",
+    "language_id": "c1ff7303-9a63-55ad-b538-287255d8d508",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "30f23355-eb16-5cfc-b1c5-6acde16915ef",
+    "race_id": "3d007d77-60e2-4f01-b682-8a3a129a49da",
+    "language_id": "302f03cf-5fc4-5e55-ab79-ef9c0fb12abe",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "4e5116a7-9b0e-5474-a41b-4b72de186eb2",
+    "race_id": "3d007d77-60e2-4f01-b682-8a3a129a49da",
+    "language_id": "0be5804c-6f6f-5dfc-af59-56085187ab0f",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "93f86df5-249b-574a-b875-8edac11a4127",
+    "race_id": "3d007d77-60e2-4f01-b682-8a3a129a49da",
+    "language_id": "51a00126-3b10-5b7e-87a2-a38f00243632",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "b4be2819-035a-5047-a5ce-0dc227b3db8f",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "2794cebc-3011-5499-8cf9-8041d044f58d",
+    "kind": "standard"
+  },
+  {
+    "id": "644117f0-b587-5ed4-8c4f-bce21c853d2f",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "18deeee8-78d6-5067-9581-5f54e02eeaed",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "dc356064-1528-5c51-8e42-ab8fc9e64ff8",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "5ff1d994-2d6b-50a6-9248-b75092b89e96",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "c1ff7303-9a63-55ad-b538-287255d8d508",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "81b2032f-2639-5636-8fb2-4f4cc6b8f095",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "b48a3f5e-e16c-50a7-9597-7b54a1166b90",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "f6a4d9ba-a71a-59b5-afe6-5260ba713b53",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "ee095d20-7898-591d-92c2-55fcb68cfb17",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "4f1e340c-9978-586d-b8d7-2ff58fcc3134",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "30b6ede3-229c-5c55-a0ee-9536e24517f8",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "c27dffdb-3eec-5c29-8db6-9d502b02692d",
+    "race_id": "b7af198e-2839-44d3-a7fd-b800759ede9c",
+    "language_id": "6a0147f8-595c-562e-949b-f46c5e0e05d4",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "27cb8800-cc3a-55d2-9d41-e604846cff5a",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "2f99dc5f-bc3f-58c9-9753-c9a0a165c3e9",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "66d30d93-e668-5f6a-828a-d0da6e37c2ea",
+    "kind": "standard"
+  },
+  {
+    "id": "84ae92cb-e630-536a-a98f-aa02e4565bce",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "9f97cc9f-b1d0-5b8f-99ee-6474089b5500",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "3edadd18-ea99-5aca-98be-8a4616ce1c1e",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "dc356064-1528-5c51-8e42-ab8fc9e64ff8",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "85b7c942-3e9c-51bc-8ed8-5664fa6545af",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "b48a3f5e-e16c-50a7-9597-7b54a1166b90",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "35244ec2-1221-537d-9939-befc80eb016b",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "ee095d20-7898-591d-92c2-55fcb68cfb17",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "83a0f62a-9446-5eab-8392-79faab16aba9",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "6a0147f8-595c-562e-949b-f46c5e0e05d4",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "0f1e90f4-9450-5242-881f-4fcfff111e2a",
+    "race_id": "c8c2eba3-43f6-4bf8-9dd6-0a531d6f66ec",
+    "language_id": "51a00126-3b10-5b7e-87a2-a38f00243632",
+    "kind": "bonus_option"
+  }
+]

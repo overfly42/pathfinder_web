@@ -3,7 +3,8 @@
     "id": "c3bdea88-535d-41d7-8b0e-32be4ffb2166",
     "code": "mensch",
     "name": "Mensch",
-    "short_description": "+2 auf ein frei wählbares Attribut; Bonustalent bei Stufe 1; Geschult (zusätzlicher Fertigkeitsrang pro Stufe)."
+    "short_description": "+2 auf ein frei wählbares Attribut; Bonustalent bei Stufe 1; Geschult (zusätzlicher Fertigkeitsrang pro Stufe).",
+    "any_bonus_language": true
   },
   {
     "id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",

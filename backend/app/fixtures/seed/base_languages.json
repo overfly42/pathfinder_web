@@ -1,0 +1,134 @@
+[
+  {
+    "id": "8a26571e-1fa2-565a-a020-2d713378b97f",
+    "name": "Abyssisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "ea8eed52-4e8a-5c9f-9eb9-1f3fb07dd7b5",
+    "name": "Aklo",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "ebb692f8-e1fa-55b7-a3a9-44e581afd2b8",
+    "name": "Aqual",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "9f74ee5a-92a3-5395-aae7-9d9c118fa5e9",
+    "name": "Aural",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "66d30d93-e668-5f6a-828a-d0da6e37c2ea",
+    "name": "Celestisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "9f97cc9f-b1d0-5b8f-99ee-6474089b5500",
+    "name": "Drakonisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "94bf18c3-17ab-5b59-87ce-d43b6707f26c",
+    "name": "Druidisch",
+    "is_secret": true,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "dc356064-1528-5c51-8e42-ab8fc9e64ff8",
+    "name": "Elfisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "86251766-43d6-57ab-ad05-405f68213efd",
+    "name": "Finsterländisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "name": "Gemeinsprache",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "c1ff7303-9a63-55ad-b538-287255d8d508",
+    "name": "Gnoll",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "b48a3f5e-e16c-50a7-9597-7b54a1166b90",
+    "name": "Gnomisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "302f03cf-5fc4-5e55-ab79-ef9c0fb12abe",
+    "name": "Goblinisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "ee095d20-7898-591d-92c2-55fcb68cfb17",
+    "name": "Halblingisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "1c703236-665a-5d0a-9d16-4539b79c9af3",
+    "name": "Ignal",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "08ecbe6b-5f03-5daf-bffa-e347f86d7d65",
+    "name": "Infernalisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "30b6ede3-229c-5c55-a0ee-9536e24517f8",
+    "name": "Orkisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "0be5804c-6f6f-5dfc-af59-56085187ab0f",
+    "name": "Riesisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "6a0147f8-595c-562e-949b-f46c5e0e05d4",
+    "name": "Sylvanisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "68c828a1-f9e8-53eb-90cb-b4e0bf5d3567",
+    "name": "Terral",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "51a00126-3b10-5b7e-87a2-a38f00243632",
+    "name": "Zwergisch",
+    "is_secret": false,
+    "source": "Grundregelwerk"
+  },
+  {
+    "id": "2794cebc-3011-5499-8cf9-8041d044f58d",
+    "name": "Felin",
+    "is_secret": false,
+    "source": "Ausbauregeln III: Völker"
+  }
+]

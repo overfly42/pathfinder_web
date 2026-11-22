@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bba89a6d-30a1-5bca-bcc9-ab6ee16dc6ad",
+    "ability_id": "8f8d29f6-5687-45f8-bca1-d2aa048e23c2",
+    "language_id": "66d30d93-e668-5f6a-828a-d0da6e37c2ea",
+    "kind": "removes"
+  },
+  {
+    "id": "12dcf67c-a963-59e2-a177-fa2cec9d5811",
+    "ability_id": "9da791dd-edd6-4d84-ae97-2494b37acfe4",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "removes"
+  },
+  {
+    "id": "f669b712-1dd9-5a67-a3d6-5ed748de4355",
+    "ability_id": "9da791dd-edd6-4d84-ae97-2494b37acfe4",
+    "language_id": "30b6ede3-229c-5c55-a0ee-9536e24517f8",
+    "kind": "removes"
+  },
+  {
+    "id": "cae49f12-d9fb-586c-a482-3aab79eea76a",
+    "ability_id": "9c0cce52-eace-4235-b93d-8be13a2b9db9",
+    "language_id": "ebb692f8-e1fa-55b7-a3a9-44e581afd2b8",
+    "kind": "bonus_option"
+  }
+]

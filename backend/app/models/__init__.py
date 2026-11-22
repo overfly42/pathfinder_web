@@ -56,6 +56,7 @@ from .feat import (
     CharacterFeat,
 )
 from .item import BaseItem, BaseItemGrantedSpell, BaseMaterial, BaseWeaponSpecialAbility, CharacterGearSpecialAbility
+from .language import BaseClassAbilityLanguage, BaseLanguage, BaseRaceAbilityLanguage, BaseRaceLanguage
 from .race import BaseRace, BaseRaceAbility, RaceAbilityGrant, RaceAbilityReplacement
 from .skill import BaseClassSkill, BaseSkill, BaseSkillSpecialization
 from .spell import (
@@ -94,6 +95,10 @@ __all__ = [
     "UUIDPrimaryKeyMixin",
     "User",
     "BaseRace",
+    "BaseLanguage",
+    "BaseRaceLanguage",
+    "BaseRaceAbilityLanguage",
+    "BaseClassAbilityLanguage",
     "BaseRaceAbility",
     "RaceAbilityGrant",
     "RaceAbilityReplacement",
