@@ -15,7 +15,7 @@ import uuid
 
 from sqlalchemy import Boolean, ForeignKey, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
@@ -72,3 +72,23 @@ class BaseClassAbilityLanguage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     ability_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_class_abilities.id"))
     language_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_languages.id"))
     kind: Mapped[str] = mapped_column(String(16))
+
+
+class CharacterLanguage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+    """A language the character *chose* for one of its slots. Automatic
+    languages (race standard, Druidisch) are resolved at read time and never
+    stored. `slot` is the slot group's key from `rules/languages.py`
+    (`int_bonus`, `linguistics`, `feat:<id>`, ...).
+
+    No `level_id`: a slot belongs to the character, not to the level that
+    opened it. If a slot shrinks (ranks moved away), the surplus is shown as
+    overfilled on the sheet instead of being deleted silently."""
+
+    __tablename__ = "character_languages"
+    __table_args__ = (UniqueConstraint("character_id", "language_id"),)
+
+    character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
+    language_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_languages.id"))
+    slot: Mapped[str] = mapped_column(String(64))
+
+    language: Mapped[BaseLanguage] = relationship()

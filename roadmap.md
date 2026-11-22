@@ -2703,11 +2703,23 @@ Data transcribed from the PRD in `scripts/build_languages_seed.py`
 (names per the Sprachenkunde list: "Gnoll", not "Gnollisch"); seeded by
 `app.seed.language_seed` (after the class-ability seeds). Languages are
 the second admin choice list — the registry now supports flat lists
-without parents. Next: `character_languages`, `rules/languages.py`,
-sheet line and pickers. Not yet data: Mehrsprachigkeit (+1 language at
-start), Findelkind (another race's language), Mystiker "Zungen" (pick a
-language), Linguistische Begabung (trait, +1 language) — slot/pool
-effects for `rules/languages.py` handlers.
+without parents.
+
+**Built 2026-11-22 (character step):** `character_languages` (character,
+language, `slot` key — no `level_id` after all: a slot belongs to the
+character; when one shrinks the surplus shows as overfilled instead of
+being deleted). `rules/languages.py` computes slot groups — `int_bonus`
+(IN mod at creation), `linguistics` (Sprachenkunde ranks) — plus
+`LANGUAGE_SLOT_HANDLERS` keyed by feat/trait/racial-trait id: Kosmopolit
+(2 any), Linguistische Begabung (1 from its list), Mehrsprachigkeit (1
+from the race pool), Findelkind (1 standard language of another player
+race), Sprachenmeister (+1 per Sprachenkunde rank). `app/languages.py`
+gathers inputs and validates picks; `GET/POST/DELETE
+/api/characters/{id}/languages`, `GET /api/languages`. Sheet: "Sprachen"
+line in the vitals grid (`LanguagesLine.tsx`) with "N Sprachen offen" and
+a picker per slot — also how existing tester characters fill their slots.
+Still open: pickers in the creation wizard and the level-up (a new
+Sprachenkunde rank); Mystiker "Zungen" (curse picks a language) not wired.
 
 Closes `todos.md`'s "Charaktersprachen sind gar nicht modelliert"
 (raised with Kosmopolit). PF1e RAW: every race has fixed starting

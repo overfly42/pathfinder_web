@@ -13,6 +13,7 @@ import { AppHeader } from '../components/sheet/AppHeader';
 import { CharacterHeader } from '../components/sheet/CharacterHeader';
 import { CompanionBanner, CompanionSwitcher } from '../components/sheet/CompanionPanels';
 import { VitalsBar } from '../components/sheet/VitalsBar';
+import { LanguagesLine } from '../components/sheet/LanguagesLine';
 import { AbilityScores } from '../components/sheet/AbilityScores';
 import { SavesAndCombat } from '../components/sheet/SavesAndCombat';
 import { SheetTabs } from '../components/sheet/SheetTabs';
@@ -789,7 +790,11 @@ export function CharacterSheetPage() {
             onChangeAlignment={isRealCharacter && character.kind !== 'companion' ? handleChangeAlignment : undefined}
           />
           <CompanionBanner character={character} onChanged={refetch} />
-          <VitalsBar character={character} onApplyHp={handleApplyHp} onSetTempHp={handleSetTempHp} />
+          <VitalsBar character={character} onApplyHp={handleApplyHp} onSetTempHp={handleSetTempHp}>
+            {isRealCharacter && character.kind !== 'companion' && (
+              <LanguagesLine characterId={currentCharacterId} refreshKey={character} />
+            )}
+          </VitalsBar>
           {hpError && <p style={{ color: '#e29a9a' }}>{hpError}</p>}
 
           <div className="section-label">Attribute</div>

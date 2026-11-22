@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { formatBreakdown } from '../../lib/breakdown';
 import type { Character } from '../../types/character';
 import { formatSense } from '../../lib/senses';
@@ -8,9 +8,11 @@ interface VitalsBarProps {
   character: Character;
   onApplyHp: (signedAmount: number) => void;
   onSetTempHp: (amount: number) => void;
+  /** Extra full-width lines at the end of the grid (the languages line). */
+  children?: ReactNode;
 }
 
-export function VitalsBar({ character, onApplyHp, onSetTempHp }: VitalsBarProps) {
+export function VitalsBar({ character, onApplyHp, onSetTempHp, children }: VitalsBarProps) {
   const [open, setOpen] = useState(false);
   const [delta, setDelta] = useState('');
   const [tempInput, setTempInput] = useState('');
@@ -129,6 +131,7 @@ export function VitalsBar({ character, onApplyHp, onSetTempHp }: VitalsBarProps)
           </div>
         </div>
       )}
+      {children}
     </div>
   );
 }

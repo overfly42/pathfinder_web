@@ -79,6 +79,9 @@ Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
       DE/EN-Lokalisierung der Sprachnamen, UI), nicht im Rahmen der
       Kosmopolit-Umsetzung mitgebaut.
       **2026-11-13 eingeplant:** `roadmap.md` Slice 12 (Sprachen).
+      **2026-11-22:** Katalog und Charaktersprachen gebaut (Bogen-Zeile mit
+      Auswahl für offene Plätze; Kosmopolit zählt jetzt 2 Plätze). Offen:
+      Auswahl im Erschaffungs-Wizard und im Level-up, DE/EN der Namen.
 - [ ] **Kleriker-Gesinnung (Gottheiten fehlen).** Aufgeworfen 2026-10-17 beim
       Gesinnungsfeld (`Character.alignment`, `BaseClass.allowed_alignments`,
       `roadmap.md` Slice 10 Schritt 0b): Paladin (RG), Druide (neutraler
@@ -357,8 +360,8 @@ Kurzfassung als Einstiegspunkt:
       Zauberähnlichen Fähigkeiten (Tageslicht, Charakterstark,
       Unsterblicher Lebensfunke) brauchen ein Tageslimit,
       `SPELL_LIKE_ABILITY_HANDLERS` kennt nur beliebig oft. Spross der
-      Menschheit ersetzt eigentlich die Sprache Celestisch (Sprachen nirgends
-      modelliert) und ist ersatzweise als Ersatz für „Einheimischer
+      Menschheit ersetzt eigentlich die Sprache Celestisch (seit 2026-11-22
+      als `removes`-Zeile in `base_race_ability_languages` berechnet) und ist ersatzweise als Ersatz für „Einheimischer
       Externar“ eingetragen. Nicht importiert: Bevorzugte-Klasse-Optionen
       für Inquisitor/Paktmagier/Ritter (Klassen nicht vorhanden), die
       Volksarchetypen Besonnener Wächter (Paladin)/Läuterer (Mystiker) sowie

@@ -56,7 +56,13 @@ from .feat import (
     CharacterFeat,
 )
 from .item import BaseItem, BaseItemGrantedSpell, BaseMaterial, BaseWeaponSpecialAbility, CharacterGearSpecialAbility
-from .language import BaseClassAbilityLanguage, BaseLanguage, BaseRaceAbilityLanguage, BaseRaceLanguage
+from .language import (
+    BaseClassAbilityLanguage,
+    BaseLanguage,
+    BaseRaceAbilityLanguage,
+    BaseRaceLanguage,
+    CharacterLanguage,
+)
 from .race import BaseRace, BaseRaceAbility, RaceAbilityGrant, RaceAbilityReplacement
 from .skill import BaseClassSkill, BaseSkill, BaseSkillSpecialization
 from .spell import (
@@ -99,6 +105,7 @@ __all__ = [
     "BaseRaceLanguage",
     "BaseRaceAbilityLanguage",
     "BaseClassAbilityLanguage",
+    "CharacterLanguage",
     "BaseRaceAbility",
     "RaceAbilityGrant",
     "RaceAbilityReplacement",

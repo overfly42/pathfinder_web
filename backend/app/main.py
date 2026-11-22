@@ -21,7 +21,22 @@ from .models import (
     BaseFeat,
     Character,
 )
-from .routers import admin, characters, companion_tricks, conditions, feats, items, materials, races, skills, spells, traits, users, weapon_abilities
+from .routers import (
+    admin,
+    characters,
+    companion_tricks,
+    conditions,
+    feats,
+    items,
+    languages,
+    materials,
+    races,
+    skills,
+    spells,
+    traits,
+    users,
+    weapon_abilities,
+)
 from .rules.class_options import ability_ids_by_name, archetype_replaced_grant_ids, group_occurrence_levels
 from .rules.feat_slots import BONUS_FEAT_SLOT_ABILITY_IDS, bonus_feat_slot_levels
 from .rules.handlers import has_mechanical_effect, partial_effect_note
@@ -71,6 +86,7 @@ app.include_router(weapon_abilities.router)
 app.include_router(materials.router)
 app.include_router(conditions.router)
 app.include_router(companion_tricks.router)
+app.include_router(languages.router)
 app.include_router(characters.router)
 
 

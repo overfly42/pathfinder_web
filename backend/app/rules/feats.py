@@ -277,8 +277,7 @@ def power_attack_bonus(bab: int) -> tuple[int, int]:
 # (`CharacterFeat.chosen_skill_id`/`chosen_skill_id_2`) instead of a fixed
 # skill set, see `DYNAMIC_CLASS_SKILL_GRANT_FEAT_IDS` below and
 # `rules/handlers.py`'s `granted_class_skill_ids`. Its other clause (2 bonus
-# languages) is unmodeled: this app has no character-language tracking at
-# all yet (see todos.md).
+# languages) is a slot in `rules/languages.py`'s `LANGUAGE_SLOT_HANDLERS`.
 KOSMOPOLIT = UUID("8df9604c-0a73-505e-94c5-b753e3362911")
 
 # `base_feats.json`'s "Inbegriff des Katzenvolkes" row id (Katzenvolk racial

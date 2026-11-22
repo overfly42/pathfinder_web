@@ -135,6 +135,7 @@ class Character(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     spell_slot_usages: Mapped[list["CharacterSpellSlotUsage"]] = relationship(cascade="all, delete-orphan")
     # Animal companions only (roadmap slice 10 step 5).
     companion_tricks: Mapped[list["CharacterCompanionTrick"]] = relationship(cascade="all, delete-orphan")
+    languages: Mapped[list["CharacterLanguage"]] = relationship(cascade="all, delete-orphan")
 
     @property
     def level(self) -> int:

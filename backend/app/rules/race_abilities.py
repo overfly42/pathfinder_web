@@ -109,8 +109,9 @@ _MOTIV_ERKENNEN_SKILL_ID = "9a4debc2-0c8f-4461-9a37-bd667d8535ee"
 # Aasimar's "Bewandert" (`import_aasimar.py`) and the flat skill-bonus
 # clause of three of its alternate racial traits. Sprachenmeister/
 # Himmelsgeboren/Unsterblicher Lebensfunke each say "einen Bonus von +2"
-# (untyped, unlike Bewandert's Volksbonus) and bundle further clauses with no
-# lever to hook into yet (two languages per Sprachenkunde rank, +1 caster
+# (untyped, unlike Bewandert's Volksbonus). Sprachenmeister's second clause
+# (two languages per Sprachenkunde rank) is a slot in `rules/languages.py`;
+# the other two bundle clauses with no lever to hook into yet (+1 caster
 # level for Gutes/Licht spells, +2 saves vs death effects and a once-a-day
 # spell-like ability) — only the skill bonus is modeled, same partial
 # approach as Lichtbringer below.
@@ -388,7 +389,6 @@ SPELL_LIKE_ABILITY_HANDLERS: dict[UUID, Callable[[CharacterContext], frozenset[U
 PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
     LICHTBRINGER_ABILITY_ID: "Immunität gegen lichtbasierte Blindheit/Blendung und +1 Zauberstufe für eigene "
     "Lichtzauber werden nicht berechnet.",
-    AASIMAR_SPRACHENMEISTER: "Zwei Sprachen pro Fertigkeitsrang in Sprachenkunde werden nicht berechnet.",
     AASIMAR_HIMMELSGEBOREN: "ZS +1 für Zauber der Kategorien Gutes oder Licht wird nicht berechnet.",
     AASIMAR_UNSTERBLICHER_LEBENSFUNKE: "+2 auf Rettungswürfe gegen Todeseffekte und Schwächere Resistenz gegen "
     "Alterung (1/Tag) werden nicht berechnet.",

@@ -68,9 +68,10 @@ def test_sprachenmeister_replaces_bewandert_skill_bonus(client: TestClient, db_s
 
 def test_partially_computed_traits_carry_a_partial_note(client: TestClient, db_session: Session) -> None:
     """Three badge states (`rules/handlers.py`'s `partial_effect_note`):
-    fully computed (Bewandert) -> no note; partly computed (Sprachenmeister:
-    skill bonus yes, extra languages no) -> note; not computed at all
-    (Celestische Resistenz) -> `hasHandler` false, no note."""
+    fully computed (Bewandert; Sprachenmeister since its extra languages
+    are slots in `rules/languages.py`) -> no note; partly computed
+    (Himmelsgeboren: skill bonus yes, +1 caster level no) -> note; not
+    computed at all (Celestische Resistenz) -> `hasHandler` false, no note."""
     user_id = _create_user(client)
     race_id = _race_id(client, db_session, "Aasimar")
 
@@ -82,13 +83,15 @@ def test_partially_computed_traits_carry_a_partial_note(client: TestClient, db_s
     assert traits["Celestische Resistenz"]["hasHandler"] is False
     assert traits["Celestische Resistenz"]["partialNote"] is None
     assert alts["Sprachenmeister"]["hasHandler"] is True
-    assert "Sprachenkunde" in alts["Sprachenmeister"]["partialNote"]
+    assert alts["Sprachenmeister"]["partialNote"] is None
+    assert alts["Himmelsgeboren"]["hasHandler"] is True
+    assert "ZS +1" in alts["Himmelsgeboren"]["partialNote"]
 
     character = client.post(
         "/api/characters",
-        json=_character_payload(user_id, race_id, db_session, alt_traits=["Sprachenmeister"]),
+        json=_character_payload(user_id, race_id, db_session, alt_traits=["Himmelsgeboren"]),
     ).json()
     sheet = client.get(f"/api/characters/{character['id']}").json()
     race_abilities = {a["name"]: a for a in sheet["raceAbilities"]}
-    assert race_abilities["Sprachenmeister"]["partialNote"]
+    assert race_abilities["Himmelsgeboren"]["partialNote"]
     assert race_abilities["Celestische Resistenz"]["partialNote"] is None
