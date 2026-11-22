@@ -58,5 +58,15 @@
     "id": "fb72041e-9b83-449a-a876-15770eb5f8d0",
     "skill_id": "cc834ded-13f7-417d-8e12-90bb990ffaf7",
     "name": "Theaterstücke schreiben"
+  },
+  {
+    "id": "0a1b83aa-4d12-5fdc-ab8f-0729778632a4",
+    "skill_id": "fa72f72e-b86a-4d93-9382-bbcee12fdfd9",
+    "name": "Geige"
+  },
+  {
+    "id": "e64beea8-d3c2-5ab6-9de8-f47f416cb4c6",
+    "skill_id": "7cf08043-8422-400c-88de-960f094fe9e6",
+    "name": "Schmied"
   }
 ]

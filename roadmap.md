@@ -2714,9 +2714,10 @@ pick any non-secret language; Kosmopolit grants two.
   granted languages are resolved, never stored.
 - **Rules (computation):** `rules/languages.py` computes the slot count
   (IN mod at creation, Sprachenkunde ranks, Kosmopolit) and the allowed
-  pool; validation in creation/level-up. Still to verify against the
-  PRD: whether a later permanent IN increase grants further bonus
-  languages.
+  pool; validation in creation/level-up. **Decided 2026-11-22:** a later
+  permanent IN increase grants *no* further bonus languages — the
+  `int_bonus` slot count is fixed by the IN modifier at creation (later
+  languages only via Sprachenkunde ranks or feats).
 - **UI:** "Sprachen" line on the sheet; language picker in the creation
   wizard and in level-up when a Sprachenkunde rank is added. Existing
   tester characters: the sheet shows "N Sprachen offen" with a picker

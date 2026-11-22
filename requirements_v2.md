@@ -21,6 +21,7 @@
 - Ein Charakter hat Ausrüstung.
 - Ausrüstung kann festen Ausrüstungsplätzen zugeordnet werden (z. B. Kopf, Stirnband, Gürtel, Ring links/rechts). Auswählbar sind dabei nur Gegenstände, die sich im Inventar des Charakters befinden.
 - Ein Charakter hat Wesenszüge.
+- Ein Charakter hat Sprachen: die Standardsprachen seines Volkes plus wählbare Bonussprachen. Die Zahl der Bonussprachen ergibt sich aus dem IN-Modifikator bei der Erschaffung; eine spätere dauerhafte IN-Erhöhung gewährt keine weiteren Bonussprachen. Weitere Sprachen kommen nur über Ränge in Sprachenkunde (eine je Rang) oder Talente (z. B. Kosmopolit) hinzu.
 
 Bei Mehrklassencharakteren werden die Werte aus allen Klassen kumulativ berechnet:
 - Trefferpunkte = Summe der Hit Dice aus allen Klassen (je Hit Die mindestens 1) + CON-Modifikator × Charakterstufe.
