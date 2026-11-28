@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { EffectOption, EffectSourceType } from '../../types/character';
+import type { EffectOption, EffectSourceType, FormChoices } from '../../types/character';
 import { ROUNDS_PER_UNIT, TIME_UNIT_LABELS, roundsToUnitValue, type TimeUnit } from '../../lib/time';
 
 /** One entry from the effects panel's "available" list (spell/class ability/condition) that the
@@ -27,6 +27,9 @@ export interface AvailableEntry {
   /** A "pick N of these" ability (e.g. Tieraspekt) — the modal shows `optionLimit` pickers. */
   options?: EffectOption[];
   optionLimit?: number;
+  /** A form source (Tiergestalt) — the modal asks for a form spell and a creature, and
+   *  `formChoices.durationRounds` pre-fills the duration. */
+  formChoices?: FormChoices | null;
 }
 
 export interface ActivateEffectInput {
@@ -39,6 +42,8 @@ export interface ActivateEffectInput {
   successesRequired: number | null;
   targetItemId: string | null;
   optionIds: string[];
+  formSpellId: string | null;
+  creatureId: string | null;
 }
 
 /** One entry in the target-item picker — only the fields the dropdown needs, not the full
@@ -117,6 +122,11 @@ export function ActivateEffectModal({ entry, characterLevel, gear, onCancel, onA
   const [optionPicks, setOptionPicks] = useState<string[]>([]);
   const options = entry?.options ?? [];
   const optionSlots = options.length > 0 ? Math.max(1, entry?.optionLimit ?? 1) : 0;
+  // A form: which spell's rules (strongest by default) and which creature.
+  const forms = entry?.formChoices?.forms ?? [];
+  const [formSpellId, setFormSpellId] = useState('');
+  const [creatureId, setCreatureId] = useState('');
+  const creatures = forms.find((form) => form.spellId === formSpellId)?.creatures ?? [];
 
   // Re-seed every field from this entry's defaults whenever a (different) entry is opened —
   // spells/class abilities default their level to the character's current level (the usual
@@ -132,14 +142,24 @@ export function ActivateEffectModal({ entry, characterLevel, gear, onCancel, onA
     setDuration(
       entry.durationRoundsPerLevel != null
         ? fieldFromRounds(entry.durationRoundsPerLevel * characterLevel)
-        : fieldFromRounds(entry.defaultDurationRounds)
+        : fieldFromRounds(entry.formChoices?.durationRounds ?? entry.defaultDurationRounds)
     );
     setIncubation(fieldFromRounds(entry.defaultIncubationRounds));
     setFrequency(fieldFromRounds(entry.defaultFrequencyRounds));
     setSuccessesRequired(entry.defaultSuccessesRequired != null ? String(entry.defaultSuccessesRequired) : '');
     setTargetItemId('');
     setOptionPicks([]);
+    setFormSpellId(entry.formChoices?.forms[0]?.spellId ?? '');
+    setCreatureId('');
   }, [entry, characterLevel]);
+
+  // A weaker spell may not allow the creature picked under a stronger one (Hai needs
+  // Bestiengestalt II) — drop the pick then.
+  function handleFormSpellChange(spellId: string) {
+    setFormSpellId(spellId);
+    const allowed = forms.find((form) => form.spellId === spellId)?.creatures ?? [];
+    if (!allowed.some((creature) => creature.key === creatureId)) setCreatureId('');
+  }
 
   // For a `durationRoundsPerLevel` entry, typing a new level recomputes the duration field to
   // match (still overridable afterwards — editing duration itself doesn't get overwritten again
@@ -163,7 +183,7 @@ export function ActivateEffectModal({ entry, characterLevel, gear, onCancel, onA
   }
 
   const pickedOptionIds = [...new Set(optionPicks.filter(Boolean))];
-  const missingOption = optionSlots > 0 && pickedOptionIds.length === 0;
+  const missingOption = (optionSlots > 0 && pickedOptionIds.length === 0) || (forms.length > 0 && !creatureId);
 
   function handleActivate() {
     if (!entry || missingOption) return;
@@ -178,6 +198,8 @@ export function ActivateEffectModal({ entry, characterLevel, gear, onCancel, onA
       successesRequired: successesRequired.trim() ? parseInt(successesRequired, 10) || null : null,
       targetItemId: targetItemId || null,
       optionIds: pickedOptionIds,
+      formSpellId: forms.length > 0 ? formSpellId || null : null,
+      creatureId: forms.length > 0 ? creatureId || null : null,
     });
   }
 
@@ -194,6 +216,41 @@ export function ActivateEffectModal({ entry, characterLevel, gear, onCancel, onA
           <button type="button" className="modal-close" onClick={onCancel}>✕</button>
         </div>
         <div className="modal-body">
+          {forms.length > 0 && (
+            <>
+              <div className="activate-effect-field">
+                <div className="detail-label">Gestalt nach</div>
+                <div className="activate-effect-value-row">
+                  <select
+                    className="activate-effect-option"
+                    value={formSpellId}
+                    onChange={(e) => handleFormSpellChange(e.target.value)}
+                  >
+                    {forms.map((form) => (
+                      <option key={form.spellId} value={form.spellId}>{form.spellName}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="activate-effect-field">
+                <div className="detail-label">Kreatur</div>
+                <div className="activate-effect-value-row">
+                  <select
+                    className="activate-effect-option"
+                    value={creatureId}
+                    onChange={(e) => setCreatureId(e.target.value)}
+                  >
+                    <option value="">— wählen —</option>
+                    {creatures.map((creature) => (
+                      <option key={creature.key} value={creature.key}>
+                        {creature.name} ({creature.size})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </>
+          )}
           {Array.from({ length: optionSlots }, (_, slot) => {
             const picked = options.find((option) => option.key === optionPicks[slot]);
             return (

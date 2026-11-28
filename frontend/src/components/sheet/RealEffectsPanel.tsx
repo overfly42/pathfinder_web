@@ -185,6 +185,7 @@ export function RealEffectsPanel({
           defaultDurationRounds: ability.defaultDurationRounds,
           options: ability.options,
           optionLimit: ability.optionLimit,
+          formChoices: ability.formChoices,
         });
       }
       for (const feat of activatableFeats) {

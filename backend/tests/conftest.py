@@ -20,6 +20,7 @@ from app.seed import (
     class_seed,
     companion_seed,
     condition_seed,
+    creature_seed,
     feat_seed,
     item_seed,
     language_seed,
@@ -66,6 +67,7 @@ _SEED_FUNCTIONS: list[tuple[object, str]] = [
     (material_seed, "seed_materials"),
     (trait_seed, "seed_traits"),
     (condition_seed, "seed_conditions"),
+    (creature_seed, "seed_creatures"),
 ]
 _ORIGINAL_SEED_FUNCTIONS: list[Callable[[Session], None]] = [
     getattr(module, name) for module, name in _SEED_FUNCTIONS

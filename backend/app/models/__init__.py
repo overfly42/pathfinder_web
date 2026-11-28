@@ -43,6 +43,7 @@ from .companion import (
     CharacterCompanion,
     CharacterCompanionTrick,
 )
+from .creature import BaseCreature, BaseCreatureAbility, BaseFormSpellSize, BaseFormSpellTransfer
 from .effect import BaseCondition, CharacterAbilityUsage, CharacterEffect, CharacterEffectOption
 from .feat import (
     BaseFeat,
@@ -80,6 +81,10 @@ from .user import User
 
 __all__ = [
     "Base",
+    "BaseCreature",
+    "BaseCreatureAbility",
+    "BaseFormSpellSize",
+    "BaseFormSpellTransfer",
     "BaseCompanionArchetype",
     "BaseCompanionArchetypeAbility",
     "BaseCompanionArchetypeReplacement",

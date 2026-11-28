@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from .context import CharacterContext
+from .forms import active_form_effect
 from .modifiers import Modifier, ModifierTarget
 
 SIZES: tuple[str, ...] = (
@@ -93,6 +94,10 @@ PERSON_VERKLEINERN_SPELL_ID = UUID("53aa254b-30aa-559a-bde1-1d7fa7ff6904")
 def _one_step(effect_id: UUID, steps: int) -> Callable[[CharacterContext], int]:
     def handler(context: CharacterContext) -> int:
         # Several castings of the same spell don't stack: presence, not sum.
+        # Size-changing effects don't work during a form (Gestaltwechsel
+        # rules; the form sets the size itself, `sheet.py`).
+        if active_form_effect(context) is not None:
+            return 0
         return steps if context.has_active(effect_id) else 0
 
     return handler

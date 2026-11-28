@@ -196,9 +196,15 @@ def test_tierempathie_bonus_includes_charisma() -> None:
 def test_tiergestalt_is_a_daily_action_from_level_4_with_its_forms(client: TestClient, db_session: Session) -> None:
     sheet = _create_druide(client, db_session, [{"class_name": "Druide", "level": 8}])
 
+    # Since slice 13 an activatable Gestalt effect (`tests/test_forms.py`),
+    # one daily use per activation.
     action = next(a for a in sheet["actions"] if a["sourceId"] == TIERGESTALT_ABILITY_ID)
-    assert action["usesPerDay"] == 3
-    assert action["usesRemainingToday"] == 3
+    assert action["dailyLimitTotal"] == 3
+    assert action["dailyLimitRemaining"] == 3
+    # Only the forms with a form-spell table so far: Bestiengestalt I–III.
+    assert [f["spellName"] for f in action["formChoices"]["forms"]] == [
+        "Bestiengestalt III", "Bestiengestalt II", "Bestiengestalt I",
+    ]
     assert _feature(sheet, "Tiergestalt")["summary"] == (
         "3/Tag, Dauer 8 Std.; wie Bestiengestalt III, Elementargestalt II, Pflanzengestalt I"
     )

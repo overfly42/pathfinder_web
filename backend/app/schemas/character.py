@@ -666,7 +666,10 @@ class EffectActivate(BaseModel):
     own docstring; `None` for every effect that doesn't target an item.
     `option_ids` (2026-10-29) are the picks for an ability whose effect has
     options (`BaseClassAbilityEffectOption`, the Jäger's Tieraspekt) — see
-    `activate_effect`."""
+    `activate_effect`. `form_spell_id`/`creature_id` (2026-11-28, roadmap
+    slice 13) are the picks of a form source (Tiergestalt, Bestiengestalt):
+    required for one, rejected for every other source (`app/forms.py`'s
+    `validate_form_pick`)."""
 
     source_type: Literal["spell", "class_ability", "condition", "feat"]
     source_id: UUID
@@ -677,6 +680,8 @@ class EffectActivate(BaseModel):
     successes_required: int | None = None
     target_item_id: UUID | None = None
     option_ids: list[UUID] = []
+    form_spell_id: UUID | None = None
+    creature_id: UUID | None = None
 
 
 class EffectSaveResult(BaseModel):
@@ -722,6 +727,8 @@ class EffectRead(BaseModel):
     successes_required: int | None
     target_item_id: UUID | None
     option_ids: list[UUID]
+    form_spell_id: UUID | None
+    creature_id: UUID | None
 
 
 class CharacterUpdate(BaseModel):

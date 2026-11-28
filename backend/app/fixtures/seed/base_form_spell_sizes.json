@@ -1,0 +1,148 @@
+[
+  {
+    "id": "28feda6f-4cf2-5a2e-925a-e3443e818d41",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "creature_type": "Tier",
+    "size": "Klein",
+    "ability_modifiers": {
+      "GE": 2
+    },
+    "natural_armor": 1
+  },
+  {
+    "id": "de68d248-9976-5999-a601-7d6af9ea3147",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "creature_type": "Tier",
+    "size": "Mittelgroß",
+    "ability_modifiers": {
+      "ST": 2
+    },
+    "natural_armor": 2
+  },
+  {
+    "id": "c6ac16bf-dc5b-5e56-be80-61544bddc6a5",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "creature_type": "Tier",
+    "size": "Klein",
+    "ability_modifiers": {
+      "GE": 2
+    },
+    "natural_armor": 1
+  },
+  {
+    "id": "757735ca-62aa-50de-92e7-0978ae950e2f",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "creature_type": "Tier",
+    "size": "Mittelgroß",
+    "ability_modifiers": {
+      "ST": 2
+    },
+    "natural_armor": 2
+  },
+  {
+    "id": "c3ca31a7-3da8-55b8-8035-3c07c2315496",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "creature_type": "Tier",
+    "size": "Sehr klein",
+    "ability_modifiers": {
+      "GE": 4,
+      "ST": -2
+    },
+    "natural_armor": 1
+  },
+  {
+    "id": "3bae1f17-05e8-54c6-9989-b9ba82e43b72",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "creature_type": "Tier",
+    "size": "Groß",
+    "ability_modifiers": {
+      "ST": 4,
+      "GE": -2
+    },
+    "natural_armor": 4
+  },
+  {
+    "id": "50452c7b-5e03-53e8-b84b-815af787ea97",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Tier",
+    "size": "Klein",
+    "ability_modifiers": {
+      "GE": 2
+    },
+    "natural_armor": 1
+  },
+  {
+    "id": "5afb7428-2e52-5744-a7df-b3e7bf5ac2cc",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Tier",
+    "size": "Mittelgroß",
+    "ability_modifiers": {
+      "ST": 2
+    },
+    "natural_armor": 2
+  },
+  {
+    "id": "d15c4f1a-e2ca-58b8-8c30-9cd0c4fb3a97",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Tier",
+    "size": "Sehr klein",
+    "ability_modifiers": {
+      "GE": 4,
+      "ST": -2
+    },
+    "natural_armor": 1
+  },
+  {
+    "id": "70057e5a-206e-56f7-9eaa-d01428c8863e",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Tier",
+    "size": "Groß",
+    "ability_modifiers": {
+      "ST": 4,
+      "GE": -2
+    },
+    "natural_armor": 4
+  },
+  {
+    "id": "0bbd7ae0-dce7-5842-a9f5-9fe468421e9b",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Tier",
+    "size": "Winzig",
+    "ability_modifiers": {
+      "GE": 6,
+      "ST": -4
+    },
+    "natural_armor": 1
+  },
+  {
+    "id": "472f447c-963d-5141-9f5e-9b07ae34a4f8",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Tier",
+    "size": "Riesig",
+    "ability_modifiers": {
+      "ST": 6,
+      "GE": -4
+    },
+    "natural_armor": 6
+  },
+  {
+    "id": "b282a2c7-24af-5c6a-ab76-8f3e2d135abe",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Magische Bestie",
+    "size": "Klein",
+    "ability_modifiers": {
+      "GE": 4
+    },
+    "natural_armor": 2
+  },
+  {
+    "id": "11762283-7764-55a1-b8f4-b1f55714abc6",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "creature_type": "Magische Bestie",
+    "size": "Mittelgroß",
+    "ability_modifiers": {
+      "ST": 4
+    },
+    "natural_armor": 4
+  }
+]

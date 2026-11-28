@@ -2758,12 +2758,43 @@ pick any non-secret language; Kosmopolit grants two.
 - DE/EN localization of language names stays with the general
   localization item.
 
-### 13. Kreaturen-Katalog & Verwandlung (planned 2026-11-13)
+### 13. Kreaturen-Katalog & Verwandlung (planned 2026-11-13, thin pass for Tiergestalt built 2026-11-28)
 
 Turns the Druide's Tiergestalt (and Wilder Jäger/Schamane variants, and
 the cast polymorph spells) from a summary text into a real form.
 **Decided 2026-11-13:** concrete creatures only, no free-form
 assembly — but creatures must be importable.
+**Built 2026-11-28 (thin pass, Tiergestalt):**
+- *Catalog:* `models/creature.py` — `base_creatures` + `base_creature_abilities`
+  (links to the `BaseRaceAbility` rows the companions use; new rows
+  Wasserstoß, Tintenwolke, Scharfe Sinne), imported by
+  `scripts/import_creatures.py` from the Monsterhandbuch pages (`WANTED`:
+  Adler, Hai, Oktopus, Riesenoktopus, Grizzlybär, Schreckensbär, Gepard,
+  Leopard, Katze — the animals Tick takes). Riesenadler (magische Bestie)
+  and Schreckenshai (Gigantisch) left out: Tiergestalt up to Bestiengestalt
+  III can't take them.
+- *Spell table:* `base_form_spell_sizes`/`…_transfers` for Bestiengestalt
+  I–III (`scripts/build_form_spells_seed.py`, hand-transcribed).
+- *Effect:* `character_effects.creature_id`/`form_spell_id`;
+  `rules/forms.py` (`resolve_form`, `FORM_SOURCE_HANDLERS`, spells' slice),
+  Tiergestalt slices in `druide.py`/`jaeger.py`, DB side `app/forms.py`.
+  Tiergestalt (Druide, Wilder Jäger) is now `is_persistent_effect`; one
+  activation = one daily use (`POOL_COST_AT_ACTIVATION`); a new form
+  replaces the old one; a weaker tier is a plain pick (covers Schnelle
+  Tiergestalt). Person vergrößern/verkleinern are suppressed during a form.
+- *Sheet:* size, size bonuses/penalties, natural armor, +20 Verkleiden;
+  senses and movement replaced by the form's; melding forms drop armor/
+  shield bonuses (and max Dex, armor check penalty, slowing) and weapons,
+  natural attacks are the creature's; "Gestalt" line in the vitals bar;
+  activation modal picks form spell + creature, duration pre-filled.
+- *Still open:* casting Bestiengestalt as a spell with a creature pick
+  (the spells stay non-persistent until `cast_spell` can take the pick);
+  spellcasting/speaking limits in a form and In Tiergestalt zaubern /
+  Sprechen in Tiergestalt; Bären-/Löwenschamane (totem +2 needs a creature
+  family tag), Sekundärklasse Druide, Tiergestaltfokus; the Druide's
+  favored-class "+1/3 natürliche Rüstung"; Kraftvolle Tiergestalt; the
+  print page/PDF don't show the form yet.
+
 **Checked 2026-11-28** against the spell texts (`zauber_prd_details.json`:
 Bestiengestalt I–IV, Gestalt verändern, Verwandlung), the Tiergestalt
 class abilities (Druide, Wilder Jäger, Bären-/Löwenschamane,

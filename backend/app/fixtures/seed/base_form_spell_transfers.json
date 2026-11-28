@@ -1,0 +1,250 @@
+[
+  {
+    "id": "8e4ecd6e-0baf-5fa0-af6a-73a118ff5f27",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "speed_mode": "climb",
+    "ability_id": null,
+    "max_range_m": 9,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "3839b464-68d2-5f6d-bfa1-3af7993cd6ca",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "speed_mode": "fly",
+    "ability_id": null,
+    "max_range_m": 9,
+    "fly_maneuverability": "durchschnittlich"
+  },
+  {
+    "id": "e540a73b-cf7b-54e8-b3ea-a214fc3848bf",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "speed_mode": "swim",
+    "ability_id": null,
+    "max_range_m": 9,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "6b29b933-3393-56ee-b541-eda57b41dee3",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "speed_mode": null,
+    "ability_id": "6670c6fd-ac89-468b-8072-3f6c68d43a35",
+    "max_range_m": 18,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "6347f8dd-47c5-5ea2-b35d-8b0a3f07bdd6",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "speed_mode": null,
+    "ability_id": "753a04ab-cabf-4bcc-9377-f5da1d737ac5",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "191cf901-8824-544e-8248-c0cc58b78cc7",
+    "spell_id": "677f1073-fab2-5fb9-a163-646db17ebb2d",
+    "speed_mode": null,
+    "ability_id": "f5a4bb9b-3c0f-50e5-984d-10e627305523",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "f3e0b2eb-d8f1-5d3c-8024-4d9fd527fe36",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": "climb",
+    "ability_id": null,
+    "max_range_m": 18,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "bd3fb243-2f34-5f21-a07d-7bf6380c73d6",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": "fly",
+    "ability_id": null,
+    "max_range_m": 18,
+    "fly_maneuverability": "gut"
+  },
+  {
+    "id": "f29ef22e-ccf8-5401-9895-ac2d3a3a0eda",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": "swim",
+    "ability_id": null,
+    "max_range_m": 18,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "b62e7fa9-850f-5416-9b77-a2feb76131e1",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": null,
+    "ability_id": "6670c6fd-ac89-468b-8072-3f6c68d43a35",
+    "max_range_m": 18,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "02c8a646-5fee-5e03-9cec-be897d606163",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": null,
+    "ability_id": "753a04ab-cabf-4bcc-9377-f5da1d737ac5",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "c8de6ffc-0808-5f48-b0b6-5e28028d796a",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": null,
+    "ability_id": "f5a4bb9b-3c0f-50e5-984d-10e627305523",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "8a813eb8-5af8-5526-aa4c-4711507b7438",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": null,
+    "ability_id": "889478d8-5cd9-531d-a35e-a9b44cbdf0e0",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "91bf2c08-b5b6-5c7b-a8dc-4e25d9cab1b1",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": null,
+    "ability_id": "e50e52dd-25dc-58e5-90c5-c4a93ff6aa31",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "c93b111c-bdc4-50f8-a9b9-92e46b9fbad5",
+    "spell_id": "1b286d31-f46e-5996-8643-ce6cc7d403fd",
+    "speed_mode": null,
+    "ability_id": "1d5251e7-0541-5819-9741-d44249732ce5",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "32e6d8ea-a7c5-59c5-872d-ca2d7f139d0f",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": "burrow",
+    "ability_id": null,
+    "max_range_m": 9,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "dc0a8d2d-82d3-5173-aa4f-26484297d94c",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": "climb",
+    "ability_id": null,
+    "max_range_m": 27,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "ec3b8c77-8b47-50ac-8850-7c895b4213e2",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": "fly",
+    "ability_id": null,
+    "max_range_m": 27,
+    "fly_maneuverability": "gut"
+  },
+  {
+    "id": "78c1d4bc-b659-5ec9-a08c-6d69df76019d",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": "swim",
+    "ability_id": null,
+    "max_range_m": 27,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "872beb40-f0f6-5b4f-9f27-ad8d2db2efa4",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "09feaa92-55ea-5410-9dec-ecad49836e39",
+    "max_range_m": 9,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "67a56a09-3e4b-5e79-9af7-767047e0c737",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "6670c6fd-ac89-468b-8072-3f6c68d43a35",
+    "max_range_m": 18,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "7c595b8a-d92f-522a-8242-e5a73e818be3",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "753a04ab-cabf-4bcc-9377-f5da1d737ac5",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "63ed8d5f-80cb-5f91-8f51-bca489d063b0",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "f5a4bb9b-3c0f-50e5-984d-10e627305523",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "b115d325-560d-5b86-9809-47cb3975bdfd",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "a804e755-4a6b-51dd-a3b7-0ebd47365942",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "5c298747-efc3-5ab9-bcc9-3c87e35f5572",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "13b7f118-400f-5a86-ac43-5bf3eef6d2c0",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "803cd5bb-6cc2-5917-9112-a8796f589a7e",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "889478d8-5cd9-531d-a35e-a9b44cbdf0e0",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "0bff695e-6e85-51e3-a0dd-a7b816662b69",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "42d657c6-d7f2-54a8-a97a-94ad08357d91",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "552d2b78-4244-5442-9dcd-3bce1e63b670",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "f60dc1fc-f907-5cfd-ab7f-0be396776e17",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "be5bc566-75a1-56bc-979f-4e4df9aa1b2f",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "e50e52dd-25dc-58e5-90c5-c4a93ff6aa31",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "9dbfa08d-d2a5-56c4-b949-e321a0e56bd4",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "f3418ac2-3ea2-5265-8aa7-789e9422b0d6",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  },
+  {
+    "id": "2b8e8032-006a-5eee-ae20-75627f2be77e",
+    "spell_id": "e08400c6-b9bc-5955-b1d0-6cc96c75646d",
+    "speed_mode": null,
+    "ability_id": "1d5251e7-0541-5819-9741-d44249732ce5",
+    "max_range_m": null,
+    "fly_maneuverability": null
+  }
+]

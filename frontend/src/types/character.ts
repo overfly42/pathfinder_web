@@ -359,6 +359,8 @@ export interface ActionOption {
   /** Same as `ActivatableRef.options`/`optionLimit`. */
   options?: EffectOption[];
   optionLimit?: number;
+  /** Same as `ActivatableRef.formChoices`. */
+  formChoices?: FormChoices | null;
 }
 
 export type EffectVariant = 'buff' | 'debuff' | 'neutral';
@@ -443,6 +445,34 @@ export interface EffectOption {
   partialNote: string | null;
 }
 
+/** One creature a form spell allows (backend `app/forms.py`'s `form_choices`). */
+export interface FormCreatureChoice {
+  key: string;
+  name: string;
+  size: string;
+  creatureType: string;
+}
+
+/** The active form on the sheet (backend `sheet.py`'s `_form_payload`): the creature taken, the
+ *  form spell whose rules apply, and the abilities it passes on (`rangeM` where it has one). While
+ *  `meldsGear`, armor/shield bonuses and weapons are off; the sheet's other values already include
+ *  the form. */
+export interface ActiveForm {
+  creature: string;
+  spell: string;
+  size: string;
+  meldsGear: boolean;
+  abilities: { name: string; rangeM: number | null }[];
+}
+
+/** What a form source (Tiergestalt, roadmap slice 13) offers right now: the form spells whose
+ *  rules may apply, strongest first, each with the creatures it allows. `durationRounds` pre-fills
+ *  the activation modal (Tiergestalt: 1 hour per druid level). */
+export interface FormChoices {
+  durationRounds: number | null;
+  forms: { spellId: string; spellName: string; creatures: FormCreatureChoice[] }[];
+}
+
 export interface ActivatableRef {
   key: string;
   name: string;
@@ -453,6 +483,9 @@ export interface ActivatableRef {
    *  of them (e.g. Tieraspekt: one aspect, two from 8th). */
   options?: EffectOption[];
   optionLimit?: number;
+  /** Present for a form source (Tiergestalt) — the activation modal asks for a form spell and a
+   *  creature. `null` for every other ability. */
+  formChoices?: FormChoices | null;
 }
 
 /** One applied `CharacterEffect` instance (backend roadmap slice 5) — real character state, distinct
@@ -659,6 +692,9 @@ export interface Character {
   kind?: 'character' | 'companion';
   companion?: CompanionInfo | null;
   raceAbilities: DescribedEntry[];
+  /** The active form (Gestalt, roadmap slice 13), `null` outside one. Absent for the two mock
+   *  fixtures. */
+  form?: ActiveForm | null;
   /** Values currently legal for a favored-class-bonus level-up pick
    *  (`"hp"`/`"skill"` plus this character's race+class-specific
    *  alternates) — empty without a favored class. Absent for the two

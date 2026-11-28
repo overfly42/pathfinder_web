@@ -84,6 +84,8 @@ from .routers.races import (
     race_skill_modifiers,
 )
 from .rules.class_options import favored_class_bonus_race_choices
+from .forms import active_form, form_choices
+from .rules.forms import FormState
 from .companions import (
     allowed_skill_ids,
     companion_class,
@@ -434,15 +436,25 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     # fetched above, ahead of `context`.
     # Resolved here, not stored and not on `context` (computed, not raw):
     # the race's size ability shifted by active size-changing effects.
-    size = resolve_size(companion.size if companion else base_size(race_ability_ids), context)
-    gear_ac_modifiers, max_dex_bonus = _gear_ac_modifiers(items, gear_by_slot, size)
+    # A form (Gestalt, roadmap slice 13, `rules/forms.py`) sets the size
+    # itself; size-changing effects don't work during one. Its gear melds
+    # for animal-like forms: armor and shield bonuses stop (also their max
+    # Dex, armor check penalty and slowing), weapons can't be wielded —
+    # items with constant bonuses keep working.
+    form = active_form(db, context)
+    melded = form is not None and form.melds_gear
+    ac_gear_by_slot = (
+        {slot: row for slot, row in gear_by_slot.items() if slot not in ("ruestung", "schild")} if melded else gear_by_slot
+    )
+    size = form.size if form else resolve_size(companion.size if companion else base_size(race_ability_ids), context)
+    gear_ac_modifiers, max_dex_bonus = _gear_ac_modifiers(items, ac_gear_by_slot, size)
     gear_ac_modifiers += equipped_item_modifiers(list(gear_by_slot.values()))
     # Rüstungsmalus on ST/GE skills, and on attacks with armor/shield the
     # character isn't proficient with (`rules/armor.py`).
     equipped_armor = [
         (items[row.item_id], row)
         for slot_key in ("ruestung", "schild")
-        if (row := gear_by_slot.get(slot_key)) is not None and row.item_id in items
+        if (row := ac_gear_by_slot.get(slot_key)) is not None and row.item_id in items
     ]
     gear_ac_modifiers += armor_modifiers(
         equipped_armor,
@@ -456,7 +468,9 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         + race_skill_modifiers(race_ability_ids)
         # Dunkelsicht/Dämmersicht/Geruchssinn from race and companion species
         # abilities, plus any a granted class ability adds (`rules/senses.py`).
-        + race_sense_modifiers(race_ability_ids)
+        # A form replaces the race's own senses with the ones it transfers.
+        + race_sense_modifiers(form.abilities if form else race_ability_ids)
+        + (form.modifiers if form else [])
         + [m for target in SENSE_TARGETS for m in granted_ability_modifiers(context, target=target)]
         + granted_ability_modifiers(context, target=ModifierTarget.AC)
         + granted_ability_modifiers(context, target=ModifierTarget.CMD)
@@ -541,11 +555,17 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     armor_class_flat_footed_breakdown = _ac_breakdown_flat_footed(groups)
     equipment_slots = _build_equipment(character, items, gear_by_slot)
 
-    base_speed = (companion.land_speed if companion else None) or race_speed(db, character.race_id) or 9
+    if form is not None:
+        # The form's base speed replaces the own one — 0 for a creature
+        # without a land speed (Hai).
+        base_speed = form.speeds["land"]
+    else:
+        base_speed = (companion.land_speed if companion else None) or race_speed(db, character.race_id) or 9
     # Medium/heavy armor slows its wearer (`rules/armor.py`); a companion's
     # armor is barding, which also grounds a flyer.
     slowed_by_armor = (
-        armor_item is not None
+        not melded
+        and armor_item is not None
         and effective_weight_class(armor_item, armor_gear_row) in SLOWING_ARMOR
         and not set(race_ability_ids) & SPEED_UNAFFECTED_BY_ARMOR_ABILITY_IDS
     )
@@ -567,6 +587,14 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     fly_maneuverability = (
         max(fly_modifiers, key=lambda m: (m.value, maneuverability_rank(m.detail))).detail if fly_modifiers else None
     )
+    if form is not None:
+        # The own movement modes are lost; only what the form spell passes
+        # on, capped at its ranges and with its maneuverability.
+        climb_speed = form.speeds.get("climb")
+        burrow_speed = form.speeds.get("burrow")
+        swim_speed = form.speeds.get("swim")
+        fly_speed = form.speeds.get("fly")
+        fly_maneuverability = form.fly_maneuverability
     # A climb/swim speed from any source carries a +8 Volksbonus on the
     # matching skill (`movement_mode_skill_modifiers`). Folded into
     # `groups`/`stacked` here, after the speeds are known but before
@@ -587,17 +615,23 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     # Teamwork-feat reminders on every melee attack (Genauer Schlag), naming
     # the master/companions who have the same feat.
     melee_attack_notes = teamwork_melee_attack_notes(*teamwork_partners(db, character, context))
+    # In a melding form, weapons can't be wielded and the own natural
+    # attacks are lost: only the creature's attacks remain.
     weapon_attacks = (
-        _build_weapon_attacks(
-            items, gear_by_slot, gear, bab, str_mod, dex_mod, melee_attack_bonus, melee_damage_bonus, context,
-            granted_ability_ids, any_attack_bonus=any_attack_bonus, any_damage_bonus=any_damage_bonus, size=size,
-            melee_attack_notes=melee_attack_notes,
+        (
+            []
+            if melded
+            else _build_weapon_attacks(
+                items, gear_by_slot, gear, bab, str_mod, dex_mod, melee_attack_bonus, melee_damage_bonus, context,
+                granted_ability_ids, any_attack_bonus=any_attack_bonus, any_damage_bonus=any_damage_bonus, size=size,
+                melee_attack_notes=melee_attack_notes,
+            )
         )
         + _build_natural_attacks(
             items,
-            gear_by_slot,
-            race_ability_ids,
-            granted_ability_ids,
+            {} if melded else gear_by_slot,
+            set() if form else race_ability_ids,
+            Counter() if form else granted_ability_ids,
             context,
             bab,
             str_mod,
@@ -605,7 +639,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             melee_attack_bonus + any_attack_bonus,
             melee_damage_bonus + any_damage_bonus,
             size=size,
-            extra_attacks=companion.natural_attacks if companion else (),
+            extra_attacks=form.natural_attacks if form else companion.natural_attacks if companion else (),
             natural_damage_bonus=stacked.get((ModifierTarget.NATURAL_DAMAGE, None), 0),
             melee_attack_notes=melee_attack_notes,
         )
@@ -680,7 +714,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
                 "value": _fmt(cmb),
                 # Situational maneuver bonuses (Ergreifen), `rules/maneuvers.py`.
                 **({"note": " · ".join(notes)} if (notes := cmb_notes(
-                    [*race_ability_ids, *granted_ability_ids], context, cmb
+                    [*(form.abilities if form else race_ability_ids), *granted_ability_ids], context, cmb
                 )) else {}),
             },
             {
@@ -733,6 +767,8 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             else None
         ),
         "raceAbilities": _build_race_abilities(db, race_ability_ids),
+        # The active form (Gestalt), `None` outside one.
+        "form": _form_payload(db, form),
         "favoredClassBonusOptions": _favored_class_bonus_options(db, favored_root_id, character.race_id),
         "favoredClassBonuses": _build_favored_class_bonuses(db, character),
         "spellsKnown": spells_known,
@@ -750,6 +786,31 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         "activatableFeats": _build_activatable_feats(db, character),
         "externalClassAbilities": _build_external_class_abilities(db),
         "externalSpells": _build_external_spells(db),
+    }
+
+
+def _form_payload(db: Session, form: FormState | None) -> dict | None:
+    """The active form for the sheet: what was taken under which spell's
+    rules, and the abilities it passes on (with range where it has one)."""
+    if form is None:
+        return None
+    names = {
+        row.id: row.name
+        for row in db.scalars(select(BaseRaceAbility).where(BaseRaceAbility.id.in_(list(form.abilities))))
+    }
+    return {
+        "creature": form.creature_name,
+        "spell": form.spell_name,
+        "size": form.size,
+        "meldsGear": form.melds_gear,
+        "abilities": sorted(
+            (
+                {"name": names[ability_id], "rangeM": range_m}
+                for ability_id, range_m in form.abilities.items()
+                if ability_id in names
+            ),
+            key=lambda entry: entry["name"],
+        ),
     }
 
 
@@ -2260,6 +2321,7 @@ def _build_activatable_class_abilities(
                 "name": ability.name,
                 "description": description,
                 "defaultDurationRounds": ability.default_duration_rounds,
+                "formChoices": form_choices(db, context, ability.id),
                 **options.get(ability.id, {}),
             }
         )
@@ -2351,6 +2413,7 @@ def _build_actions(
                     "dailyLimitRemaining": max(0, remaining) if remaining is not None else None,
                     "dailyLimitTotal": DAILY_LIMITS[ability.id](context) if remaining is not None else None,
                     "summary": _feature_summary(ability.id, context),
+                    "formChoices": form_choices(db, context, ability.id),
                     **options.get(ability.id, {}),
                 }
             )
@@ -2594,8 +2657,11 @@ def _build_active_effects(db: Session, character: Character, context: CharacterC
         if source is None:
             continue
         remaining = remaining_today(db, character, context, effect.source_id)
-        # A "pick N" effect names its picks ("Tieraspekt: Bär, Falke").
+        # A "pick N" effect names its picks ("Tieraspekt: Bär, Falke"), a
+        # form its creature ("Tiergestalt (Wilder Jäger): Leopard").
         option_names = [option.option.name.split(": ", 1)[-1] for option in effect.options]
+        if effect.creature is not None:
+            option_names.append(effect.creature.name)
         result.append(
             {
                 "id": str(effect.id),

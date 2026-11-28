@@ -636,6 +636,8 @@ export function CharacterSheetPage() {
         successes_required: input.successesRequired,
         target_item_id: input.targetItemId,
         option_ids: input.optionIds,
+        form_spell_id: input.formSpellId,
+        creature_id: input.creatureId,
       });
       refetch();
     } catch {
@@ -674,6 +676,7 @@ export function CharacterSheetPage() {
       defaultDurationRounds: action.defaultDurationRounds,
       options: action.options,
       optionLimit: action.optionLimit,
+      formChoices: action.formChoices,
     });
   }
 

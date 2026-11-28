@@ -26,6 +26,7 @@ from collections.abc import Callable
 from uuid import UUID
 
 from ..context import CharacterContext
+from ..forms import TIER, FormSource, tiergestalt_source
 from ..modifiers import Modifier, ModifierTarget, NaturalAttack
 from ..progression import ability_mod
 
@@ -231,7 +232,26 @@ POOL_SOURCE_ID: dict[UUID, UUID] = {
     **{aspect: BAER_TOTEMVERWANDLUNG_ID for aspect in (BAER_BEWEGUNG_ID, BAER_SINNE_ID, BAER_ABHAERTUNG_ID, BAER_WAFFEN_ID)},
     **{aspect: LOEWE_TOTEMVERWANDLUNG_ID for aspect in (LOEWE_BEWEGUNG_ID, LOEWE_SINNE_ID, LOEWE_WAFFEN_ID)},
 }
-POOL_COST_AT_ACTIVATION: dict[UUID, int] = {aspect: 1 for aspect in POOL_SOURCE_ID}
+# Tiergestalt (slice 13): one activation is one daily use, paid up front —
+# not a per-round drain while the form lasts.
+POOL_COST_AT_ACTIVATION: dict[UUID, int] = {**{aspect: 1 for aspect in POOL_SOURCE_ID}, TIERGESTALT_ABILITY_ID: 1}
+
+
+# Elementals and plants once their form spells have a table (thick pass);
+# `tiergestalt_source` skips forms without one, so listing them is harmless.
+_DRUIDE_FORM_TYPES = frozenset({TIER, "Elementar", "Pflanze"})
+
+
+def _tiergestalt_form_source(context: CharacterContext) -> FormSource | None:
+    return tiergestalt_source(_druide_level(context), _TIERGESTALT_FORMS, _DRUIDE_FORM_TYPES)
+
+
+# `rules/forms.py`'s `FORM_SOURCE_HANDLERS`, this class's slice. Not yet:
+# Bären-/Löwenschamane (−2, +2 for the totem animal — needs a creature
+# family tag), Sekundärklasse Druide, Tiergestaltfokus (thick pass).
+FORM_SOURCE_HANDLERS: dict[UUID, Callable[[CharacterContext], FormSource | None]] = {
+    TIERGESTALT_ABILITY_ID: _tiergestalt_form_source,
+}
 DAILY_LIMITS: dict[UUID, Callable[[CharacterContext], int]] = {
     TIERGESTALT_ABILITY_ID: tiergestalt_uses_per_day,
     BAER_TOTEMVERWANDLUNG_ID: _druide_level,

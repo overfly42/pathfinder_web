@@ -116,6 +116,9 @@ from .classes import COMPANION_EFFECT_IDS as _CLASS_COMPANION_EFFECT_IDS
 from .classes import DAILY_LIMIT_UNIT_LABEL as _CLASS_DAILY_LIMIT_UNIT_LABEL
 from .classes import DAILY_LIMITS as _CLASS_DAILY_LIMITS
 from .classes import EFFECT_OPTION_LIMITS as _CLASS_EFFECT_OPTION_LIMITS
+from .classes import FORM_SOURCE_HANDLERS as _CLASS_FORM_SOURCE_HANDLERS
+from .forms import FORM_SOURCE_HANDLERS as _SPELL_FORM_SOURCE_HANDLERS
+from .forms import FormSource
 from .classes import FEATURE_SUMMARY_HANDLERS as _CLASS_FEATURE_SUMMARY_HANDLERS
 from .classes import SPELL_LIKE_ABILITY_HANDLERS as _CLASS_SPELL_LIKE_ABILITY_HANDLERS
 from .classes import HANDLERS as _CLASS_HANDLERS
@@ -343,6 +346,15 @@ POOL_SOURCE_ID: dict[UUID, UUID] = {
 # but no entry here allows one.
 EFFECT_OPTION_LIMITS: dict[UUID, Callable[[CharacterContext], int]] = {
     **_CLASS_EFFECT_OPTION_LIMITS,
+}
+
+# Form sources (roadmap slice 13, `rules/forms.py`): which form spells and
+# creature types a Gestalt activation from this source may use. The cast
+# Bestiengestalt spells (`rules/forms.py`) plus the Tiergestalt variants
+# (their class files).
+FORM_SOURCE_HANDLERS: dict[UUID, Callable[[CharacterContext], FormSource | None]] = {
+    **_SPELL_FORM_SOURCE_HANDLERS,
+    **_CLASS_FORM_SOURCE_HANDLERS,
 }
 
 # Effects a master holds for their companion (the Jäger's "Tieraspekt

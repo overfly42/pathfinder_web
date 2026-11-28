@@ -53,6 +53,7 @@ from collections.abc import Callable, Iterable
 from uuid import UUID
 
 from ..context import CharacterContext
+from ..forms import TIER, FormSource, tiergestalt_source
 from ..modifiers import Modifier, ModifierTarget, SkillNote
 from ..progression import ability_mod
 from ..skill_ids import KLETTERN_SKILL_ID, SCHWIMMEN_SKILL_ID, UEBERLEBENSKUNST_SKILL_ID
@@ -325,8 +326,21 @@ SITUATIONAL_SKILL_HANDLERS: dict[UUID, Callable[[CharacterContext], list[SkillNo
     SPUREN_LESEN_ID: _spuren_lesen,
 }
 # Tieraspekt/Ungezieferaspekt: one activation (whatever was picked) costs
-# one minute of the pool, paid up front.
-POOL_COST_AT_ACTIVATION: dict[UUID, int] = {TIERASPEKT_ID: 1, UNGEZIEFERASPEKT_ID: 1}
+# one minute of the pool, paid up front. Wilder Jäger's Tiergestalt: one
+# daily use per activation (slice 13).
+POOL_COST_AT_ACTIVATION: dict[UUID, int] = {TIERASPEKT_ID: 1, UNGEZIEFERASPEKT_ID: 1, WILDE_TIERGESTALT_ID: 1}
+
+
+def _wilde_tiergestalt_form_source(context: CharacterContext) -> FormSource | None:
+    """Like the Druide's, at Jäger level, "nur … Tieren, nicht aber von
+    Elementaren oder Pflanzen"."""
+    return tiergestalt_source(jaeger_level(context), _ANIMAL_FORMS, frozenset({TIER}))
+
+
+# `rules/forms.py`'s `FORM_SOURCE_HANDLERS`, this class's slice.
+FORM_SOURCE_HANDLERS: dict[UUID, Callable[[CharacterContext], FormSource | None]] = {
+    WILDE_TIERGESTALT_ID: _wilde_tiergestalt_form_source,
+}
 # How many aspects one Tieraspekt effect may carry (`rules/handlers.py`'s
 # `EFFECT_OPTION_LIMITS`; the options themselves are
 # `BaseClassAbilityEffectOption` rows).

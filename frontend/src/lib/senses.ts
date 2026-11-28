@@ -4,3 +4,8 @@ import type { Sense } from '../types/character';
 export function formatSense(sense: Sense): string {
   return `${sense.label}${sense.range ? ` ${sense.range}` : ''}${sense.note ? ` (${sense.note})` : ''}`;
 }
+
+/** "9 m", "4,5 m" — a range in meters the way the backend's `format_meters` writes it. */
+export function formatRange(meters: number): string {
+  return `${String(meters).replace('.', ',')} m`;
+}

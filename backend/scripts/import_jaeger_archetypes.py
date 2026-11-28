@@ -141,6 +141,8 @@ TIERASPEKT_GRANTS = [("Tieraspekt", 1), ("Tieraspekt (Tiergefährte)", 1)]
 # Archetype features that are activatable effects themselves.
 ACTIVATABLE: dict[str, dict] = {
     "Ungezieferaspekt": {"is_persistent_effect": True, "activation_scope": "self", "default_duration_rounds": 10},
+    # Activated as a Gestalt effect (roadmap slice 13, `rules/forms.py`).
+    "Tiergestalt (Wilder Jäger)": {"is_persistent_effect": True, "activation_scope": "self"},
 }
 GEMEINSCHAFTSTALENTE = [("Gemeinschaftstalente", level) for level in (3, 6, 9, 12, 15, 18)]
 

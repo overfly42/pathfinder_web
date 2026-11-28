@@ -25,6 +25,7 @@ from collections.abc import Callable
 from uuid import UUID
 
 from .context import CharacterContext
+from .forms import active_form_effect
 from .modifiers import Modifier, ModifierTarget
 
 # "Erschöpft" (Fatigued, `base_conditions.json` row cb149263-…) — granted
@@ -211,7 +212,8 @@ PERSON_VERKLEINERN_SPELL_ID = UUID("53aa254b-30aa-559a-bde1-1d7fa7ff6904")
 
 def _size_change_scores(spell_id: UUID, name: str, plus: str, minus: str) -> Callable[[CharacterContext], list[Modifier]]:
     def handler(context: CharacterContext) -> list[Modifier]:
-        if not context.has_active(spell_id):
+        # Suppressed during a form, like the size step (`rules/size.py`).
+        if not context.has_active(spell_id) or active_form_effect(context) is not None:
             return []
         return [
             Modifier(source=name, type="size", value=2, target=ModifierTarget.SCORE, target_id=plus),

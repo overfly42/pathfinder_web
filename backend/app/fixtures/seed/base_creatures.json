@@ -1,0 +1,366 @@
+[
+  {
+    "id": "17c38cef-b1b8-5f52-a884-6f13cb9eeb03",
+    "name": "Adler",
+    "creature_type": "Tier",
+    "size": "Klein",
+    "speeds": {
+      "land": 3,
+      "fly": 24
+    },
+    "fly_maneuverability": "durchschnittlich",
+    "natural_attacks": [
+      {
+        "name": "Krallen",
+        "count": 2,
+        "dice": "1W4",
+        "damage_type": "H",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      },
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W4",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      }
+    ],
+    "natural_armor": 1,
+    "ability_scores": {
+      "ST": 10,
+      "GE": 15,
+      "KO": 12,
+      "IN": 2,
+      "WE": 15,
+      "CH": 7
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Adler"
+  },
+  {
+    "id": "e2a58101-e332-51ba-9d9e-88d921cac34d",
+    "name": "Hai",
+    "creature_type": "Tier",
+    "size": "Groß",
+    "speeds": {
+      "swim": 18
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W8",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      }
+    ],
+    "natural_armor": 4,
+    "ability_scores": {
+      "ST": 17,
+      "GE": 12,
+      "KO": 13,
+      "IN": 1,
+      "WE": 12,
+      "CH": 2
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Hai"
+  },
+  {
+    "id": "0f14ee0b-d71a-55f6-a421-07fb7130b68d",
+    "name": "Oktopus",
+    "creature_type": "Tier",
+    "size": "Klein",
+    "speeds": {
+      "land": 6,
+      "swim": 6
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W3",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": "Gift",
+        "alternative": false
+      },
+      {
+        "name": "Tentakel",
+        "count": 1,
+        "dice": null,
+        "damage_type": null,
+        "secondary": true,
+        "note": "Ergreifen",
+        "alternative": false
+      }
+    ],
+    "natural_armor": 1,
+    "ability_scores": {
+      "ST": 12,
+      "GE": 17,
+      "KO": 14,
+      "IN": 2,
+      "WE": 13,
+      "CH": 3
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Oktopus"
+  },
+  {
+    "id": "d2382bd4-329b-554d-906e-1dc784beec04",
+    "name": "Riesenoktopus",
+    "creature_type": "Tier",
+    "size": "Groß",
+    "speeds": {
+      "land": 6,
+      "swim": 6
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W8",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": "Gift",
+        "alternative": false
+      },
+      {
+        "name": "Tentakel",
+        "count": 8,
+        "dice": "1W4",
+        "damage_type": "W",
+        "secondary": true,
+        "note": "Ergreifen",
+        "alternative": false
+      }
+    ],
+    "natural_armor": 7,
+    "ability_scores": {
+      "ST": 20,
+      "GE": 15,
+      "KO": 17,
+      "IN": 2,
+      "WE": 12,
+      "CH": 3
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Oktopus"
+  },
+  {
+    "id": "9fdca69d-5bc1-5d58-937e-b4f5720340bc",
+    "name": "Grizzlybär",
+    "creature_type": "Tier",
+    "size": "Groß",
+    "speeds": {
+      "land": 12
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Klauen",
+        "count": 2,
+        "dice": "1W6",
+        "damage_type": "H/W",
+        "secondary": false,
+        "note": "Ergreifen",
+        "alternative": false
+      },
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W6",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      }
+    ],
+    "natural_armor": 6,
+    "ability_scores": {
+      "ST": 21,
+      "GE": 13,
+      "KO": 19,
+      "IN": 2,
+      "WE": 12,
+      "CH": 6
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/B%C3%A4r"
+  },
+  {
+    "id": "ca1687cc-72ac-5988-a397-49f14a2ac3ed",
+    "name": "Schreckensbär",
+    "creature_type": "Tier",
+    "size": "Groß",
+    "speeds": {
+      "land": 12
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Klauen",
+        "count": 2,
+        "dice": "1W6",
+        "damage_type": "H/W",
+        "secondary": false,
+        "note": "Ergreifen",
+        "alternative": false
+      },
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W8",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      }
+    ],
+    "natural_armor": 8,
+    "ability_scores": {
+      "ST": 25,
+      "GE": 13,
+      "KO": 21,
+      "IN": 2,
+      "WE": 12,
+      "CH": 10
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/B%C3%A4r"
+  },
+  {
+    "id": "b5a6745b-66ce-52bc-b3ce-ea287ce13106",
+    "name": "Gepard",
+    "creature_type": "Tier",
+    "size": "Mittelgroß",
+    "speeds": {
+      "land": 15
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W6",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": "Zu-Fall-bringen",
+        "alternative": false
+      },
+      {
+        "name": "Klauen",
+        "count": 2,
+        "dice": "1W3",
+        "damage_type": "H/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      }
+    ],
+    "natural_armor": 1,
+    "ability_scores": {
+      "ST": 17,
+      "GE": 19,
+      "KO": 15,
+      "IN": 2,
+      "WE": 12,
+      "CH": 6
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Katze"
+  },
+  {
+    "id": "c7f99ad2-b772-5d1c-9ca7-35444c12fc1b",
+    "name": "Leopard",
+    "creature_type": "Tier",
+    "size": "Mittelgroß",
+    "speeds": {
+      "land": 9,
+      "climb": 6
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W6",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": "Ergreifen",
+        "alternative": false
+      },
+      {
+        "name": "Klauen",
+        "count": 2,
+        "dice": "1W3",
+        "damage_type": "H/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      }
+    ],
+    "natural_armor": 1,
+    "ability_scores": {
+      "ST": 16,
+      "GE": 19,
+      "KO": 15,
+      "IN": 2,
+      "WE": 13,
+      "CH": 6
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Katze"
+  },
+  {
+    "id": "8dad2af5-ed1b-5c66-a8b7-7df401fa4452",
+    "name": "Katze",
+    "creature_type": "Tier",
+    "size": "Sehr klein",
+    "speeds": {
+      "land": 9
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Klauen",
+        "count": 2,
+        "dice": "1W2",
+        "damage_type": "H/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      },
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W3",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": null,
+        "alternative": false
+      }
+    ],
+    "natural_armor": 0,
+    "ability_scores": {
+      "ST": 3,
+      "GE": 15,
+      "KO": 8,
+      "IN": 2,
+      "WE": 12,
+      "CH": 7
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Vertraute"
+  }
+]

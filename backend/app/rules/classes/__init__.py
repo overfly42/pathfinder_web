@@ -34,6 +34,7 @@ from collections.abc import Callable
 from uuid import UUID
 
 from ..context import CharacterContext
+from ..forms import FormSource
 from ..modifiers import Modifier, NaturalAttack, SkillNote
 from .barbarian import DAILY_LIMITS as _BARBARIAN_DAILY_LIMITS
 from .barbarian import HANDLERS as _BARBARIAN_HANDLERS
@@ -45,6 +46,7 @@ from .barbarian import WEAPON_BONUS_DAMAGE_HANDLERS as _BARBARIAN_WEAPON_BONUS_D
 from .druide import DAILY_LIMIT_UNIT_LABEL as _DRUIDE_DAILY_LIMIT_UNIT_LABEL
 from .druide import DAILY_LIMITS as _DRUIDE_DAILY_LIMITS
 from .druide import FEATURE_SUMMARY_HANDLERS as _DRUIDE_FEATURE_SUMMARY_HANDLERS
+from .druide import FORM_SOURCE_HANDLERS as _DRUIDE_FORM_SOURCE_HANDLERS
 from .druide import HANDLERS as _DRUIDE_HANDLERS
 from .druide import NATURAL_ATTACK_HANDLERS as _DRUIDE_NATURAL_ATTACK_HANDLERS
 from .druide import POOL_COST_AT_ACTIVATION as _DRUIDE_POOL_COST_AT_ACTIVATION
@@ -60,6 +62,7 @@ from .jaeger import COMPANION_EFFECT_IDS as _JAEGER_COMPANION_EFFECT_IDS
 from .jaeger import DAILY_LIMIT_UNIT_LABEL as _JAEGER_DAILY_LIMIT_UNIT_LABEL
 from .jaeger import DAILY_LIMITS as _JAEGER_DAILY_LIMITS
 from .jaeger import EFFECT_OPTION_LIMITS as _JAEGER_EFFECT_OPTION_LIMITS
+from .jaeger import FORM_SOURCE_HANDLERS as _JAEGER_FORM_SOURCE_HANDLERS
 from .jaeger import FEATURE_SUMMARY_HANDLERS as _JAEGER_FEATURE_SUMMARY_HANDLERS
 from .jaeger import HANDLERS as _JAEGER_HANDLERS
 from .jaeger import PARTIAL_EFFECT_NOTES as _JAEGER_PARTIAL_EFFECT_NOTES
@@ -273,4 +276,11 @@ PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
     **_KLERIKER_PARTIAL_EFFECT_NOTES,
     **_MAGIER_PARTIAL_EFFECT_NOTES,
     **_TIERGEFAEHRTE_PARTIAL_EFFECT_NOTES,
+}
+
+# The class half of `rules/handlers.py`'s `FORM_SOURCE_HANDLERS` (slice 13):
+# the Tiergestalt variants.
+FORM_SOURCE_HANDLERS: dict[UUID, Callable[[CharacterContext], FormSource | None]] = {
+    **_DRUIDE_FORM_SOURCE_HANDLERS,
+    **_JAEGER_FORM_SOURCE_HANDLERS,
 }

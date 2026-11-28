@@ -9,6 +9,7 @@ from .base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
 if TYPE_CHECKING:
     from .base_class import BaseClassAbility
+    from .creature import BaseCreature
 
 
 class BaseCondition(Base, UUIDPrimaryKeyMixin, TimestampMixin):
@@ -86,7 +87,14 @@ class CharacterEffect(Base, UUIDPrimaryKeyMixin, TimestampMixin):
 
     `options` (2026-10-29, Tieraspekt) are the picks of an ability whose
     effect is "pick N of these options" (`BaseClassAbilityEffectOption`) —
-    empty for every other effect."""
+    empty for every other effect.
+
+    `creature_id`/`form_spell_id` (2026-11-28, roadmap slice 13) make the
+    row a *form* (Gestalt): the creature taken and the form spell whose
+    rules apply (Bestiengestalt II, …). Both set or both `None`. The row's
+    own `source_id` stays the source — Tiergestalt or the cast spell — so a
+    handler that only applies to Tiergestalt (Kraftvolle Tiergestalt, the
+    Druide's favored-class bonus) can check it (`rules/forms.py`)."""
 
     __tablename__ = "character_effects"
 
@@ -106,7 +114,15 @@ class CharacterEffect(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     successes_current: Mapped[int] = mapped_column(Integer, default=0)
     successes_required: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
+    creature_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("base_creatures.id"), nullable=True
+    )
+    form_spell_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("base_spells.id"), nullable=True
+    )
+
     options: Mapped[list["CharacterEffectOption"]] = relationship(cascade="all, delete-orphan", lazy="selectin")
+    creature: Mapped["BaseCreature | None"] = relationship(lazy="selectin")
 
     @property
     def option_ids(self) -> list[uuid.UUID]:

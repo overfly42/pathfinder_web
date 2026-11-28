@@ -24,6 +24,7 @@ from ..companions import (
     sync_companion_hit_dice,
 )
 from ..db import get_db
+from ..forms import validate_form_pick
 from ..models import (
     BaseClass,
     BaseClassAbility,
@@ -80,6 +81,7 @@ from ..rules.daily_limits import (
     reset_spell_preparations,
 )
 from ..rules.effective_scores import full_effective_ability_scores
+from ..rules.forms import is_form_effect
 from ..rules.equipment_slots import OFF_HAND_SLOTS, SLOT_CATEGORY, SLOT_TO_ITEM_SLOT
 from ..rules.feat_slots import (
     base_feat_count,
@@ -2140,7 +2142,12 @@ def activate_effect(
     options — and rejected for every other source. Such an activation
     replaces the character's active effect of the same ability (picking
     other aspects is a new activation), paying the pool cost again. A
-    `COMPANION_EFFECT_IDS` ability needs a companion."""
+    `COMPANION_EFFECT_IDS` ability needs a companion.
+
+    A form source (`rules/handlers.py`'s `FORM_SOURCE_HANDLERS`: Tiergestalt,
+    Bestiengestalt) needs `form_spell_id` + `creature_id` from what it offers
+    right now (`app/forms.py`); the new form replaces any active one. A
+    Tiergestalt activation pays one daily use (`POOL_COST_AT_ACTIVATION`)."""
     character = db.get(Character, character_id)
     if character is None:
         raise HTTPException(status_code=404, detail="Character not found")
@@ -2188,6 +2195,9 @@ def activate_effect(
         raise HTTPException(status_code=422, detail="This effect needs a companion")
 
     context = _ability_context(db, character)
+    form_error = validate_form_pick(db, context, body.source_id, body.form_spell_id, body.creature_id)
+    if form_error is not None:
+        raise HTTPException(status_code=422, detail=form_error)
     activation_cost = POOL_COST_AT_ACTIVATION.get(body.source_id)
     remaining = remaining_today(db, character, context, body.source_id)
     if activation_cost is not None:
@@ -2208,9 +2218,17 @@ def activate_effect(
         successes_required=body.successes_required,
         target_item_id=body.target_item_id,
         options=[CharacterEffectOption(option_ability_id=option_id) for option_id in body.option_ids],
+        form_spell_id=body.form_spell_id,
+        creature_id=body.creature_id,
     )
     if allowed_options:
         for previous in [e for e in character.effects if e.source_id == body.source_id]:
+            _expire_effect(db, character, previous)
+            character.effects.remove(previous)
+    if body.creature_id is not None:
+        # One form at a time: a new form replaces the old one, whatever its
+        # source (Gestaltwechsel rules).
+        for previous in [e for e in character.effects if is_form_effect(e)]:
             _expire_effect(db, character, previous)
             character.effects.remove(previous)
     character.effects.append(effect)

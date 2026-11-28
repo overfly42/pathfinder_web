@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { formatBreakdown } from '../../lib/breakdown';
 import type { Character } from '../../types/character';
-import { formatSense } from '../../lib/senses';
+import { formatRange, formatSense } from '../../lib/senses';
 import { useClickOutside } from '../../hooks/useClickOutside';
 
 interface VitalsBarProps {
@@ -105,6 +105,25 @@ export function VitalsBar({ character, onApplyHp, onSetTempHp, children }: Vital
           )}
         </div>
       </div>
+      {character.form && (
+        <div className="vital senses">
+          <div className="k">Gestalt</div>
+          <div
+            className="v vital-senses"
+            title={character.form.meldsGear ? 'Ausrüstung verschmolzen: Rüstungs-/Schildbonus und Waffen entfallen' : undefined}
+          >
+            {character.form.creature} ({character.form.spell})
+            {character.form.abilities.length > 0 && (
+              <span className="vital-note">
+                {' '}
+                {character.form.abilities
+                  .map((ability) => (ability.rangeM != null ? `${ability.name} ${formatRange(ability.rangeM)}` : ability.name))
+                  .join(', ')}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
       {character.senses && character.senses.length > 0 && (
         <div className="vital senses">
           <div className="k">Sinne</div>

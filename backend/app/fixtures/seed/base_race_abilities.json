@@ -728,5 +728,20 @@
     "id": "733e10a6-774f-5951-872a-20ba5dde053a",
     "name": "Säbelzahnbiss",
     "description": "Säbelzahnbiss (AF): Die Säbelzahnkatze kann diesen Biss nur bei einem Ringkampfwurf einsetzen, um Schaden zu verursachen (1W10, ab dem Aufstieg auf der 7. Stufe 2W8). Etwas kleiner als der wildere Säbelzahntiger, ist die Säbelzahnkatze dennoch ein beeindruckendes Raubtier."
+  },
+  {
+    "id": "f7ad8144-253a-5233-a7e3-ec8406e92af9",
+    "name": "Scharfe Sinne",
+    "description": "(AF) Ein Hai kann unter Wasser andere Wesen mit seinem Geruchsinn in einem Umkreis von 54 m Radius wahrnehmen. Außerdem kann er bis zu einer Reichweite von 2 km Blut im Wasser entdecken."
+  },
+  {
+    "id": "42d657c6-d7f2-54a8-a97a-94ad08357d91",
+    "name": "Wasserstoß",
+    "description": "(AF) Ein Oktopus kann sich im Rahmen einer Vollen Aktion mit einem gewaltigen Ausstoß von Wasser einmal pro Runde bis zu 60 m rückwärts bewegen. Während des Wasserstoßes fortbewegt, kann sich der Oktopus nur in einer geraden Linie fortbewegen. Dabei provoziert er keine Gelegenheitsangriffe."
+  },
+  {
+    "id": "700e3d2c-13fc-5631-9e84-6d06f9f98318",
+    "name": "Tintenwolke",
+    "description": "(AF) Ein Oktopus kann als Volle Aktion eine Kugel voller Tinte mit einem Radius von 3 m ausstoßen. Die Tinte gewährt vollständige Tarnung und bleibt eine Minute bestehen."
   }
 ]
