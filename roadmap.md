@@ -2764,33 +2764,99 @@ Turns the Druide's Tiergestalt (and Wilder Jäger/Schamane variants, and
 the cast polymorph spells) from a summary text into a real form.
 **Decided 2026-11-13:** concrete creatures only, no free-form
 assembly — but creatures must be importable.
-- **Catalog:** new `base_creatures` (name, creature type Tier/Elementar/
-  Pflanze/…, size, movement modes incl. maneuverability, natural attacks
-  with dice per creature size, senses, special abilities like Ergreifen/
-  Anspringen/Umreißen as ids, `source`). Importer for the PRD monster
+**Checked 2026-11-28** against the spell texts (`zauber_prd_details.json`:
+Bestiengestalt I–IV, Gestalt verändern, Verwandlung), the Tiergestalt
+class abilities (Druide, Wilder Jäger, Bären-/Löwenschamane,
+Sekundärklasse Druide) and the Gestaltwechsel subschool rules
+(`prd.5footstep.de/Grundregelwerk/Magie`); the points below fold in what
+that check corrected.
+- **Catalog:** new `base_creatures` (name, creature type Tier/magische
+  Bestie/Elementar/Pflanze/…, size, base land speed, other movement modes,
+  natural attacks with the creature's own dice and a primary/secondary
+  flag, senses, special abilities like Ergreifen/Anspringen/Zu-Fall-
+  bringen as ids, resistances/immunities, `source`). No dice per size:
+  a form is always the creature at its own size, so its listed dice apply.
+  No maneuverability either — for a form it comes from the spell (below).
+  Importer for the PRD monster
   pages built like the companion importer (a new page is a new input, not
   a new script shape); read `backend/scripts/README.md` and check the
   bestiary page shapes first. Companion species stay as they are (a link
   to `base_creatures` is a later option, not part of this slice).
-- **Spell table (data):** per form spell (Bestiengestalt I–III,
-  Elementargestalt I–IV, Pflanzengestalt I–III) the allowed creature
-  types and sizes, the ability/natural-armor bonuses per size, and which
-  creature abilities it transfers (e.g. Bestiengestalt I: climb/fly/swim
-  up to 9 m, darkvision, low-light vision, scent; II adds grab, pounce,
-  trip). What a form does is computed from creature × spell, not stored
-  per form.
+- **Spell table (data):** per form spell (Bestiengestalt I–IV,
+  Elementargestalt I–IV, Pflanzengestalt I–III, later Gestalt verändern
+  etc.) the allowed creature types and sizes, the ability bonuses
+  (typed *size* bonuses; the penalties are untyped) and natural armor per
+  size, and which creature abilities it transfers with their caps — the
+  spell sets the cap and the fly maneuverability, not the creature
+  (Bestiengestalt I: climb/fly (durchschnittlich)/swim 9 m, darkvision
+  18 m, low-light vision, scent; II: 18 m, fly gut, adds Verbessertes
+  Ergreifen, Anspringen, Zu-Fall-bringen; III: 27 m, burrow 9 m,
+  Blindgespür 9 m, Würgen, Wildheit, Wasserstoß, Gift, Krallen, Trampeln,
+  Spinnennetz, plus Small/Medium magical beasts; IV: Tiny/Large magical
+  beasts, more abilities, resistance 20 per immunity/resistance).
+  What a form does is computed from creature × spell, not stored per form.
+- **Modelling (decided 2026-11-28): one effect, one form handler,
+  small per-source handlers.** Tiergestalt is defined in its own text as
+  "works like Bestiengestalt I except …", so the cast spells and Tiergestalt
+  share the computation; only unlocking, cost and duration differ.
+  - *Form handler (one, generic):* evaluates creature × spell-table row.
+    Doesn't know or care whether the form came from Tiergestalt or a spell.
+  - *Source handlers:* `FORM_SOURCE_HANDLERS: dict[UUID, Callable]` keyed
+    by spell id or class-ability id, returning the allowed spell tiers,
+    creature types, cost and duration. Spells share one factory ("exactly
+    my tier", 1 min/level, spell slot). Tiergestalt uses the existing
+    `_TIERGESTALT_FORMS` (`rules/classes/druide.py`) on the effective druid
+    level: Druide; Wilder Jäger = Jäger level, animals only; Bären-/
+    Löwenschamane level −2, +2 when the chosen creature is the totem animal
+    (so the tier depends on the creature picked); Sekundärklasse Druide
+    (15th: Bestiengestalt I, 19th: options of a 6th-level druid);
+    Tiergestaltfokus; Schnelle Tiergestalt −2 (move action) / −4 (swift
+    action), so activation offers a lower tier for a faster action.
+    Tiergestalt allows only *Tier* (plus elementals/plants for the Druide),
+    while the cast Bestiengestalt III+ also allows magical beasts. Cost:
+    one daily use (Druidengewand +1/day); duration 1 h per druid level;
+    standard action, no AoO.
+  - *Source on the effect:* the active Gestalt effect stores its source
+    id, because several things apply only to Tiergestalt, not to a cast
+    Bestiengestalt: Kraftvolle Tiergestalt, In Tiergestalt zaubern,
+    Sprechen in Tiergestalt, the favored-class "+1/3 Rüstung (Tiergestalt)".
+    Their handlers just check the source; the form handler stays unchanged.
 - **Effect:** one source-independent "Gestalt" effect (Tiergestalt uses
   and the cast spells alike; picks via `character_effect_options`).
-  Activation offers only creatures the unlocked spell allows. Handler
-  emits the size step (`SIZE_STEP_HANDLERS`), the size bonuses, natural
-  armor (+ the existing "+1/3 Rüstung (Tiergestalt)" favored-class
-  bonus), movement modes, senses and natural attacks. **Gear melds:**
-  armor/shield/item bonuses are suppressed and spellcasting is blocked
-  unless "In Tiergestalt zaubern" — the biggest change in `sheet.py`.
-  Polymorph effects don't stack (a new form replaces the old one).
+  Activation offers only creatures the unlocked tier allows. Handler
+  emits the size step (`SIZE_STEP_HANDLERS`; size modifiers to AC,
+  attack, KMB/KMV, Heimlichkeit, Fliegen), the size bonuses, natural
+  armor, movement modes, senses, natural attacks (GAB + ST or GE mod,
+  damage with ST) and +20 Verkleiden. Per the Gestaltwechsel rules:
+  - **Gear melds** (only for Tier, Drache, Elementar, magische Bestie,
+    Pflanze, Ungeziefer; for humanoid forms gear resizes instead): only
+    **armor and shield bonuses** stop working — items with constant
+    bonuses (Resistenzumhang, Schutzring, Gürtel …) keep working; items
+    that need activation can't be used. (Corrected 2026-11-28: the plan
+    said all item bonuses were suppressed.)
+  - **Own form is replaced, not supplemented:** own natural attacks and
+    movement modes, and Ex/Su abilities tied to the original form (racial
+    darkvision, scent, …) are lost; base speed becomes the form's. The
+    sheet's senses/speed lines show the form's values only. If the form
+    has an ability the character already has, the form's version applies
+    — even when it is weaker.
+  - **Spellcasting:** V/S components only if the form can perform them
+    (animals can't speak); no material components unless In Tiergestalt
+    zaubern or Materialkomponentenlos zaubern. Sprechen in Tiergestalt
+    allows V, not S.
+  - **No stacking:** one polymorph at a time (a new form replaces the old
+    one), and size-changing effects (Person vergrößern …) don't work
+    while in a form — the Gestalt effect suppresses them.
+  - The size-conversion table for non-Medium casters only covers
+    Sehr klein and smaller / Groß and larger — irrelevant for Small and
+    Medium player races, not modelled.
 - **Thin:** Bestiengestalt I–III with the handful of animals actually
-  used at the table. **Thick:** Elementar-/Pflanzengestalt; feats
-  (Kraftvolle Tiergestalt, Sprechen in Tiergestalt as a minutes/day
+  used at the table — today only Tick (Wilder Jäger 9 → up to
+  Bestiengestalt III, animals only, with In Tiergestalt zaubern, Schnelle
+  Tiergestalt and Sprechen in Tiergestalt). **Thick:** Bestiengestalt IV
+  and magical beasts, Elementar-/Pflanzengestalt, Verwandlung/Mächtige
+  Verwandlung (cast on others); feats (Kraftvolle Tiergestalt — its full
+  PRD text still needs finding; Sprechen in Tiergestalt as a minutes/day
   counter — see `character_todo/Tick.md`).
 
 ### 14. Spielleiteransicht — read-only (planned 2026-11-13)
