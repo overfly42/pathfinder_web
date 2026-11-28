@@ -37,7 +37,8 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
 - [x] **Admin-Ansicht: Auswahllisten** (Slice 11, dünn gebaut 2026-11-19, `/admin`) — Spezialisierungen von Handwerk/Beruf/
       Auftreten anlegen, Freitext-Spezialisierungen in Katalogeinträge überführen;
       schreibt Seed-JSON und Datenbank. Keine Rollen/kein Login: App läuft nur lokal.
-- [ ] **Sprachen** (Slice 12) — siehe Punkt „Charaktersprachen" unten.
+- [x] **Sprachen** (Slice 12, gebaut 2026-11-22) — Katalog, Charaktersprachen, Bogen-Zeile;
+      siehe Punkt „Charaktersprachen" unten.
 - [ ] **Kreaturen-Katalog & Verwandlung** (Slice 13) — konkrete, importierbare Kreaturen
       statt freier Zusammenstellung; Gestalt-Effekt für Tiergestalt und Gestalt-Zauber.
 - [ ] **Spielleiter-Ansicht** (Slice 14; Requirements Abschnitt 3) — zunächst nur Ansicht
@@ -63,7 +64,7 @@ Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
       Text/Verweis wie Kensais Version, id `ebb8db2d-2caa-54c4-8a78-9131f0b44e1d`),
       aber ohne `BaseClass`-Zeile für Duellant gibt es keinen `BaseClassAbilityGrant`
       dafür. Betrifft jede künftige Prestigeklasse, nicht nur Duellant.
-- [ ] **Charaktersprachen sind gar nicht modelliert.** Aufgeworfen 2026-09-08
+- [x] **Charaktersprachen sind gar nicht modelliert.** Aufgeworfen 2026-09-08
       beim Import des Talents Kosmopolit (`prd.5footstep.de/Expertenregeln/
       Talente/Kosmopolit`, "erlerne 2 zusätzliche Sprachen [...] und wähle 2
       intelligenz-/weisheits-/charismabasierte Fertigkeiten, die stets
@@ -80,8 +81,10 @@ Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
       Kosmopolit-Umsetzung mitgebaut.
       **2026-11-13 eingeplant:** `roadmap.md` Slice 12 (Sprachen).
       **2026-11-22:** Katalog und Charaktersprachen gebaut (Bogen-Zeile mit
-      Auswahl für offene Plätze; Kosmopolit zählt jetzt 2 Plätze). Offen:
-      Auswahl im Erschaffungs-Wizard und im Level-up, DE/EN der Namen.
+      Auswahl für offene Plätze; Kosmopolit zählt jetzt 2 Plätze). Keine
+      Sprachauswahl in Wizard/Level-up (entschieden 2026-11-22, Pflege
+      über den Bogen). Mystiker „Zungen“ ab 2026-11-22 als Platz angebunden.
+      Offen nur noch: DE/EN der Namen (allgemeiner Lokalisierungspunkt).
 - [ ] **Kleriker-Gesinnung (Gottheiten fehlen).** Aufgeworfen 2026-10-17 beim
       Gesinnungsfeld (`Character.alignment`, `BaseClass.allowed_alignments`,
       `roadmap.md` Slice 10 Schritt 0b): Paladin (RG), Druide (neutraler

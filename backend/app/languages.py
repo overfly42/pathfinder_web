@@ -28,7 +28,7 @@ from .routers.races import effective_race_ability_ids, race_ability_score_mods
 from .rules.languages import SPRACHENKUNDE_SKILL_ID, LanguageInputs, LanguageSlot, language_slots
 from .rules.progression import effective_ability_scores
 from .rules.secondary_class import secondary_granted_ability_ids_and_levels
-from .sheet import granted_class_ability_ids
+from .sheet import granted_class_ability_ids_with_roots
 
 
 class LanguageError(ValueError):
@@ -52,11 +52,20 @@ def _creation_int(db: Session, character: Character) -> int:
     return scores["IN"]
 
 
-def _class_ability_ids(db: Session, character: Character) -> set[UUID]:
+def _class_ability_levels(db: Session, character: Character) -> dict[UUID, int]:
+    """Every granted class ability id (Sekundärklasse included) -> the level
+    in the class that granted it (the highest, if several did)."""
     level_counts: dict[UUID, int] = Counter(level.base_class_id for level in character.levels)
-    ids = set(granted_class_ability_ids(db, character, level_counts))
-    secondary_ids, _ = secondary_granted_ability_ids_and_levels(db, character)
-    return ids | set(secondary_ids)
+    ids, roots_by_ability = granted_class_ability_ids_with_roots(db, character, level_counts)
+    levels = {
+        ability_id: max((level_counts.get(root_id, 0) for root_id in roots_by_ability.get(ability_id, ())), default=0)
+        for ability_id in ids
+    }
+    secondary_ids, secondary_levels = secondary_granted_ability_ids_and_levels(db, character)
+    secondary_level = max(secondary_levels.values(), default=0)
+    for ability_id in secondary_ids:
+        levels[ability_id] = max(levels.get(ability_id, 0), secondary_level)
+    return levels
 
 
 def _links(db: Session, model: type, owner_ids: set[UUID]) -> list:
@@ -74,7 +83,8 @@ class _State:
         race_ability_ids = effective_race_ability_ids(
             db, character.race_id, {choice.ability_id for choice in character.racial_choices}
         )
-        class_ability_ids = _class_ability_ids(db, character)
+        class_ability_levels = _class_ability_levels(db, character)
+        class_ability_ids = set(class_ability_levels)
         links = [
             *_links(db, BaseRaceLanguage, {character.race_id}),
             *_links(db, BaseRaceAbilityLanguage, race_ability_ids),
@@ -110,6 +120,7 @@ class _State:
             open_languages=open_languages,
             race_bonus_pool=frozenset(bonus_pool),
             other_race_languages=frozenset(other_race_languages),
+            class_ability_levels=class_ability_levels,
         )
         self.slots: list[LanguageSlot] = language_slots(inputs)
         self.chosen: list[CharacterLanguage] = list(character.languages)

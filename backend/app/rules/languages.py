@@ -14,8 +14,8 @@ of allowed languages:
   races) plus the bonus options of the character's racial traits and class
   abilities (Druide: Sylvanisch).
 - `linguistics`: one per rank in Sprachenkunde; any non-secret language.
-- `feat:<id>` / `trait:<id>` / `race_ability:<id>`: slots a feat, trait or
-  racial trait adds, computed by `LANGUAGE_SLOT_HANDLERS` keyed by that
+- `feat:<id>` / `trait:<id>` / `race_ability:<id>` / `class_ability:<id>`:
+  slots a feat, trait, racial trait or class ability adds, computed by `LANGUAGE_SLOT_HANDLERS` keyed by that
   element's own id (CLAUDE.md's composition-vs-computation split).
 
 Nothing here touches the database: `app/languages.py` gathers the inputs.
@@ -37,11 +37,16 @@ LINGUISTISCHE_BEGABUNG = UUID("fb476e90-381a-510e-9931-60ace384bd01")
 MEHRSPRACHIGKEIT = UUID("67c46d63-8126-470a-8bc5-3cb9511f2fed")
 FINDELKIND = UUID("4695689d-40aa-49ec-82d4-3b5db63c3edb")
 SPRACHENMEISTER = UUID("67a751f6-2b89-4852-9d91-f369fe991749")
+# Mystiker curse "Zungen": one language from its list, a second at 5th level.
+# Its 10th/15th-level clauses (understand/speak every language) stay text.
+ZUNGEN = UUID("4e467073-c9d7-5634-8ce7-87a4ce4fdcb3")
 
 # Linguistische Begabung's own list (Proteanisch is not in the catalog yet).
 _LINGUISTISCHE_BEGABUNG_NAMES = frozenset(
     {"Abyssisch", "Aqual", "Celestisch", "Ignal", "Infernalisch", "Proteanisch", "Terral"}
 )
+# Zungen's list ("Aquatisch" in the curse text is Aqual).
+_ZUNGEN_NAMES = frozenset({"Abyssisch", "Aklo", "Aqual", "Aural", "Celestisch", "Ignal", "Infernalisch", "Terral"})
 
 
 @dataclass(frozen=True)
@@ -59,6 +64,8 @@ class LanguageInputs:
     race_bonus_pool: frozenset[UUID]
     # Standard languages of the other player races (Findelkind's pick).
     other_race_languages: frozenset[UUID] = field(default_factory=frozenset)
+    # Granted class ability id -> level in the class that granted it.
+    class_ability_levels: dict[UUID, int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -98,6 +105,12 @@ LANGUAGE_SLOT_HANDLERS: dict[UUID, Callable[[LanguageInputs], LanguageSlot]] = {
     SPRACHENMEISTER: lambda inputs: LanguageSlot(
         f"race_ability:{SPRACHENMEISTER}", "Sprachenmeister", inputs.linguistics_ranks, _any(inputs)
     ),
+    ZUNGEN: lambda inputs: LanguageSlot(
+        f"class_ability:{ZUNGEN}",
+        "Zungen",
+        2 if inputs.class_ability_levels.get(ZUNGEN, 0) >= 5 else 1,
+        _named(inputs, _ZUNGEN_NAMES),
+    ),
 }
 
 
@@ -110,6 +123,7 @@ def language_slots(inputs: LanguageInputs) -> list[LanguageSlot]:
     ]
     owned = (
         set(inputs.race_ability_ids)
+        | set(inputs.class_ability_levels)
         | set(inputs.trait_ids)
         | {feat_id for feat_id, count in inputs.feat_pick_counts.items() if count > 0}
     )

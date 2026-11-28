@@ -2689,7 +2689,7 @@ handler can key off, instead of free text that can never be wired.
 - Tests: add entry (JSON + DB), promote free text (rank rows rewritten,
   totals unchanged on the sheet).
 
-### 12. Sprachen (planned 2026-11-13, catalog built 2026-11-22)
+### 12. Sprachen (planned 2026-11-13, done 2026-11-22)
 
 **Built 2026-11-22 (catalog step):** `models/language.py` —
 `base_languages` (22 rows: the Sprachenkunde list plus Felin; Druidisch
@@ -2718,8 +2718,12 @@ gathers inputs and validates picks; `GET/POST/DELETE
 /api/characters/{id}/languages`, `GET /api/languages`. Sheet: "Sprachen"
 line in the vitals grid (`LanguagesLine.tsx`) with "N Sprachen offen" and
 a picker per slot — also how existing tester characters fill their slots.
-Still open: pickers in the creation wizard and the level-up (a new
-Sprachenkunde rank); Mystiker "Zungen" (curse picks a language) not wired.
+**Decided 2026-11-22:** no language pickers in the creation wizard or the
+level-up — languages are filled in comfortably on the sheet afterwards
+(the "N Sprachen offen" badge). Mystiker curse "Zungen" is a
+`class_ability:<id>` slot (1 language from its list, 2 from mystic
+level 5; `LanguageInputs.class_ability_levels`); its 10th/15th-level
+"understand/speak every language" clauses stay text.
 
 Closes `todos.md`'s "Charaktersprachen sind gar nicht modelliert"
 (raised with Kosmopolit). PF1e RAW: every race has fixed starting
@@ -2748,10 +2752,9 @@ pick any non-secret language; Kosmopolit grants two.
   permanent IN increase grants *no* further bonus languages — the
   `int_bonus` slot count is fixed by the IN modifier at creation (later
   languages only via Sprachenkunde ranks or feats).
-- **UI:** "Sprachen" line on the sheet; language picker in the creation
-  wizard and in level-up when a Sprachenkunde rank is added. Existing
-  tester characters: the sheet shows "N Sprachen offen" with a picker
-  for unfilled slots (no DB hand-editing).
+- **UI:** "Sprachen" line on the sheet with "N Sprachen offen" and a
+  picker for unfilled slots — the only place languages are picked (no
+  wizard/level-up step, decided 2026-11-22).
 - DE/EN localization of language names stays with the general
   localization item.
 

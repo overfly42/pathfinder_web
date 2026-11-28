@@ -9,15 +9,24 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import BaseLanguage, BaseSkill, Character, CharacterLanguage, CharacterLevel, CharacterSkillRank
-from app.rules.languages import KOSMOPOLIT, SPRACHENMEISTER, LanguageInputs, language_slots
+from app.rules.languages import KOSMOPOLIT, SPRACHENMEISTER, ZUNGEN, LanguageInputs, language_slots
 
 from test_characters import _character_payload, _create_user, _elf_race_id, _human_race_id
 
 
-def _create(client: TestClient, db_session: Session, race_id: str, class_name: str = "Kämpfer", level: int = 1, **extra) -> str:
-    payload = _character_payload(
-        _create_user(client), race_id, db_session, classes=[{"class_name": class_name, "level": level}], **extra
-    )
+def _create(
+    client: TestClient,
+    db_session: Session,
+    race_id: str,
+    class_name: str = "Kämpfer",
+    level: int = 1,
+    options: dict | None = None,
+    **extra,
+) -> str:
+    selection: dict = {"class_name": class_name, "level": level}
+    if options:
+        selection["options"] = options
+    payload = _character_payload(_create_user(client), race_id, db_session, classes=[selection], **extra)
     response = client.post("/api/characters", json=payload)
     assert response.status_code == 201, response.text
     return response.json()["id"]
@@ -79,7 +88,8 @@ def test_elf_bonus_languages_from_creation_int(client: TestClient, db_session: S
     removed = client.delete(f"/api/characters/{character_id}/languages/{_language_id(db_session, 'Orkisch')}")
     assert removed.status_code == 200, removed.text
     assert _slot(removed.json(), "int_bonus")["open"] == 1
-    assert client.delete(f"/api/characters/{character_id}/languages/{_language_id(db_session, 'Orkisch')}").status_code == 404
+    orkisch_url = f"/api/characters/{character_id}/languages/{_language_id(db_session, 'Orkisch')}"
+    assert client.delete(orkisch_url).status_code == 404
 
 
 def test_later_int_increase_grants_no_bonus_language(client: TestClient, db_session: Session) -> None:
@@ -137,7 +147,23 @@ def test_shrunk_slot_shows_overfilled_and_delete_cascades(client: TestClient, db
     assert slot["overfilled"] == 1 and slot["open"] == 0
 
     assert client.delete(f"/api/characters/{character_id}").status_code == 204
-    assert db_session.scalars(select(CharacterLanguage).where(CharacterLanguage.character_id == UUID(character_id))).all() == []
+    remaining = select(CharacterLanguage).where(CharacterLanguage.character_id == UUID(character_id))
+    assert db_session.scalars(remaining).all() == []
+
+
+def test_mystiker_curse_zungen_adds_a_second_language_at_level_five(client: TestClient, db_session: Session) -> None:
+    elf = _elf_race_id(client, db_session)
+
+    def zungen_slot(level: int) -> dict:
+        character_id = _create(client, db_session, elf, "Mystiker", level, {"curse": ["Zungen"]})
+        return _slot(_languages(client, character_id), f"class_ability:{ZUNGEN}")
+
+    first = zungen_slot(1)
+    assert first["label"] == "Zungen" and first["count"] == 1
+    assert _names(first["options"]) == {
+        "Abyssisch", "Aklo", "Aqual", "Aural", "Celestisch", "Ignal", "Infernalisch", "Terral"
+    }
+    assert zungen_slot(5)["count"] == 2
 
 
 def test_slot_handlers_for_feats_and_racial_traits() -> None:
