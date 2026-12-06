@@ -1,18 +1,28 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiGet, apiPatch, apiPost } from '../api/client';
+import { ItemCatalogAdmin } from '../components/admin/ItemCatalogAdmin';
 import { Panel } from '../components/primitives/Panel';
+import { TabBar } from '../components/primitives/Tabs';
 import type { ChoiceListDetail, ChoiceListEntry, ChoiceListSummary, FreeTextValue, PromoteResult } from '../types/admin';
 import './AdminPage.css';
 
-/** Admin view (roadmap slice 11): extend the catalogs behind choice-based picks.
- *  A plain route without login — the app only runs locally (decided 2026-11-13). */
+const TABS = [
+  { key: 'lists', label: 'Auswahllisten' },
+  { key: 'items', label: 'Gegenstände' },
+];
+
+/** Admin view (roadmap slice 11): extend the catalogs behind choice-based picks, and
+ *  edit the item catalog. A plain route without login — the app only runs locally
+ *  (decided 2026-11-13). */
 export function AdminPage() {
+  const [tab, setTab] = useState('lists');
   const [lists, setLists] = useState<ChoiceListSummary[]>([]);
   const [listKey, setListKey] = useState<string | null>(null);
   const [detail, setDetail] = useState<ChoiceListDetail | null>(null);
   const [freeText, setFreeText] = useState<FreeTextValue[]>([]);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  const showMessage = useCallback((kind: 'ok' | 'error', text: string) => setMessage({ kind, text }), []);
 
   useEffect(() => {
     apiGet<ChoiceListSummary[]>('/api/admin/lists')
@@ -61,8 +71,17 @@ export function AdminPage() {
       </header>
 
       <div className="admin-wrap">
-        <div className="admin">
-          {lists.length > 1 && (
+        <div className={`admin${tab === 'items' ? ' wide' : ''}`}>
+          <TabBar tabs={TABS} active={tab} onChange={(key) => { setTab(key); setMessage(null); }} />
+
+          {tab === 'items' && (
+            <>
+              {message && <p className={`admin-message ${message.kind}`}>{message.text}</p>}
+              <ItemCatalogAdmin onMessage={showMessage} />
+            </>
+          )}
+
+          {tab === 'lists' && lists.length > 1 && (
             <select className="text-input admin-list-select" value={listKey ?? ''} onChange={(e) => setListKey(e.target.value)}>
               {lists.map((list) => (
                 <option key={list.key} value={list.key}>{list.label}</option>
@@ -70,9 +89,9 @@ export function AdminPage() {
             </select>
           )}
 
-          {message && <p className={`admin-message ${message.kind}`}>{message.text}</p>}
+          {tab === 'lists' && message && <p className={`admin-message ${message.kind}`}>{message.text}</p>}
 
-          {detail && (
+          {tab === 'lists' && detail && (
             <Panel title={`Auswahllisten · ${detail.label}`} hint="Änderungen landen in Datenbank und Seed-JSON">
               {/* A flat list (no parents) is shown as one group without a heading. */}
               {(detail.parents.length > 0 ? detail.parents : [null]).map((parent) => (
@@ -97,7 +116,7 @@ export function AdminPage() {
             </Panel>
           )}
 
-          {detail?.hasFreeText && (
+          {tab === 'lists' && detail?.hasFreeText && (
             <Panel title="Freitext-Einträge" hint="von Spielern eingetippt, ohne Katalogeintrag">
               <p className="admin-note">
                 Übernehmen schreibt die Fertigkeitsränge aller betroffenen Charaktere um. Vorher{' '}

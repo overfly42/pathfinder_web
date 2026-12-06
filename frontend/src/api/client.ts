@@ -15,7 +15,12 @@ async function sendJson<T>(method: 'POST' | 'PATCH' | 'PUT' | 'DELETE', path: st
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!response.ok) {
-    throw new Error(`${method} ${path} failed with ${response.status}`);
+    // FastAPI puts a readable reason into `detail` (a string for HTTPException).
+    const detail = await response
+      .json()
+      .then((body: { detail?: unknown }) => (typeof body.detail === 'string' ? body.detail : null))
+      .catch(() => null);
+    throw new Error(detail ?? `${method} ${path} failed with ${response.status}`);
   }
   if (response.status === 204) {
     return undefined as T;

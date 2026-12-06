@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from .. import admin_lists
+from .. import admin_items, admin_lists
 from ..admin_lists import ChoiceList, ChoiceListError
 from ..db import get_db
 
@@ -94,3 +94,29 @@ def promote_free_text(body: FreeTextPromote, choice_list: ChoiceListDep, db: DbS
             db, seed_dir, choice_list, body.parent_id, body.text, target_id=body.target_id, name=body.name
         )
     )
+
+
+# --- item catalog (`app/admin_items.py`) ------------------------------------
+# Bodies are plain dicts of column -> value: `admin_items.ITEM_FIELDS` is the
+# one place that knows the editable columns and validates them, so a pydantic
+# mirror here would only be a second list to keep in sync.
+
+
+@router.get("/items/fields")
+def get_item_fields() -> dict:
+    return admin_items.describe_fields()
+
+
+@router.get("/items")
+def list_items(db: DbSession) -> list[dict]:
+    return admin_items.list_items(db)
+
+
+@router.post("/items", status_code=201)
+def create_item(body: dict, db: DbSession, seed_dir: SeedDir) -> dict:
+    return _run(lambda: admin_items.create_item(db, seed_dir, body))
+
+
+@router.patch("/items/{item_id}")
+def update_item(item_id: UUID, body: dict, db: DbSession, seed_dir: SeedDir) -> dict:
+    return _run(lambda: admin_items.update_item(db, seed_dir, item_id, body))

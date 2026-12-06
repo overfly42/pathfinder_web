@@ -118,14 +118,15 @@ def get_choice_list(key: str) -> ChoiceList:
 # --- seed file -------------------------------------------------------------
 
 
-def _read_seed(seed_dir: Path, choice_list: ChoiceList) -> list[dict]:
-    return json.loads((seed_dir / choice_list.seed_file).read_text(encoding="utf-8"))
+def read_seed_file(seed_dir: Path, filename: str) -> list[dict]:
+    return json.loads((seed_dir / filename).read_text(encoding="utf-8"))
 
 
-def _write_seed(seed_dir: Path, choice_list: ChoiceList, rows: list[dict]) -> None:
+def write_seed_file(seed_dir: Path, filename: str, rows: list[dict]) -> None:
     """Atomic replace, same formatting the seed files already use (2-space
-    indent, raw umlauts, trailing newline) so a git diff shows only the row."""
-    path = seed_dir / choice_list.seed_file
+    indent, raw umlauts, trailing newline) so a git diff shows only the row.
+    Shared with `admin_items.py`."""
+    path = seed_dir / filename
     content = json.dumps(rows, indent=2, ensure_ascii=False) + "\n"
     fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name, suffix=".tmp")
     try:
@@ -135,6 +136,14 @@ def _write_seed(seed_dir: Path, choice_list: ChoiceList, rows: list[dict]) -> No
     except BaseException:
         Path(tmp_name).unlink(missing_ok=True)
         raise
+
+
+def _read_seed(seed_dir: Path, choice_list: ChoiceList) -> list[dict]:
+    return read_seed_file(seed_dir, choice_list.seed_file)
+
+
+def _write_seed(seed_dir: Path, choice_list: ChoiceList, rows: list[dict]) -> None:
+    write_seed_file(seed_dir, choice_list.seed_file, rows)
 
 
 # --- reads -----------------------------------------------------------------
