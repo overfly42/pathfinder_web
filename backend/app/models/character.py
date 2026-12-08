@@ -66,6 +66,16 @@ class Character(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     # every row has had this column since creation, 0 always means "none".
     temporary_hit_points: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
+    # Coin purse (decision 2026-12-08): what the player actually carries, coin
+    # by coin — not collapsed into one gold amount, since a character can hold
+    # e.g. 30 SM without wanting them exchanged. 10 KM = 1 SM, 10 SM = 1 GM,
+    # 10 GM = 1 PM (`rules/item_value.py`). Set by `PATCH .../coins`;
+    # creation starts it with the start gold left after buying gear.
+    coins_pp: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    coins_gp: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    coins_sp: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    coins_cp: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+
     ability_score_st: Mapped[int] = mapped_column(Integer)
     ability_score_ge: Mapped[int] = mapped_column(Integer)
     ability_score_ko: Mapped[int] = mapped_column(Integer)

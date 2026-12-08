@@ -1,7 +1,7 @@
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from ..rules.point_buy import ABILITY_KEYS
 
@@ -287,6 +287,11 @@ class CharacterCreate(BaseModel):
     # keyed by character_id directly), matching how slice 4's in-play
     # gear endpoints will manage it too.
     gear: list[GearSelection] = []
+    # Start gold in GM (decision 2026-12-08): what's left after paying for
+    # `gear` at catalog price becomes the coin purse (`Character.coins_*`),
+    # as GM/SM/KM. Gear costing more than this leaves an empty purse rather
+    # than being rejected — the start gold is the player's own entry.
+    gold: float = Field(default=0, ge=0)
 
     @field_validator("name")
     @classmethod
@@ -553,6 +558,17 @@ class HpAdjust(BaseModel):
 
     delta: int | None = None
     temporary_hit_points: int | None = None
+
+
+class CoinsUpdate(BaseModel):
+    """Body for `PATCH /api/characters/{id}/coins` — sets the coin purse to
+    these counts (not a delta), so the sheet's purse editor just sends what
+    the player typed. Coins are never exchanged automatically."""
+
+    pp: int = Field(ge=0)
+    gp: int = Field(ge=0)
+    sp: int = Field(ge=0)
+    cp: int = Field(ge=0)
 
 
 class WandCreate(BaseModel):

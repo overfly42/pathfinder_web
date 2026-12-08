@@ -118,6 +118,7 @@ from ..rules.spells import (
 )
 from ..rules.materials import item_kind as material_item_kind
 from ..rules.weapon_abilities import is_togglable
+from ..rules.item_value import cp_to_coins, gp_to_cp
 from ..schemas.character import (
     AdvanceTime,
     AlignmentUpdate,
@@ -128,6 +129,7 @@ from ..schemas.character import (
     CharacterRead,
     CharacterUpdate,
     ClassSelection,
+    CoinsUpdate,
     EffectActivate,
     EffectRead,
     EffectSaveResult,
@@ -1033,11 +1035,14 @@ def create_character(body: CharacterCreate, db: Annotated[Session, Depends(get_d
                 ):
                     raise HTTPException(status_code=422, detail=f"Too many spells chosen for {root.name}'s spellbook")
 
+    gear_cost_cp = 0
     if body.gear:
-        valid_item_ids = set(db.scalars(select(BaseItem.id)).all())
+        prices = dict(db.execute(select(BaseItem.id, BaseItem.price)).all())
         for selection in body.gear:
-            if selection.item_id not in valid_item_ids:
+            if selection.item_id not in prices:
                 raise HTTPException(status_code=422, detail=f"Unknown item id '{selection.item_id}'")
+            gear_cost_cp += gp_to_cp(prices[selection.item_id] or 0) * selection.quantity
+    start_coins = cp_to_coins(gp_to_cp(body.gold) - gear_cost_cp)
 
     character = Character(
         name=body.name,
@@ -1053,6 +1058,10 @@ def create_character(body: CharacterCreate, db: Annotated[Session, Depends(get_d
         use_background_skills=body.use_background_skills,
         secondary_base_class_id=secondary_base_class_id,
         alignment=body.alignment,
+        coins_pp=start_coins["pp"],
+        coins_gp=start_coins["gp"],
+        coins_sp=start_coins["sp"],
+        coins_cp=start_coins["cp"],
     )
     if flex_ability_id is not None:
         character.racial_choices.append(CharacterRacialChoice(ability_id=flex_ability_id))
@@ -1308,6 +1317,22 @@ def update_alignment(
         body.alignment, roots, required=True, archetypes_by_root_id=_archetypes_by_root_id(character)
     )
     character.alignment = body.alignment
+    db.commit()
+    db.refresh(character)
+    return character
+
+
+@router.patch("/{character_id}/coins", response_model=CharacterRead)
+def update_coins(character_id: UUID, body: CoinsUpdate, db: Annotated[Session, Depends(get_db)]) -> Character:
+    """Sets the coin purse (`CoinsUpdate`: absolute counts, never exchanged
+    automatically)."""
+    character = db.get(Character, character_id)
+    if character is None:
+        raise HTTPException(status_code=404, detail="Character not found")
+    character.coins_pp = body.pp
+    character.coins_gp = body.gp
+    character.coins_sp = body.sp
+    character.coins_cp = body.cp
     db.commit()
     db.refresh(character)
     return character

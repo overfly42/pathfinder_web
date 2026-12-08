@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { GearItem } from '../../types/character';
 import type { ItemCatalogEntry, ItemCategory } from '../../types/creationOptions';
+import { formatCp } from '../../lib/coins';
 
 const CATEGORY_LABELS: Record<ItemCategory, string> = {
   weapon: 'Waffen',
@@ -45,6 +46,19 @@ function GearItemRow({ item, onSave, onRemove, onOpenDetail }: GearItemRowProps)
           </div>
         </div>
       </details>
+      {item.valueCp !== undefined && (
+        <span
+          className="gear-value"
+          title={
+            [
+              item.qty > 1 && item.unitValueCp !== undefined ? `${formatCp(item.unitValueCp)} pro Stück` : '',
+              item.valueIncomplete ? 'Mindestwert: Material/Eigenschaften nicht eingepreist' : '',
+            ].filter(Boolean).join(' · ') || undefined
+          }
+        >
+          {item.valueIncomplete ? '≥ ' : ''}{formatCp(item.valueCp)}
+        </span>
+      )}
       <span className="qty">{item.qty}×</span>
       <button type="button" className="gear-del" onClick={() => onRemove(item.id)} title="Gegenstand entfernen">✕</button>
     </div>

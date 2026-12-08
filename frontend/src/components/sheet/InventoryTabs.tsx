@@ -1,6 +1,7 @@
-import type { Character } from '../../types/character';
+import type { Character, Coins } from '../../types/character';
 import type { ItemCatalogEntry, SpellDef } from '../../types/creationOptions';
 import { TabBar, TabPanel, type TabDef } from '../primitives/Tabs';
+import { CoinPurse } from './CoinPurse';
 import { GearList } from './GearList';
 import { WandList } from './WandList';
 import { EquipmentSlots } from './EquipmentSlots';
@@ -22,6 +23,7 @@ interface InventoryTabsProps {
   onSaveGear: (id: string, qty: number) => void;
   onRemoveGear: (id: string) => void;
   onOpenItemDetail: (id: string) => void;
+  onSaveCoins: (coins: Coins) => void;
   wandSpellCatalog: SpellDef[];
   onAddWand: (spellId: string) => void;
   onUseWand: (id: string) => void;
@@ -43,6 +45,7 @@ export function InventoryTabs({
   onSaveGear,
   onRemoveGear,
   onOpenItemDetail,
+  onSaveCoins,
   wandSpellCatalog,
   onAddWand,
   onUseWand,
@@ -60,6 +63,9 @@ export function InventoryTabs({
         <TabBar tabs={TABS} active={activeTab} onChange={onTabChange} />
 
         <TabPanel active={activeTab} tabKey="inventory">
+          {character.coins && character.wealth && (
+            <CoinPurse coins={character.coins} wealth={character.wealth} onSave={onSaveCoins} />
+          )}
           <GearList
             gear={character.gear}
             catalog={itemsCatalog}

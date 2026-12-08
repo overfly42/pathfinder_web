@@ -556,8 +556,10 @@ Concrete gaps found, each pointing at the slice/bullet that owns it:
       (dort wurden auch nur die 7 eindeutigen Feats getaggt, nicht geraten).
       Bis dahin zeigt das Sheet für diese Items weder Ladungszähler noch
       Aktiv-Toggle an — rein deskriptiv wie zuvor, keine Regression.
-- [ ] **Startgold/Vermögen nach Stufe (Wealth by Level).** Keine
-      `characters.gold`-Spalte, keine Wealth-by-Level-Tabelle — bei Stufe
+- [ ] **Startgold/Vermögen nach Stufe (Wealth by Level).** Seit
+      2026-12-08 gibt es die Münzbörse (`characters.coins_*`, slice 4
+      „Münzbörse & Inventarwert“) und das Startgold der Erstellung landet
+      darin; weiterhin fehlt eine Wealth-by-Level-Tabelle — bei Stufe
       12 wäre nach PF1e deutlich mehr Ausrüstung/Gold vorgesehen als das
       Datenmodell heute überhaupt kennt. Gehört strukturell zu
       Charaktererstellung (slice 2/3), nicht zu Ausrüstung (slice 4) selbst.
@@ -815,7 +817,33 @@ modifier/bonus-stacking design, real computed AC. Full detail:
       Knochen, Obsidian, Stein) are left out.
   - **Stays text**: arcane spell failure (no spell failure system yet,
       `todos.md`), weight (no encumbrance), hardness/hit points, prices
-      (no gold tracking), the "minimum 1 damage" of Alchemistensilber.
+      (no price numbers in the catalog — see "Münzbörse & Inventarwert"
+      below), the "minimum 1 damage" of Alchemistensilber.
+
+- [x] **Münzbörse & Inventarwert (built 2026-12-08).** Player request: see
+      what the inventory is worth, plus copper/silver/gold/platinum coins
+      (10 of one coin = 1 of the next).
+  - **Data**: `characters.coins_pp`/`coins_gp`/`coins_sp`/`coins_cp`
+      (migration `c0a1d5e7f2b3`), set by `PATCH .../coins` with absolute
+      counts. Coins are stored coin by coin and never exchanged
+      automatically (30 SM stay 30 SM).
+  - **Computation** (`rules/item_value.py`, all sums in whole KM): per gear
+      row catalog price + masterwork surcharge (own flag, material, or any
+      enhancement — magic implies masterwork) + enhancement price (weapon
+      bonus² × 2000 GM, armor/shield bonus² × 1000 GM, bonus = "+N" plus
+      the special abilities' `bonus_equivalent`), × quantity. Wands:
+      750 GM × grade × caster level (grade 0: half), prorated by charges
+      left. Sheet: `gear[].unitValueCp`/`valueCp`/`valueIncomplete`,
+      `wands[].valueCp`, `coins`, `wealth` (`coinsCp`/`itemsCp`/
+      `itemsIncomplete`); UI: purse + totals at the top of the inventory
+      tab, value per row.
+  - **Decisions (2026-12-08)**: special-material prices, flat-price special
+      abilities (`bonus_equivalent` null) and freetext properties are *not*
+      priced — the value is shown as a lower bound ("≥"); open item in
+      `todos.md`. Creation's start gold minus the starting gear's catalog
+      price becomes the initial purse as GM/SM/KM (no PM); gear costing
+      more than the start gold leaves an empty purse rather than being
+      rejected. Existing characters start with an empty purse.
 
 ### 5. Effects / Conditions / Time
 Data model decided 2026-08-05. This app is play support, not a simulation:

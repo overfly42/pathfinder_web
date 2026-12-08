@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { Wand } from '../../types/character';
 import type { SpellDef } from '../../types/creationOptions';
+import { formatCp } from '../../lib/coins';
 
 interface WandListProps {
   wands: Wand[];
@@ -31,6 +32,9 @@ export function WandList({ wands, spellCatalog, onAdd, onUse, onRemove }: WandLi
             <span className="gear-name">
               Zauberstab: {wand.spellName} <small>(ZS {wand.casterLevel})</small>
             </span>
+            {wand.valueCp !== undefined && (
+              <span className="gear-value" title="Marktwert, anteilig nach verbleibenden Ladungen">{formatCp(wand.valueCp)}</span>
+            )}
             <span className="qty">{wand.chargesRemaining}/{wand.maxCharges}</span>
             <button
               type="button"

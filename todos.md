@@ -228,6 +228,16 @@ Kurzfassung als Einstiegspunkt:
 - [ ] Freie Attributseingabe / höheres Punktekauf-Budget (aktuell fest auf
       `{10, 15, 20, 25}` Punkte begrenzt) — `roadmap.md`.
 - [ ] Startgold/Vermögen nach Stufe (Wealth by Level) — `roadmap.md`.
+      Münzbörse und Startgold → Startbörse gibt es seit 2026-12-08; offen
+      ist nur noch die Wealth-by-Level-Tabelle.
+- [ ] Inventarwert vollständig machen (Entscheidung 2026-12-08, roadmap.md
+      Slice 4 „Münzbörse & Inventarwert“): nicht eingepreist sind
+      Spezialmaterialien (`BaseMaterial.price_modifiers` ist PRD-Text, keine
+      Zahl — bräuchte strukturierte Preise pro Gegenstandsart/Gewicht),
+      Waffeneigenschaften mit Festpreis statt Bonusäquivalent
+      (`bonus_equivalent` null, z. B. Undurchdringbar) und Freitext-
+      Eigenschaften. Solche Gegenstände zeigen den Wert als Mindestwert
+      („≥“).
 - [ ] Aktive Effekte für permanente Boni außerhalb von Ausrüstung — deckt
       sich mit roadmap Slice 5 (Effects/Conditions/Time), komplett offen.
 - [ ] Volksspezifische Optionen zur Bevorzugten Klasse (Advanced Race Guide/
@@ -1145,6 +1155,7 @@ Legende: ✅ implementiert (Mock/Fixture, GET-only) · ❌ nicht implementiert
 
 **Ausrüstung/Inventar** — Startausrüstung bei Erstellung (Slice 3) ✅, laufende Inventarverwaltung (Slice 4) ✅ für Rüstung/Schild, restliche 12 Ausrüstungsplätze weiterhin nur kosmetisch:
 - [x] `POST /api/characters` (`gear`) — Startausrüstung aus dem echten `base_items`-Katalog (Name/Kategorie/Preis), rein deskriptiv gespeichert (`CharacterGear`, direkt am Charakter statt pro Stufe wie Talente/Wesenszüge, da Ausrüstung jederzeit im Spiel dazukommt/verschwindet).
+- [x] `PATCH /api/characters/{id}/coins` — Münzbörse (PM/GM/SM/KM, absolute Anzahlen, kein automatisches Wechseln); `POST /api/characters` nimmt `gold` (Startgold in GM), der Rest nach Startausrüstung wird zur Startbörse (2026-12-08).
 - [x] `POST /api/characters/{character_id}/gear`, `PATCH /api/characters/{character_id}/gear/{item_id}`, `DELETE /api/characters/{character_id}/gear/{item_id}`, `PUT /api/characters/{character_id}/slots/{slot_key}` — echt implementiert (`backend/app/routers/characters.py`), siehe `roadmap.md` Slice 4. `slot_key` ist aktuell auf `"ruestung"`/`"schild"` beschränkt — nur diese zwei haben echte mechanische Katalogdaten (`BaseItem.ac_bonus`/`max_dex_bonus`, echte PF1e-SRD-Werte für die 6 Rüstungs-/2 Schild-Einträge in `base_items.json`). Die Rüstungsklasse (`armorClass`) wird in `sheet.py` daraus real berechnet (inkl. Dex-Bonus-Deckelung durch schwere Rüstung), nicht mehr nur ein Platzhalter.
 - [ ] Die übrigen 12 „Wondrous Item"-Plätze (Ring, Gürtel, Amulett, …) bleiben bewusst rein kosmetisch/nur im Frontend — dafür existieren noch keine echten Katalogeinträge (die Fixture-Charaktere zeigen dort nur handgetippte Flavor-Strings), und deren mechanische Werte jetzt zu erfinden wäre genau das in diesem Dokument oben beschriebene Rateinhalt-Problem, kein Schema-Lücke.
 

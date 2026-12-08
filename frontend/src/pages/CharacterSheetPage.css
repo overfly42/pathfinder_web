@@ -210,6 +210,34 @@
 .gear-item .gear-edit { flex: 1; min-width: 0; }
 .gear-item .gear-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-bottom: 1px dashed transparent; }
 .gear-item .gear-name:hover { border-bottom-color: var(--ink-faint); }
+.gear-item .gear-value { font-family: 'JetBrains Mono', monospace; color: var(--brass-dark); font-size: 11.5px; flex: 0 0 auto; white-space: nowrap; }
+
+/* Coin purse + inventory totals, top of the inventory tab. */
+.coin-purse {
+  padding: 10px 12px; margin-bottom: 12px;
+  background: rgba(255,255,255,0.32);
+  border: 1px solid var(--parchment-shadow);
+  border-radius: 6px;
+}
+.coin-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.coin { display: inline-flex; align-items: center; gap: 5px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 12px; }
+.coin input { width: 64px; font-family: 'JetBrains Mono', monospace; font-size: 13px; text-align: right; }
+.coin span::before {
+  content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-right: 4px; vertical-align: -1px; border: 1px solid rgba(0,0,0,0.25);
+}
+.coin-pp span::before { background: #d9dde0; }
+.coin-gp span::before { background: #d4a73a; }
+.coin-sp span::before { background: #a9adb1; }
+.coin-cp span::before { background: #b06a3b; }
+.coin-actions { display: inline-flex; gap: 6px; margin-left: auto; }
+.coin-totals {
+  display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; padding-top: 8px;
+  border-top: 1px dashed var(--parchment-shadow);
+  font-size: 12px; color: var(--ink-faint);
+}
+.coin-totals b { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--ink); margin-left: 4px; }
+
 .gear-add { position: relative; margin-top: 2px; }
 .gear-add-btn {
   font-family: 'Cinzel', serif; font-weight: 600; font-size: 11.5px; letter-spacing: 0.03em; text-transform: uppercase;

@@ -187,6 +187,7 @@ from .rules.feat_slots import SECONDARY_CLASS_FEATURE_LEVELS
 from .rules.secondary_class import secondary_granted_ability_ids_and_levels
 from .rules.defenses import build_defenses
 from .rules.maneuvers import cmb_notes
+from .rules.item_value import coins_to_cp, gear_value, wand_value_cp
 from .rules.materials import (
     armor_material_modifiers,
     effective_weight_class,
@@ -774,6 +775,19 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         "spellsKnown": spells_known,
         "gear": gear,
         "wands": wands,
+        "coins": {
+            "pp": character.coins_pp,
+            "gp": character.coins_gp,
+            "sp": character.coins_sp,
+            "cp": character.coins_cp,
+        },
+        # Sums in KM (`rules/item_value.py`): coins at 10:1 per step, gear and
+        # wands at market value.
+        "wealth": {
+            "coinsCp": coins_to_cp(character.coins_pp, character.coins_gp, character.coins_sp, character.coins_cp),
+            "itemsCp": sum(g["valueCp"] for g in gear) + sum(w["valueCp"] for w in wands),
+            "itemsIncomplete": any(g.get("valueIncomplete") for g in gear),
+        },
         "weaponAttacks": weapon_attacks,
         "equipmentSlots": equipment_slots,
         "spellbook": spellbook,
@@ -2782,7 +2796,18 @@ def _build_gear(db: Session, character: Character) -> list[dict]:
         # PATCH/DELETE .../gear/{item_id}'s path param (item_id is already a
         # stable per-character key, `CharacterGear.character_id`+`item_id` is
         # unique), so the frontend can call those endpoints directly.
-        entry = {"id": str(gear_row.item_id), "name": item.name, "qty": gear_row.quantity}
+        value = gear_value(item, gear_row, abilities)
+        entry = {
+            "id": str(gear_row.item_id),
+            "name": item.name,
+            "qty": gear_row.quantity,
+            # Market value in KM (`rules/item_value.py`); `valueIncomplete`
+            # when part of it (material, flat-price abilities) isn't priced.
+            "unitValueCp": value.unit_cp,
+            "valueCp": value.total_cp,
+        }
+        if value.incomplete:
+            entry["valueIncomplete"] = True
         if gear_row.enhancement:
             entry["enhancement"] = f"+{gear_row.enhancement}"
         if gear_row.is_masterwork:
@@ -2868,6 +2893,7 @@ def _build_wands(db: Session, character: Character) -> list[dict]:
                 "casterLevel": max(1, 2 * grade - 1),
                 "chargesRemaining": wand.charges_remaining,
                 "maxCharges": wand.max_charges,
+                "valueCp": wand_value_cp(grade, max(1, 2 * grade - 1), wand.charges_remaining),
             }
         )
     return result

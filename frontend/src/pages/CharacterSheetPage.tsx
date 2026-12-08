@@ -27,7 +27,7 @@ import { UseAbilityModal } from '../components/sheet/UseAbilityModal';
 import { CastSpellModal } from '../components/sheet/CastSpellModal';
 import { RestoreSpellModal } from '../components/sheet/RestoreSpellModal';
 import { ItemDetailModal } from '../components/sheet/ItemDetailModal';
-import type { ActionOption, ActivatableRef, ConditionType, Effect, EffectsView, PreparedSpellRef } from '../types/character';
+import type { ActionOption, ActivatableRef, Coins, ConditionType, Effect, EffectsView, PreparedSpellRef } from '../types/character';
 import type { SearchEntry } from '../search/types';
 import { ROUNDS_PER_UNIT } from '../lib/time';
 import { SOURCE_TYPE_ICONS } from '../lib/effectIcons';
@@ -282,6 +282,17 @@ export function CharacterSheetPage() {
       refetch();
     } catch {
       setGearError('Gegenstand konnte nicht entfernt werden.');
+    }
+  }
+
+  async function handleSaveCoins(coins: Coins) {
+    if (!isRealCharacter) return;
+    setGearError(null);
+    try {
+      await apiPatch(`/api/characters/${currentCharacterId}/coins`, coins);
+      refetch();
+    } catch {
+      setGearError('Münzen konnten nicht gespeichert werden.');
     }
   }
 
@@ -825,6 +836,7 @@ export function CharacterSheetPage() {
             activeTab={inventoryTab}
             onTabChange={setInventoryTab}
             onAddGear={handleAddGear}
+            onSaveCoins={handleSaveCoins}
             onSaveGear={handleSaveGear}
             onRemoveGear={handleRemoveGear}
             onOpenItemDetail={setItemDetailId}

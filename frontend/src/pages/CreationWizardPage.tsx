@@ -191,6 +191,7 @@ export function CreationWizardPage() {
           class_weapon_choices: classWeaponChoicesForSubmission(draft, opts),
           spell_ids: spellIdsForSubmission(draft, opts),
           gear: draft.gear.map((item) => ({ item_id: item.itemId, quantity: item.qty })),
+          gold: draft.gold,
         });
         setSubmitState('success');
       } catch {

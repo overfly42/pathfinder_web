@@ -203,6 +203,10 @@ export function SummaryStep({ draft, options, submitState, submitErrorMessage }:
           <div className="sb-line"><span>Startgold</span><span className="val">{draft.gold} GM</span></div>
           <div className="sb-line"><span>Gegenstände</span><span className="val">{draft.gear.length}</span></div>
           <div className="sb-line"><span>Inventarwert</span><span className="val">{formatPrice(gearValue)}</span></div>
+          <div className="sb-line">
+            <span>Restgold (Startbörse)</span>
+            <span className="val">{formatPrice(Math.max(0, draft.gold - gearValue))}</span>
+          </div>
         </div>
 
         <div className="summary-block summary-full">

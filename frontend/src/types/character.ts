@@ -255,6 +255,12 @@ export interface GearItem {
   materialKind?: string;
   /** The item's one special material (PATCH .../gear/{item_id} with material_id). */
   material?: GearMaterial;
+  /** Market value of one copy / of all copies, in KM (backend `rules/item_value.py`).
+   *  Absent for the hardcoded mock fixtures. */
+  unitValueCp?: number;
+  valueCp?: number;
+  /** Part of the value isn't priced (material, flat-price ability, freetext property): a lower bound. */
+  valueIncomplete?: boolean;
 }
 
 /** A gear item's special material with its computed effect lines (backend `rules/materials.py`). */
@@ -289,6 +295,24 @@ export interface Wand {
   casterLevel: number;
   chargesRemaining: number;
   maxCharges: number;
+  /** Market value in KM, prorated by charges left. Absent for the hardcoded mock fixtures. */
+  valueCp?: number;
+}
+
+/** Coin purse (PATCH .../coins). 10 KM = 1 SM, 10 SM = 1 GM, 10 GM = 1 PM. */
+export interface Coins {
+  pp: number;
+  gp: number;
+  sp: number;
+  cp: number;
+}
+
+/** Inventory sums in KM (backend `sheet.py`). */
+export interface Wealth {
+  coinsCp: number;
+  itemsCp: number;
+  /** Some item value is only a lower bound (see `GearItem.valueIncomplete`). */
+  itemsIncomplete: boolean;
 }
 
 export interface EquipmentSlotOption {
@@ -709,6 +733,10 @@ export interface Character {
   gear: GearItem[];
   /** Absent for the two hardcoded mock fixtures. */
   wands?: Wand[];
+  /** Absent for the two hardcoded mock fixtures. */
+  coins?: Coins;
+  /** Absent for the two hardcoded mock fixtures. */
+  wealth?: Wealth;
   weaponAttacks: WeaponAttack[];
   equipmentSlots: EquipmentSlot[];
   spellbook: PreparableSpellGrade[];
