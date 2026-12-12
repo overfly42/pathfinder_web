@@ -7249,6 +7249,55 @@
     "masterwork_price_delta": null
   },
   {
+    "id": "9cc644fe-679c-54bb-8f65-80ba03617752",
+    "name": "Kochtopf, gewöhnlich",
+    "category": "gear",
+    "price": 0.8,
+    "masterwork_price_delta": null
+  },
+  {
+    "id": "05b5c259-3286-5e10-af1d-bb0a6ee00a22",
+    "name": "Feuerstein und Stahl",
+    "category": "gear",
+    "price": 1,
+    "masterwork_price_delta": null
+  },
+  {
+    "id": "84b10e4a-895c-5de4-81d8-b225085d3a10",
+    "name": "Henkelmann",
+    "category": "gear",
+    "price": 0.2,
+    "masterwork_price_delta": null
+  },
+  {
+    "id": "c6e270a7-c71e-5203-b15e-988c79e10797",
+    "name": "Seife (pro Pfund)",
+    "category": "gear",
+    "price": 0.5,
+    "masterwork_price_delta": null
+  },
+  {
+    "id": "f5793b26-2535-5c18-8e39-094a725184aa",
+    "name": "Tinte (Fläschchen mit ca. 30 ml)",
+    "category": "gear",
+    "price": 8,
+    "masterwork_price_delta": null
+  },
+  {
+    "id": "5569cd8e-b992-52ed-af36-f7a6d7fc9db3",
+    "name": "Tintenschreiber",
+    "category": "gear",
+    "price": 0.1,
+    "masterwork_price_delta": null
+  },
+  {
+    "id": "9f3e4836-1644-5326-8c9d-46813d35c00a",
+    "name": "Gürteltasche (leer)",
+    "category": "gear",
+    "price": 1,
+    "masterwork_price_delta": null
+  },
+  {
     "id": "f49597fa-2a3a-5c06-b993-20527315443c",
     "masterwork_price_delta": 150,
     "name": "Waffenrock",
