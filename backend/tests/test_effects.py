@@ -856,6 +856,41 @@ def test_magierruestung_applies_armor_bonus_and_does_not_stack_with_worn_armor(
     assert armored_and_spelled_ac == unarmored_ac + 4
 
 
+SCHILD_SPELL_ID = "47eb5796-5854-5b81-81a0-5484783b1e8a"
+
+
+def test_schild_applies_shield_bonus_stacks_with_magierruestung_but_not_with_carried_shield(
+    client: TestClient, db_session: Session
+) -> None:
+    """`_schild` (`rules/effects.py`) — +4 shield bonus to AC. A "shield"
+    type, so it adds on top of Magierrüstung's "armor" bonus, but a carried
+    shield's own (lower) shield bonus is capped by it rather than added."""
+    character_id = _create_character(client, db_session)
+    seed_classes(db_session)
+    seed_class_options(db_session)
+    seed_spells(db_session)
+
+    base_ac = client.get(f"/api/characters/{character_id}").json()["armorClass"]
+
+    activation = client.post(
+        f"/api/characters/{character_id}/effects",
+        json={"source_type": "spell", "source_id": SCHILD_SPELL_ID, "level": 1, "duration_remaining": 10},
+    )
+    assert activation.status_code == 201
+    assert client.get(f"/api/characters/{character_id}").json()["armorClass"] == base_ac + 4
+
+    client.post(
+        f"/api/characters/{character_id}/effects",
+        json={"source_type": "spell", "source_id": MAGIERRUESTUNG_SPELL_ID, "level": 1, "duration_remaining": 600},
+    )
+    assert client.get(f"/api/characters/{character_id}").json()["armorClass"] == base_ac + 8
+
+    schild_item_id = _item_id(client, db_session, "Schwerer Stahlschild")  # +2 shield bonus
+    client.post(f"/api/characters/{character_id}/gear", json={"item_id": schild_item_id, "quantity": 1})
+    client.put(f"/api/characters/{character_id}/slots/schild", json={"item_id": schild_item_id})
+    assert client.get(f"/api/characters/{character_id}").json()["armorClass"] == base_ac + 8
+
+
 def test_erneuerte_lebenskraft_action_hidden_until_raging(client: TestClient, db_session: Session) -> None:
     """`BaseClassAbility.requires_active_ability_id` gate (`sheet.py`'s
     `_build_actions`) — Erneuerte Lebenskraft is RAW only usable while

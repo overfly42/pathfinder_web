@@ -125,6 +125,24 @@ def _magierruestung(context: CharacterContext) -> list[Modifier]:
     return [Modifier(source="Magierrüstung", type="armor", value=4, target=ModifierTarget.AC)]
 
 
+# Schild (Shield, `base_spells.json` id 47eb5796-…). PRD text: "Schildbonus
+# von +4 auf deine RK" — flat, same "presence, not sum" shape as
+# `_magierruestung`, but a *shield* bonus: it never stacks with a carried
+# shield's own "shield"-type bonus (`sheet.py`'s `_gear_ac_modifiers`), only
+# the higher one counts (`stack()`'s same-type cap), while it does stack
+# with Magierrüstung's "armor" bonus — both RAW. Not modeled: negating
+# Magisches Geschoss and applying against incorporeal touch attacks (the
+# sheet has neither a per-spell immunity nor a touch-AC value yet).
+SCHILD_SPELL_ID = UUID("47eb5796-5854-5b81-81a0-5484783b1e8a")
+
+
+def _schild(context: CharacterContext) -> list[Modifier]:
+    instances = [e for e in context.active_effects if e.source_id == SCHILD_SPELL_ID]
+    if not instances:
+        return []
+    return [Modifier(source="Schild", type="shield", value=4, target=ModifierTarget.AC)]
+
+
 # Schild des Glaubens (Shield of Faith, `base_spells.json` id ced7dda5-…).
 # PRD text: "Ablenkungsbonus von +2 auf die RK +1 pro sechs Zauberstufen
 # (maximaler Ablenkungsbonus von +5 auf der 18. Stufe)" — unlike
@@ -228,6 +246,7 @@ EFFECT_HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     DEFENSIV_KAEMPFEN_CONDITION_ID: _defensiv_kaempfen,
     VOLLE_VERTEIDIGUNG_CONDITION_ID: _volle_verteidigung,
     MAGIERRUESTUNG_SPELL_ID: _magierruestung,
+    SCHILD_SPELL_ID: _schild,
     SCHILD_DES_GLAUBENS_SPELL_ID: _schild_des_glaubens,
     RINDENHAUT_SPELL_ID: _rindenhaut,
     KATZENHAFTE_ANMUT_SPELL_ID: _katzenhafte_anmut,
