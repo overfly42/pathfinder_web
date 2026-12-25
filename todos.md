@@ -7,7 +7,7 @@ bestehenden UI-Mocks. Ersetzt `offene_punkte_ui_mocks.md` (Inhalt unten
 
 ## Alternativregeln — Entscheidungen
 
-- [ ] **Hintergrundfertigkeiten** (`prd.5footstep.de/Alternativregeln/Fertigkeiten/Hintergrundfertigkeiten`):
+- [x] **Hintergrundfertigkeiten** (`prd.5footstep.de/Alternativregeln/Fertigkeiten/Hintergrundfertigkeiten`):
       2 zusätzliche Fertigkeitsränge pro Charakterstufe (kein Int-Mod), nur
       ausgebbar auf eine feste Liste ("Hintergrundfertigkeiten": Auftreten,
       Beruf, Handwerk, Mit Tieren umgehen, Schätzen, Wissen (Adel), Wissen
@@ -29,6 +29,11 @@ bestehenden UI-Mocks. Ersetzt `offene_punkte_ui_mocks.md` (Inhalt unten
       Spezialwissen) sind bewusst **nicht** Teil dieser Entscheidung — eigener,
       größerer Scope (neue Skill-Katalogeinträge + automatische
       Klassenfertigkeit für alle mit Auftreten/Handwerk als Klassenfertigkeit).
+      **2026-12-25 am Code geprüft:** umgesetzt in Erstellung und
+      Stufenaufstieg (`BaseSkill.is_background`,
+      `Character.use_background_skills`, eigenes Budget in Backend und
+      Wizards). Auch Kunstfertigkeit und Spezialwissen sind im
+      Fertigkeitskatalog.
 
 ## Als Nächstes eingeplant (2026-11-13)
 
@@ -39,8 +44,10 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
       schreibt Seed-JSON und Datenbank. Keine Rollen/kein Login: App läuft nur lokal.
 - [x] **Sprachen** (Slice 12, gebaut 2026-11-22) — Katalog, Charaktersprachen, Bogen-Zeile;
       siehe Punkt „Charaktersprachen" unten.
-- [ ] **Kreaturen-Katalog & Verwandlung** (Slice 13) — konkrete, importierbare Kreaturen
+- [~] **Kreaturen-Katalog & Verwandlung** (Slice 13) — konkrete, importierbare Kreaturen
       statt freier Zusammenstellung; Gestalt-Effekt für Tiergestalt und Gestalt-Zauber.
+      **2026-12-25 am Code geprüft:** dünner Durchgang für Tiergestalt seit
+      2026-11-28 gebaut; Rest unter „Still open“ in `roadmap.md` Slice 13.
 - [ ] **Spielleiter-Ansicht** (Slice 14; Requirements Abschnitt 3) — zunächst nur Ansicht
       einer Kampagne/Gruppe, Änderungen durch die SL später.
 
@@ -48,8 +55,15 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
 
 Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
 
-- [ ] **Datenmodelle**: Teilweise definiert (siehe `readme.md`: Charakter, Charakterstufen, Klassen, Skills, Attribute, Rassen, Feats). Es fehlen noch Archetypen, Ausrüstung, Wesenszüge, aktive Effekte/Zustände, Session-Logik und Verlaufshistorie.
-- [ ] **Anwendungslogik für Fähigkeiten, Effekte und Zustände**: Noch nicht festgelegt.
+- [x] **Datenmodelle**: Teilweise definiert (siehe `readme.md`: Charakter, Charakterstufen, Klassen, Skills, Attribute, Rassen, Feats). Es fehlen noch Archetypen, Ausrüstung, Wesenszüge, aktive Effekte/Zustände, Session-Logik und Verlaufshistorie.
+      **2026-12-25 am Code geprüft:** Archetypen, Ausrüstung, Wesenszüge,
+      aktive Effekte/Zustände und Stufenhistorie sind modelliert
+      (`backend/app/models/`). Gruppe/Kampagne kommt mit Slice 14.
+- [x] **Anwendungslogik für Fähigkeiten, Effekte und Zustände**: Noch nicht festgelegt.
+      **2026-12-25 am Code geprüft:** festgelegt: Handler pro UUID mit
+      `CharacterContext` und `Modifier`/`stack()` (CLAUDE.md,
+      `rules/handlers.py`). Fehlende einzelne Handler stehen im
+      Effekt-Handler-Inventar unten.
 - [ ] **Authentifizierung/Benutzerverwaltung**: Für das MVP bewusst ausgeklammert (siehe `requirements_v2.md` §7, local-only). Offen ist noch, *wie* das Design eine spätere Ergänzung ermöglichen soll.
 - [ ] **Technische Architektur**: `readme.md` benennt bereits einen Zielstack (React, FastAPI, PostgreSQL mit Vector-Extension, Docker/Podman) — das widerspricht dem "Noch nicht"-Status in der `requirements_v2.md`-Checkliste. Sollte abgeglichen/bestätigt werden, damit beide Dokumente konsistent sind.
 - [ ] **Lokalisierungs-/Übersetzungsansatz**: Noch nicht definiert (nur Anforderung: Deutsch Standard, Englisch zusätzlich).
@@ -97,7 +111,7 @@ Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
       Gottheiten-Katalog; dann eine Prüfung „Abstand ≤ 1 auf beiden Achsen"
       als Handler statt Datenliste, plus ggf. Einschränkung der Domänenwahl
       auf die Domänen der Gottheit.
-- [~] **Bevorzugte-Klasse-Bonus "Zusätzlicher Zauber" (Mystiker/Hexe)** —
+- [x] **Bevorzugte-Klasse-Bonus "Zusätzlicher Zauber" (Mystiker/Hexe)** —
       2026-09-06/07 aufgeworfen, 2026-09-07 Backend umgesetzt, Frontend
       offen. Vier Wahlmöglichkeiten — Mystiker (Halb-Ork/Katzenvolk, geteilte
       `BaseClassAbility`-Zeile `204f3b72-104d-509b-81ac-84efe72ec1af`,
@@ -148,6 +162,14 @@ Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
       Kleriker/Magier/Hexenmeister "gewählte Kraft +1/2 tägliche
       Anwendungen" und Waldläufer Elf/Katzenvolk "gewählte Waffe +1/2
       Krit.-Bestätigung".
+      **2026-12-25 am Code geprüft:** auch das Frontend bietet den Zusatzplatz
+      an (`bonusKnownSpellSlot`/`bonusKnownSpellSlotCount` in `SpellsStep.tsx`
+      und `LevelSpellStep.tsx`). Die Unterwahl-Lücke im letzten Absatz steht
+      jetzt als eigener Punkt darunter.
+- [ ] **Bevorzugte-Klasse-Boni mit fehlender Unterwahl** (abgespalten 2026-12-25
+      aus dem Punkt oben): Kleriker/Magier/Hexenmeister „gewählte Kraft +1/2
+      tägliche Anwendungen" und Waldläufer Elf/Katzenvolk „gewählte Waffe +1/2
+      Krit.-Bestätigung" brauchen eine Speicherung der gewählten Kraft/Waffe.
 
 ## Beispielcharakter — Vollständigkeitslücken
 
@@ -224,7 +246,10 @@ Kurzfassung als Einstiegspunkt:
       `roadmap.md`. Der Material-Teil ist erledigt (2026-11-09, roadmap.md
       Slice 4 „Besondere Materialien“); offen bleibt die Berechnung der
       Waffeneigenschaften über die Energieschaden-Fälle hinaus.
-- [ ] Wondrous-Item-Katalog mit echter Attributsboni-Wirkung — `roadmap.md`.
+- [x] Wondrous-Item-Katalog mit echter Attributsboni-Wirkung — `roadmap.md`.
+      **2026-12-25 am Code geprüft:** Katalog und Attributsboni sind umgesetzt
+      (`rules/effective_scores.py`, `rules/items.py`); siehe `roadmap.md`.
+      Gegenstände ohne eigenen Handler bleiben Beschreibungstext.
 - [ ] Freie Attributseingabe / höheres Punktekauf-Budget (aktuell fest auf
       `{10, 15, 20, 25}` Punkte begrenzt) — `roadmap.md`.
 - [ ] Startgold/Vermögen nach Stufe (Wealth by Level) — `roadmap.md`.
@@ -544,9 +569,11 @@ relevanten Handler auf):
 
 ## Effekt-Handler-Inventar (`EFFECT_HANDLERS` / weapon `HANDLERS`) — noch offen
 
-`rules/effects.py`s `EFFECT_HANDLERS: dict[UUID, Callable]` ist seit Slice 5
-reine Infrastruktur (`{}` — leer), ebenso ist `rules/weapon_abilities.py`s
-eigenes `HANDLERS` für Zornig/Kräftigend noch nicht befüllt. Composition
+**Stand 2026-12-25:** `rules/effects.py`s `EFFECT_HANDLERS` enthält 10
+Einträge (3 Zustände, 7 Zauber); Klassenfähigkeiten haben ihre Handler in
+`rules/classes/`. Von 35 Zuständen sind 3 verdrahtet, von 35 Giften und 11
+Krankheiten keine, von 124 aktivierbaren Klassenfähigkeiten 27. Weiterhin ist `rules/weapon_abilities.py`s
+eigenes `HANDLERS` für Zornig/Kräftigend nicht befüllt (nur Energieschaden). Composition
 (welche Bedingungen/Gifte/Klassenfähigkeiten es gibt, welche davon als
 aktiver Effekt trackbar sind) ist für alle unten gelisteten Fälle bereits
 erledigt — dieser Abschnitt ist die flache, konkrete Arbeitsliste für die
@@ -559,7 +586,7 @@ generische Text-Anzeige" wurde getroffen (gleiches Muster wie die
 Waffeneigenschaften-Mehrheit in `roadmap.md`) — nicht stillschweigendes
 Weglassen. Erledigte Gruppen wandern wie üblich nach `todos_history.md`.
 
-### A. Bedingungen (`BaseCondition`, `type: "condition"`, 33 Zeilen)
+### A. Bedingungen (`BaseCondition`, `type: "condition"`, 35 Zeilen)
 
 Pro Zeile zuerst gegen `prd.5footstep.de`s Zustände-Seite klassifizieren:
 numerischer Modifier-Effekt (→ `Modifier`/`stack()`, wie überall sonst) oder
@@ -722,8 +749,9 @@ Schadensmechanismus.
 ### D. Klassenfähigkeiten als aktive Effekte (`BaseClassAbility`, `is_persistent_effect: true`, 78 Zeilen)
 
 Composition (welche Fähigkeit, wer sie aktivieren darf) ist seit 2026-08-07
-vollständig klassifiziert (`roadmap.md` Slice 3). Für keine der 78 existiert
-bisher ein `EFFECT_HANDLERS`-Eintrag — Aktivieren erzeugt eine echte
+vollständig klassifiziert (`roadmap.md` Slice 3). Stand 2026-12-25 sind es 124
+Zeilen, davon 27 mit Handler; die Liste unten umfasst nur die ursprünglichen 78.
+Ohne Handler erzeugt Aktivieren eine echte
 `CharacterEffect`-Zeile mit Countdown, aber keinen Stat-Modifier. Text ist
 bereits PRD-geprüft (`base_class_abilities.json`), nicht neu zu recherchieren
 — nur in eine `Modifier`/`stack()`-Berechnung zu übersetzen. Gruppiert nach
@@ -1009,7 +1037,7 @@ Slice-Arbeit.
         die Anzahl. 2 neue Tests in `test_mystiker.py`, volle Suite (337)
         grün. Bardes Liste ist von dieser Prüfung nicht betroffen und bleibt
         unverifiziert.
-  - [ ] **Restliche Klassen offen.** Testnutzung als Priorisierungssignal
+  - [x] **Restliche Klassen offen.** Testnutzung als Priorisierungssignal
         (wie oft eine Klasse namentlich in `backend/tests/*.py` vorkommt,
         Stand 2026-07-31):
 
@@ -1050,7 +1078,11 @@ Slice-Arbeit.
         Paladin werden als Voraussetzung für Tiergefährten voll ausgebaut
         statt entfernt (`roadmap.md` Slice 10, Schritte 0a/0b). Paladin
         erledigt 2026-10-17 (`import_paladin.py`, `rules/classes/paladin.py`).
+        **2026-12-25 am Code geprüft:** alle Klassen der Tabelle sind
+        inzwischen importiert, auch Druide, Mönch und Paladin.
 
+  - [ ] **Bardes Zauberliste ungeprüft** (abgespalten 2026-12-25): noch nicht
+        gegen den vollen PRD-Import abgeglichen, anders als die des Klerikers.
   - [ ] **Bekannte Berechnungslücken, entdeckt bei der Halbling-Korrektur**
         (nicht Halbling-spezifisch, betrifft potenziell jede Rasse):
     - Volksboni auf Rettungswürfe (z. B. Halblingsglück +1 auf alle RW,
@@ -1082,18 +1114,32 @@ Abgleich der bestehenden Mocks (`pathfinder-mock.html` — Charakterbogen,
 - [x] **Rast-/Zeitmechanik (Grundmechanik)**: `pathfinder-mock.html` hat jetzt eine Zeit-Button-Gruppe im Effekte-Panel (+1 Runde / +1 Minute / +1 Stunde / +1 Tag), die Rundenzahlen auf den Effekte-Seals herunterzählt und abgelaufene Effekte in die „Verfügbar"-Liste zurückschiebt; „+1 Tag" schließt eine Rast ein und löscht alle aktiven Effekte/Zaubervorbereitungen. Offene Teil-Punkte dazu:
   - [ ] **Kurze Rast vs. Tageswechsel nicht unterschieden**: „+1 Tag" behandelt Rast und Tageswechsel aktuell als ein und dasselbe. Falls später eine kurze Rast (ohne vollen Tagesfortschritt, z. B. Zauber-Vorbereitung erneuern ohne Kalender weiterzuschalten) benötigt wird, braucht es einen eigenen Button/eigene Logik.
   - [ ] **Tagesbasierte Effekte (Gift-/Krankheitsfolgeschaden) nicht modelliert**: Die aktuelle Logik kennt nur Rundenzähler und einen kompletten Reset bei „+1 Tag". Effekte, die täglich neu ausgewertet werden müssen (z. B. Gift mit Folgeschaden nach 24h, Krankheitsverlauf), werden nicht simuliert.
-  - [ ] Nur im Charakterbogen-Mock umgesetzt, keine Session-/Datenpersistenz (rein clientseitiger DOM-Zustand, kein Speichern).
+  - [x] Nur im Charakterbogen-Mock umgesetzt, keine Session-/Datenpersistenz (rein clientseitiger DOM-Zustand, kein Speichern).
+        **2026-12-25 am Code geprüft:** in der echten App gespeichert (`POST
+        .../advance-time`, `.../effects`).
 - [ ] **Zustand/Effekt frei hinzufügen**: Die „Verfügbaren Zustände" im Charakterbogen sind eine feste, vordefinierte Liste zum Aktivieren. Es fehlt eine Möglichkeit, einen neuen Zustand/Effekt mit frei wählbarer Dauer manuell einzutragen (z. B. ein vom Spielleiter verhängtes Gift mit 5 Runden Dauer).
-- [ ] **Zauberbuch als laufende Inventarliste**: Laut Requirement 2.2 soll das Zauberbuch „wie das Inventar verwaltet" werden (Zauber hinzufügen/entfernen über die Zeit, z. B. nach Fund einer Schriftrolle). Aktuell existiert das nur als einmaliger Picker bei Erstellung/Stufenaufstieg — keine „Zauber zum Zauberbuch hinzufügen"-Aktion im laufenden Charakterbogen.
-- [ ] **Charakterliste/-verwaltung**: Der Header-Picker für „Charakter" in `pathfinder-mock.html` ist nur ein Dropdown-Stub. Es fehlt eine echte Übersicht (Liste/Karten) aller eigenen Charaktere zum Auswählen, Umbenennen oder Löschen.
-- [ ] **Nutzerverwaltung**: Der „+ Neuer Nutzer"-Button im Header ist ebenfalls nur ein Platzhalter ohne zugehörigen Mock.
+- [x] **Zauberbuch als laufende Inventarliste**: Laut Requirement 2.2 soll das Zauberbuch „wie das Inventar verwaltet" werden (Zauber hinzufügen/entfernen über die Zeit, z. B. nach Fund einer Schriftrolle). Aktuell existiert das nur als einmaliger Picker bei Erstellung/Stufenaufstieg — keine „Zauber zum Zauberbuch hinzufügen"-Aktion im laufenden Charakterbogen.
+      **2026-12-25 am Code geprüft:** im Bogen umgesetzt (`Spellbook.tsx`,
+      `POST`/`DELETE .../spellbook`).
+- [~] **Charakterliste/-verwaltung**: Der Header-Picker für „Charakter" in `pathfinder-mock.html` ist nur ein Dropdown-Stub. Es fehlt eine echte Übersicht (Liste/Karten) aller eigenen Charaktere zum Auswählen, Umbenennen oder Löschen.
+      **2026-12-25 am Code geprüft:** Auswahl im Header umgesetzt. Offen:
+      Umbenennen und Löschen ändern nur den Sitzungszustand
+      (`AppStateContext.tsx`) und sind nach dem Neuladen weg, obwohl
+      `PATCH`/`DELETE /api/characters/{id}` existieren.
+- [x] **Nutzerverwaltung**: Der „+ Neuer Nutzer"-Button im Header ist ebenfalls nur ein Platzhalter ohne zugehörigen Mock.
+      **2026-12-25 am Code geprüft:** Anlegen und Auswählen funktionieren
+      (`POST`/`GET /api/users`).
 - [ ] **Regelhilfe/Kompendium**: Requirement 2 verlangt „Regelhilfe mit Regeltexten zu Fähigkeiten". Die bestehende Suche im Charakterbogen durchsucht nur die Daten des aktuellen Charakters, nicht eine durchsuchbare Regel-Datenbank (Talente, Zauber, Klassenfähigkeiten mit vollem Text).
-- [ ] **Mehrere Archetypen pro Klasse**: Requirement 2.1 erlaubt mehrere, sich nicht widersprechende Archetypen gleichzeitig auf einer Klasse. Die Wizards (Erstellung & Stufenaufstieg) haben aktuell nur ein Einzel-Dropdown pro Klasse, keinen Mehrfach-Picker mit Konfliktprüfung.
+- [~] **Mehrere Archetypen pro Klasse**: Requirement 2.1 erlaubt mehrere, sich nicht widersprechende Archetypen gleichzeitig auf einer Klasse. Die Wizards (Erstellung & Stufenaufstieg) haben aktuell nur ein Einzel-Dropdown pro Klasse, keinen Mehrfach-Picker mit Konfliktprüfung.
+      **2026-12-25 am Code geprüft:** Mehrfachauswahl ist in beiden Wizards
+      umgesetzt; offen bleibt nur die Konfliktprüfung.
 
 ### Bekannte Detail-Lücken in den bestehenden Mocks
 
 - [x] **Keine Anzeige für temporäre Trefferpunkte** (im alten `pathfinder-mock.html` weiterhin so — dieser Punkt betraf nur den echten Stack): 2026-08-11 nachgezogen — `Character.temporary_hit_points` (Spalte + `PATCH .../hp`, absorbiert vor echtem Schaden, verfällt statt sich in Schaden umzuwandeln, siehe `HpAdjust`s Docstring) plus `VitalsBar.tsx`s Popover-Feld. 2026-08-12: erster echter Setzer — Entfesselter Barbars Kampfrausch (siehe oben), verfällt automatisch beim Rundenende der Fähigkeit (`_expire_effect`). `pathfinder-mock.html` selbst bleibt unverändert (Referenz-Mockup, kein aktives Ziel mehr für UI-Änderungen).
-- [ ] **Kämpfer-Bonustalent**: Der Kämpfer bekommt zusätzlich zum normalen Talent auf ungeraden Stufen ein Bonus-Kampftalent auf jeder geraden Stufe. Das würde die Zähllogik im Talente-Schritt selbst ändern (nicht nur eine neue Auswahlgruppe) und ist im Stufenaufstiegs-Mock bewusst noch nicht umgesetzt.
+- [x] **Kämpfer-Bonustalent**: Der Kämpfer bekommt zusätzlich zum normalen Talent auf ungeraden Stufen ein Bonus-Kampftalent auf jeder geraden Stufe. Das würde die Zähllogik im Talente-Schritt selbst ändern (nicht nur eine neue Auswahlgruppe) und ist im Stufenaufstiegs-Mock bewusst noch nicht umgesetzt.
+      **2026-12-25 am Code geprüft:** im echten Stufenaufstieg umgesetzt
+      (`LevelFeatStep.tsx`).
 - [ ] **Terminologie „Zauberbuch"**: Im Charakterbogen-Mock ist der Ausrüstungs-Tab für die Waldläufer-Zaubervorbereitung mit „Zauberbuch" beschriftet, obwohl der Waldläufer ein göttlicher, vorbereitender Zauberwirker ohne echtes Zauberbuch ist (nur arkane Vorbereiter wie der Magier führen laut Requirement 2.2 ein Zauberbuch).
 
 ### Später / Ausblick (laut Requirements bewusst nicht MVP)
@@ -1117,17 +1163,17 @@ Legende: ✅ implementiert (Mock/Fixture, GET-only) · ❌ nicht implementiert
 - [x] `GET /api/users`
 - [x] `PATCH /api/users/{user_id}` (Backend + Tests vorhanden, noch kein Frontend-UI dafür)
 
-**Charakterverwaltung** — Grundgerüst (roadmap Slice 2, minimale „thin"-Zeile) ✅, Rest ❌:
-- [ ] `GET /api/users/{user_id}/characters`
+**Charakterverwaltung** — ✅ bis auf den optionalen Draft:
+- [x] `GET /api/users/{user_id}/characters`
 - [x] `POST /api/characters`
 - [x] `GET /api/characters/{character_id}` (zusammengeführt mit dem bestehenden Mock-Fixture-Endpunkt)
 - [x] `PATCH /api/characters/{character_id}`
 - [x] `DELETE /api/characters/{character_id}` — Fix 2026-08-04: `Character.racial_choices` hatte keine `cascade="all, delete-orphan"` (im Gegensatz zu `levels`/`class_options`/`class_memberships`/`gear`), dadurch 500 beim Löschen jedes Charakters mit einer Rasse-Wahl (freier Attributsbonus wie beim Menschen, oder ein Alt-Trait) — SQLAlchemy versuchte `character_racial_choices.character_id` auf NULL zu setzen statt die Zeile zu löschen, aber die Spalte ist nicht nullable. Beim Aufräumen von Testdaten entdeckt, nicht vom Nutzer gemeldet. Regressionstest ergänzt.
 - [ ] `PUT /api/characters/{character_id}/draft` (optional, Auto-Save)
 
-**Stufenaufstieg** — alle ❌ nicht implementiert:
-- [ ] `POST /api/characters/{character_id}/level-up`
-- [ ] `GET /api/characters/{character_id}/history`
+**Stufenaufstieg** — alle ✅ implementiert:
+- [x] `POST /api/characters/{character_id}/level-up`
+- [x] `GET /api/characters/{character_id}/history`
 
 **Vitalwerte/Kampf**:
 - [x] `PATCH /api/characters/{character_id}/hp` (2026-08-04) — signed `delta`
@@ -1141,14 +1187,14 @@ Legende: ✅ implementiert (Mock/Fixture, GET-only) · ❌ nicht implementiert
       statt nur lokalen State zu mutieren; die beiden Mock-Fixture-Charaktere
       bleiben rein lokal (kein Backing-Row).
 
-**Zustände/Effekte/Zeit** — alle ❌ nicht implementiert:
-- [ ] `POST /api/characters/{character_id}/effects/{effect_id}/activate`
-- [ ] `DELETE /api/characters/{character_id}/effects/{active_effect_id}`
+**Zustände/Effekte/Zeit** — ✅ bis auf freie Effekte:
+- [x] `POST /api/characters/{character_id}/effects` (statt des geplanten `.../effects/{effect_id}/activate`)
+- [x] `DELETE /api/characters/{character_id}/effects/{active_effect_id}`
 - [ ] `POST /api/characters/{character_id}/effects/custom`
-- [ ] `POST /api/characters/{character_id}/advance-time`
-- [ ] `POST /api/characters/{character_id}/rest`
+- [x] `POST /api/characters/{character_id}/advance-time`
+- [x] `POST /api/characters/{character_id}/rest` (kein Button in der App; „+1 Tag" schließt die Rast ein)
 
-**Zauber** — bekannte Zauber/Zauberbuch (Slice 3) ✅, Vorbereiten/Wirken pro Tag für arkan-/göttlich-vorbereitende Klassen (Slice 6) ✅ (2026-08-24), spontane Zauberwirker weiterhin offen:
+**Zauber** — bekannte Zauber/Zauberbuch (Slice 3) ✅, Vorbereiten/Wirken pro Tag für arkan-/göttlich-vorbereitende Klassen (Slice 6) ✅ (2026-08-24), spontane Zauberwirker ✅:
 - [x] `POST /api/characters/{character_id}/spells/{spell_id}/cast` — verbraucht eine vorbereitete Kopie, 422 sobald alle vorbereiteten Kopien dieses Zaubers heute schon gewirkt sind.
 - [x] `POST /api/characters/{character_id}/spells/{spell_id}/prepare` — mehrfaches Vorbereiten desselben Zaubers erlaubt (`CharacterSpellPreparation.prepared_count`), begrenzt durch echte Zauberplätze/Tag (`base_class_spells_known.spells_per_day` + Boni-Zauber nach Attributsmodifikator, `rules/spells.py`).
 - [x] `DELETE /api/characters/{character_id}/spells/{spell_id}/prepare`
@@ -1163,15 +1209,20 @@ Legende: ✅ implementiert (Mock/Fixture, GET-only) · ❌ nicht implementiert
   - Kampfmagus-Archetypen (Kensai, Seelenschmied, Skirnir, Zauberstreiter) haben "Vermindertes Zauberwirken" (−1 Zauberplatz pro Grad, Minimum 0, *vor* dem Attributs-Bonuszauber) — bislang nie mechanisch wirksam, da es vor `spells_per_day` gar keinen Hebel dafür gab (`import_kampfmagus_archetypes.py`'s eigene Doku hatte das schon so vermerkt). Jetzt in `rules/classes/kampfmagus.py`'s `SPELL_SLOT_DELTA` (neue, gleich benannte Registry-Familie in `rules/handlers.py`, nach demselben dreistufigen Merge-Muster wie `DAILY_LIMITS`), gelesen von `total_spell_slots` über die bereits vorhandenen `granted_ability_ids`.
 - [x] **Cast-Bestätigungs-Popup (2026-08-24)**: Klick auf einen Zauber in der Zauber-Leiste öffnet jetzt `CastSpellModal.tsx` (Komponenten + vollständige Beschreibung + Restkontingent, Buttons "Wirken"/"Abbrechen") statt sofort zu wirken — gebaut nach dem Muster von `UseAbilityModal.tsx`. `sheet.py`'s `_build_prepared_spell_grades` liefert dafür pro Zauber neu `description` (`BaseSpell.description`) und ein vorformatiertes `components`-Feld (`_format_spell_components`, tradition-aufgelöst über `BaseSpellComponent`) — "—" wenn für den Zauber/die Tradition noch keine Komponentendaten importiert sind (betrifft aktuell die meisten Zauber, nur 23 von ~1600 `BaseSpellComponent`-Zeilen existieren; vorbestehende Datenlücke, kein neuer Bug).
 - [x] **Bonuszauber-Tabelle war falsch, jetzt korrigiert (2026-08-24)**: die ursprünglich implementierte Formel (`mod >= 2×Grad−1`, max. 1 Bonuszauber pro Grad) war schlicht falsch — die reale Tabelle "Attributsmodifikatoren und zusätzliche Zauber pro Tag" gibt Bonuszauber bereits ab `Mod ≥ Grad` und die Anzahl steigt alle 4 weiteren Mod-Punkte um 1 (nicht dauerhaft bei 1 gedeckelt). Neue Formel in `rules/spells.py`'s `bonus_spells_from_mod`: `(mod − grad) // 4 + 1` (gegen die reale Tabelle bis Mod +17 zellenweise verifiziert). Zusätzlich, bewusst **abweichend von RAW** (Projektentscheidung, nicht offizielle Regel): ein Bonuszauber für einen noch gesperrten (zu hohen) Grad verfällt bei uns nicht, sondern wird auf den höchsten aktuell zugänglichen Grad umgelegt (`folded_bonus_spells`) — gilt generell für jeden vorbereitenden Zauberwirker, nicht nur für Kensai. Beispiel Iben ben Mercator (Kensai, Stufe 1, IN-Mod +3): Grad 1 = 0 (reduzierte Basis) + 1 (eigener Bonus) + 1 (umgelegt von Grad 2) + 1 (umgelegt von Grad 3) = 3 Plätze.
-- [ ] **Geplant (Konzept steht, 2026-09-05)**: spontane Zauberwirker (Barde/Hexenmeister/Mystiker) — reiner Zauberplätze-pro-Grad-Pool ohne Vorbereitungsschritt, keine Erweiterung der `CharacterSpellPreparation`-Tabelle. Volles Konzept in `roadmap.md`s Slice-6-Eintrag: neue Tabelle `CharacterSpellSlotUsage` (Grad-Pool, lazy-default wie `CharacterAbilityUsage`); jeder bekannte Zauber gilt in `sheet.py` unconditional als `preparedCount: 1` ("als vorbereitet deklariert"); `usedCount` wird nie gespeichert, sondern bei jedem Lesen live aus dem Grad-Pool abgeleitet (frei, solange der eigene oder ein höherer Grad noch Plätze hat — kein expliziter Reset-Schritt nötig, da nichts pro Zauber persistiert wird); `cast_spell` verbraucht analog aufsteigend den ersten Grad mit freiem Platz; Rest/Tageswechsel löscht die Pool-Zeilen. `sheet.py` liefert bis dahin weiterhin bewusst leere `spellsKnown`/`spellbook`-Listen für diese Klassen statt eines veralteten Platzhalters.
+- [x] **Geplant (Konzept steht, 2026-09-05)**: spontane Zauberwirker (Barde/Hexenmeister/Mystiker) — reiner Zauberplätze-pro-Grad-Pool ohne Vorbereitungsschritt, keine Erweiterung der `CharacterSpellPreparation`-Tabelle. Volles Konzept in `roadmap.md`s Slice-6-Eintrag: neue Tabelle `CharacterSpellSlotUsage` (Grad-Pool, lazy-default wie `CharacterAbilityUsage`); jeder bekannte Zauber gilt in `sheet.py` unconditional als `preparedCount: 1` ("als vorbereitet deklariert"); `usedCount` wird nie gespeichert, sondern bei jedem Lesen live aus dem Grad-Pool abgeleitet (frei, solange der eigene oder ein höherer Grad noch Plätze hat — kein expliziter Reset-Schritt nötig, da nichts pro Zauber persistiert wird); `cast_spell` verbraucht analog aufsteigend den ersten Grad mit freiem Platz; Rest/Tageswechsel löscht die Pool-Zeilen. `sheet.py` liefert bis dahin weiterhin bewusst leere `spellsKnown`/`spellbook`-Listen für diese Klassen statt eines veralteten Platzhalters.
+      **2026-12-25 am Code geprüft:** umgesetzt (`CharacterSpellSlotUsage`,
+      spontaner Zweig in `sheet.py` und `cast_spell`).
 - [ ] **Offen (bewusst nicht in diesem Durchgang)**: Zauberplatz-Rückerstattung (Perle der Macht, Kampfmagus-Zauberrückruf) — beide existieren nur als Katalogeinträge (Item/Talent), ohne Verknüpfung zum neuen Vorbereitungssystem. Würde auf `CharacterSpellPreparation` aufsetzen, sobald benötigt.
 - [x] **Zauberbuch hinzufügen/entfernen im Sheet jetzt echt verdrahtet (2026-09-13)**: `AddSpellRow` in `Spellbook.tsx` ist kein Freitextfeld mehr, sondern ein `<select>` aus echten Katalogzaubern (`GET /api/spells-by-class`, dieselbe Quelle wie der Erstellungs-/Stufenaufstiegs-Picker), gefiltert auf den Grad der Zeile und auf noch nicht bekannte Zauber, gated auf `spellType === "arcane-prepared"` (die einzige Zauberwirker-Art, die `POST .../spellbook` akzeptiert). `sheet.py` liefert dafür neu `baseClassId`/`spellType` pro Grad-Eintrag. `CharacterSheetPage.tsx`s `handleAddSpellToBook`/`handleRemoveSpellFromBook` rufen für echte Charaktere jetzt `POST`/`DELETE .../spellbook` auf statt nur lokalen Session-State zu ändern; die beiden Mock-Fixtures fallen weiterhin auf reinen Session-State zurück (kein Backend-Charakter dahinter).
 
-**Ausrüstung/Inventar** — Startausrüstung bei Erstellung (Slice 3) ✅, laufende Inventarverwaltung (Slice 4) ✅ für Rüstung/Schild, restliche 12 Ausrüstungsplätze weiterhin nur kosmetisch:
+**Ausrüstung/Inventar** — Startausrüstung bei Erstellung (Slice 3) ✅, laufende Inventarverwaltung (Slice 4) ✅ für alle Ausrüstungsplätze:
 - [x] `POST /api/characters` (`gear`) — Startausrüstung aus dem echten `base_items`-Katalog (Name/Kategorie/Preis), rein deskriptiv gespeichert (`CharacterGear`, direkt am Charakter statt pro Stufe wie Talente/Wesenszüge, da Ausrüstung jederzeit im Spiel dazukommt/verschwindet).
 - [x] `PATCH /api/characters/{id}/coins` — Münzbörse (PM/GM/SM/KM, absolute Anzahlen, kein automatisches Wechseln); `POST /api/characters` nimmt `gold` (Startgold in GM), der Rest nach Startausrüstung wird zur Startbörse (2026-12-08).
 - [x] `POST /api/characters/{character_id}/gear`, `PATCH /api/characters/{character_id}/gear/{item_id}`, `DELETE /api/characters/{character_id}/gear/{item_id}`, `PUT /api/characters/{character_id}/slots/{slot_key}` — echt implementiert (`backend/app/routers/characters.py`), siehe `roadmap.md` Slice 4. `slot_key` ist aktuell auf `"ruestung"`/`"schild"` beschränkt — nur diese zwei haben echte mechanische Katalogdaten (`BaseItem.ac_bonus`/`max_dex_bonus`, echte PF1e-SRD-Werte für die 6 Rüstungs-/2 Schild-Einträge in `base_items.json`). Die Rüstungsklasse (`armorClass`) wird in `sheet.py` daraus real berechnet (inkl. Dex-Bonus-Deckelung durch schwere Rüstung), nicht mehr nur ein Platzhalter.
-- [ ] Die übrigen 12 „Wondrous Item"-Plätze (Ring, Gürtel, Amulett, …) bleiben bewusst rein kosmetisch/nur im Frontend — dafür existieren noch keine echten Katalogeinträge (die Fixture-Charaktere zeigen dort nur handgetippte Flavor-Strings), und deren mechanische Werte jetzt zu erfinden wäre genau das in diesem Dokument oben beschriebene Rateinhalt-Problem, kein Schema-Lücke.
+- [x] Die übrigen 12 „Wondrous Item"-Plätze (Ring, Gürtel, Amulett, …) bleiben bewusst rein kosmetisch/nur im Frontend — dafür existieren noch keine echten Katalogeinträge (die Fixture-Charaktere zeigen dort nur handgetippte Flavor-Strings), und deren mechanische Werte jetzt zu erfinden wäre genau das in diesem Dokument oben beschriebene Rateinhalt-Problem, kein Schema-Lücke.
+      **2026-12-25 am Code geprüft:** umgesetzt: echte Katalogeinträge für
+      alle Plätze, gespeichert über `PUT .../slots/{slot_key}`
+      (`rules/equipment_slots.py`).
 
 **Waffen-/Rüstungskompetenz** — Waffenkompetenz-Malus ✅ (2026-08-25), Rüstungskompetenz/arkaner Patzer weiterhin ❌:
 - [x] **Waffenkompetenz-Malus (2026-08-25)**: Bis dahin existierte im ganzen Projekt kein Proficiency-System — alle 13 "Umgang mit Waffen und Rüstungen"-Klassenfertigkeiten (jede Klasse) waren reiner Text ohne Handler, aufgeworfen bei der Umsetzung von Kampfmagus/Kensai. Neu: `rules/proficiency.py` löst aus `BaseClassAbilityGrantedFeat` (automatischer Klassen-Grant) plus tatsächlich gewählten Talenten auf, welche `BaseItem.weapon_type`-Kategorien (einfach/Kriegswaffe/exotisch) ein Charakter beherrscht; `sheet.py`s `_build_weapon_attacks` zieht bei einer nicht beherrschten Waffe PF1e's -4-Angriffsmalus ab und zeigt "Nicht geübt (-4)" als Waffen-Notiz. Wirkt automatisch für jede Klasse mit vorhandenen `BaseClassAbilityGrantedFeat`-Daten, nicht nur Kampfmagus/Kensai — reine Berechnung über bereits vorhandene Kompositionsdaten, kein neuer Klassen-Handler nötig (CLAUDE.mds Komposition-vs-Berechnung-Prinzip). Kensai-Fixture-Lücke dabei geschlossen: `base_class_ability_granted_feats.json` hatte für die Kensai-Variante von "Umgang mit Waffen und Rüstungen" bisher gar keine Zeile (nicht einmal die einfachen Waffen).
@@ -1188,6 +1239,8 @@ Legende: ✅ implementiert (Mock/Fixture, GET-only) · ❌ nicht implementiert
 - [ ] `GET /api/compendium/search?q=`
 
 ## React-Frontend — Fehlende UI-Elemente / Bugs (Stand aktueller Scaffold)
+
+**Hinweis 2026-12-25:** Der folgende Absatz und mehrere erledigte Punkte beschreiben den frühen Scaffold. Wizards und Charakterbogen speichern inzwischen über das Backend (`apiPost`/`apiPatch`/`apiPut`/`apiDelete`).
 
 Ergänzung zu „UI-Mocks — Offene Punkte" oben: dort ging es um die drei statischen HTML-Mocks, die folgenden Punkte sind im aktuellen React-Scaffold (`frontend/src/`) bestätigt. `frontend/src/api/client.ts` hat weiterhin nur `apiGet` — es existiert keinerlei Schreib-Infrastruktur zum Backend. Ein erster Batch (unten mit [x]) wurde als reine Frontend-/Local-State-Lösung umgesetzt: ein neuer `AppStateContext` (`frontend/src/state/AppStateContext.tsx`) hält Nutzer-/Charakterliste, aktuelle Auswahl und Level-up-Overrides session-lokal (kein Backend-Write, geht beim Neuladen weiterhin verloren). Dafür gibt es jetzt einen zweiten Charakter-Fixture (`character_2.json`/`progression_2.json`, ein Kämpfer), damit der Charakter-Picker echt zwischen zwei vom Backend geladenen Charakteren wechselt.
 
@@ -1207,10 +1260,15 @@ Ergänzung zu „UI-Mocks — Offene Punkte" oben: dort ging es um die drei stat
 - [ ] **Regelhilfe/Kompendium weiterhin nicht vorhanden**: weiterhin offen (braucht echten Regeltext-Datenbestand, nicht nur UI-Verdrahtung).
 - [x] **Mehrere Archetypen pro Klasse weiterhin nur Einzel-Dropdown**: `ClassRow`/`ClassProgressionEntry`/`LevelUpTarget` speichern jetzt `archetypes: string[]`; `ClassStep.tsx` und `ClassLevelStep.tsx` nutzen dafür einen Mehrfachauswahl-Chip-Picker (`OptionGroupPicker`) statt eines Einzel-Dropdowns. **Weiterhin offen**: keine Konfliktprüfung zwischen Archetypen — dafür fehlen noch Metadaten (welche Archetypen sich gegenseitig ausschließen); das ist eine eigene Datenmodell-Entscheidung.
 - [x] **Kämpfer-Bonustalent auf geraden Stufen weiterhin nicht abgebildet**: `fighterBonusFeatGrantedThisLevel()` in `levelUpCalculations.ts` + zweiter Auswahl-Slot in `LevelFeatStep.tsx`/`LevelUpSummaryStep.tsx`. Filtert jetzt tatsächlich auf `type === 'combat'` statt die volle Talenteliste anzubieten, seit `BaseFeat` (Roadmap Slice 3) eine echte `type`-Spalte hat.
-- [~] **Assistenten enden nur mit Mock-Bestätigungstext statt echtem Speichervorgang**: Der **Stufenaufstiegs**-Assistent schreibt sein Ergebnis jetzt wirklich in den (session-lokalen) `AppStateContext` zurück (inkl. Historieneintrag) statt nur einen Banner zu zeigen. Der **Charaktererstellungs**-Assistent ruft jetzt `POST /api/characters` echt auf (Slice 2, minimale Felder: Name/Nutzer/Rasse/Klasse) statt nur einen Mock-Banner zu zeigen — bewusst weiterhin **nicht** vollständig: einen Draft in einen vollständigen `Character` (mit berechneten Rettungswürfen/Kampfwerten/AC) zu verwandeln hieße, genau die Berechnungen im Frontend nachzubauen, die eigentlich das Backend übernehmen soll (kommt mit Slice 3). Der neu erstellte Charakter erscheint noch nicht im Charakter-Picker im Header (dafür fehlt `GET /api/users/{user_id}/characters`).
+- [x] **Assistenten enden nur mit Mock-Bestätigungstext statt echtem Speichervorgang**: Der **Stufenaufstiegs**-Assistent schreibt sein Ergebnis jetzt wirklich in den (session-lokalen) `AppStateContext` zurück (inkl. Historieneintrag) statt nur einen Banner zu zeigen. Der **Charaktererstellungs**-Assistent ruft jetzt `POST /api/characters` echt auf (Slice 2, minimale Felder: Name/Nutzer/Rasse/Klasse) statt nur einen Mock-Banner zu zeigen — bewusst weiterhin **nicht** vollständig: einen Draft in einen vollständigen `Character` (mit berechneten Rettungswürfen/Kampfwerten/AC) zu verwandeln hieße, genau die Berechnungen im Frontend nachzubauen, die eigentlich das Backend übernehmen soll (kommt mit Slice 3). Der neu erstellte Charakter erscheint noch nicht im Charakter-Picker im Header (dafür fehlt `GET /api/users/{user_id}/characters`).
+      **2026-12-25 am Code geprüft:** beide Assistenten speichern im Backend;
+      neue Charaktere erscheinen im Picker.
 - [ ] **Kein Auto-Save/Draft-Save während der Assistenten**: weiterhin offen.
 - [x] **Stufenaufstiegs-Historie fehlt im Datenmodell**: `CharacterProgression.history: HistoryEntry[]` ergänzt; der Level-up-Assistent hängt bei jedem Abschluss einen Eintrag an und zeigt die bisherige Historie in der Zusammenfassung an. Bleibt reines Session-State (kein Backend-Write) und wirkt sich nicht auf die separate `Character`-Sheet-Ansicht aus (siehe unten).
-- [ ] **Backend-Schreibzugriff weiterhin komplett offen**: alles oben bleibt lokaler React-State; `apiGet`-only-Client und die „Backend-Endpunkte — Status"-Liste oben sind unverändert. Zusätzliche bekannte Einschränkung: Charakterbogen (`/api/characters/{id}`) und Progression (`/api/characters/{id}/progression`) sind laut Backend-Kommentar weiterhin „zwei Mock-Ansichten desselben Charakters" — ein im Level-up-Assistenten übernommener Stufenaufstieg aktualisiert die Progression, nicht die im Charakterbogen angezeigten Werte.
+- [x] **Backend-Schreibzugriff weiterhin komplett offen**: alles oben bleibt lokaler React-State; `apiGet`-only-Client und die „Backend-Endpunkte — Status"-Liste oben sind unverändert. Zusätzliche bekannte Einschränkung: Charakterbogen (`/api/characters/{id}`) und Progression (`/api/characters/{id}/progression`) sind laut Backend-Kommentar weiterhin „zwei Mock-Ansichten desselben Charakters" — ein im Level-up-Assistenten übernommener Stufenaufstieg aktualisiert die Progression, nicht die im Charakterbogen angezeigten Werte.
+      **2026-12-25 am Code geprüft:** erledigt, der Bogen schreibt über das
+      Backend. Ausnahme: Umbenennen/Löschen im Charakter-Picker (siehe
+      „Charakterliste/-verwaltung" oben).
 
 ## User Feedback
 - Info bei Fertigkeiten funktioniert nicht auf tablet
