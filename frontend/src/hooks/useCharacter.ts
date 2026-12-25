@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { apiGet } from '../api/client';
 import type { Character } from '../types/character';
 
@@ -19,27 +19,43 @@ export function useCharacter(id: string): UseCharacterResult {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  // The id whose data `character` currently holds — tells a background refetch apart from a
+  // first load / character switch.
+  const loadedIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     if (!id) {
       // No character owned/selected (e.g. a freshly created user) — nothing to fetch.
+      loadedIdRef.current = null;
       setCharacter(null);
       setLoading(false);
       setError(null);
       return;
     }
 
-    setLoading(true);
-    setError(null);
+    // Only a first load (or a switch to another character) blanks the sheet behind the loading
+    // screen. A refetch of the character already shown — after a mutation, or on window focus —
+    // runs in the background: the current sheet stays mounted (scroll position, open panels and
+    // dialogs survive) and is swapped for the fresh data once it arrives.
+    const isBackgroundRefetch = loadedIdRef.current === id;
+    if (!isBackgroundRefetch) {
+      setLoading(true);
+      setError(null);
+    }
 
     apiGet<Character>(`/api/characters/${id}`)
       .then((data) => {
-        if (!cancelled) setCharacter(data);
+        if (cancelled) return;
+        loadedIdRef.current = id;
+        setCharacter(data);
+        setError(null);
       })
       .catch((err: Error) => {
-        if (!cancelled) setError(err.message);
+        // A failed background refetch keeps showing the last good sheet rather than replacing
+        // it with an error page; only a failed first load surfaces the error.
+        if (!cancelled && !isBackgroundRefetch) setError(err.message);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
