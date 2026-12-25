@@ -7,19 +7,24 @@ Coins: 10 KM = 1 SM, 10 SM = 1 GM, 10 GM = 1 PM (PF1e).
 An item's value is its market price, per unit, times the quantity:
 
 - the catalog price (`BaseItem.price`);
+- plus the special material's surcharge (`rules/materials.material_price_cp`,
+  the PRD price table by item kind — ammunition per piece, Alchemistensilber
+  by weapon size);
 - plus the masterwork surcharge (`BaseItem.masterwork_price_delta`) when the
-  copy is masterwork by its own flag — or when it carries an enhancement
-  bonus, since a magic weapon/armor/shield is always masterwork (RAW);
+  copy is masterwork by its own flag, by its material or because it carries
+  an enhancement bonus (a magic weapon/armor/shield is always masterwork,
+  RAW) — except when a priced material that counts as masterwork already
+  includes it (every such material's text says so: Mithral, Adamant, ...);
 - plus the enhancement price for a weapon (bonus² × 2000 GM) or an
   armor/shield (bonus² × 1000 GM), where the bonus is the "+N" plus the
   bonus equivalents of its special abilities.
 
-Not priced, so the value is a lower bound (`incomplete`): the special
-material's price (`BaseMaterial.price_modifiers` are PRD table text, not
-numbers — a material that makes the item masterwork still adds the regular
-masterwork surcharge, which the material's price includes), a special
-ability with no bonus equivalent (flat-price abilities), and freetext
-`properties`.
+Not priced, so the value is a lower bound (`incomplete`): a material whose
+price is a formula or needs data the app doesn't have (Kaltes Eisen,
+Drachenhaut, Schwarzholz, Grünholz, Trauerwurz, Mithral weapons, ... —
+`todos.md`; such a material still adds the masterwork surcharge, part of
+its real price), a special ability with no bonus equivalent (flat-price
+abilities), and freetext `properties`.
 
 Wands (`CharacterWand`) are priced 750 GM × spell grade × caster level
 (grade 0: 375 GM × caster level) for 50 charges, prorated by the charges
@@ -30,7 +35,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .materials import is_masterwork
+from .materials import is_masterwork, material_price_cp
 
 CP_PER_SP = 10
 CP_PER_GP = 100
@@ -67,7 +72,11 @@ def gear_value(item, gear_row, abilities: dict) -> ItemValue:
     unit_cp = gp_to_cp(item.price or 0)
     enhancement = gear_row.enhancement or 0
     equivalents = _bonus_equivalents(gear_row, abilities)
-    if (is_masterwork(gear_row) or enhancement > 0) and item.masterwork_price_delta:
+    material_cp = material_price_cp(item, gear_row)
+    if material_cp is not None:
+        unit_cp += material_cp
+    masterwork_included = material_cp is not None and gear_row.material.counts_as_masterwork
+    if (is_masterwork(gear_row) or enhancement > 0) and item.masterwork_price_delta and not masterwork_included:
         unit_cp += gp_to_cp(item.masterwork_price_delta)
     if enhancement > 0:
         bonus = enhancement + sum(equivalent or 0 for equivalent in equivalents)
@@ -76,7 +85,7 @@ def gear_value(item, gear_row, abilities: dict) -> ItemValue:
         elif item.category in ("armor", "shield"):
             unit_cp += gp_to_cp(bonus * bonus * ARMOR_ENHANCEMENT_GP_PER_BONUS_SQUARED)
     incomplete = (
-        gear_row.material is not None
+        (gear_row.material is not None and material_cp is None)
         or bool(gear_row.properties)
         or any(not equivalent for equivalent in equivalents)
     )

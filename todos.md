@@ -231,13 +231,27 @@ Kurzfassung als Einstiegspunkt:
       Münzbörse und Startgold → Startbörse gibt es seit 2026-12-08; offen
       ist nur noch die Wealth-by-Level-Tabelle.
 - [ ] Inventarwert vollständig machen (Entscheidung 2026-12-08, roadmap.md
-      Slice 4 „Münzbörse & Inventarwert“): nicht eingepreist sind
-      Spezialmaterialien (`BaseMaterial.price_modifiers` ist PRD-Text, keine
-      Zahl — bräuchte strukturierte Preise pro Gegenstandsart/Gewicht),
-      Waffeneigenschaften mit Festpreis statt Bonusäquivalent
+      Slice 4 „Münzbörse & Inventarwert“). Solche Gegenstände zeigen den
+      Wert weiterhin als Mindestwert („≥“). Seit 2026-12-20 eingepreist:
+      Materialien mit festem Aufpreis je Gegenstandsart und
+      Alchemistensilber nach Waffengröße (`MaterialRules.price_gp`,
+      `rules/materials.material_price_cp`). Noch nicht eingepreist:
+  - **Materialpreise als Formel** (Preis hängt vom Grundpreis oder Gewicht
+      ab): Kaltes Eisen (Grundpreis × 2, beim ersten magischen Bonus
+      einmalig +2.000 GM, Doppelwaffe mit einem Kopf ×1,5), Drachenhaut
+      (doppelter Meisterarbeitspreis), Schwarzholz/Grünholz
+      (Meisterarbeitspreis + 10/50 GM pro Pfund Originalgewicht), Mithral-
+      *Waffen* (+500 GM/Pfd.; Rüstungen und Schilde sind eingepreist).
+  - **Materialpreise ohne Datengrundlage**: Trauerwurz (+1.000/2.000/
+      4.000 GM je nach Lebenskraftpunkte-Vorrat 1/2/3 — der Vorrat ist pro
+      Gegenstand nicht gespeichert, bräuchte ein Feld an `CharacterGear`);
+      Alchemistensilber auf Waffen ohne `hands` im Katalog (Armbrüste,
+      Handaxt, Streitkolben, Wurfmesser, Wurfnetz, Kompositlangbogen) und
+      auf nur *einem* Kopf einer Doppelwaffe (der Katalog kennt keine
+      Doppelwaffen; eine Zweihandwaffe zählt als „beide Köpfe“, +180 GM).
+  - Waffeneigenschaften mit Festpreis statt Bonusäquivalent
       (`bonus_equivalent` null, z. B. Undurchdringbar) und Freitext-
-      Eigenschaften. Solche Gegenstände zeigen den Wert als Mindestwert
-      („≥“).
+      Eigenschaften.
 - [ ] Aktive Effekte für permanente Boni außerhalb von Ausrüstung — deckt
       sich mit roadmap Slice 5 (Effects/Conditions/Time), komplett offen.
 - [ ] Volksspezifische Optionen zur Bevorzugten Klasse (Advanced Race Guide/

@@ -47,11 +47,20 @@ from .modifiers import Modifier, ModifierTarget
 from .skill_ids import FLIEGEN_SKILL_ID
 
 # Ammunition is plain "gear" in the item catalog (not equipped, no attack
-# readout), so it's recognized by id.
-AMMUNITION_ITEM_IDS: frozenset[UUID] = frozenset(
+# readout), so it's recognized by id. Each catalog row is a pack; the value
+# is how many pieces it holds (a material's ammunition price is per piece).
+AMMUNITION_PIECES: dict[UUID, int] = {
+    UUID("622cfbb9-9390-4c08-b6a7-95f5e700053b"): 10,  # Armbrustbolzen (10)
+    UUID("ec2aa57c-05d8-4be5-aa5b-35edaadd3ec0"): 20,  # Pfeile (20)
+}
+
+# Weapons `BaseItem.is_light` counts as light only for Waffenfinesse
+# (its docstring) though they are one-handed — priced as one-handed. The
+# two-handed exceptions (Stachelkette, Elf. Krummschwert) already are by `hands`.
+_FINESSE_ONLY_LIGHT_WEAPON_IDS: frozenset[UUID] = frozenset(
     {
-        UUID("622cfbb9-9390-4c08-b6a7-95f5e700053b"),  # Armbrustbolzen (10)
-        UUID("ec2aa57c-05d8-4be5-aa5b-35edaadd3ec0"),  # Pfeile (20)
+        UUID("39672b63-1356-4b0b-964c-73f14290ced4"),  # Rapier
+        UUID("c2734978-df5c-5c59-9680-9fe954a645ce"),  # Peitsche
     }
 )
 
@@ -78,6 +87,12 @@ class MaterialRules:
     # Applied to a slashing ("H") or piercing ("S") weapon's damage.
     slashing_piercing_damage: int = 0
     weapon_notes: tuple[str, ...] = ()
+    # Material surcharge in GM by price kind (`price_kind`): the PRD price
+    # table as numbers. Ammunition is per piece. For a material with
+    # `counts_as_masterwork` the masterwork cost is included (every such
+    # material's text says so). A kind missing here — or a material whose
+    # price is a formula (Kaltes Eisen, Schwarzholz, ...) — is not priced.
+    price_gp: dict[str, float] = field(default_factory=dict)
 
 
 def _uid(value: str) -> UUID:
@@ -107,40 +122,77 @@ _FORGED_WEAPON_NOTE = (
     "(mit Rüstung aus {name} 4 Runden +1W6)"
 )
 
+# "Eisgeschmiedeter Stahl kostet genauso viel wie Feuergeschmiedeter Stahl."
+_FORGED_STEEL_PRICE_GP = {
+    "ammunition": 15,
+    "armor_light": 1000,
+    "armor_medium": 2500,
+    "armor_heavy": 3000,
+    "weapon": 600,
+}
+
 HANDLERS: dict[UUID, MaterialRules] = {
-    AALHAUT: MaterialRules(max_dex_increase=1, check_penalty_reduction=1, energy_resistance=("Elektrizität", 2)),
+    AALHAUT: MaterialRules(
+        max_dex_increase=1,
+        check_penalty_reduction=1,
+        energy_resistance=("Elektrizität", 2),
+        price_gp={"armor_light": 1200, "armor_medium": 1800},
+    ),
     ADAMANT: MaterialRules(
         check_penalty_reduction=1,
         damage_reduction={"light": 1, "medium": 2, "heavy": 3},
         weapon_notes=("Adamant: überwindet SR/Adamant, ignoriert Härte unter 20",),
+        price_gp={
+            "ammunition": 60,
+            "armor_light": 5000,
+            "armor_medium": 10000,
+            "armor_heavy": 15000,
+            "weapon": 3000,
+        },
     ),
     ALCHEMISTENSILBER: MaterialRules(
         slashing_piercing_damage=-1,
         weapon_notes=("Alchemistensilber: überwindet SR/Silber",),
+        price_gp={"ammunition": 2, "weapon_light": 20, "weapon_one": 90, "weapon_two": 180},
     ),
-    BLUTKRISTALL: MaterialRules(weapon_notes=("Blutkristall: +1 Schaden gegen Ziele unter Blutung",)),
+    BLUTKRISTALL: MaterialRules(
+        weapon_notes=("Blutkristall: +1 Schaden gegen Ziele unter Blutung",),
+        price_gp={"ammunition": 30, "weapon": 1500},
+    ),
     EISGESCHMIEDETER_STAHL: MaterialRules(
         energy_resistance=("Kälte", 2),
         weapon_notes=(_FORGED_WEAPON_NOTE.format(name="Eisgeschmiedeter Stahl", energy="Kälte"),),
+        price_gp=_FORGED_STEEL_PRICE_GP,
     ),
     ELYSISCHE_BRONZE: MaterialRules(
         damage_reduction={"light": 1, "medium": 2, "heavy": 3},
         damage_reduction_bypass="– (nur gegen natürliche Waffen magischer Bestien und monströser Humanoider)",
         weapon_notes=("Elysische Bronze: +1 Schaden gegen magische Bestien und monströse Humanoide",),
+        price_gp={"ammunition": 20, "armor_light": 1000, "armor_medium": 2000, "armor_heavy": 3000, "weapon": 1000},
     ),
     ENGELHAUT: MaterialRules(
         armor_notes=(
             "Böse Aura des Trägers um 10 TW schwächer; 20 % Chance, gegen Effekte gegen Böses als neutral zu gelten",
-        )
+        ),
+        price_gp={"armor_light": 1000, "armor_medium": 2000},
     ),
     FEUERGESCHMIEDETER_STAHL: MaterialRules(
         energy_resistance=("Feuer", 2),
         weapon_notes=(_FORGED_WEAPON_NOTE.format(name="Feuergeschmiedeter Stahl", energy="Feuer"),),
+        price_gp=_FORGED_STEEL_PRICE_GP,
     ),
-    GREIFENMAEHNE: MaterialRules(fly_bonus=2),
+    GREIFENMAEHNE: MaterialRules(fly_bonus=2, price_gp={"armor_light": 200}),
     KALTES_EISEN: MaterialRules(weapon_notes=("Kaltes Eisen: überwindet SR/Kaltes Eisen",)),
     LEBENDSTAHL: MaterialRules(
-        armor_notes=("Metallwaffe mit natürlicher 1 gegen den Träger: ZÄH SG 20, sonst beschädigt",)
+        armor_notes=("Metallwaffe mit natürlicher 1 gegen den Träger: ZÄH SG 20, sonst beschädigt",),
+        price_gp={
+            "ammunition": 10,
+            "armor_light": 500,
+            "armor_medium": 1000,
+            "armor_heavy": 1500,
+            "weapon": 500,
+            "shield": 100,
+        },
     ),
     MITHRAL: MaterialRules(
         lighter_weight_class=True,
@@ -148,17 +200,26 @@ HANDLERS: dict[UUID, MaterialRules] = {
         check_penalty_reduction=3,
         armor_notes=(SPELL_FAILURE_NOTE,),
         weapon_notes=("Mithral: überwindet SR/Silber",),
+        price_gp={"armor_light": 1000, "armor_medium": 4000, "armor_heavy": 9000, "shield": 1500},
     ),
-    PEITSCHENHOLZ: MaterialRules(weapon_notes=("Peitschenholz: +2 KMV gegen Zerschmettern",)),
+    PEITSCHENHOLZ: MaterialRules(
+        weapon_notes=("Peitschenholz: +2 KMV gegen Zerschmettern",),
+        # Prose, not a table: "um 500 GM teurer als gewöhnliche Waffen ihrer Art".
+        price_gp={"weapon": 500},
+    ),
     SCHWARZBLATTSTOFF: MaterialRules(
-        max_dex_increase=2, check_penalty_reduction=3, armor_notes=("Zauberpatzer −10 %, mind. 5 % (wird nicht berechnet)",)
+        max_dex_increase=2,
+        check_penalty_reduction=3,
+        armor_notes=("Zauberpatzer −10 %, mind. 5 % (wird nicht berechnet)",),
+        price_gp={"armor_light": 750, "armor_medium": 1500},
     ),
     SCHWARZHOLZ: MaterialRules(check_penalty_reduction=2),
     TRAUERWURZ: MaterialRules(
         weapon_notes=("Trauerwurz: bestätigter kritischer Treffer speichert 1 Lebenskraftpunkt statt Schaden",)
     ),
     VIRIDIUM: MaterialRules(
-        weapon_notes=("Viridium: Treffer Lepra (ZÄH SG 12), kritischer Treffer Grünblutöl (ZÄH SG 13)",)
+        weapon_notes=("Viridium: Treffer Lepra (ZÄH SG 12), kritischer Treffer Grünblutöl (ZÄH SG 13)",),
+        price_gp={"ammunition": 20, "weapon": 200},
     ),
 }
 
@@ -176,9 +237,43 @@ def item_kind(item) -> str | None:
         return f"armor_{item.armor_weight_class}" if item.armor_weight_class else None
     if item.category in ("shield", "weapon"):
         return item.category
-    if item.id in AMMUNITION_ITEM_IDS:
+    if item.id in AMMUNITION_PIECES:
         return "ammunition"
     return None
+
+
+def price_kind(item) -> str | None:
+    """`MaterialRules.price_gp`'s key for an item: its `item_kind`, except
+    that a weapon is also looked up by size ("weapon_light"/"weapon_one"/
+    "weapon_two", Alchemistensilber). A two-handed weapon counts as both
+    heads of a double weapon (the catalog doesn't know double weapons)."""
+    kind = item_kind(item)
+    if kind != "weapon":
+        return kind
+    if item.hands == "two":
+        return "weapon_two"
+    if item.hands == "one":
+        light = item.is_light and item.id not in _FINESSE_ONLY_LIGHT_WEAPON_IDS
+        return "weapon_light" if light else "weapon_one"
+    return None
+
+
+def material_price_cp(item, gear_row) -> int | None:
+    """The material surcharge for one catalog unit of `item` in KM, or None
+    when the item has no material or its price isn't computed (formula
+    materials, a kind the material's table doesn't list) — `todos.md`."""
+    if gear_row.material_id is None:
+        return None
+    table = rules_for(gear_row).price_gp
+    kind = item_kind(item)
+    gp = table.get(kind) if kind is not None else None
+    if gp is None and kind == "weapon" and (size := price_kind(item)) is not None:
+        gp = table.get(size)
+    if gp is None:
+        return None
+    if kind == "ammunition":
+        gp *= AMMUNITION_PIECES[item.id]
+    return round(gp * 100)
 
 
 def is_masterwork(gear_row) -> bool:

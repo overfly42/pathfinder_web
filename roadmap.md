@@ -816,9 +816,9 @@ modifier/bonus-stacking design, real computed AC. Full detail:
       never enforced, only shown); the primitive materials (Bronze, Gold,
       Knochen, Obsidian, Stein) are left out.
   - **Stays text**: arcane spell failure (no spell failure system yet,
-      `todos.md`), weight (no encumbrance), hardness/hit points, prices
-      (no price numbers in the catalog — see "Münzbörse & Inventarwert"
-      below), the "minimum 1 damage" of Alchemistensilber.
+      `todos.md`), weight (no encumbrance), hardness/hit points, the "minimum
+      1 damage" of Alchemistensilber. Prices: see "Münzbörse &
+      Inventarwert" below.
 
 - [x] **Münzbörse & Inventarwert (built 2026-12-08).** Player request: see
       what the inventory is worth, plus copper/silver/gold/platinum coins
@@ -844,6 +844,18 @@ modifier/bonus-stacking design, real computed AC. Full detail:
       price becomes the initial purse as GM/SM/KM (no PM); gear costing
       more than the start gold leaves an empty purse rather than being
       rejected. Existing characters start with an empty purse.
+  - **Material prices (2026-12-20)**: the PRD price tables as numbers in
+      `MaterialRules.price_gp` (by `item_kind`, ammunition per piece times
+      the pack size in `AMMUNITION_PIECES`, Alchemistensilber by weapon
+      size — Rapier/Peitsche priced one-handed despite `is_light`),
+      `rules/materials.material_price_cp`. A priced material that counts as
+      masterwork includes the masterwork surcharge (every such material's
+      text says so), so it isn't added again; a non-masterwork material
+      (Lebendstahl, Elysische Bronze, ...) keeps it when the copy is
+      masterwork or magic. Formula-priced materials (Kaltes Eisen,
+      Drachenhaut, Schwarzholz, Grünholz, Mithral weapons) and Trauerwurz
+      stay a lower bound — `todos.md`. A test checks `price_gp` against
+      the PRD table text in `price_modifiers`.
 
 ### 5. Effects / Conditions / Time
 Data model decided 2026-08-05. This app is play support, not a simulation:
