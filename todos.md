@@ -48,8 +48,11 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
       statt freier Zusammenstellung; Gestalt-Effekt für Tiergestalt und Gestalt-Zauber.
       **2026-12-25 am Code geprüft:** dünner Durchgang für Tiergestalt seit
       2026-11-28 gebaut; Rest unter „Still open“ in `roadmap.md` Slice 13.
-- [ ] **Spielleiter-Ansicht** (Slice 14; Requirements Abschnitt 3) — zunächst nur Ansicht
-      einer Kampagne/Gruppe, Änderungen durch die SL später.
+- [ ] **Spielleiter-Ansicht** (Slice 14; Requirements Abschnitt 3) — Mock-UI
+      abgestimmt am 2026-12-27 (`mocks/gm-campaign-mock.html`: Übersicht,
+      vorbereitete Kämpfe, Kampfmodus, Statblöcke). Als Nächstes Schritt 2:
+      Tabellen für Kampagnen und die Übersicht `/sl`. Entscheidungen, Schritte
+      und offene Fragen in `roadmap.md` Slice 14.
 
 ## Architektur- & Anforderungs-Checkliste
 

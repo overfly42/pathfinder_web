@@ -2930,23 +2930,156 @@ that check corrected.
   PRD text still needs finding; Sprechen in Tiergestalt as a minutes/day
   counter — see `character_todo/Tick.md`).
 
-### 14. Spielleiteransicht — read-only (planned 2026-11-13)
+### 14. Spielleiteransicht (planned 2026-11-13, extended with combat 2026-12-25)
 
-**Decided 2026-11-13:** first step is view-only; changing characters
-from the GM view is a later pass.
-- **Schema:** `campaigns` (name) and `campaign_characters` (campaign,
-  character). Later home for per-group house-rule switches (e.g. the
-  background-skills choice that is a character flag today only because
-  no group entity existed).
-- **Page `/sl`:** pick a campaign; one card per character with AC
-  (touch/flat-footed), HP incl. temporary, saves, initiative,
-  Wahrnehmung, senses, active effects/conditions with remaining
-  duration, companions. Values come from the existing sheet endpoints —
-  no second computation path.
-- **Later (not this slice):** apply damage/healing/conditions to one or
-  several characters (incl. `todos.md`'s "Zustand/Effekt frei
-  hinzufügen"), party-wide time/rest, initiative tracker; monsters/
-  enemies stay out of scope.
+**Decided 2026-11-13:** plain route `/sl`, no login or roles (slice 11).
+The overview is view-only except for hit points (2026-12-27, below); other
+changes to characters from the GM view are a later pass.
+
+**Decided 2026-12-25:**
+- A character can take part in several campaigns, but only one after
+  another: at most one active membership at a time.
+- A player character stays the single source of truth for all its stats and
+  states (hit points, damage, effects, ...). Campaigns and encounters never
+  copy them, so they carry over into the next campaign. NPCs and monsters
+  differ, see 2026-12-27.
+- An initiative table for combat is part of this slice (was "later"), with
+  an easy way to add enemies: monsters or other characters (monsters/
+  enemies were out of scope before).
+- One or more mock UIs come first, before any implementation.
+
+**Decided 2026-12-27 (NPCs and monsters):**
+- Target device is a tablet; the pages must also work on a desktop.
+- NPCs are full characters. Monsters are imported and also become
+  `Character` rows, the way animal companions already are: species plus a
+  pseudo-class per creature type whose levels are the hit dice. Both need a
+  marker (player/NPC/monster) and stay out of the players' character picker.
+- The character row exists once. The same NPC or monster can be in a
+  campaign, or in a single fight, several times: each occurrence is its own
+  campaign link with a name ("Dschinn 2"), a state (prepared / active /
+  done), damage taken and temporary hit points.
+- Everything else that changes per occurrence stays in the existing tables,
+  which get a nullable link ID: `character_gear`, `character_wands`,
+  `character_effects`, `character_ability_usages`,
+  `character_ability_damage`, `character_spell_preparations`,
+  `character_spell_slot_usages`. Empty = the character's own row; a player
+  character's rows always leave it empty, also in a campaign. Existing data
+  needs no conversion.
+- Adding an occurrence copies gear (incl. special abilities), wands and
+  prepared spells; effects, usages and ability damage start empty. Levels,
+  feats and known spells are read from the character. So a later level-up
+  reaches every occurrence, a later gear change doesn't.
+- Removing an occurrence deletes its rows; "done" keeps them (loot).
+- The GM can change a player character's hit points like the player can,
+  through the existing `PATCH /api/characters/{id}/hp`.
+- "Next round" also advances the effects of everyone in the fight, players
+  included (`advance-time`). For this, player sheets must refresh
+  themselves in the background (today only on focus, `useCharacter.ts`), and
+  players must not press "+1 Runde" during a fight, or it counts twice.
+- NPCs and monsters show their full stat block on `/sl` (defense, attack,
+  statistics, special abilities, ecology). The import therefore also has to
+  keep the parts the character sheet has no field for (HG, EP, environment,
+  organization, treasure, special ability texts).
+- Fights are prepared in advance: a free-text name, a state (prepared /
+  active / done) and their opponents. Setting a fight's state gives all its
+  opponents the same state; afterwards each one can still be changed on its
+  own. The party is added when the fight begins. At most one fight per
+  campaign is active; an opponent belongs to at most one fight; deleting a
+  fight keeps its opponents.
+- Campaigns are created and selected on `/sl` like users and characters are
+  today (header picker, "+" button, search); characters and opponents are
+  then chosen there.
+- First opponents (hit points in brackets): Goblin, Krieger 1 (6;
+  Monsterhandbuch p. 128, attack values from the adventure);
+  Goblin-Kriegssängerin, Bardin 1 (9; adventure p. 17); Elitegoblin,
+  Waldläufer 1 (12; adventure p. 18); Goblinhund (9; Monsterhandbuch
+  p. 153).
+- Rejected: a full character copy per occurrence (pollutes the character
+  tables); a separate monster model (the companion pattern already fits).
+
+**Steps:**
+1. [x] **Mock UI** (tablet), agreed 2026-12-27:
+   `mocks/gm-campaign-mock.html`. Design aid only; the three frozen root
+   mocks stay untouched.
+   - Overview, the view outside a fight: create and select a campaign,
+     search, choose characters and opponents, change hit points.
+   - Prepared fights: create one by name, tick opponents in "Vorbereitet"
+     and assign them, set the fight active.
+   - Fight mode, reached by a switch in the header: choose who takes part
+     and their initiative, then turn order, rounds and the details of the
+     selected fighter. The fight keeps running while the overview is open.
+   - Full stat block of NPCs and monsters in book order, in the fight
+     details and by tapping the name in the overview.
+   - Still missing in the mock's data: the stat blocks of Kriegssängerin and
+     Elitegoblin and the Goblin's attack values (adventure p. 17/18).
+2. [ ] **Campaigns and overview** (player characters).
+   - *Schema:* `campaigns` (name) and `campaign_characters` (campaign,
+     character, start/end of the membership; at most one open membership
+     per player character). Ended memberships stay as history. Later home
+     for per-group house-rule switches (e.g. the background-skills choice
+     that is a character flag today only because no group entity existed).
+   - *Page `/sl`:* pick a campaign; one card per character with AC
+     (touch/flat-footed), HP incl. temporary, saves, initiative,
+     Wahrnehmung, senses, active effects/conditions with remaining
+     duration, companions. Values come from the existing sheet calculation —
+     no second computation path. The sheet has no touch AC yet: add it
+     there first or leave it off the card.
+3. [ ] **Link ID on the state tables**, no visible change.
+   - `Character.gear`, `.effects` etc. and the direct queries
+     (`rules/daily_limits.py`, `rules/spells.py`) must skip link rows, or a
+     character's own sheet counts its occurrences' items.
+   - Unique constraints include the link ID, with `NULLS NOT DISTINCT`
+     (Postgres 15+) so a character's own rows stay unique.
+   - Sheet calculation and the HP, effect, time, spell and gear endpoints
+     accept an occurrence.
+   - Tests: player sheets unchanged; occurrences don't affect each other.
+4. [ ] **Monsters as characters**, starting with the four first opponents;
+   the Dschinn (HG 5) comes later as the test for complex monsters.
+   - Goblin, Kriegssängerin and Elitegoblin are race + class, not racial
+     hit dice. Missing in the catalog: the race Goblin and the NPC class
+     Krieger (Barde and Waldläufer exist). The two adventure stat blocks
+     have to be entered by hand.
+   - Goblinhund is the first one with racial hit dice (creature type Tier).
+   - Creature types as pseudo-classes; good saves set per monster, since
+     they can differ within a type.
+   - Spell-like abilities as data (spell, uses per day, caster level)
+     instead of code.
+   - Special abilities as text first; automation (Wirbelwind) later.
+   - The import checks the calculated values against the printed ones and
+     reports differences; allow a manual correction. Keep the original
+     stat block text.
+   - `scripts/import_creatures.py` so far reads only animals and magical
+     beasts, no "oder" attacks, HP, total AC, saves or initiative. Don't
+     link abilities by name alone: "Wirbelwind" is also a spell.
+5. [ ] **NPC and monster occurrences and prepared fights** in the overview's
+   opponents panel: search, add with a count, filter by state, assign to a
+   named fight.
+6. [ ] **Initiative table.**
+   - *Encounter:* belongs to a campaign; name, state, round counter, current
+     turn, ordered combatants. Initiative and turn order live here; an
+     occurrence has a nullable reference to its encounter.
+   - *Party:* add the active characters in one step; initiative modifier
+     from the sheet, roll entered or rolled by the app.
+   - *Enemies:* each row references an occurrence; a player character's row
+     references the character itself, so its HP and effects are the real
+     ones.
+7. [ ] **More monsters** as needed, from a chosen list.
+
+**Open — suggestions, not decided yet:**
+- *Undo for "next turn":* `advance-time` can only count down, so a mistaken
+  tap can't be taken back today.
+- *Turn handling* (ties, delaying, readying, joining mid-fight): left open
+  on purpose (2026-12-27).
+- *Refresh interval* for `/sl` and the player sheets: every 10–15 seconds
+  and on window focus.
+- *Companions:* compact, expandable line under their master; own
+  initiative row optional.
+- *Visibility:* without a login, players can open `/sl` too; accept it.
+- *Many full sheets per refresh* may be slow: measure early.
+
+**Later (not this slice):** apply healing/conditions to one or several
+characters from the overview (incl. `todos.md`'s "Zustand/Effekt frei
+hinzufügen"), party-wide rest and time outside combat.
 
 Order (decided 2026-11-13): 11 → 12 → 13 thin → 14 → 13 thick.
 
@@ -2954,4 +3087,4 @@ Order (decided 2026-11-13): 11 → 12 → 13 thin → 14 → 13 thick.
 
 Already tracked/deferred elsewhere in `todos.md`: localization content
 (DE/EN), auth/login flow, full-text compendium search. The GM view is
-slice 14 (read-only first).
+slice 14 (overview, then initiative table).
