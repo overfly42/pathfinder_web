@@ -91,6 +91,7 @@ from .models import (
     CharacterClass,
     CharacterCompanion,
     CharacterCompanionTrick,
+    CharacterEffect,
     CharacterLevel,
 )
 from .rules.companions import (
@@ -825,9 +826,12 @@ def is_first_feat_level(hit_die: int) -> bool:
 def natural_weapon_facts(db: Session, character: Character) -> NaturalWeaponFacts:
     """Natural armor and natural attacks, for the monster feats'
     prerequisites and Verbesserter Natürlicher Angriff's sub-choice: a
-    companion's species statblock, or a PC's always-present racial natural
-    attacks (an attack only some state unlocks — a rage power's claws —
-    doesn't count; PCs have no natural armor source modeled here)."""
+    companion's species statblock, or the natural attacks a PC's race and
+    class abilities grant. An attack only some state unlocks (a rage power's
+    claws, a Tierschamane's totem weapons) counts whether or not that state
+    is active right now: the character owns the attack, and the feat only
+    does something while it manifests. PCs have no natural armor source
+    modeled here."""
     state = companion_state(db, character)
     if state is not None:
         return NaturalWeaponFacts(
@@ -837,16 +841,26 @@ def natural_weapon_facts(db: Session, character: Character) -> NaturalWeaponFact
         )
     from .routers.races import effective_race_ability_ids
     from .rules.handlers import NATURAL_ATTACK_HANDLERS
+    from .sheet import granted_class_ability_ids
 
     race_ability_ids = effective_race_ability_ids(
         db, character.race_id, {choice.ability_id for choice in character.racial_choices}
     )
-    attacks = [
-        attack
-        for ability_id in race_ability_ids
-        if (handler := NATURAL_ATTACK_HANDLERS.get(ability_id)) is not None
-        and (attack := handler(CharacterContext())) is not None
-    ]
+    class_ability_ids = granted_class_ability_ids(
+        db, character, Counter(level.base_class_id for level in character.levels)
+    )
+    attacks: list[NaturalAttack] = []
+    for ability_id in sorted(race_ability_ids | set(class_ability_ids), key=str):
+        handler = NATURAL_ATTACK_HANDLERS.get(ability_id)
+        if handler is None:
+            continue
+        # Resolved as if the ability were active — a transient effect, never
+        # added to the session.
+        produced = handler(CharacterContext(active_effects=[CharacterEffect(source_id=ability_id)]))
+        if isinstance(produced, NaturalAttack):
+            attacks.append(produced)
+        elif produced:
+            attacks += produced
     return NaturalWeaponFacts(
         natural_attack_names=tuple(dict.fromkeys(attack.name for attack in attacks)),
         natural_attack_count=sum(attack.count for attack in attacks if not attack.alternative),

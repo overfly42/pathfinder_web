@@ -952,3 +952,59 @@ def test_level_up_favored_class_bonus_hp_does_not_grant_the_extra_skill_point(
         ),
     )
     assert response.status_code == 422
+
+
+def test_improved_natural_attack_offers_rage_claws(client: TestClient, db_session: Session) -> None:
+    """Verbesserter Natürlicher Angriff offers the Bestientotem claws even
+    though they only manifest while raging — picked outside of rage, applied
+    once raging."""
+    race_id = _elf_race_id(client, db_session)
+    base_class_id = _class_id(client, db_session, "Entfesselter Barbar")
+    create_response = client.post(
+        "/api/characters",
+        json=_character_payload(
+            _create_user(client),
+            race_id,
+            db_session,
+            classes=[
+                {
+                    "class_name": "Entfesselter Barbar",
+                    "level": 8,
+                    "options": {"kampfrauschkraft": ["Bestientotem, Schwächeres"]},
+                }
+            ],
+        ),
+    )
+    assert create_response.status_code == 201
+    character_id = create_response.json()["id"]
+
+    feat = next(
+        f
+        for f in client.get(f"/api/feats?character_id={character_id}").json()
+        if f["name"] == "Verbesserter Natürlicher Angriff"
+    )
+    assert feat["manifestationOptions"] == ["Klauen"]
+
+    def level_up(attack: str):
+        return client.post(
+            f"/api/characters/{character_id}/level-up",
+            json=_level_up_payload(
+                base_class_id, 5, feats=[_feat_selection(feat["id"], chosen_manifestation=attack)]
+            ),
+        )
+
+    assert level_up("Biss").status_code == 422
+    response = level_up("Klauen")
+    assert response.status_code == 201, response.text
+
+    def attacks() -> dict[str, dict]:
+        return {a["name"]: a for a in client.get(f"/api/characters/{character_id}").json()["weaponAttacks"]}
+
+    assert "Klauen" not in attacks()
+    kampfrausch_id = "ad985f6f-3b03-5861-bccf-a016ebaba4ec"
+    activation = client.post(
+        f"/api/characters/{character_id}/effects",
+        json={"source_type": "class_ability", "source_id": kampfrausch_id},
+    )
+    assert activation.status_code == 201
+    assert attacks()["Klauen"]["damage"].startswith("1W8")

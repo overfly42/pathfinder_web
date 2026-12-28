@@ -129,3 +129,9 @@ def test_aspects_do_nothing_until_activated(client: TestClient, db_session: Sess
     assert sheet["speed"] == "9 m"
     assert not any(e["label"].startswith("Totemverwandlung") for e in sheet["armorClassBreakdown"])
     assert "Biss" not in {a["name"] for a in sheet["weaponAttacks"]}
+
+
+def test_totem_weapons_count_as_natural_attacks_for_feats(client: TestClient, db_session: Session) -> None:
+    sheet = _shaman(client, db_session, "Bärenschamane", 6)  # GAB +4
+    feats = {f["name"]: f for f in client.get(f"/api/feats?character_id={sheet['id']}").json()}
+    assert set(feats["Verbesserter Natürlicher Angriff"]["manifestationOptions"]) == {"Biss", "Klauen"}
