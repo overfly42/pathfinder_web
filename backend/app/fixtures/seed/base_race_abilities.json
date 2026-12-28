@@ -743,5 +743,90 @@
     "id": "700e3d2c-13fc-5631-9e84-6d06f9f98318",
     "name": "Tintenwolke",
     "description": "(AF) Ein Oktopus kann als Volle Aktion eine Kugel voller Tinte mit einem Radius von 3 m ausstoßen. Die Tinte gewährt vollständige Tarnung und bleibt eine Minute bestehen."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b01",
+    "name": "Eifrig",
+    "description": "Erhält einen Volksbonus von +2 auf eine Handwerks- oder Berufsfertigkeit seiner Wahl."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b02",
+    "name": "Gnomenmagie",
+    "description": "Erhöht den SG aller Rettungswürfe gegen von ihm gewirkte Illusionszauber um +1. Mit einem Charismawert von 11 oder höher erhält er außerdem die folgenden zauberähnlichen Fähigkeiten: 1/Tag – Geisterhaftes Geräusch, Mit Tieren sprechen, Tanzende Lichter, Zaubertrick. Die Zauberstufe entspricht der Charakterstufe des Gnoms, der SG ist 10 + Zaubergrad + CH-Modifikator."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b03",
+    "name": "Hass (Gnome)",
+    "description": "Erhält einen Bonus von +1 auf Angriffswürfe gegen humanoide Kreaturen, die den Unterarten Reptil oder Goblinoider angehören."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b04",
+    "name": "Illusionsresistenz",
+    "description": "Erhält einen Volksbonus von +2 auf Rettungswürfe gegen Illusionseffekte."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b05",
+    "name": "Verteidigungsschulung",
+    "description": "Erhält gegen Angriffe von Monstern der Kreaturenart Riese einen Ausweichbonus von +4 auf die RK."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b06",
+    "name": "Waffenvertrautheit (Gnome)",
+    "description": "Behandelt jede Waffe, die als „gnomisch“ bezeichnet wird, als Kriegswaffe."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b07",
+    "name": "Akademiker",
+    "description": "Erhält einen Bonus von +2 auf eine Wissensfertigkeit seiner Wahl. Dieses Volksmerkmal ersetzt Eifrig."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b08",
+    "name": "Forscher",
+    "description": "Erhält einen Volksbonus von +2 auf Fertigkeitswürfe für Klettern und eine Wissensfertigkeit seiner Wahl. Dieses Volksmerkmal ersetzt Hass und Eifrig."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b09",
+    "name": "Giftgeschick",
+    "description": "Erhält einen Volksbonus von +2 auf Zähigkeitswürfe gegen Gifte und einen Bonus von +2 auf Fertigkeitswürfe für Handwerk (Alchemie) zum Herstellen von Giften. Der Bonus auf Zähigkeitswürfe steigt auf +4, sollte der Gnom sich ungewollt beim Umgang mit Giften selbst vergiften. Dieses Volksmerkmal ersetzt Eifrig und Illusionsresistenz."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0a",
+    "name": "Grauensmagie",
+    "description": "Addiert +1 auf den SG der Rettungswürfe gegen alle von ihm gewirkten nekromantischen Zauber. Mit einem Weisheitswert von 11 oder mehr erhält er zudem die folgenden zauberähnlichen Fähigkeiten: 1/Tag – Ausbluten, Erschöpfende Berührung, Gift entdecken und Eiskalte Hand. Die Zauberstufe entspricht der Charakterstufe des Gnoms, der SG ist 10 + Zaubergrad + WE-Modifikator. Dieses Volksmerkmal ersetzt Gnomenmagie."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0b",
+    "name": "Landverbunden",
+    "description": "Wählt bei der Erschaffung ein Gelände von der Liste der Bevorzugten Gelände des Waldläufers und erhält einen Ausweichbonus von +2 auf die RK, wenn er sich in dieser Art von Gelände aufhält. Die Wahl kann später nicht mehr geändert werden. Dieses Volksmerkmal ersetzt Hass und Verteidigungsschulung."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0c",
+    "name": "Magischer Linguist",
+    "description": "Der SG für die von ihm gewirkten Zauber mit dem Merkmal Sprachabhängig sowie für Zauber, die Glyphen, Symbole oder andere magische Schriften erzeugen, ist um 1 höher; zudem erhält er einen Bonus von +2 auf alle Rettungswürfe gegen derartige Zauber. Mit einem Charismawert von 11 oder höher erhält er die folgenden zauberähnlichen Fähigkeiten: 1/Tag – Arkanes Siegel, Botschaft, Magie lesen, Sprachen verstehen. Die Zauberstufe entspricht der Charakterstufe des Gnoms. Dieses Volksmerkmal ersetzt Gnomenmagie und Illusionsresistenz."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0d",
+    "name": "Meisterbastler",
+    "description": "Erhält einen Bonus von +1 auf Fertigkeitswürfe für Mechanismus ausschalten und Wissen (Baukunst). Gilt zudem als geübt im Umgang mit allen Waffen, die er selbst hergestellt hat. Dieses Volksmerkmal ersetzt Hass und Verteidigungsschulung."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0e",
+    "name": "Naturhüter",
+    "description": "Erhält gegen Aberrationen, Schlicke und Ungeziefer einen Ausweichbonus von +2 auf die RK und einen Bonus von +1 auf Angriffswürfe. Dieses Volksmerkmal ersetzt Hass und Verteidigungsschulung."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0f",
+    "name": "Pyromane",
+    "description": "Wird beim Wirken von Zaubern der Kategorie Feuer, bei der Verwendung der Fähigkeiten der Elementaren Blutlinie des Feuers und der Flammenmysterien des Mystikers sowie beim Bestimmen des Schadens von Alchemistenbomben, die Feuerschaden verursachen, so behandelt, als wäre seine Zauberstufe um +1 höher. Dies gibt keinen früheren Zugriff auf stufenbasierende Kräfte. Mit einem Charismawert von 11 oder höher erhält er die folgenden zauberähnlichen Fähigkeiten: 1/Tag – Aufblitzen, Flammen erzeugen, Tanzende Lichter, Zaubertrick. Die Zauberstufe entspricht der Charakterstufe des Gnoms, der SG wird durch das Charisma bestimmt. Dieses Volksmerkmal ersetzt Gnomenmagie und Illusionsresistenz."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b10",
+    "name": "Sprachbegabt",
+    "description": "Erhält einen Bonus von +1 auf alle Fertigkeitswürfe für Bluffen und Diplomatie und kann mit jedem Rang in Sprachenkunde eine zusätzliche Sprache erlernen. Dieses Volksmerkmal ersetzt Hass und Verteidigungsschulung."
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b11",
+    "name": "Unerschütterlicher Glaube",
+    "description": "Erhält einen Volksbonus von +2 auf alle Rettungswürfe gegen Symbol der Furcht und Verzweiflungseffekte. Einmal pro Tag kann er bei einer gewürfelten 1 auf einem W20 den Wurf wiederholen und das neue Ergebnis benutzen. Dieses Volksmerkmal ersetzt Hass und Verteidigungsschulung."
   }
 ]

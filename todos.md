@@ -308,7 +308,7 @@ Kurzfassung als Einstiegspunkt:
       Kampfmagus und Entfesselter Barbar). `hp`/`skill` bleiben weiterhin die
       zwei hartcodierten Literale (noch nicht zu universellen Katalogeinträgen
       migriert, siehe `rules/favored_class_bonuses.py`s Docstring). Offen:
-      Zwerg/Gnom/Halbling/Halbelf/Mensch haben noch keine ARG-Alternativen;
+      Zwerg/Halbling/Halbelf/Mensch haben noch keine ARG-Alternativen;
       `rules/favored_class_bonuses.py`s `HANDLERS`/`SHORT_LABELS` kennen
       bisher nur Halb-Orks Einträge (numerische Wirkung) — Orks und Elfs
       15+5 neue Choice-IDs fallen serverseitig auf reine Anzeige (Pick-Count
@@ -421,6 +421,26 @@ Kurzfassung als Einstiegspunkt:
       für Inquisitor/Paktmagier/Ritter (Klassen nicht vorhanden), die
       Volksarchetypen Besonnener Wächter (Paladin)/Läuterer (Mystiker) sowie
       Talente, Ausrüstung, magische Gegenstände und Zauber der Seite.
+- [ ] **Gnom (2026-12-28, `scripts/import_gnom.py`) — nicht berechnete
+      Volksmerkmale.** Eine gespeicherte Unterwahl fehlt für Eifrig
+      (Handwerk/Beruf), Akademiker und Forscher (Wissensfertigkeit) sowie
+      Landverbunden (Gelände); `CharacterRacialChoice` speichert nur das
+      Merkmal selbst. Die 1/Tag-zauberähnlichen Fähigkeiten (Gnomenmagie,
+      Grauensmagie, Magischer Linguist, Pyromane) brauchen dasselbe Tageslimit
+      wie beim Aasimar. Ebenfalls nur Text: SG +1 für einzelne Zauberschulen,
+      Illusionsresistenz, Hass, Verteidigungsschulung, Naturhüter, Giftgeschick,
+      Unerschütterlicher Glaube und Waffenvertrautheit (gnomische Waffen als
+      Kriegswaffen, gleiche Lücke wie bei Elf und Halbling). Bei Pyromane ist
+      nur die Elementare Blutlinie des Feuers berechnet. Die Boni der
+      bevorzugten Klasse sind bis auf den Hexenmeister (Elementarstrahl)
+      reine Anzeige. Nicht importiert: Optionen für Alchemist/Inquisitor/
+      Paktmagier/Ritter/Schütze (Klassen nicht vorhanden), Volksarchetypen,
+      Talente, Ausrüstung, magische Gegenstände und Zauber der Seite.
+- [ ] **Elementare Blutlinie: Element nicht nachträglich wählbar.** Das Element
+      (Optionsgruppen `bloodline_element`/`bloodline_element_primal`) wird mit
+      der Blutlinie gewählt, ist wie diese aber keine Pflichtangabe. Wer es
+      auslässt, sieht „Noch kein Element gewählt“ und kann es in der App nicht
+      nachholen.
 - [ ] **Magisches Erbe (2026-10-17, `scripts/import_feat_magisches_erbe.py`)
       ohne Wirkung.** Blutlinienwahl und Blutlinienkraft der 1. Stufe
       (effektive Hexenmeisterstufe = Charakterstufe − 2) nicht umgesetzt.

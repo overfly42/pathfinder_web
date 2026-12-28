@@ -102,6 +102,7 @@ from ..rules.handlers import (
 from ..rules.point_buy import ABILITY_KEYS, spent_points
 from ..rules.progression import ability_mod, effective_ability_scores, is_valid_rolled_hit_points, max_hit_points
 from ..rules.skill_points import background_skill_points_total, race_grants_bonus_skill_point_per_level
+from ..rules.secondary_class import secondary_granted_ability_ids_and_levels
 from ..rules.spells import (
     arcane_prepared_budget,
     arcane_prepared_overflows_budget,
@@ -2119,6 +2120,9 @@ def _ability_context(db: Session, character: Character) -> CharacterContext:
     level_counts_by_root_id: dict[UUID, int] = {}
     for lvl in character.levels:
         level_counts_by_root_id[lvl.base_class_id] = level_counts_by_root_id.get(lvl.base_class_id, 0) + 1
+    # Sekundärklasse levels, as on the sheet — a daily limit scaling with
+    # them (Elementare Verwüstung) must come out the same here.
+    level_counts_by_root_id.update(secondary_granted_ability_ids_and_levels(db, character)[1])
     return CharacterContext(
         ability_scores=effective_scores,
         character_level=character.level,

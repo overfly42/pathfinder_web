@@ -2814,5 +2814,93 @@
     "effective_level_minimum": null,
     "option_group_key": "school",
     "option_choice_id": "730954d6-aade-560f-be6e-bd07d856c50c"
+  },
+  {
+    "id": "96fe5c38-cebb-5627-8905-5a250de02fab",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a01",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element",
+    "option_choice_id": "8bbe8985-a7e5-5c3c-a8a4-24c633a79975"
+  },
+  {
+    "id": "4662ae7f-c3c5-514c-b8cc-644ac4c7eaca",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a02",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element",
+    "option_choice_id": "3b455096-26bb-5fee-b173-c035da88a1ae"
+  },
+  {
+    "id": "f30ea3c0-d697-55ab-9172-80aa7b2632f9",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a03",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element",
+    "option_choice_id": "29cb1c22-a723-50db-9678-a49cc96d4eb6"
+  },
+  {
+    "id": "30885b1e-321b-5e5d-a366-af986b4d818d",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a04",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element",
+    "option_choice_id": "b99c3f9d-8238-55e6-b94a-f5ae5badb454"
+  },
+  {
+    "id": "67732e82-a38c-5ec6-86d7-9d242a167513",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a01",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element_primal",
+    "option_choice_id": "7bf8f332-6d46-544b-8b68-c485387be8d5"
+  },
+  {
+    "id": "1172fbb2-4395-59b3-9ff1-9335f3854af0",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a02",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element_primal",
+    "option_choice_id": "569890d2-38e4-56d0-9f95-1bc77f367d64"
+  },
+  {
+    "id": "bcb96121-fceb-5f10-b54b-65d1e35de420",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a03",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element_primal",
+    "option_choice_id": "3e5e8aa0-71b3-529a-8c5e-0b8b03b55776"
+  },
+  {
+    "id": "8d5cbac0-0f7d-5861-a3d0-44d70f8638df",
+    "secondary_base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "character_level": 3,
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a04",
+    "effective_level_offset": 0,
+    "effective_level_divisor": 1,
+    "effective_level_minimum": null,
+    "option_group_key": "bloodline_element_primal",
+    "option_choice_id": "f084bf85-3f44-5d6d-9af9-9ff551ab926e"
   }
 ]

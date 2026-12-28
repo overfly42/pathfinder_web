@@ -1554,14 +1554,10 @@ Reittiere & Vertraute" below), not as a category of effects; eidolons stay out o
         the raw per-domain spell text still sits unparsed in
         `backend/app/fixtures/imported/kleriker_domains_prd_import.json`
         (`import_kleriker.py`'s own docstring already flagged this).
-  - [ ] **Blutlinienzauber (Hexenmeister)**: the mechanism above *is* the
-        right one (Hexenmeister's spell type is the same "known list is the
-        candidate list" shape as arcane-prepared, once it has one) and the
-        90 real `BaseClassSpellGrant` rows already exist — but it's
-        genuinely inert until the "spontaneous casters need a structurally
-        different per-grade slot pool" gap directly above (2026-08-24 entry)
-        is closed, since Hexenmeister currently has no `spellsKnown`/
-        `spellbook` sheet output at all to insert into.
+  - [x] **Blutlinienzauber (Hexenmeister)**: works since spontaneous casters
+        got their per-grade slot pool — the `BaseClassSpellGrant` rows are
+        inserted as known spells and shown on the sheet (checked 2026-12-28
+        with the Elementare Blutlinie at levels 1, 3 and 9).
 
 ### 7. Level-up — thin (done 2026-08-04, pulled forward ahead of slices 5/6)
 Pulled forward ahead of Effects/Actions per the "Beispielcharakter" gaps

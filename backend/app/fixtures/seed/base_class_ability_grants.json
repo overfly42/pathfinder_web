@@ -15251,5 +15251,159 @@
     "ability_id": "0c3ee771-8c62-5ece-ad62-c4c3a09c4227",
     "option_choice_id": "730954d6-aade-560f-be6e-bd07d856c50c",
     "level": 8
+  },
+  {
+    "id": "2e442986-e081-59ea-9b14-5ec480158592",
+    "base_class_id": "4558a936-bc38-4e40-afd8-bb85a7a03438",
+    "ability_id": "f9953716-7c04-5e2f-b6c6-615bf445676f",
+    "option_choice_id": "00ee5e0c-84c2-5c09-bcb3-c4c626146c26",
+    "level": 1
+  },
+  {
+    "id": "fcb5776c-40a4-56cb-a95b-3fb8d650ea3c",
+    "base_class_id": "d86ed793-9019-4df6-a004-ded7e21c760b",
+    "ability_id": "ae83bdf5-baf3-538e-839e-10ff9b3d875d",
+    "option_choice_id": "65e4ebb9-74d6-57a2-a584-f7797362ec41",
+    "level": 1
+  },
+  {
+    "id": "d295d758-b9ef-5f7f-87d3-de3bcc30e874",
+    "base_class_id": "2835c712-7129-41fe-a61e-8ef05de2e0cf",
+    "ability_id": "784eb20a-017e-58e4-9815-7cf29a8c4079",
+    "option_choice_id": "0d87c4e8-8e90-5315-b263-7ea5a6f766e5",
+    "level": 1
+  },
+  {
+    "id": "1af9dc36-79c4-5884-b8ab-c51ed5a59fae",
+    "base_class_id": "2ac0bd62-8800-4db8-9395-22b4391a9646",
+    "ability_id": "ee9f270c-940d-5613-b28b-be0d4d08e071",
+    "option_choice_id": "b8826853-da89-5ff0-b1b3-553a7a41948b",
+    "level": 1
+  },
+  {
+    "id": "9621c6cf-87a7-5774-9adc-f168c64a4a7a",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "e661fba8-b882-5221-95f4-7d0c799f78b2",
+    "option_choice_id": "99c2c697-a120-5165-9b69-ee1c3e3df02f",
+    "level": 1
+  },
+  {
+    "id": "dd2f715e-ebcc-54c7-964c-f6139db629d3",
+    "base_class_id": "f40316a4-b4b5-4f28-9e5c-ae0aec21bb50",
+    "ability_id": "48455fd1-1616-5448-926e-a7c21858f267",
+    "option_choice_id": "5e6e2566-714b-5b27-bfff-d80747d5acb5",
+    "level": 1
+  },
+  {
+    "id": "570e6b38-ee5a-5385-bf53-29c5270a9883",
+    "base_class_id": "cebfc2a3-02fc-561a-8467-7f88ba567b01",
+    "ability_id": "639d1a5e-f29e-540b-8cfd-deaf28e550f9",
+    "option_choice_id": "f04a8ea0-d0b2-53b5-a3cf-5e630ae596ee",
+    "level": 1
+  },
+  {
+    "id": "a7034837-4083-59db-94cd-1d05f063ab1e",
+    "base_class_id": "1e6e60de-d72f-4910-b19d-55ca11e14190",
+    "ability_id": "44b371ad-986d-5bee-8246-ddd53336826c",
+    "option_choice_id": "bb610e81-d1a7-50bc-9317-df323f30f34e",
+    "level": 1
+  },
+  {
+    "id": "fbcd3390-2416-5c94-b16f-773f941a7b2a",
+    "base_class_id": "3533626c-bcc9-41c6-a16b-0313bd5ddb9c",
+    "ability_id": "88c6795a-cb3e-547a-8342-f9aa772b52b6",
+    "option_choice_id": "4cdbff14-0614-5ac2-ae93-a2c7a82f4e42",
+    "level": 1
+  },
+  {
+    "id": "0c270ee6-506d-56d0-8892-2a5b8aaba878",
+    "base_class_id": "4ed3adcc-31e6-408d-a554-5e76a368df9d",
+    "ability_id": "201fe502-40d9-545e-9e7d-15cde42b6a3f",
+    "option_choice_id": "30f75ddb-4698-5837-9aff-d6bdb477deb4",
+    "level": 1
+  },
+  {
+    "id": "e98918cc-1b87-5c5b-a152-9870ac66171e",
+    "base_class_id": "949fe615-12a0-4eed-9e2e-25eaab3e3153",
+    "ability_id": "c00e669c-bafe-5752-bf46-392cb87a97f5",
+    "option_choice_id": "6019b52f-b8a6-59a0-838f-b0c335ffb7b4",
+    "level": 1
+  },
+  {
+    "id": "c33b3270-6e37-516f-b284-6692c00e8916",
+    "base_class_id": "561465fe-7c72-4e47-b58e-05a8dbbf0a3e",
+    "ability_id": "51936529-02ec-544b-bf01-4bb763afea81",
+    "option_choice_id": "b9f299e8-a34f-5e7d-90bb-26a219e19729",
+    "level": 1
+  },
+  {
+    "id": "9e5b8eff-c3a3-5c3d-9818-7afa4011af2e",
+    "base_class_id": "08e2442c-c672-490b-a7d0-b89cdd89454c",
+    "ability_id": "518bd37e-dd18-593f-a447-bd931827356b",
+    "option_choice_id": "2a2e4aaa-b4cb-580e-b6e5-0299bf5ee1ac",
+    "level": 1
+  },
+  {
+    "id": "fa582aa9-8cf9-5cc4-9613-18cc5d424c89",
+    "base_class_id": "91ab69e8-7ab5-46de-af7f-292f585645b4",
+    "ability_id": "33feb2a5-fa57-5b80-982a-87cafa81f50f",
+    "option_choice_id": "22916f16-dce9-531c-84d3-685f05a2392b",
+    "level": 1
+  },
+  {
+    "id": "b02dfb22-82ea-5506-97f9-ec1af939a51a",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a01",
+    "option_choice_id": "8bbe8985-a7e5-5c3c-a8a4-24c633a79975",
+    "level": 1
+  },
+  {
+    "id": "f2c86348-809c-5986-9071-e8098b549346",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a02",
+    "option_choice_id": "3b455096-26bb-5fee-b173-c035da88a1ae",
+    "level": 1
+  },
+  {
+    "id": "abb67061-2f83-5397-816a-91fd980e6fe9",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a03",
+    "option_choice_id": "29cb1c22-a723-50db-9678-a49cc96d4eb6",
+    "level": 1
+  },
+  {
+    "id": "e7e0aaf8-adf5-5e0f-8ecc-b45eba18cae1",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a04",
+    "option_choice_id": "b99c3f9d-8238-55e6-b94a-f5ae5badb454",
+    "level": 1
+  },
+  {
+    "id": "29539aca-9347-565e-92d0-4b4bc8017487",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a01",
+    "option_choice_id": "7bf8f332-6d46-544b-8b68-c485387be8d5",
+    "level": 1
+  },
+  {
+    "id": "45285604-ea7c-53bd-bcb6-db5844149a3e",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a02",
+    "option_choice_id": "569890d2-38e4-56d0-9f95-1bc77f367d64",
+    "level": 1
+  },
+  {
+    "id": "bc3b832e-4fbf-59f3-ae16-171def85fad0",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a03",
+    "option_choice_id": "3e5e8aa0-71b3-529a-8c5e-0b8b03b55776",
+    "level": 1
+  },
+  {
+    "id": "49e291f8-ce82-58f3-9449-0494d1a817ad",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a04",
+    "option_choice_id": "f084bf85-3f44-5d6d-9af9-9ff551ab926e",
+    "level": 1
   }
 ]

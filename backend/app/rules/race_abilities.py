@@ -123,6 +123,20 @@ _SPRACHENKUNDE_SKILL_ID = "042a33bd-ac38-403f-b8aa-d4cfeb4db3c3"
 _WISSEN_DIE_EBENEN_SKILL_ID = "80b9c08a-4cef-40d1-b446-caefccbff302"
 _WISSEN_GESCHICHTE_SKILL_ID = "3870a249-e599-45b6-b19c-bfe38dc3d84f"
 
+# Gnom (`import_gnom.py`): the skill bonuses of three alternate traits that
+# don't depend on a player's pick. Forscher's second skill ("eine
+# Wissensfertigkeit ihrer Wahl") needs a stored sub-pick and stays text, as
+# do Eifrig and Akademiker entirely. Sprachbegabt's extra languages are a
+# slot in `rules/languages.py`.
+GNOM_FORSCHER = UUID("4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b08")
+GNOM_MEISTERBASTLER = UUID("4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0d")
+GNOM_SPRACHBEGABT = UUID("4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b10")
+_MECHANISMUS_AUSSCHALTEN_SKILL_ID = "6d850adc-a635-418f-8d72-e7dcbb878225"
+_WISSEN_BAUKUNST_SKILL_ID = "cf1d814d-0811-4a88-b5d2-bca393c2fb74"
+# +1 level for the fire bloodline's powers — read by `rules/classes/
+# hexenmeister.py` through `CharacterContext.race_ability_ids`.
+GNOM_PYROMANE = UUID("4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0f")
+
 # Katzenvolk's "Katzenkrallen" alternate racial trait (`race_ability_grants.json`,
 # `is_alternate=True`; replaces "Natürlicher Jäger" per
 # `race_ability_replacements.json`) — two primary claw attacks, same shape
@@ -315,7 +329,28 @@ HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
         value=2,
         bonus_type="untyped",
     ),
+    GNOM_FORSCHER: functools.partial(
+        _skill_bonus, source="Forscher", skill_id=str(KLETTERN_SKILL_ID), value=2
+    ),
+    GNOM_MEISTERBASTLER: functools.partial(
+        _multi_skill_bonus,
+        source="Meisterbastler",
+        skill_ids=(_MECHANISMUS_AUSSCHALTEN_SKILL_ID, _WISSEN_BAUKUNST_SKILL_ID),
+        value=1,
+        bonus_type="untyped",
+    ),
+    GNOM_SPRACHBEGABT: functools.partial(
+        _multi_skill_bonus,
+        source="Sprachbegabt",
+        skill_ids=(_BLUFFEN_SKILL_ID, _DIPLOMATIE_SKILL_ID),
+        value=1,
+        bonus_type="untyped",
+    ),
 }
+
+# Race abilities computed by another module (`rules/handlers.py`'s
+# `APPLIED_OUTSIDE_HANDLERS_IDS`).
+APPLIED_OUTSIDE_HANDLERS_IDS: frozenset[UUID] = frozenset({GNOM_PYROMANE})
 
 # This module's own slice of `rules/handlers.py`'s merged
 # `NATURAL_ATTACK_HANDLERS` — race-granted natural weapon attacks only (see
@@ -394,4 +429,8 @@ PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
     "Alterung (1/Tag) werden nicht berechnet.",
     AASIMAR_HEILIGENSCHEIN: "Situationsbonus auf Einschüchtern gegen böse Kreaturen und auf Rettungswürfe gegen "
     "Blindheit/Blendung wird nicht berechnet.",
+    GNOM_FORSCHER: "+2 auf eine Wissensfertigkeit eigener Wahl wird nicht berechnet.",
+    GNOM_MEISTERBASTLER: "Umgang mit selbst hergestellten Waffen wird nicht berechnet.",
+    GNOM_PYROMANE: "Berechnet wird nur die Elementare Blutlinie des Feuers; ZS +1 für Feuerzauber, Flammenmysterium "
+    "und Bomben sowie die zauberähnlichen Fähigkeiten (1/Tag) werden nicht berechnet.",
 }

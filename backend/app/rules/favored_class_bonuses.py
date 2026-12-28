@@ -91,6 +91,23 @@ ORK_WALDLAEUFER = UUID("af331aea-194f-5a57-8458-c1b1bc496c9f")
 # (the number here is only the sheet's read-out).
 HALBORK_JAEGER = UUID("4d4a8e47-049f-50d7-bdd0-8dc552c8bf18")
 
+# Gnom (`scripts/import_gnom.py`). Hexenmeister's is applied for real to the
+# Elementarstrahl (`rules/classes/hexenmeister.py`).
+GNOM_BARBAR = UUID("00ee5e0c-84c2-5c09-bcb3-c4c626146c26")
+GNOM_BARDE = UUID("65e4ebb9-74d6-57a2-a584-f7797362ec41")
+GNOM_DRUIDE = UUID("0d87c4e8-8e90-5315-b263-7ea5a6f766e5")
+GNOM_HEXE = UUID("b8826853-da89-5ff0-b1b3-553a7a41948b")
+GNOM_HEXENMEISTER = UUID("99c2c697-a120-5165-9b69-ee1c3e3df02f")
+GNOM_KAEMPFER = UUID("5e6e2566-714b-5b27-bfff-d80747d5acb5")
+GNOM_KAMPFMAGUS = UUID("f04a8ea0-d0b2-53b5-a3cf-5e630ae596ee")
+GNOM_KLERIKER = UUID("bb610e81-d1a7-50bc-9317-df323f30f34e")
+GNOM_MAGIER = UUID("4cdbff14-0614-5ac2-ae93-a2c7a82f4e42")
+GNOM_MOENCH = UUID("30f75ddb-4698-5837-9aff-d6bdb477deb4")
+GNOM_MYSTIKER = UUID("6019b52f-b8a6-59a0-838f-b0c335ffb7b4")
+GNOM_PALADIN = UUID("b9f299e8-a34f-5e7d-90bb-26a219e19729")
+GNOM_SCHURKE = UUID("2a2e4aaa-b4cb-580e-b6e5-0299bf5ee1ac")
+GNOM_WALDLAEUFER = UUID("22916f16-dce9-531c-84d3-685f05a2392b")
+
 
 def pick_counts(character: "Character") -> Counter[UUID]:
     """How many times `character` has picked each race-scoped
@@ -146,6 +163,14 @@ HANDLERS: dict[UUID, Callable[[int], int]] = {
     ELF_KLERIKER: functools.partial(_fraction_bonus, numerator=1, denominator=2),
     ORK_WALDLAEUFER: functools.partial(_fraction_bonus, numerator=1, denominator=1),
     HALBORK_JAEGER: functools.partial(_fraction_bonus, numerator=1, denominator=1),
+    GNOM_BARBAR: functools.partial(_fraction_bonus, numerator=1, denominator=2),
+    GNOM_BARDE: functools.partial(_fraction_bonus, numerator=1, denominator=1),
+    GNOM_HEXENMEISTER: functools.partial(_fraction_bonus, numerator=1, denominator=2),
+    GNOM_KAEMPFER: functools.partial(_fraction_bonus, numerator=1, denominator=1),
+    GNOM_KLERIKER: functools.partial(_fraction_bonus, numerator=1, denominator=2),
+    GNOM_MOENCH: functools.partial(_fraction_bonus, numerator=1, denominator=1),
+    GNOM_PALADIN: functools.partial(_fraction_bonus, numerator=1, denominator=2),
+    GNOM_SCHURKE: functools.partial(_fraction_bonus, numerator=1, denominator=2),
 }
 
 # Short, button-sized labels for the level-up wizard's picker chips — the
@@ -174,4 +199,18 @@ SHORT_LABELS: dict[UUID, str] = {
     ELF_KLERIKER: "+1/2 Domänenfähigkeit/Tag",
     ORK_WALDLAEUFER: "+1 TP Gefährte",
     HALBORK_JAEGER: "+1 TP Gefährte",
+    GNOM_BARBAR: "+1/2 Fallengespür",
+    GNOM_BARDE: "+1 Rd. Bardenauftritt/Tag",
+    GNOM_DRUIDE: "+1 Energieresistenz (eine Art)",
+    GNOM_HEXE: "+1/6 Hexerei",
+    GNOM_HEXENMEISTER: "+1/2 Blutlinienkraft/Tag",
+    GNOM_KAEMPFER: "+1 KMV (Entreißen, Schmutziger Trick)",
+    GNOM_KAMPFMAGUS: "Waffeneigenschaft (Arkaner Vorrat)",
+    GNOM_KLERIKER: "+1/2 Heilung (Feen, Pflanzen, Tiere)",
+    GNOM_MAGIER: "+1/2 Schulfähigkeit/Tag",
+    GNOM_MOENCH: "+1 Akrobatik (Ki)",
+    GNOM_MYSTIKER: "+1/2 Stufe (Verfluchen)",
+    GNOM_PALADIN: "+1/2 TP Handauflegen",
+    GNOM_SCHURKE: "+1/2 gegen magische Schriften",
+    GNOM_WALDLAEUFER: "+1/2 SR/Magie Gefährte",
 }

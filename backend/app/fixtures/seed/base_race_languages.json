@@ -6,6 +6,60 @@
     "kind": "standard"
   },
   {
+    "id": "f6ca86fc-6217-510a-9801-9bcc9e4ad87b",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",
+    "kind": "standard"
+  },
+  {
+    "id": "de87080e-e073-532f-bf00-1e8e5ddafaa6",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "b48a3f5e-e16c-50a7-9597-7b54a1166b90",
+    "kind": "standard"
+  },
+  {
+    "id": "851ab728-fc4a-5542-8869-220ab96d1725",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "6a0147f8-595c-562e-949b-f46c5e0e05d4",
+    "kind": "standard"
+  },
+  {
+    "id": "4f154e10-95e9-5d53-9392-3b8c7dd3ada6",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "9f97cc9f-b1d0-5b8f-99ee-6474089b5500",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "0bc4d286-b3d6-5e56-94a0-cfe723231aa0",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "dc356064-1528-5c51-8e42-ab8fc9e64ff8",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "4097ed22-a456-524b-85e5-a69de626037d",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "302f03cf-5fc4-5e55-ab79-ef9c0fb12abe",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "497686b1-c424-5a88-8df6-45ed45ddd15f",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "30b6ede3-229c-5c55-a0ee-9536e24517f8",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "4b5d9586-bb72-5153-9c55-9e84fccf8ff4",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "0be5804c-6f6f-5dfc-af59-56085187ab0f",
+    "kind": "bonus_option"
+  },
+  {
+    "id": "efa6aa5e-e608-5902-8e0f-0d152a9e38e0",
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "language_id": "51a00126-3b10-5b7e-87a2-a38f00243632",
+    "kind": "bonus_option"
+  },
+  {
     "id": "24b6180b-167e-55cd-9949-b8b5f727780e",
     "race_id": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
     "language_id": "4b52fc49-0223-5c16-be01-b6d0f3b37877",

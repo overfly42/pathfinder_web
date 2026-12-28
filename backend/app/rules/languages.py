@@ -37,6 +37,7 @@ LINGUISTISCHE_BEGABUNG = UUID("fb476e90-381a-510e-9931-60ace384bd01")
 MEHRSPRACHIGKEIT = UUID("67c46d63-8126-470a-8bc5-3cb9511f2fed")
 FINDELKIND = UUID("4695689d-40aa-49ec-82d4-3b5db63c3edb")
 SPRACHENMEISTER = UUID("67a751f6-2b89-4852-9d91-f369fe991749")
+SPRACHBEGABT = UUID("4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b10")
 # Mystiker curse "Zungen": one language from its list, a second at 5th level.
 # Its 10th/15th-level clauses (understand/speak every language) stay text.
 ZUNGEN = UUID("4e467073-c9d7-5634-8ce7-87a4ce4fdcb3")
@@ -104,6 +105,10 @@ LANGUAGE_SLOT_HANDLERS: dict[UUID, Callable[[LanguageInputs], LanguageSlot]] = {
     # Two languages per Sprachenkunde rank: the second one of each rank.
     SPRACHENMEISTER: lambda inputs: LanguageSlot(
         f"race_ability:{SPRACHENMEISTER}", "Sprachenmeister", inputs.linguistics_ranks, _any(inputs)
+    ),
+    # Gnom: one additional language per Sprachenkunde rank.
+    SPRACHBEGABT: lambda inputs: LanguageSlot(
+        f"race_ability:{SPRACHBEGABT}", "Sprachbegabt", inputs.linguistics_ranks, _any(inputs)
     ),
     ZUNGEN: lambda inputs: LanguageSlot(
         f"class_ability:{ZUNGEN}",

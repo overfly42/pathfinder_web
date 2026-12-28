@@ -6625,5 +6625,90 @@
     "id": "cb0b5465-3582-5290-aed3-33e4b1cf4c59",
     "name": "Größere elementare Manifestation (Wasser)",
     "description": "(ÜF) Ab der 9. Stufe erhält ein natürlicher Nahkampfangriff nach Wahl die Sonderfähigkeit Stoßen (3 m). Ersetzt Mehrfachangriff."
+  },
+  {
+    "id": "f9953716-7c04-5e2f-b6c6-615bf445676f",
+    "name": "Gnom (Barbar)",
+    "description": "Addiere einen Bonus von +1/2 zu Fallengespür."
+  },
+  {
+    "id": "ae83bdf5-baf3-538e-839e-10ff9b3d875d",
+    "name": "Gnom (Barde)",
+    "description": "Addiere +1 zu der Anzahl der täglichen Runden an Bardenauftritt."
+  },
+  {
+    "id": "784eb20a-017e-58e4-9815-7cf29a8c4079",
+    "name": "Gnom (Druide)",
+    "description": "Erhalte Resistenz 1 gegen Elektrizität, Feuer, Kälte oder Säure. Mehrmaliges Wählen dieser Option erhöht die Resistenz gegen eine dieser Energiearten jeweils um +1 bis zu einem Maximum von 10 je Energieart."
+  },
+  {
+    "id": "ee9f270c-940d-5613-b28b-be0d4d08e071",
+    "name": "Gnom (Hexe)",
+    "description": "Die Hexe erhält 1/6 einer neuen Hexerei."
+  },
+  {
+    "id": "48455fd1-1616-5448-926e-a7c21858f267",
+    "name": "Gnom (Kämpfer)",
+    "description": "Addiere +1 auf die KMV gegen Entreissen und Schmutziger Trick."
+  },
+  {
+    "id": "639d1a5e-f29e-540b-8cfd-deaf28e550f9",
+    "name": "Gnom (Kampfmagus)",
+    "description": "Addiere eine der folgenden besonderen Waffeneigenschaften auf die Liste der Eigenschaften, mit denen der Kampfmagus seine Waffe unter Nutzung seiner Arkanen Reserve versehen kann: Geisterhafte Berührung, Gnade, Mächtiger Doppelschlag, Rückschlag, Schutz (Pathfinder Grundregelwerk); Bedrohlich, Leitend, Säure, Säureexplosion, Verbündet (Pathfinder Expertenregeln). Eine einmal gewählte Eigenschaft kann kein zweites Mal gewählt werden."
+  },
+  {
+    "id": "44b371ad-986d-5bee-8246-ddd53336826c",
+    "name": "Gnom (Kleriker)",
+    "description": "Addiere +1/2 auf die fokussierte Energie, wenn der Kleriker Kreaturen der Art Feenwesen, Pflanze oder Tier heilt."
+  },
+  {
+    "id": "88c6795a-cb3e-547a-8342-f9aa772b52b6",
+    "name": "Gnom (Magier)",
+    "description": "Wähle eine Fähigkeit der 1. Stufe deiner arkanen Zauberschule, welche IN-Modifikator +3 Mal am Tag anwendbar ist. Addiere +1/2 auf die Anzahl täglicher Anwendungen."
+  },
+  {
+    "id": "201fe502-40d9-545e-9e7d-15cde42b6a3f",
+    "name": "Gnom (Mönch)",
+    "description": "Addiere +1 auf den Bonus auf Fertigkeitswürfe für Akrobatik nach Aufwenden von 1 Punkt des Ki-Vorrats. Ein Mönch muss mindestens die 5. Stufe erreicht haben, um diesen Vorteil auswählen zu können."
+  },
+  {
+    "id": "c00e669c-bafe-5752-bf46-392cb87a97f5",
+    "name": "Gnom (Mystiker)",
+    "description": "In Bezug auf die Auswirkungen der Fähigkeit Verfluchen wird der Mystiker so behandelt, als besäße er eine halbe zusätzliche Klassenstufe als Mystiker."
+  },
+  {
+    "id": "51936529-02ec-544b-bf01-4bb763afea81",
+    "name": "Gnom (Paladin)",
+    "description": "Addiere +1/2 TP auf das Klassenmerkmal Handauflegen (egal ob es zum Heilen oder Schädigen genutzt wird)."
+  },
+  {
+    "id": "518bd37e-dd18-593f-a447-bd931827356b",
+    "name": "Gnom (Schurke)",
+    "description": "Gnomische Schurken erhalten gegen Glyphen, Symbole und andere magische Schriften einen Bonus von +1/2 auf Fertigkeitswürfe für Magischen Gegenstand benutzen und Mechanismus ausschalten, sobald sie in dieser Klasse aufsteigen."
+  },
+  {
+    "id": "33feb2a5-fa57-5b80-982a-87cafa81f50f",
+    "name": "Gnom (Waldläufer)",
+    "description": "Der Tiergefährte des Waldläufers erhält SR 1/ Magie. Jedes Mal, wenn der Charakter diese Option wählt, steigt die SR um ½, bis zu einem Maximum von SR 10/Magie. Wechselt der Gnom seinen Tiergefährten, erhält der neue Tiergefährte diese Schadensreduzierung."
+  },
+  {
+    "id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a01",
+    "name": "Element: Luft",
+    "description": "Das Element, von dem die Kräfte der Blutlinie abstammen. Energieart: Elektrizität. Elementarbewegung (ab der 15. Stufe): Fliegen 18 m (gut). Diese Wahl ist endgültig."
+  },
+  {
+    "id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a02",
+    "name": "Element: Erde",
+    "description": "Das Element, von dem die Kräfte der Blutlinie abstammen. Energieart: Säure. Elementarbewegung (ab der 15. Stufe): Graben 9 m. Diese Wahl ist endgültig."
+  },
+  {
+    "id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a03",
+    "name": "Element: Feuer",
+    "description": "Das Element, von dem die Kräfte der Blutlinie abstammen. Energieart: Feuer. Elementarbewegung (ab der 15. Stufe): +9 m Grundbewegungsrate. Diese Wahl ist endgültig."
+  },
+  {
+    "id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a04",
+    "name": "Element: Wasser",
+    "description": "Das Element, von dem die Kräfte der Blutlinie abstammen. Energieart: Kälte. Elementarbewegung (ab der 15. Stufe): Schwimmen 18 m. Diese Wahl ist endgültig."
   }
 ]

@@ -142,6 +142,7 @@ from .feats import DYNAMIC_CLASS_SKILL_GRANT_FEAT_IDS as _FEAT_DYNAMIC_CLASS_SKI
 from .feats import HANDLERS as _FEAT_HANDLERS
 from .feats import SAVE_DC_HANDLERS as _FEAT_SAVE_DC_HANDLERS
 from .modifiers import Modifier, ModifierTarget, NaturalAttack, SkillNote
+from .race_abilities import APPLIED_OUTSIDE_HANDLERS_IDS as _RACE_APPLIED_OUTSIDE_HANDLERS_IDS
 from .race_abilities import HANDLERS as _RACE_ABILITY_HANDLERS
 from .race_abilities import NATURAL_ATTACK_HANDLERS as _RACE_NATURAL_ATTACK_HANDLERS
 from .race_abilities import PARTIAL_EFFECT_NOTES as _RACE_PARTIAL_EFFECT_NOTES
@@ -397,7 +398,7 @@ ON_END: dict[UUID, Callable[[CharacterContext], tuple[UUID, int]]] = {
 # below has one place to check for "genuinely computed, just not in any of
 # the dicts above" — nothing else reads this set directly.
 APPLIED_OUTSIDE_HANDLERS_IDS: frozenset[UUID] = (
-    _CLASS_APPLIED_OUTSIDE_HANDLERS_IDS | _FEAT_APPLIED_OUTSIDE_HANDLERS_IDS
+    _CLASS_APPLIED_OUTSIDE_HANDLERS_IDS | _FEAT_APPLIED_OUTSIDE_HANDLERS_IDS | _RACE_APPLIED_OUTSIDE_HANDLERS_IDS
 )
 
 

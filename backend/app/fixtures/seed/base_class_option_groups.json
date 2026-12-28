@@ -318,5 +318,21 @@
     "label": "Domäne (Göttlicher Jäger)",
     "max_choices": 1,
     "is_secondary_class_initial_pick": false
+  },
+  {
+    "id": "b9ba9c44-76c2-595d-a623-9e40490eb1b5",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "key": "bloodline_element",
+    "label": "Element der Blutlinie",
+    "max_choices": 1,
+    "is_secondary_class_initial_pick": true
+  },
+  {
+    "id": "a1197eed-f6b1-5118-a2b8-8fae03b49d46",
+    "base_class_id": "ceb02ad1-268c-4a1c-a7c9-ea8a1cbbe67e",
+    "key": "bloodline_element_primal",
+    "label": "Element der Blutlinie",
+    "max_choices": 1,
+    "is_secondary_class_initial_pick": true
   }
 ]

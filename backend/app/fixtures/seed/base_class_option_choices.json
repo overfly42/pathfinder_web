@@ -6469,5 +6469,181 @@
     "id": "730954d6-aade-560f-be6e-bd07d856c50c",
     "group_id": "691ed21d-8325-4827-8aeb-c21f2dd28ffe",
     "name": "Unterschule der Vorsehung"
+  },
+  {
+    "id": "00ee5e0c-84c2-5c09-bcb3-c4c626146c26",
+    "group_id": "20c4554c-5fe0-5220-addb-72dd72cafe2d",
+    "name": "Gnom (Barbar)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "65e4ebb9-74d6-57a2-a584-f7797362ec41",
+    "group_id": "5d86d008-c03a-5c2d-be1f-ff6ab6d2d958",
+    "name": "Gnom (Barde)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "0d87c4e8-8e90-5315-b263-7ea5a6f766e5",
+    "group_id": "2cd9202f-a2b5-535f-a0e0-f2e56fa09f08",
+    "name": "Gnom (Druide)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "b8826853-da89-5ff0-b1b3-553a7a41948b",
+    "group_id": "d0709bc8-cbb0-5d35-ba1b-7e98a3536679",
+    "name": "Gnom (Hexe)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "99c2c697-a120-5165-9b69-ee1c3e3df02f",
+    "group_id": "42c38265-e682-5788-8bcd-f2d5e6d1f846",
+    "name": "Gnom (Hexenmeister)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "5e6e2566-714b-5b27-bfff-d80747d5acb5",
+    "group_id": "54cf19bf-25cd-5def-af48-86702f092ee9",
+    "name": "Gnom (Kämpfer)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "f04a8ea0-d0b2-53b5-a3cf-5e630ae596ee",
+    "group_id": "f3bace47-10af-541c-bf89-56d4f699db99",
+    "name": "Gnom (Kampfmagus)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "bb610e81-d1a7-50bc-9317-df323f30f34e",
+    "group_id": "59841a06-3004-50ab-be79-9561f97be822",
+    "name": "Gnom (Kleriker)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "4cdbff14-0614-5ac2-ae93-a2c7a82f4e42",
+    "group_id": "d292d010-5347-5745-8c7c-f5cb5368bb50",
+    "name": "Gnom (Magier)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "30f75ddb-4698-5837-9aff-d6bdb477deb4",
+    "group_id": "fa75f043-1e73-5f43-b5ea-9642b730cca5",
+    "name": "Gnom (Mönch)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "6019b52f-b8a6-59a0-838f-b0c335ffb7b4",
+    "group_id": "8b2214e4-8691-5218-9f05-68934f51bc67",
+    "name": "Gnom (Mystiker)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "b9f299e8-a34f-5e7d-90bb-26a219e19729",
+    "group_id": "88c8651d-c231-5b72-b314-80fbfd12dd74",
+    "name": "Gnom (Paladin)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "2a2e4aaa-b4cb-580e-b6e5-0299bf5ee1ac",
+    "group_id": "ccff7870-64f2-5bca-ab76-119c2a5b16fc",
+    "name": "Gnom (Schurke)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "22916f16-dce9-531c-84d3-685f05a2392b",
+    "group_id": "a953e94b-93cc-5a8f-9992-c5e2ce6b97a8",
+    "name": "Gnom (Waldläufer)",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00"
+  },
+  {
+    "id": "8bbe8985-a7e5-5c3c-a8a4-24c633a79975",
+    "group_id": "b9ba9c44-76c2-595d-a623-9e40490eb1b5",
+    "name": "Luft",
+    "min_level": null,
+    "requires_choice_id": "3aeaec6d-0ab8-4222-ad99-5a61dd98ce47",
+    "race_id": null
+  },
+  {
+    "id": "3b455096-26bb-5fee-b173-c035da88a1ae",
+    "group_id": "b9ba9c44-76c2-595d-a623-9e40490eb1b5",
+    "name": "Erde",
+    "min_level": null,
+    "requires_choice_id": "3aeaec6d-0ab8-4222-ad99-5a61dd98ce47",
+    "race_id": null
+  },
+  {
+    "id": "29cb1c22-a723-50db-9678-a49cc96d4eb6",
+    "group_id": "b9ba9c44-76c2-595d-a623-9e40490eb1b5",
+    "name": "Feuer",
+    "min_level": null,
+    "requires_choice_id": "3aeaec6d-0ab8-4222-ad99-5a61dd98ce47",
+    "race_id": null
+  },
+  {
+    "id": "b99c3f9d-8238-55e6-b94a-f5ae5badb454",
+    "group_id": "b9ba9c44-76c2-595d-a623-9e40490eb1b5",
+    "name": "Wasser",
+    "min_level": null,
+    "requires_choice_id": "3aeaec6d-0ab8-4222-ad99-5a61dd98ce47",
+    "race_id": null
+  },
+  {
+    "id": "7bf8f332-6d46-544b-8b68-c485387be8d5",
+    "group_id": "a1197eed-f6b1-5118-a2b8-8fae03b49d46",
+    "name": "Luft",
+    "min_level": null,
+    "requires_choice_id": "0ff7a434-282c-5824-8ef5-bb834cb80e0b",
+    "race_id": null
+  },
+  {
+    "id": "569890d2-38e4-56d0-9f95-1bc77f367d64",
+    "group_id": "a1197eed-f6b1-5118-a2b8-8fae03b49d46",
+    "name": "Erde",
+    "min_level": null,
+    "requires_choice_id": "0ff7a434-282c-5824-8ef5-bb834cb80e0b",
+    "race_id": null
+  },
+  {
+    "id": "3e5e8aa0-71b3-529a-8c5e-0b8b03b55776",
+    "group_id": "a1197eed-f6b1-5118-a2b8-8fae03b49d46",
+    "name": "Feuer",
+    "min_level": null,
+    "requires_choice_id": "0ff7a434-282c-5824-8ef5-bb834cb80e0b",
+    "race_id": null
+  },
+  {
+    "id": "f084bf85-3f44-5d6d-9af9-9ff551ab926e",
+    "group_id": "a1197eed-f6b1-5118-a2b8-8fae03b49d46",
+    "name": "Wasser",
+    "min_level": null,
+    "requires_choice_id": "0ff7a434-282c-5824-8ef5-bb834cb80e0b",
+    "race_id": null
   }
 ]

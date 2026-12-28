@@ -313,5 +313,12 @@
     "companion_kind": "animal_companion",
     "creature_type": "Tier",
     "source": "Hausregel: Ausbauregeln X – Wildnis (nicht im PRD; Werte nach aonprd \"Grizzly Bear\")"
+  },
+  {
+    "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
+    "code": "gnom",
+    "name": "Gnom",
+    "short_description": "+2 KON, +2 CHA, −2 STÄ; Klein; Dämmersicht; Eifrig; Geschärfte Sinne; Gnomenmagie; Illusionsresistenz; Verteidigungsschulung.",
+    "source": "Ausbauregeln III: Völker"
   }
 ]

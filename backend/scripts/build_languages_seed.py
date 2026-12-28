@@ -56,6 +56,7 @@ LANGUAGES: dict[str, tuple[bool, str]] = {
 }
 
 RACE_IDS = {
+    "Gnom": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
     "Mensch": "c3bdea88-535d-41d7-8b0e-32be4ffb2166",
     "Halbling": "30f7fc31-3ea1-43a2-b161-f745e71ff563",
     "Halb-Ork": "88d38c58-be34-42e6-b4a5-08704bc97cb8",
@@ -69,6 +70,10 @@ RACE_IDS = {
 # non-secret language (`any_bonus_language` on base_races.json).
 RACE_LANGUAGES: dict[str, tuple[list[str], list[str]]] = {
     "Mensch": (["Gemeinsprache"], []),
+    "Gnom": (
+        ["Gemeinsprache", "Gnomisch", "Sylvanisch"],
+        ["Drakonisch", "Elfisch", "Goblinisch", "Orkisch", "Riesisch", "Zwergisch"],
+    ),
     "Halbling": (["Gemeinsprache", "Halblingisch"], ["Elfisch", "Gnomisch", "Goblinisch", "Zwergisch"]),
     "Halb-Ork": (["Gemeinsprache", "Orkisch"], ["Drakonisch", "Riesisch", "Gnoll", "Goblinisch", "Abyssisch"]),
     "Elf": (

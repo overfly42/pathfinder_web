@@ -395,6 +395,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         feat_pick_counts=Counter([*character.feat_ids, *species_feat_ids]),
         feat_manifestation_picks=_feat_manifestation_picks(character),
         granted_ability_ids=granted_ability_ids,
+        race_ability_ids=frozenset(race_ability_ids),
         granting_root_ids_by_ability=granting_root_ids_by_ability,
         active_effects=character.effects,
         gear_item_ids=frozenset(g.item_id for g in character.gear),
@@ -484,6 +485,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         + granted_ability_modifiers(context, target=ModifierTarget.CLIMB_SPEED)
         + granted_ability_modifiers(context, target=ModifierTarget.FLY_SPEED)
         + granted_ability_modifiers(context, target=ModifierTarget.BURROW_SPEED)
+        + granted_ability_modifiers(context, target=ModifierTarget.ENERGY_RESISTANCE)
         + size_modifiers(size)
         + familiar_master_modifiers(context)
         + (companion.modifiers if companion else [])

@@ -78,6 +78,10 @@ class CharacterContext:
     # context.granted_ability_ids`) still works unchanged — `Counter` is a
     # `dict` subclass.
     granted_ability_ids: Counter[UUID] = field(default_factory=Counter)
+    # The race abilities the character actually has (alternate traits
+    # swapped in) — for a class power a racial trait changes (the Gnom's
+    # Pyromane raising the fire bloodline). Only set for the sheet's context.
+    race_ability_ids: frozenset[UUID] = frozenset()
     # Which root class(es) granted each of `granted_ability_ids` (a real
     # class level, or the Sekundärklasse track's own class) — raw
     # composition, for the rare handler whose result depends on *who*
