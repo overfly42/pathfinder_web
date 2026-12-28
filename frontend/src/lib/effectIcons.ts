@@ -13,9 +13,10 @@ export const SOURCE_TYPE_ICONS: Record<EffectSourceType, string> = {
   spell: '✨',
   class_ability: '⚔️',
   feat: '🎯',
+  custom: CONDITION_TYPE_ICONS.poison,
 };
 
 export function iconForActiveEffect(effect: ActiveEffect): string {
-  if (effect.sourceType === 'condition' && effect.conditionType) return CONDITION_TYPE_ICONS[effect.conditionType];
+  if (effect.conditionType) return CONDITION_TYPE_ICONS[effect.conditionType];
   return SOURCE_TYPE_ICONS[effect.sourceType];
 }

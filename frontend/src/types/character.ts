@@ -14,9 +14,10 @@ export interface AbilityScore {
   score: number;
   mod: string;
   /** Ability damage/drain/burn already subtracted from `score` — shown as an annotation so the
-   *  penalty stays visible even though nothing removes it when its source effect is cured (see
-   *  roadmap.md §5's open item; always 0 today, no handler writes to it yet). */
+   *  penalty stays visible even though nothing removes it when its source effect is cured. */
   damage: number;
+  /** `damage` split by kind; absent for the fixture characters. */
+  damageByKind?: { damage: number; drain: number };
   /** What moved `score` away from its race/gear/ability-damage baseline — a feat/trait/active-
    *  effect bonus or penalty (e.g. Erschöpft's -2 ST/GE). Absent when nothing did; the baseline
    *  itself isn't itemized further (race/flex/gear/damage collapse into one "Basis" line), same
@@ -424,7 +425,20 @@ export interface EffectsView {
   effectsAvailable: EffectDef[];
 }
 
-export type EffectSourceType = 'spell' | 'class_ability' | 'condition' | 'feat';
+export type EffectSourceType = 'spell' | 'class_ability' | 'condition' | 'feat' | 'custom';
+
+/** What a custom poison/disease (`sourceType: 'custom'`) does on a failed save. */
+export interface Affliction {
+  saveType: 'fort' | 'reflex' | 'will';
+  saveDc: number;
+  /** Ability key ("ST", "GE", ...). */
+  ability: string;
+  damageKind: 'damage' | 'drain';
+  /** A plain number ("1") or dice ("1W3"). */
+  damageDice: string;
+  /** Saves left before it ends on its own, `null` without a cap. */
+  savesRemaining: number | null;
+}
 export type ConditionType = 'condition' | 'poison' | 'disease';
 
 /** One row from the shared condition/poison/disease catalog (`/api/conditions`) — same for every
@@ -519,9 +533,11 @@ export interface ActiveEffect {
   id: string;
   sourceType: EffectSourceType;
   sourceId: string;
-  /** Only set when `sourceType` is `'condition'` — spells/class abilities have no equivalent
+  /** Only set when `sourceType` is `'condition'` or `'custom'` — spells/class abilities have no equivalent
    *  subcategory. Used to pick the right icon without a second lookup into the catalog. */
   conditionType: ConditionType | null;
+  /** Set only for `sourceType: 'custom'`. */
+  affliction?: Affliction | null;
   /** Already names the picked options for a "pick N" effect ("Tieraspekt: Bär, Falke"). */
   name: string;
   /** The picked `EffectOption` keys — empty for every other effect. */

@@ -1,3 +1,4 @@
+import re
 from typing import Literal
 from uuid import UUID
 
@@ -700,6 +701,50 @@ class EffectActivate(BaseModel):
     creature_id: UUID | None = None
 
 
+class CustomAfflictionCreate(BaseModel):
+    """Body for `POST /api/characters/{id}/afflictions` — a poison/disease
+    typed in for this one character, without a catalog row (see
+    `models.effect.CharacterEffect`'s docstring for the fields)."""
+
+    name: str = Field(max_length=255)
+    type: Literal["poison", "disease"]
+    save_type: Literal["fort", "reflex", "will"]
+    save_dc: int = Field(ge=0, le=100)
+    damage_ability: Literal["ST", "GE", "KO", "IN", "WE", "CH"]
+    damage_kind: Literal["damage", "drain"]
+    damage_dice: str = Field(max_length=16)
+    frequency_rounds: int = Field(ge=1, le=2_000_000_000)
+    incubation_remaining: int | None = Field(default=None, ge=0, le=2_000_000_000)
+    saves_total: int | None = Field(default=None, ge=1, le=1000)
+    successes_required: int | None = Field(default=None, ge=1, le=1000)
+
+    @field_validator("name")
+    @classmethod
+    def name_must_not_be_blank(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("name must not be blank")
+        return stripped
+
+    @field_validator("damage_dice")
+    @classmethod
+    def damage_dice_must_be_number_or_dice(cls, value: str) -> str:
+        """"1" or "1W3"/"2w4+1" (stored with a capital W; "d" works too)."""
+        normalized = value.replace(" ", "").upper().replace("D", "W")
+        if not re.fullmatch(r"[1-9][0-9]?|([1-9][0-9]?)?W[1-9][0-9]{0,2}([+-][0-9]{1,2})?", normalized):
+            raise ValueError("damage_dice must be a number or dice like 1W3")
+        return normalized
+
+
+class AbilityDamageUpdate(BaseModel):
+    """Body for `PUT /api/characters/{id}/ability-damage` — sets one
+    ability's running damage or drain total (e.g. after a healing spell)."""
+
+    ability: Literal["ST", "GE", "KO", "IN", "WE", "CH"]
+    kind: Literal["damage", "drain"]
+    amount: int = Field(ge=0, le=100)
+
+
 class EffectSaveResult(BaseModel):
     """Body for `POST /api/characters/{id}/effects/{effect_id}/save-result`
     — records the outcome of one of an effect's periodic saves (poison/
@@ -707,12 +752,14 @@ class EffectSaveResult(BaseModel):
     effect once it reaches `successes_required`); failure resets
     `successes_current` to 0 without changing `level` (a failed save doesn't
     escalate severity). Either way `next_check_in` resets to
-    `frequency_rounds`. Only updates the row's own state — the resulting
-    stat impact stays computed at sheet-read time via `EFFECT_HANDLERS` off
-    whatever the row currently holds, same composition-vs-computation split
-    as everywhere else, not a mutation triggered from here."""
+    `frequency_rounds`.
+
+    A failed save against a custom poison/disease also adds its ability
+    damage to the character; `damage_amount` is the rolled value, required
+    exactly when the effect's `damage_dice` isn't a plain number."""
 
     success: bool
+    damage_amount: int | None = Field(default=None, ge=0, le=100)
 
 
 class AdvanceTime(BaseModel):
@@ -722,7 +769,8 @@ class AdvanceTime(BaseModel):
     is a full rest — plain-duration effects clear (matches the old mock's
     "+1 Tag includes a rest") but frequency-tracked ones (poison/disease)
     don't, since surviving a rest is correct PF1e behavior for those, unlike
-    the old mock's blanket clear."""
+    the old mock's blanket clear; their countdowns advance by a day instead,
+    and ability damage heals by 1 per ability."""
 
     unit: Literal["round", "minute", "hour", "day"]
 

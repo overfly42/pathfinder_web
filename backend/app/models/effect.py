@@ -94,7 +94,16 @@ class CharacterEffect(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     rules apply (Bestiengestalt II, …). Both set or both `None`. The row's
     own `source_id` stays the source — Tiergestalt or the cast spell — so a
     handler that only applies to Tiergestalt (Kraftvolle Tiergestalt, the
-    Druide's favored-class bonus) can check it (`rules/forms.py`)."""
+    Druide's favored-class bonus) can check it (`rules/forms.py`).
+
+    `source_type="custom"` (2026-12-28) is a poison/disease the player typed
+    in for this one character: no catalog row, `source_id` is a random id no
+    handler knows, and the `custom_*`/`save_*`/`damage_*` columns describe it
+    (`None` for every other source). `damage_dice` is a plain number ("1",
+    applied automatically on a failed save) or a dice text ("1W3", rolled at
+    the table and sent with the save result; the server never rolls).
+    `saves_remaining` counts down with every save, whatever its outcome, and
+    ends the effect at 0; `None` means no cap."""
 
     __tablename__ = "character_effects"
 
@@ -120,6 +129,18 @@ class CharacterEffect(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     form_spell_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("base_spells.id"), nullable=True
     )
+
+    custom_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # "poison"/"disease", same tags as `BaseCondition.type`.
+    custom_type: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    # "fort"/"reflex"/"will".
+    save_type: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    save_dc: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # "ST"/"GE"/... and "damage"/"drain", as on `CharacterAbilityDamage`.
+    damage_ability: Mapped[str | None] = mapped_column(String(2), nullable=True)
+    damage_kind: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    damage_dice: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    saves_remaining: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     options: Mapped[list["CharacterEffectOption"]] = relationship(cascade="all, delete-orphan", lazy="selectin")
     creature: Mapped["BaseCreature | None"] = relationship(lazy="selectin")

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { EffectOption, EffectSourceType, FormChoices } from '../../types/character';
-import { ROUNDS_PER_UNIT, TIME_UNIT_LABELS, roundsToUnitValue, type TimeUnit } from '../../lib/time';
+import { fieldToRounds, roundsToUnitValue, type UnitField } from '../../lib/time';
+import { UnitValueField } from './UnitValueField';
 
 /** One entry from the effects panel's "available" list (spell/class ability/condition) that the
  *  player picked to activate. `default*` fields are set for `sourceType === 'condition'` from
@@ -53,50 +54,12 @@ export interface TargetItemOption {
   name: string;
 }
 
-interface UnitField {
-  value: string;
-  unit: TimeUnit;
-}
-
 const EMPTY_FIELD: UnitField = { value: '', unit: 'round' };
 
 function fieldFromRounds(rounds: number | null | undefined): UnitField {
   if (rounds == null) return EMPTY_FIELD;
   const { value, unit } = roundsToUnitValue(rounds);
   return { value: String(value), unit };
-}
-
-function fieldToRounds(field: UnitField): number | null {
-  if (!field.value.trim()) return null;
-  const parsed = parseInt(field.value, 10);
-  return Number.isFinite(parsed) ? parsed * ROUNDS_PER_UNIT[field.unit] : null;
-}
-
-interface UnitValueFieldProps {
-  label: string;
-  field: UnitField;
-  onChange: (field: UnitField) => void;
-}
-
-function UnitValueField({ label, field, onChange }: UnitValueFieldProps) {
-  return (
-    <div className="activate-effect-field">
-      <div className="detail-label">{label}</div>
-      <div className="activate-effect-value-row">
-        <input
-          type="number"
-          min={0}
-          value={field.value}
-          onChange={(e) => onChange({ ...field, value: e.target.value })}
-        />
-        <select value={field.unit} onChange={(e) => onChange({ ...field, unit: e.target.value as TimeUnit })}>
-          {(Object.entries(TIME_UNIT_LABELS) as [TimeUnit, string][]).map(([unit, unitLabel]) => (
-            <option key={unit} value={unit}>{unitLabel}</option>
-          ))}
-        </select>
-      </div>
-    </div>
-  );
 }
 
 interface ActivateEffectModalProps {

@@ -63,10 +63,8 @@ def ability_damage_totals(character: Character) -> dict[str, int]:
     """Ability damage/drain/burn (`CharacterAbilityDamage`, roadmap.md §5's
     open item) summed per ability — all three `kind`s reduce the score the
     same way for modifier purposes, only their recovery differs (see that
-    model's docstring), so this doesn't need to distinguish them. Empty
-    today since nothing writes to the table yet (no `EFFECT_HANDLERS` entry
-    applies poison/disease ability damage) — every character's total is 0
-    until that handler exists, which is the intended, honest default."""
+    model's docstring), so this doesn't need to distinguish them. Written
+    through `rules/ability_damage.py`."""
     totals: dict[str, int] = {}
     for row in character.ability_damage:
         totals[row.ability] = totals.get(row.ability, 0) + row.amount
@@ -91,5 +89,5 @@ def full_effective_ability_scores(
     for key, bonus in gear_ability_bonuses(db, character).items():
         scores[key] = scores.get(key, 0) + bonus
     for key, amount in ability_damage_totals(character).items():
-        scores[key] = scores.get(key, 0) - amount
+        scores[key] = max(0, scores.get(key, 0) - amount)
     return scores

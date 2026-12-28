@@ -6,6 +6,8 @@ import type {
   ConditionType,
 } from '../../types/character';
 import { CONDITION_TYPE_ICONS, SOURCE_TYPE_ICONS, iconForActiveEffect } from '../../lib/effectIcons';
+import { DAMAGE_KIND_LABELS, SAVE_TYPE_LABELS } from '../../lib/affliction';
+import { formatRounds } from '../../lib/time';
 import { Panel } from '../primitives/Panel';
 import type { TimeUnit } from './EffectsPanel';
 import type { AvailableEntry } from './ActivateEffectModal';
@@ -33,14 +35,18 @@ interface ActiveEffectSealProps {
 
 function ActiveEffectSeal({ effect, onRemove, onSaveResult }: ActiveEffectSealProps) {
   const isFrequencyTracked = effect.frequencyRounds != null;
+  const isIncubating = isFrequencyTracked && (effect.incubationRemaining ?? 0) > 0;
+  const { affliction } = effect;
 
   let ribbon: string;
   if (!effect.removable) {
     // Item-granted (`_build_item_granted_effects` on the backend): stays on for as long as the
     // gear is equipped, no duration to count down and nothing here to remove independently.
     ribbon = 'Solange ausgerüstet';
+  } else if (isIncubating) {
+    ribbon = `Inkubation: noch ${formatRounds(effect.incubationRemaining ?? 0)}`;
   } else if (isFrequencyTracked) {
-    ribbon = `Rettungswurf in ${effect.nextCheckIn ?? 0} ${effect.nextCheckIn === 1 ? 'Rd.' : 'Rd.'}`;
+    ribbon = effect.nextCheckIn ? `Nächster Wurf: ${formatRounds(effect.nextCheckIn)}` : 'Rettungswurf fällig';
   } else if (effect.durationRemaining != null) {
     ribbon = `${effect.durationRemaining} ${effect.durationRemaining === 1 ? 'Runde' : 'Runden'}`;
   } else if (effect.incubationRemaining != null) {
@@ -64,7 +70,16 @@ function ActiveEffectSeal({ effect, onRemove, onSaveResult }: ActiveEffectSealPr
       </div>
       <div className="seal-name">{effect.name}</div>
       <div className="seal-ribbon">{ribbon}</div>
-      {isFrequencyTracked && (
+      {affliction && (
+        <div className="seal-affliction">
+          <div>{SAVE_TYPE_LABELS[affliction.saveType]} SG {affliction.saveDc}</div>
+          <div>{affliction.damageDice} {affliction.ability}-{DAMAGE_KIND_LABELS[affliction.damageKind]}</div>
+          {affliction.savesRemaining != null && (
+            <div>noch {affliction.savesRemaining} {affliction.savesRemaining === 1 ? 'Wurf' : 'Würfe'}</div>
+          )}
+        </div>
+      )}
+      {isFrequencyTracked && !(affliction && isIncubating) && (
         <>
           {effect.successesRequired != null && (
             <div className="pip-row" title={`${effect.successesCurrent} von ${effect.successesRequired} Erfolgen`}>
@@ -130,6 +145,7 @@ interface RealEffectsPanelProps {
   onPick: (entry: AvailableEntry) => void;
   onRemove: (effectId: string) => void;
   onSaveResult: (effectId: string, success: boolean) => void;
+  onAddCustomAffliction: () => void;
 }
 
 export function RealEffectsPanel({
@@ -148,6 +164,7 @@ export function RealEffectsPanel({
   onPick,
   onRemove,
   onSaveResult,
+  onAddCustomAffliction,
 }: RealEffectsPanelProps) {
   const hint = `${activeEffects.length} aktiv · ${conditionsCatalog.length} im Kompendium`;
 
@@ -297,6 +314,8 @@ export function RealEffectsPanel({
           <ActiveEffectSeal key={effect.id} effect={effect} onRemove={onRemove} onSaveResult={onSaveResult} />
         ))}
       </div>
+
+      <button type="button" className="gear-add-btn" onClick={onAddCustomAffliction}>+ Eigenes Gift / Krankheit</button>
 
       <div className="section-label">Verfügbare Zustände, Gifte, Krankheiten &amp; mehr</div>
       <div className="effect-filter-row">

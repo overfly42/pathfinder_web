@@ -129,6 +129,7 @@ from .rules.size import (
     step_damage,
     weapon_damage,
 )
+from .rules.ability_damage import ability_damage_amount
 from .rules.context import CharacterContext
 from .rules.daily_limits import remaining_today
 from .rules.effective_scores import ability_damage_totals, full_effective_ability_scores
@@ -689,6 +690,9 @@ def build_character_sheet(character: Character, db: Session) -> dict:
                 "score": effective_scores[ability],
                 "mod": _fmt(ability_mods[ability]),
                 "damage": ability_damage.get(ability, 0),
+                "damageByKind": {
+                    kind: ability_damage_amount(character, ability, kind) for kind in ("damage", "drain")
+                },
                 **({"breakdown": ability_score_breakdowns[ability]} if ability in ability_score_breakdowns else {}),
             }
             for ability in ("ST", "GE", "KO", "IN", "WE", "CH")
@@ -2634,7 +2638,8 @@ def _build_active_effects(db: Session, character: Character, context: CharacterC
 
     ids_by_source: dict[str, set[UUID]] = {"condition": set(), "spell": set(), "class_ability": set(), "feat": set()}
     for effect in character.effects:
-        ids_by_source[effect.source_type].add(effect.source_id)
+        if effect.source_type != "custom":  # carries its own data, no catalog row
+            ids_by_source[effect.source_type].add(effect.source_id)
 
     catalogs: dict[str, dict[UUID, object]] = {
         "condition": {
@@ -2667,9 +2672,11 @@ def _build_active_effects(db: Session, character: Character, context: CharacterC
 
     result = []
     for effect in character.effects:
-        source = catalogs[effect.source_type].get(effect.source_id)
-        if source is None:
+        is_custom = effect.source_type == "custom"
+        source = None if is_custom else catalogs[effect.source_type].get(effect.source_id)
+        if source is None and not is_custom:
             continue
+        source_name = effect.custom_name if is_custom else source.name
         remaining = remaining_today(db, character, context, effect.source_id)
         # A "pick N" effect names its picks ("Tieraspekt: Bär, Falke"), a
         # form its creature ("Tiergestalt (Wilder Jäger): Leopard").
@@ -2681,13 +2688,28 @@ def _build_active_effects(db: Session, character: Character, context: CharacterC
                 "id": str(effect.id),
                 "sourceType": effect.source_type,
                 "sourceId": str(effect.source_id),
-                "name": f"{source.name}: {', '.join(option_names)}" if option_names else source.name,
+                "name": f"{source_name}: {', '.join(option_names)}" if option_names else source_name,
                 "optionIds": [str(option_id) for option_id in effect.option_ids],
-                # Only conditions carry a type ("condition"/"poison"/"disease") — spells/class
+                # Only conditions (and custom afflictions) carry a type
+                # ("condition"/"poison"/"disease") — spells/class
                 # abilities have no equivalent subcategory, so this is the one field on this
                 # dict that's frequently null. Lets the frontend pick a per-type icon without
                 # a second round trip to the conditions catalog.
-                "conditionType": source.type if effect.source_type == "condition" else None,
+                "conditionType": (
+                    effect.custom_type if is_custom else source.type if effect.source_type == "condition" else None
+                ),
+                "affliction": (
+                    {
+                        "saveType": effect.save_type,
+                        "saveDc": effect.save_dc,
+                        "ability": effect.damage_ability,
+                        "damageKind": effect.damage_kind,
+                        "damageDice": effect.damage_dice,
+                        "savesRemaining": effect.saves_remaining,
+                    }
+                    if is_custom
+                    else None
+                ),
                 "level": effect.level,
                 "targetItemId": str(effect.target_item_id) if effect.target_item_id else None,
                 "incubationRemaining": effect.incubation_remaining,

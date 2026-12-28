@@ -1128,7 +1128,21 @@ Reittiere & Vertraute" below), not as a category of effects; eidolons stay out o
       (superseded the old `..._applies_ac_penalty_and_will_bonus` test),
       `..._test_kampfrausch_daily_pool_shared_across_activations_and_auto_ends`,
       `..._test_kampfrausch_manual_end_preserves_pool_and_grants_erschoepft`.
-- [ ] **Open — not wired yet:**
+- [x] **Eigene Gifte/Krankheiten pro Charakter, 2026-12-28.** Statt der
+      sechs generischen Katalogzeilen (Punkt oben) trägt der Spieler Name,
+      Attribut, Schaden/Entzug, Höhe (fest oder Würfel), Rettungswurf + SG,
+      Frequenz, Inkubation, Wurfanzahl und nötige Erfolge frei ein
+      (`POST .../afflictions`, `CharacterEffect` mit `source_type="custom"`,
+      keine Katalogzeile). Ein Fehlschlag schreibt `CharacterAbilityDamage`
+      (`rules/ability_damage.py`); gewürfelte Werte kommen als
+      `damage_amount` mit dem Wurfergebnis, der Server würfelt nicht.
+      `saves_remaining` deckelt die Anzahl der Würfe. „+1 Tag“ heilt 1 Punkt
+      Attributsschaden je Attribut (Entzug nicht) und zählt jetzt auch
+      Inkubation/Frequenz aller Gifte/Krankheiten herunter; die Frequenz
+      läuft erst nach der Inkubation. Schaden/Entzug sind per Klick auf den
+      Abzug am Attribut korrigierbar (`PUT .../ability-damage`).
+- [ ] **Open — not wired yet** (for the *catalog* poisons/diseases; custom
+      ones above already do this, and natural healing exists)**:**
   - The actual `EFFECT_HANDLERS` entries that make a poison/disease
         *apply* ability damage (write/update `CharacterAbilityDamage` rows)
         when its frequency check fails, plus the natural-healing hook for

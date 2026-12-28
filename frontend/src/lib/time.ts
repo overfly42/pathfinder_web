@@ -26,3 +26,28 @@ export function roundsToUnitValue(rounds: number): { value: number; unit: TimeUn
   }
   return { value: rounds, unit: 'round' };
 }
+
+/** A form field holding a number as typed plus its unit. */
+export interface UnitField {
+  value: string;
+  unit: TimeUnit;
+}
+
+/** `null` for an empty or unreadable field. */
+export function fieldToRounds(field: UnitField): number | null {
+  if (!field.value.trim()) return null;
+  const parsed = parseInt(field.value, 10);
+  return Number.isFinite(parsed) ? parsed * ROUNDS_PER_UNIT[field.unit] : null;
+}
+
+/** "1 Tag", "3 Stunden", "5 Runden". */
+export function formatRounds(rounds: number): string {
+  const { value, unit } = roundsToUnitValue(rounds);
+  const [singular, plural] = {
+    round: ['Runde', 'Runden'],
+    minute: ['Minute', 'Minuten'],
+    hour: ['Stunde', 'Stunden'],
+    day: ['Tag', 'Tage'],
+  }[unit];
+  return `${value} ${value === 1 ? singular : plural}`;
+}

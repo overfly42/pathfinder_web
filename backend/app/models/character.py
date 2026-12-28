@@ -747,8 +747,9 @@ class CharacterWand(Base, UUIDPrimaryKeyMixin, TimestampMixin):
 
 class CharacterAbilityDamage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     """Running total of non-drain-from-score ability penalties per ability
-    (roadmap.md §5, table created 2026-08-05 — schema only, nothing writes
-    to it yet, see the open item there). PF1e has three distinct kinds
+    (roadmap.md §5). Written by a failed save against a custom poison/
+    disease, the manual correction on the sheet and the day tick's natural
+    healing (`rules/ability_damage.py`). PF1e has three distinct kinds
     (`kind`): temporary "damage" (heals 1 point/ability/day of full rest),
     permanent "drain" (needs restoration magic), and permanent "burn" (never
     heals) — same `ability_mod`-facing effect (subtract from the score at

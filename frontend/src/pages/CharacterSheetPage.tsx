@@ -23,13 +23,17 @@ import { ActionsPanel } from '../components/sheet/ActionsPanel';
 import { EffectsPanel, type TimeUnit } from '../components/sheet/EffectsPanel';
 import { RealEffectsPanel, type ActivateEffectInput } from '../components/sheet/RealEffectsPanel';
 import { ActivateEffectModal, type AvailableEntry } from '../components/sheet/ActivateEffectModal';
+import { AbilityDamageModal, type AbilityDamageTotals } from '../components/sheet/AbilityDamageModal';
+import { AfflictionDamageModal } from '../components/sheet/AfflictionDamageModal';
+import { CustomAfflictionModal, type CustomAfflictionInput } from '../components/sheet/CustomAfflictionModal';
 import { UseAbilityModal } from '../components/sheet/UseAbilityModal';
 import { CastSpellModal } from '../components/sheet/CastSpellModal';
 import { RestoreSpellModal } from '../components/sheet/RestoreSpellModal';
 import { ItemDetailModal } from '../components/sheet/ItemDetailModal';
-import type { ActionOption, ActivatableRef, Coins, ConditionType, Effect, EffectsView, PreparedSpellRef } from '../types/character';
+import type { AbilityScore, ActionOption, ActivatableRef, Coins, ConditionType, Effect, EffectsView, PreparedSpellRef } from '../types/character';
 import type { SearchEntry } from '../search/types';
 import { ROUNDS_PER_UNIT } from '../lib/time';
+import { needsDamageRoll } from '../lib/affliction';
 import { SOURCE_TYPE_ICONS } from '../lib/effectIcons';
 import './CharacterSheetPage.css';
 
@@ -64,6 +68,9 @@ export function CharacterSheetPage() {
   const [gearError, setGearError] = useState<string | null>(null);
   const [hpError, setHpError] = useState<string | null>(null);
   const [effectError, setEffectError] = useState<string | null>(null);
+  const [addingAffliction, setAddingAffliction] = useState(false);
+  const [failedSaveEffectId, setFailedSaveEffectId] = useState<string | null>(null);
+  const [editedAbilityDamage, setEditedAbilityDamage] = useState<AbilityScore | null>(null);
   const [spellError, setSpellError] = useState<string | null>(null);
   // Lifted out of RealEffectsPanel (same reason skillsTab/inventoryTab are lifted here): a
   // global-search jump to a catalog entry that the panel's own filter is currently hiding
@@ -743,14 +750,52 @@ export function CharacterSheetPage() {
     }
   }
 
-  async function handleSaveResult(effectId: string, success: boolean) {
+  async function handleSaveResult(effectId: string, success: boolean, damageAmount?: number) {
+    const effect = character?.activeEffects.find((entry) => entry.id === effectId);
+    if (!success && damageAmount === undefined && effect && needsDamageRoll(effect)) {
+      setFailedSaveEffectId(effectId);
+      return;
+    }
+    setFailedSaveEffectId(null);
     setEffectError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/effects/${effectId}/save-result`, { success });
+      await apiPost(`/api/characters/${currentCharacterId}/effects/${effectId}/save-result`, {
+        success,
+        damage_amount: damageAmount ?? null,
+      });
       refetch();
     } catch {
       setEffectError('Rettungswurf-Ergebnis konnte nicht gespeichert werden.');
     }
+  }
+
+  async function handleAddCustomAffliction(input: CustomAfflictionInput) {
+    setAddingAffliction(false);
+    setEffectError(null);
+    try {
+      await apiPost(`/api/characters/${currentCharacterId}/afflictions`, input);
+      refetch();
+    } catch {
+      setEffectError('Gift/Krankheit konnte nicht hinzugefügt werden.');
+    }
+  }
+
+  async function handleSaveAbilityDamage(ability: AbilityScore, totals: AbilityDamageTotals) {
+    setEditedAbilityDamage(null);
+    setEffectError(null);
+    try {
+      for (const kind of ['damage', 'drain'] as const) {
+        if (totals[kind] === (ability.damageByKind?.[kind] ?? 0)) continue;
+        await apiPut(`/api/characters/${currentCharacterId}/ability-damage`, {
+          ability: ability.key,
+          kind,
+          amount: totals[kind],
+        });
+      }
+    } catch {
+      setEffectError('Attributsschaden konnte nicht gespeichert werden.');
+    }
+    refetch();
   }
 
   async function handleAdvanceRealTime(unit: TimeUnit) {
@@ -792,6 +837,8 @@ export function CharacterSheetPage() {
     }
   }
 
+  const failedSaveEffect = character.activeEffects?.find((entry) => entry.id === failedSaveEffectId);
+
   return (
     <div className="app">
       <AppHeader character={character} effects={effectsView} conditionsCatalog={conditionsCatalog} onJump={handleJump} />
@@ -812,7 +859,10 @@ export function CharacterSheetPage() {
           {hpError && <p style={{ color: '#e29a9a' }}>{hpError}</p>}
 
           <div className="section-label">Attribute</div>
-          <AbilityScores abilities={character.abilities} />
+          <AbilityScores
+            abilities={character.abilities}
+            onEditDamage={isRealCharacter ? setEditedAbilityDamage : undefined}
+          />
 
           <SavesAndCombat saves={character.saves} combat={character.combat} weaponAttacks={character.weaponAttacks} />
 
@@ -872,6 +922,7 @@ export function CharacterSheetPage() {
               onPick={setPicked}
               onRemove={handleRemoveRealEffect}
               onSaveResult={handleSaveResult}
+              onAddCustomAffliction={() => setAddingAffliction(true)}
             />
           ) : (
             <EffectsPanel
@@ -900,6 +951,30 @@ export function CharacterSheetPage() {
         onCancel={() => setPicked(null)}
         onActivate={handleActivateAndClose}
       />
+
+      {addingAffliction && (
+        <CustomAfflictionModal
+          abilities={character.abilities}
+          onCancel={() => setAddingAffliction(false)}
+          onAdd={handleAddCustomAffliction}
+        />
+      )}
+
+      {failedSaveEffect && (
+        <AfflictionDamageModal
+          effect={failedSaveEffect}
+          onCancel={() => setFailedSaveEffectId(null)}
+          onConfirm={(amount) => handleSaveResult(failedSaveEffect.id, false, amount)}
+        />
+      )}
+
+      {editedAbilityDamage && (
+        <AbilityDamageModal
+          ability={editedAbilityDamage}
+          onCancel={() => setEditedAbilityDamage(null)}
+          onSave={(totals) => handleSaveAbilityDamage(editedAbilityDamage, totals)}
+        />
+      )}
 
       <UseAbilityModal
         entry={

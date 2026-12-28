@@ -3,7 +3,7 @@ from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Annotated
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
@@ -62,6 +62,7 @@ from ..models import (
     CharacterWand,
     User,
 )
+from ..rules.ability_damage import add_ability_damage, heal_ability_damage_for_day, set_ability_damage
 from ..rules.alignment import alignment_conflicts
 from ..rules.companions import TrickPick
 from ..rules.context import CharacterContext
@@ -120,6 +121,7 @@ from ..rules.materials import item_kind as material_item_kind
 from ..rules.weapon_abilities import is_togglable
 from ..rules.item_value import cp_to_coins, gp_to_cp
 from ..schemas.character import (
+    AbilityDamageUpdate,
     AdvanceTime,
     AlignmentUpdate,
     CompanionArchetypeUpdate,
@@ -130,6 +132,7 @@ from ..schemas.character import (
     CharacterUpdate,
     ClassSelection,
     CoinsUpdate,
+    CustomAfflictionCreate,
     EffectActivate,
     EffectRead,
     EffectSaveResult,
@@ -2072,6 +2075,26 @@ def rest(character_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Charact
 
 
 ROUND_CONVERSION = {"round": 1, "minute": 10, "hour": 600}
+ROUNDS_PER_DAY = 24 * ROUND_CONVERSION["hour"]
+
+
+def _first_check_in(frequency_rounds: int | None, incubation_remaining: int | None) -> int | None:
+    """The first periodic save is due when the incubation ends, or after one
+    frequency interval without one."""
+    return 0 if frequency_rounds is not None and incubation_remaining else frequency_rounds
+
+
+def _tick_effect(effect: CharacterEffect, rounds: int) -> None:
+    """Advances one effect's countdowns. The save countdown only starts once
+    the incubation is over, with whatever is left of `rounds`."""
+    after_incubation = rounds
+    if effect.incubation_remaining is not None:
+        after_incubation = max(0, rounds - effect.incubation_remaining)
+        effect.incubation_remaining = max(0, effect.incubation_remaining - rounds)
+    if effect.duration_remaining is not None:
+        effect.duration_remaining = max(0, effect.duration_remaining - rounds)
+    if effect.next_check_in is not None:
+        effect.next_check_in = max(0, effect.next_check_in - after_incubation)
 
 
 def _get_character_effect(character: Character, effect_id: UUID) -> CharacterEffect:
@@ -2239,7 +2262,7 @@ def activate_effect(
         incubation_remaining=body.incubation_remaining,
         duration_remaining=body.duration_remaining,
         frequency_rounds=body.frequency_rounds,
-        next_check_in=body.frequency_rounds,
+        next_check_in=_first_check_in(body.frequency_rounds, body.incubation_remaining),
         successes_required=body.successes_required,
         target_item_id=body.target_item_id,
         options=[CharacterEffectOption(option_ability_id=option_id) for option_id in body.option_ids],
@@ -2270,6 +2293,49 @@ def activate_effect(
     return effect
 
 
+@router.post("/{character_id}/afflictions", response_model=EffectRead, status_code=201)
+def add_custom_affliction(
+    character_id: UUID, body: CustomAfflictionCreate, db: Annotated[Session, Depends(get_db)]
+) -> CharacterEffect:
+    """A poison/disease the player describes themselves, for this character
+    only. From here on it is an ordinary active effect: `advance-time`,
+    `save-result` and `DELETE .../effects/{id}` all apply to it."""
+    character = db.get(Character, character_id)
+    if character is None:
+        raise HTTPException(status_code=404, detail="Character not found")
+    effect = CharacterEffect(
+        source_type="custom",
+        source_id=uuid4(),
+        custom_name=body.name,
+        custom_type=body.type,
+        save_type=body.save_type,
+        save_dc=body.save_dc,
+        damage_ability=body.damage_ability,
+        damage_kind=body.damage_kind,
+        damage_dice=body.damage_dice,
+        incubation_remaining=body.incubation_remaining,
+        frequency_rounds=body.frequency_rounds,
+        next_check_in=_first_check_in(body.frequency_rounds, body.incubation_remaining),
+        saves_remaining=body.saves_total,
+        successes_required=body.successes_required,
+    )
+    character.effects.append(effect)
+    db.commit()
+    db.refresh(effect)
+    return effect
+
+
+@router.put("/{character_id}/ability-damage", status_code=204)
+def update_ability_damage(
+    character_id: UUID, body: AbilityDamageUpdate, db: Annotated[Session, Depends(get_db)]
+) -> None:
+    character = db.get(Character, character_id)
+    if character is None:
+        raise HTTPException(status_code=404, detail="Character not found")
+    set_ability_damage(character, body.ability, body.kind, body.amount)
+    db.commit()
+
+
 @router.delete("/{character_id}/effects/{effect_id}", status_code=204)
 def remove_effect(character_id: UUID, effect_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
     character = db.get(Character, character_id)
@@ -2291,6 +2357,12 @@ def record_effect_save_result(
     if effect.frequency_rounds is None:
         raise HTTPException(status_code=422, detail="This effect has no periodic save to record")
 
+    if not body.success and effect.damage_ability is not None:
+        amount = int(effect.damage_dice) if effect.damage_dice.isdigit() else body.damage_amount
+        if amount is None:
+            raise HTTPException(status_code=422, detail="damage_amount is required for rolled damage")
+        add_ability_damage(character, effect.damage_ability, effect.damage_kind, amount)
+
     effect.next_check_in = effect.frequency_rounds
     cured = False
     if body.success:
@@ -2298,12 +2370,15 @@ def record_effect_save_result(
         cured = effect.successes_required is not None and effect.successes_current >= effect.successes_required
     else:
         effect.successes_current = 0
+    if effect.saves_remaining is not None:
+        effect.saves_remaining = max(0, effect.saves_remaining - 1)
+    ended = cured or effect.saves_remaining == 0
 
     # Built from the still-attached, not-yet-committed row rather than
-    # returned after commit: if `cured`, the row is about to be deleted, and
+    # returned after commit: if `ended`, the row is about to be deleted, and
     # a deleted-then-expired ORM instance can't be re-read for serialization.
     result = EffectRead.model_validate(effect)
-    if cured:
+    if ended:
         db.delete(effect)
     db.commit()
     return result
@@ -2320,9 +2395,9 @@ def advance_time(
     preparations/`DAILY_LIMITS` pools all reset (`_reset_gear_daily_uses`,
     same reset `POST .../rest` does — this is the only "advance a day" action
     the real-character UI actually calls, `POST .../rest` itself has no
-    button wired to it); frequency-tracked effects (poison/disease) are left
-    alone, since surviving a rest is correct PF1e behavior for those, unlike
-    the old mock's blanket clear. So are `COMPANION_EFFECT_IDS` effects (the
+    button wired to it) and ability damage heals by 1 per ability;
+    frequency-tracked effects (poison/disease) survive the rest, as in PF1e,
+    and only have their countdowns advanced by a day. Also kept are `COMPANION_EFFECT_IDS` effects (the
     Jäger's aspect on the companion lasts until changed).
 
     For a real round/minute/hour tick, an effect registered in
@@ -2342,23 +2417,21 @@ def advance_time(
         _reset_gear_daily_uses(db, character)
         reset_daily_limits(db, character)
         reset_spell_preparations(db, character)
+        heal_ability_damage_for_day(character)
         for effect in character.effects:
             if effect.frequency_rounds is None and effect.source_id not in COMPANION_EFFECT_IDS:
                 follow_up = _expire_effect(db, character, effect)
                 if follow_up is not None:
                     remaining.append(follow_up)
             else:
+                if effect.frequency_rounds is not None:
+                    _tick_effect(effect, ROUNDS_PER_DAY)
                 remaining.append(effect)
     else:
         rounds = ROUND_CONVERSION[body.unit]
         context = _ability_context(db, character)
         for effect in character.effects:
-            if effect.incubation_remaining is not None:
-                effect.incubation_remaining = max(0, effect.incubation_remaining - rounds)
-            if effect.duration_remaining is not None:
-                effect.duration_remaining = max(0, effect.duration_remaining - rounds)
-            if effect.next_check_in is not None:
-                effect.next_check_in = max(0, effect.next_check_in - rounds)
+            _tick_effect(effect, rounds)
 
             # `POOL_COST_AT_ACTIVATION` ids (e.g. Arkaner Vorrat's weapon
             # buff) already paid their pool cost once, in full, at
