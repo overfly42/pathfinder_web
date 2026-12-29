@@ -20,7 +20,8 @@ computed stat instead of a separate handler dict per stat (see the
 CLAUDE.md-guided design discussion this followed). `target_id` disambiguates
 within a `target` that isn't a single fixed slot: which ability score
 (`"ST"`/`"GE"`/...) for `SCORE`, or `None` for a player-chosen one (e.g.
-Human's flex bonus); which skill (`BaseSkill.id` as `str`) for `SKILL`.
+Human's flex bonus); which skill (`BaseSkill.id` as `str`) for `SKILL`, or `None` for every
+skill (Feste Hoffnung).
 `AC`/`SPEED`/`SAVE_*` each have exactly one slot, so `target_id` stays `None`
 for those. `SAVE_*`/`SKILL` have no producing handler yet — reserved, same
 "inert until used" state the stacking-type comment above already documents

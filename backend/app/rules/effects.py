@@ -241,6 +241,31 @@ def _size_change_scores(spell_id: UUID, name: str, plus: str, minus: str) -> Cal
     return handler
 
 
+# Feste Hoffnung (Good Hope, `base_spells.json` id 03c4b42b-…). PRD text:
+# "Moralbonus von +2 auf Rettungs-, Angriffs-, Attributs-, Fertigkeits- und
+# Schadenswürfe mit einer Waffe" — flat, presence not sum. INITIATIVE is
+# included because an initiative roll is a Dexterity check, CMB because a
+# combat maneuver is an attack roll. Other ability checks have no value on
+# the sheet to add to.
+FESTE_HOFFNUNG_SPELL_ID = UUID("03c4b42b-ce5d-5b42-a18f-84e2a9ad3637")
+_FESTE_HOFFNUNG_TARGETS = (
+    ModifierTarget.SAVE_FORT,
+    ModifierTarget.SAVE_REF,
+    ModifierTarget.SAVE_WILL,
+    ModifierTarget.ANY_ATTACK,
+    ModifierTarget.ANY_DAMAGE,
+    ModifierTarget.CMB,
+    ModifierTarget.INITIATIVE,
+    ModifierTarget.SKILL,  # no `target_id`: every skill
+)
+
+
+def _feste_hoffnung(context: CharacterContext) -> list[Modifier]:
+    if not context.has_active(FESTE_HOFFNUNG_SPELL_ID):
+        return []
+    return [Modifier(source="Feste Hoffnung", type="morale", value=2, target=target) for target in _FESTE_HOFFNUNG_TARGETS]
+
+
 EFFECT_HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     ERSCHOPFT_CONDITION_ID: _erschoepft,
     DEFENSIV_KAEMPFEN_CONDITION_ID: _defensiv_kaempfen,
@@ -250,6 +275,7 @@ EFFECT_HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     SCHILD_DES_GLAUBENS_SPELL_ID: _schild_des_glaubens,
     RINDENHAUT_SPELL_ID: _rindenhaut,
     KATZENHAFTE_ANMUT_SPELL_ID: _katzenhafte_anmut,
+    FESTE_HOFFNUNG_SPELL_ID: _feste_hoffnung,
     PERSON_VERGROESSERN_SPELL_ID: _size_change_scores(PERSON_VERGROESSERN_SPELL_ID, "Person vergrößern", "ST", "GE"),
     PERSON_VERKLEINERN_SPELL_ID: _size_change_scores(PERSON_VERKLEINERN_SPELL_ID, "Person verkleinern", "GE", "ST"),
 }

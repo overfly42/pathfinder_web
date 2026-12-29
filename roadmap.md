@@ -3094,11 +3094,11 @@ hinzufügen"), party-wide rest and time outside combat.
 Order (decided 2026-11-13): 11 → 12 → 13 thin → 14 → 13 thick.
 
 ## Found during game
-- Ringkampf fehlt
-- Kosten Amulet der natürlichen Rüstung
-- Armschienen der natürlichen Rüstung
-- Zauber Feste Hoffnung fehlt
-- Freie gifte
+[] Ringkampf fehlt
+[] Kosten Amulet der natürlichen Rüstung
+[] Armschienen der natürlichen Rüstung
+[x] Zauber Feste Hoffnung fehlt
+[x] Freie gifte
 
 ## Explicitly out of scope here
 

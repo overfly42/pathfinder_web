@@ -601,21 +601,26 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         fly_maneuverability = form.fly_maneuverability
     # A climb/swim speed from any source carries a +8 Volksbonus on the
     # matching skill (`movement_mode_skill_modifiers`). Folded into
-    # `groups`/`stacked` here, after the speeds are known but before
+    # `groups` here, after the speeds are known but before
     # `_build_skills` reads them below.
     for modifier in movement_mode_skill_modifiers(climb_speed=climb_speed, swim_speed=swim_speed):
-        key = (modifier.target, modifier.target_id)
-        groups.setdefault(key, []).append(modifier)
-        stacked[key] = stack(groups[key])
+        groups.setdefault((modifier.target, modifier.target_id), []).append(modifier)
     gear = _build_gear(db, character)
     wands = _build_wands(db, character)
-    melee_attack_bonus = stacked.get((ModifierTarget.ATTACK, None), 0)
-    melee_damage_bonus = stacked.get((ModifierTarget.DAMAGE, None), 0)
     # Melee *and* ranged (`ModifierTarget.ANY_ATTACK`'s docstring) — added to
     # every weapon below; natural attacks are melee, so they just get it
     # folded into their melee bonus.
     any_attack_bonus = stacked.get((ModifierTarget.ANY_ATTACK, None), 0)
     any_damage_bonus = stacked.get((ModifierTarget.ANY_DAMAGE, None), 0)
+    # What melee gets *on top of* those: stacked together with them, so a
+    # same-type bonus from both (Kampfrausch's and Feste Hoffnung's morale)
+    # only counts once.
+    attack_modifiers = groups.get((ModifierTarget.ATTACK, None), [])
+    melee_attack_bonus = stack(attack_modifiers + groups.get((ModifierTarget.ANY_ATTACK, None), [])) - any_attack_bonus
+    melee_damage_bonus = (
+        stack(groups.get((ModifierTarget.DAMAGE, None), []) + groups.get((ModifierTarget.ANY_DAMAGE, None), []))
+        - any_damage_bonus
+    )
     # Teamwork-feat reminders on every melee attack (Genauer Schlag), naming
     # the master/companions who have the same feat.
     melee_attack_notes = teamwork_melee_attack_notes(*teamwork_partners(db, character, context))
@@ -653,7 +658,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         db, character, level_counts_by_root_id, ability_mods, granted_ability_ids, items
     )
     concentration = _build_concentration(db, level_counts_by_root_id, ability_mods, stacked)
-    cmb = bab + str_mod + melee_attack_bonus + stacked.get((ModifierTarget.CMB, None), 0)
+    cmb = bab + str_mod + stack(attack_modifiers + groups.get((ModifierTarget.CMB, None), []))
     notes_by_save = save_notes(granted_ability_ids)
 
     return {
@@ -746,7 +751,6 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             level_counts_by_root_id,
             ability_mods,
             total_speed,
-            stacked,
             groups,
             context,
             skill_rank_details=skill_rank_details,
@@ -1304,7 +1308,6 @@ def _build_skills(
     level_counts_by_root_id: dict[UUID, int],
     ability_mods: dict[str, int],
     total_speed: int,
-    stacked: dict[tuple[ModifierTarget, str | None], int],
     groups: dict[tuple[ModifierTarget, str | None], list[Modifier]],
     context: CharacterContext,
     *,
@@ -1391,7 +1394,11 @@ def _build_skills(
         # declared under. Keyed by the base skill id, not this row's specific
         # specialization — no handler targets one specialization yet (see
         # roadmap.md's deferred follow-up for the Wilder Seemann note below).
-        handler_bonus = stacked.get((ModifierTarget.SKILL, str(skill.id)), 0)
+        # Modifiers without a `target_id` apply to every skill (Feste Hoffnung).
+        skill_modifiers = groups.get((ModifierTarget.SKILL, str(skill.id)), []) + groups.get(
+            (ModifierTarget.SKILL, None), []
+        )
+        handler_bonus = stack(skill_modifiers)
         base_value = ranks + ab_mod + class_bonus + handler_bonus
         entry = {"key": key, "label": label, "value": _fmt(base_value)}
         # Value-origin tooltip: only the fixed components that actually
@@ -1412,7 +1419,7 @@ def _build_skills(
             breakdown.append({"label": "Klassenfertigkeit", "value": class_bonus})
         breakdown.extend(
             {"label": modifier.source, "value": modifier.value}
-            for modifier in contributing(groups.get((ModifierTarget.SKILL, str(skill.id)), []))
+            for modifier in contributing(skill_modifiers)
         )
         if breakdown:
             entry["breakdown"] = breakdown

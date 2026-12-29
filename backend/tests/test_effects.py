@@ -1,5 +1,6 @@
 from uuid import UUID
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -1177,3 +1178,57 @@ def test_luftbarriere_armor_bonus_scales_at_level_7_and_beyond(client: TestClien
     assert sheet["armorClass"] == baseline_ac + 8
     luftbarriere_bonus = next(b for b in sheet["armorClassBreakdown"] if b["label"] == "Luftbarriere")
     assert luftbarriere_bonus["value"] == 8
+
+
+FESTE_HOFFNUNG_SPELL_ID = "03c4b42b-ce5d-5b42-a18f-84e2a9ad3637"
+
+
+@pytest.mark.parametrize(("weapon", "damage_with_bonus"), [("Langschwert", "1W8+2 H"), ("Langbogen", "1W8+2 S")])
+def test_feste_hoffnung_morale_bonus_and_cap_with_kampfrausch(
+    client: TestClient, db_session: Session, weapon: str, damage_with_bonus: str
+) -> None:
+    """`_feste_hoffnung` (`rules/effects.py`): +2 morale on saves, weapon
+    attacks/damage (melee and ranged), CMB, initiative and every skill — and
+    no double-counting with Kampfrausch's own +2 morale on melee."""
+    character_id = _create_character(client, db_session)
+    seed_classes(db_session)
+    seed_class_options(db_session)
+    seed_spells(db_session)
+    item_id = _item_id(client, db_session, weapon)
+    client.post(f"/api/characters/{character_id}/gear", json={"item_id": item_id, "quantity": 1})
+    assert client.put(f"/api/characters/{character_id}/slots/hauptwaffe", json={"item_id": item_id}).status_code == 200
+
+    def values() -> dict[str, dict[str, int]]:
+        sheet = client.get(f"/api/characters/{character_id}").json()
+        return {
+            "saves": {s["key"]: int(s["value"]) for s in sheet["saves"]},
+            "skills": {s["key"]: int(s["value"]) for s in sheet["skills"]},
+            "attacks": {w["key"]: int(w["attackBonus"]) for w in sheet["weaponAttacks"]},
+            "other": {
+                "initiative": int(sheet["initiative"]),
+                "cmb": int(next(c["value"] for c in sheet["combat"] if c["key"] == "cmb")),
+            },
+        }
+
+    def damage() -> str:
+        sheet = client.get(f"/api/characters/{character_id}").json()
+        return next(w["damage"] for w in sheet["weaponAttacks"] if w["key"] == "hauptwaffe")
+
+    before = values()
+    assert "hauptwaffe" in before["attacks"]
+    sheet = client.get(f"/api/characters/{character_id}").json()
+    offered = next(s for s in sheet["externalSpells"] if s["key"] == FESTE_HOFFNUNG_SPELL_ID)
+    assert offered["durationRoundsPerLevel"] == 10
+
+    effect = {"source_type": "spell", "source_id": FESTE_HOFFNUNG_SPELL_ID, "level": 7, "duration_remaining": 70}
+    assert client.post(f"/api/characters/{character_id}/effects", json=effect).status_code == 201
+    plus_two = {group: {key: value + 2 for key, value in rows.items()} for group, rows in before.items()}
+    assert values() == plus_two
+    assert damage() == damage_with_bonus
+
+    # A second casting is the same morale bonus, and so is Kampfrausch's.
+    client.post(f"/api/characters/{character_id}/effects", json=effect)
+    rage = {"source_type": "class_ability", "source_id": KAMPFRAUSCH_ENTFESSELTER_BARBAR_ID}
+    assert client.post(f"/api/characters/{character_id}/effects", json=rage).status_code == 201
+    assert values() == plus_two
+    assert damage() == damage_with_bonus

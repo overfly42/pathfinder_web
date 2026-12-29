@@ -592,8 +592,8 @@ relevanten Handler auf):
 
 ## Effekt-Handler-Inventar (`EFFECT_HANDLERS` / weapon `HANDLERS`) — noch offen
 
-**Stand 2026-12-25:** `rules/effects.py`s `EFFECT_HANDLERS` enthält 10
-Einträge (3 Zustände, 7 Zauber); Klassenfähigkeiten haben ihre Handler in
+**Stand 2026-12-29:** `rules/effects.py`s `EFFECT_HANDLERS` enthält 11
+Einträge (3 Zustände, 8 Zauber); Klassenfähigkeiten haben ihre Handler in
 `rules/classes/`. Von 35 Zuständen sind 3 verdrahtet, von 35 Giften und 11
 Krankheiten keine, von 124 aktivierbaren Klassenfähigkeiten 27. Weiterhin ist `rules/weapon_abilities.py`s
 eigenes `HANDLERS` für Zornig/Kräftigend nicht befüllt (nur Energieschaden). Composition
