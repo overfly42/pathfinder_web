@@ -5842,6 +5842,16 @@
     "masterwork_price_delta": null
   },
   {
+    "id": "b1915dac-613f-5953-9d6d-017bdda26912",
+    "name": "Armschienen der mächtigen Fäuste",
+    "category": "wondrous",
+    "price": 8000.0,
+    "slot": "handgelenke",
+    "weight_lb": null,
+    "description": "Preis: 8.000 GM (+1), 32.000 GM (+2), 72.000 GM (+3), 128.000 GM (+4), 200.000 GM (+5). Hausregel, kein Gegenstand aus dem Regelwerk: Diese Armschienen wirken wie ein Amulett der mächtigen Fäuste, kosten aber das Doppelte und lassen dafür den Platz am Hals frei. Sie verleihen einen Verbesserungsbonus von +1 bis +5 auf Angriffs- und Schadenswürfe bei waffenlosen Angriffen und bei Angriffen mit natürlichen Waffen. Der Bonus ist nicht mit dem eines Amuletts der mächtigen Fäuste kumulativ, es zählt nur der höhere.",
+    "masterwork_price_delta": null
+  },
+  {
     "id": "52f7e1b5-5e16-51d3-ab26-7b756d26d7ca",
     "name": "Rüstungsarmschienen",
     "category": "wondrous",

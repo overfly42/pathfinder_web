@@ -27,7 +27,12 @@ from .modifiers import Modifier, ModifierTarget
 from .skill_ids import SCHWIMMEN_SKILL_ID
 
 AMULETT_DER_NATUERLICHEN_RUESTUNG = UUID("79c4612e-064d-5bac-b068-2a9d5bd74e0c")
+AMULETT_DER_MAECHTIGEN_FAEUSTE = UUID("b3ad668c-de5b-5ad9-bd47-3905daaddb63")
+# House rule: the amulet's effect for the wrist slot at twice its price.
+ARMSCHIENEN_DER_MAECHTIGEN_FAEUSTE = UUID("b1915dac-613f-5953-9d6d-017bdda26912")
 RESISTENZUMHANG = UUID("79dd49d1-907f-536f-a367-f0517c1954a8")
+# The weapon row a character equips to fight unarmed.
+WAFFENLOSER_SCHLAG_ITEM_ID = UUID("7dce036c-8baa-503e-9d1d-a9262859aaa1")
 SCHWIMMERRING = UUID("9787037d-3b61-5eb8-8c8a-4000c7fe7691")
 VERBESSERTER_SCHWIMMERRING = UUID("24336625-2e57-5245-a1b0-a0273a6bdc2c")
 RING_DES_WAESSRIGEN_WEGES = UUID("b62ae519-0a9f-57a6-b195-232d241f0fb4")
@@ -43,6 +48,16 @@ def _natural_armor_enhancement(gear: CharacterGear, *, source: str) -> list[Modi
     a natural armor bonus from a feat/race/class (`rules/feats.py`'s
     `_natural_armor_bonus`) instead of competing with it."""
     return [Modifier(source=source, type="enhancement", value=gear.enhancement, target=ModifierTarget.AC)]
+
+
+def _mighty_fists(gear: CharacterGear, *, source: str) -> list[Modifier]:
+    """Amulett/Armschienen der mächtigen Fäuste: an enhancement bonus (+1..+5,
+    `CharacterGear.enhancement`) on attack and damage rolls with natural
+    attacks and unarmed strikes. Same type, so wearing both only counts the
+    higher one. Weapon special abilities on the item aren't modeled."""
+    return [
+        Modifier(source=source, type="enhancement", value=gear.enhancement, target=ModifierTarget.NATURAL_ENHANCEMENT)
+    ]
 
 
 def _resistance_bonus(gear: CharacterGear, *, source: str) -> list[Modifier]:
@@ -84,6 +99,8 @@ ITEM_HANDLERS: dict[UUID, Callable[[CharacterGear], list[Modifier]]] = {
     AMULETT_DER_NATUERLICHEN_RUESTUNG: functools.partial(
         _natural_armor_enhancement, source="Amulett der natürlichen Rüstung"
     ),
+    AMULETT_DER_MAECHTIGEN_FAEUSTE: functools.partial(_mighty_fists, source="Amulett der mächtigen Fäuste"),
+    ARMSCHIENEN_DER_MAECHTIGEN_FAEUSTE: functools.partial(_mighty_fists, source="Armschienen der mächtigen Fäuste"),
     RESISTENZUMHANG: functools.partial(_resistance_bonus, source="Resistenzumhang"),
     SCHWIMMERRING: functools.partial(_swim_competence, source="Schwimmerring", value=5),
     VERBESSERTER_SCHWIMMERRING: functools.partial(

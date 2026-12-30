@@ -54,6 +54,7 @@ WAND_GP_PER_GRADE_AND_CASTER_LEVEL = 750
 _BONUS_SQUARED_1000 = {bonus: bonus * bonus * 1000 for bonus in range(1, 6)}
 _BONUS_SQUARED_2000 = {bonus: bonus * bonus * 2000 for bonus in range(1, 6)}
 _BONUS_SQUARED_4000 = {bonus: bonus * bonus * 4000 for bonus in range(1, 6)}
+_BONUS_SQUARED_8000 = {bonus: bonus * bonus * 8000 for bonus in range(1, 6)}
 _ATTRIBUTE_BOOK = {bonus: bonus * 27500 for bonus in range(1, 6)}
 _TWO_ATTRIBUTES = {2: 10000, 4: 40000, 6: 90000}
 _THREE_ATTRIBUTES = {2: 16000, 4: 64000, 6: 144000}
@@ -64,6 +65,7 @@ _THREE_ATTRIBUTES = {2: 16000, 4: 64000, 6: 144000}
 # the price list in each row's description.
 TIERED_PRICES_GP: dict[UUID, dict[int, int]] = {
     UUID("b3ad668c-de5b-5ad9-bd47-3905daaddb63"): _BONUS_SQUARED_4000,  # Amulett der mächtigen Fäuste
+    UUID("b1915dac-613f-5953-9d6d-017bdda26912"): _BONUS_SQUARED_8000,  # Armschienen der mächtigen Fäuste (house rule)
     UUID("79c4612e-064d-5bac-b068-2a9d5bd74e0c"): _BONUS_SQUARED_2000,  # Amulett der natürlichen Rüstung
     UUID("acac405b-466a-5c2b-92d7-37f9f4f76c8a"): _BONUS_SQUARED_2000,  # Schutzring
     UUID("79dd49d1-907f-536f-a367-f0517c1954a8"): _BONUS_SQUARED_1000,  # Resistenzumhang

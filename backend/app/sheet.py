@@ -177,7 +177,7 @@ from .rules.handlers import (
     removed_class_skill_ids,
     situational_skill_notes,
 )
-from .rules.items import equipped_item_modifiers
+from .rules.items import WAFFENLOSER_SCHLAG_ITEM_ID, equipped_item_modifiers
 from .rules.modifiers import Modifier, ModifierTarget, NaturalAttack, SkillNote, contributing, group_by_target, stack
 from .rules.proficiency import (
     DUAL_NATURE_WEAPON_FEAT_IDS,
@@ -628,6 +628,9 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         stack(groups.get((ModifierTarget.DAMAGE, None), []) + groups.get((ModifierTarget.ANY_DAMAGE, None), []))
         - any_damage_bonus
     )
+    # Amulett/Armschienen der mächtigen Fäuste: natural attacks and unarmed
+    # strikes only.
+    natural_enhancement = stacked.get((ModifierTarget.NATURAL_ENHANCEMENT, None), 0)
     # Teamwork-feat reminders on every melee attack (Genauer Schlag), naming
     # the master/companions who have the same feat.
     melee_attack_notes = teamwork_melee_attack_notes(*teamwork_partners(db, character, context))
@@ -640,7 +643,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             else _build_weapon_attacks(
                 items, gear_by_slot, gear, bab, str_mod, dex_mod, melee_attack_bonus, melee_damage_bonus, context,
                 granted_ability_ids, any_attack_bonus=any_attack_bonus, any_damage_bonus=any_damage_bonus, size=size,
-                melee_attack_notes=melee_attack_notes,
+                melee_attack_notes=melee_attack_notes, unarmed_enhancement=natural_enhancement,
             )
         )
         + _build_natural_attacks(
@@ -652,8 +655,8 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             bab,
             str_mod,
             dex_mod,
-            melee_attack_bonus + any_attack_bonus,
-            melee_damage_bonus + any_damage_bonus,
+            melee_attack_bonus + any_attack_bonus + natural_enhancement,
+            melee_damage_bonus + any_damage_bonus + natural_enhancement,
             size=size,
             extra_attacks=form.natural_attacks if form else companion.natural_attacks if companion else (),
             natural_damage_bonus=stacked.get((ModifierTarget.NATURAL_DAMAGE, None), 0),
@@ -3190,6 +3193,7 @@ def _build_weapon_attacks(
     any_damage_bonus: int = 0,
     size: str = "Mittelgroß",
     melee_attack_notes: Iterable[str] = (),
+    unarmed_enhancement: int = 0,
 ) -> list[dict]:
     """Computed attack-bonus/damage-dice readout for whatever's equipped in
     the "hauptwaffe"/"nebenwaffe" paperdoll slots (roadmap.md's Slice-4
@@ -3229,6 +3233,10 @@ def _build_weapon_attacks(
     modifier) apply to melee and ranged weapons alike. `size` (the
     wielder's resolved size) picks the damage dice (`rules/size.py`'s
     `weapon_damage`: `damage_small` for Klein, stepped otherwise).
+
+    `unarmed_enhancement` (`ModifierTarget.NATURAL_ENHANCEMENT`) only applies
+    to an equipped "Waffenloser Schlag", and as an enhancement bonus doesn't
+    add to that row's own one: the higher counts.
 
     `context` only feeds Heftiger Angriff's attack/damage trade-off while
     actually activated (`_power_attack_effect`) — melee only, same reasoning
@@ -3281,6 +3289,8 @@ def _build_weapon_attacks(
         # how many sources contribute — capped here, once, rather than at
         # each of the two use sites below.
         enhancement = min(5, gear_row.enhancement + temp_enhancement_by_item_id.get(gear_row.item_id, 0))
+        if item.id == WAFFENLOSER_SCHLAG_ITEM_ID:
+            enhancement = max(enhancement, unarmed_enhancement)
         # Masterwork's flat +1 attack bonus doesn't stack with an actual
         # magical enhancement bonus (RAW: a weapon with any enhancement is
         # already masterwork) — only contributes once no `enhancement` is

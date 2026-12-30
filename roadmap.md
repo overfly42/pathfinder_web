@@ -3096,7 +3096,7 @@ Order (decided 2026-11-13): 11 → 12 → 13 thin → 14 → 13 thick.
 ## Found during game
 [x] Ringkampf fehlt
 [x] Kosten Amulet der natürlichen Rüstung
-[] Armschienen der natürlichen Rüstung
+[x] Armschienen der mächtigen Fäuste
 [x] Zauber Feste Hoffnung fehlt
 [x] Freie gifte
 

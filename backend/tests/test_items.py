@@ -21,7 +21,7 @@ def test_list_items_is_database_backed(client: TestClient, db_session: Session) 
     assert response.status_code == 200
     items = response.json()
 
-    assert len(items) == 600  # + 8 riding gear items (import_reittier_zubehoer.py), + 37 PRD armor/shields (import_ruestungen_prd.py), + 7 adventuring gear
+    assert len(items) == 601  # + Armschienen der mächtigen Fäuste (house rule), + 8 riding gear items (import_reittier_zubehoer.py), + 37 PRD armor/shields (import_ruestungen_prd.py), + 7 adventuring gear
     assert all({"id", "name", "category", "price", "acBonus", "maxDexBonus"} <= set(item) for item in items)
 
     dolch = next(i for i in items if i["name"] == "Dolch")

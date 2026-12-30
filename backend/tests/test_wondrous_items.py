@@ -1,7 +1,14 @@
+import re
+from uuid import UUID
+
+import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import BaseItem
+import app.sheet as sheet_module
+from app.models import BaseItem, Character, RaceAbilityGrant
+from app.rules.modifiers import NaturalAttack
 
 from test_characters import _item_id, _spells_by_class
 from test_items import _create_character
@@ -281,3 +288,56 @@ def test_ring_des_waessrigen_weges_grants_swim_speed_and_racial_bonus_that_stack
     _equip(client, db_session, character_id, "Schwimmerring", "ring-rechts")
     both = client.get(f"/api/characters/{character_id}").json()
     assert _skill(both, "Schwimmen") == _skill(before, "Schwimmen") + 13
+
+
+def test_mighty_fists_items_boost_only_unarmed_and_natural_attacks(
+    client: TestClient, db_session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Amulett and Armschienen der mächtigen Fäuste: enhancement bonus on
+    attack and damage of natural attacks and unarmed strikes; the higher one
+    counts, also against the unarmed strike's own enhancement."""
+    character_id = _create_character(client, db_session)
+    race_id = db_session.get(Character, UUID(character_id)).race_id
+    ability_id = db_session.scalars(
+        select(RaceAbilityGrant.ability_id)
+        .where(RaceAbilityGrant.race_id == race_id, RaceAbilityGrant.is_alternate.is_(False))
+        .order_by(RaceAbilityGrant.ability_id)
+        .limit(1)
+    ).one()
+    bite = NaturalAttack(name="Biss", count=1, damage_dice="1W6", damage_type="S")
+    monkeypatch.setattr(sheet_module, "NATURAL_ATTACK_HANDLERS", {ability_id: lambda context: bite})
+
+    def attacks() -> dict[str, tuple[int, int]]:
+        """name -> (attack bonus, flat damage bonus)"""
+        sheet = client.get(f"/api/characters/{character_id}").json()
+        return {
+            a["name"]: (int(a["attackBonus"].split("/")[0]), int((re.search(r"W\d+([+-]\d+)?", a["damage"])[1]) or 0))
+            for a in sheet["weaponAttacks"]
+        }
+
+    def raised(before: dict[str, tuple[int, int]], bonus: int) -> dict[str, tuple[int, int]]:
+        return {name: (attack + bonus, damage + bonus) for name, (attack, damage) in before.items()}
+
+    _equip(client, db_session, character_id, "Waffenloser Schlag", "hauptwaffe", enhancement=0)
+    before = attacks()
+    assert set(before) == {"Waffenloser Schlag", "Biss"}
+
+    _equip(client, db_session, character_id, "Armschienen der mächtigen Fäuste", "handgelenke", enhancement=2)
+    assert attacks() == raised(before, 2)
+
+    _equip(client, db_session, character_id, "Amulett der mächtigen Fäuste", "hals", enhancement=3)
+    assert attacks() == raised(before, 3)
+
+    unarmed_id = _item_id(client, db_session, "Waffenloser Schlag")
+    client.patch(f"/api/characters/{character_id}/gear/{unarmed_id}", json={"enhancement": 1})
+    assert attacks() == raised(before, 3)
+
+    # A manufactured weapon gets nothing; the bite still does.
+    client.patch(f"/api/characters/{character_id}/gear/{unarmed_id}", json={"enhancement": 0})
+    _equip(client, db_session, character_id, "Langschwert", "hauptwaffe", enhancement=0)
+    with_items = attacks()
+    for slot in ("hals", "handgelenke"):
+        assert client.put(f"/api/characters/{character_id}/slots/{slot}", json={"item_id": None}).status_code == 200
+    without = attacks()
+    assert with_items["Langschwert"] == without["Langschwert"]
+    assert with_items["Biss"] == (without["Biss"][0] + 3, without["Biss"][1] + 3)

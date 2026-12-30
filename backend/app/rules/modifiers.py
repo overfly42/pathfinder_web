@@ -118,6 +118,10 @@ class ModifierTarget(StrEnum):
     # Damage of natural attacks only (melee weapons don't get it) — first
     # producer is the Ork Druide's favored-class bonus on the companion.
     NATURAL_DAMAGE = "natural_damage"
+    # Enhancement bonus on attack *and* damage rolls of natural attacks and
+    # unarmed strikes, no other weapon — Amulett/Armschienen der mächtigen
+    # Fäuste (`rules/items.py`).
+    NATURAL_ENHANCEMENT = "natural_enhancement"
     # Kampfmanöverabwehr (`sheet.py`'s inline `10 + bab + str_mod + dex_mod`
     # formula) — first producer is Mönch's Rüstungsklassenbonus
     # (`rules/classes/moench.py`), which grants the same value to both AC
