@@ -1,14 +1,34 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
 
-export async function apiGet<T>(path: string): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`);
+export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, { signal });
   if (!response.ok) {
     throw new Error(`GET ${path} failed with ${response.status}`);
   }
   return (await response.json()) as T;
 }
 
-async function sendJson<T>(method: 'POST' | 'PATCH' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
+let pendingWrites = 0;
+
+/** Whether a change is being saved right now — the automatic refresh waits for it. */
+export function hasPendingWrites(): boolean {
+  return pendingWrites > 0;
+}
+
+async function sendJson<T>(
+  method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
+  path: string,
+  body?: unknown,
+): Promise<T> {
+  pendingWrites += 1;
+  try {
+    return await sendJsonRequest<T>(method, path, body);
+  } finally {
+    pendingWrites -= 1;
+  }
+}
+
+async function sendJsonRequest<T>(method: 'POST' | 'PATCH' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },

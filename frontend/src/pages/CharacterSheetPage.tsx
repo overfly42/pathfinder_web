@@ -12,6 +12,8 @@ import { Panel } from '../components/primitives/Panel';
 import { AppHeader } from '../components/sheet/AppHeader';
 import { CharacterHeader } from '../components/sheet/CharacterHeader';
 import { CompanionBanner, CompanionSwitcher } from '../components/sheet/CompanionPanels';
+import { RefreshStatus } from '../components/sheet/RefreshStatus';
+import { formatClock } from '../lib/clock';
 import { VitalsBar } from '../components/sheet/VitalsBar';
 import { LanguagesLine } from '../components/sheet/LanguagesLine';
 import { AbilityScores } from '../components/sheet/AbilityScores';
@@ -53,7 +55,10 @@ const ACTIVATABLE_ACTION_TAGS: Record<NonNullable<ActionOption['sourceType']>, s
 
 export function CharacterSheetPage() {
   const { currentCharacterId, setCurrentCharacterId, nameOverrides, reloadCharacters } = useAppState();
-  const { character: rawCharacter, setCharacter, loading, error, refetch } = useCharacter(currentCharacterId);
+  const isRealCharacter = !FIXTURE_CHARACTER_IDS.has(currentCharacterId);
+  const {
+    character: rawCharacter, setCharacter, loading, error, refetch, refreshing, refreshFailed, lastUpdated,
+  } = useCharacter(currentCharacterId, { autoRefresh: isRealCharacter });
   const nameOverride = nameOverrides[currentCharacterId];
   const character = rawCharacter && nameOverride ? { ...rawCharacter, name: nameOverride } : rawCharacter;
   const { catalog: effectsCatalog, loading: catalogLoading, error: catalogError } = useEffectsCatalog();
@@ -88,7 +93,6 @@ export function CharacterSheetPage() {
   // casting immediately, showing components/description before the player commits.
   const [pendingCastSpell, setPendingCastSpell] = useState<{ grade: number; spell: PreparedSpellRef } | null>(null);
   const [pendingRestoreSpell, setPendingRestoreSpell] = useState<{ grade: number; spell: PreparedSpellRef } | null>(null);
-  const isRealCharacter = !FIXTURE_CHARACTER_IDS.has(currentCharacterId);
 
   // Closes any open gear popover when clicking outside it (mirrors the mock's global click listener).
   useEffect(() => {
@@ -841,10 +845,11 @@ export function CharacterSheetPage() {
 
   return (
     <div className="app">
+      <RefreshStatus refreshing={refreshing} failed={refreshFailed} lastUpdated={lastUpdated} />
       <AppHeader character={character} effects={effectsView} conditionsCatalog={conditionsCatalog} onJump={handleJump} />
 
       <div className="main">
-        <Panel title="Charakter" hint={`Stufe ${character.level} · ${character.className}`}>
+        <Panel title="Charakter" hint={`Stufe ${character.level} · ${character.className}${lastUpdated ? ` · Stand: ${formatClock(lastUpdated)}` : ''}`}>
           <CompanionSwitcher character={character} onOpen={setCurrentCharacterId} />
           <CharacterHeader
             character={character}
@@ -853,7 +858,7 @@ export function CharacterSheetPage() {
           <CompanionBanner character={character} onChanged={refetch} />
           <VitalsBar character={character} onApplyHp={handleApplyHp} onSetTempHp={handleSetTempHp}>
             {isRealCharacter && character.kind !== 'companion' && (
-              <LanguagesLine characterId={currentCharacterId} refreshKey={character} />
+              <LanguagesLine characterId={currentCharacterId} refreshKey={lastUpdated} />
             )}
           </VitalsBar>
           {hpError && <p style={{ color: '#e29a9a' }}>{hpError}</p>}

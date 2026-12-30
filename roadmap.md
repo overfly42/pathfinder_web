@@ -2984,7 +2984,7 @@ changes to characters from the GM view are a later pass.
   through the existing `PATCH /api/characters/{id}/hp`.
 - "Next round" also advances the effects of everyone in the fight, players
   included (`advance-time`). For this, player sheets must refresh
-  themselves in the background (today only on focus, `useCharacter.ts`), and
+  themselves in the background (built 2026-12-31, see below), and
   players must not press "+1 Runde" during a fight, or it counts twice.
 - NPCs and monsters show their full stat block on `/sl` (defense, attack,
   statistics, special abilities, ecology). The import therefore also has to
@@ -3006,6 +3006,15 @@ changes to characters from the GM view are a later pass.
   p. 153).
 - Rejected: a full character copy per occurrence (pollutes the character
   tables); a separate monster model (the companion pattern already fits).
+
+**Decided 2026-12-31:**
+- `/sl` is visible to everyone; without a login, players can open it too.
+- `/sl` and the player sheets refresh in the background every 10 seconds
+  while the page is visible, and on window focus, but not while a change is
+  being saved. A thin bar at the top runs during a refresh and turns red
+  with "Keine Verbindung, Stand von …" when it fails; the last state stays.
+  Built for the player sheet (`useCharacter`'s `autoRefresh`,
+  `RefreshStatus.tsx`); `/sl` takes it over in step 2.
 
 **Steps:**
 1. [x] **Mock UI** (tablet), agreed 2026-12-27:
@@ -3080,11 +3089,8 @@ changes to characters from the GM view are a later pass.
   tap can't be taken back today.
 - *Turn handling* (ties, delaying, readying, joining mid-fight): left open
   on purpose (2026-12-27).
-- *Refresh interval* for `/sl` and the player sheets: every 10–15 seconds
-  and on window focus.
 - *Companions:* compact, expandable line under their master; own
   initiative row optional.
-- *Visibility:* without a login, players can open `/sl` too; accept it.
 - *Many full sheets per refresh* may be slow: measure early.
 
 **Later (not this slice):** apply healing/conditions to one or several
