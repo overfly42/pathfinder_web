@@ -1,9 +1,13 @@
 """Coin purse and inventory value (`rules/item_value.py`, decision 2026-12-08)."""
 
+import json
+import re
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from app.rules.item_value import cp_to_coins, wand_value_cp
+from app.rules.item_value import TIERED_PRICES_GP, cp_to_coins, wand_value_cp
 from app.rules.materials import EISGESCHMIEDETER_STAHL, HANDLERS, PEITSCHENHOLZ
 
 from test_characters import _character_payload, _create_user, _elf_race_id, _item_id
@@ -77,6 +81,44 @@ def test_gear_value_counts_special_ability_bonus_equivalents(client: TestClient,
     # (+1 + 1)² × 2000 + 300 + 15 GM.
     assert langschwert["unitValueCp"] == 831500
     assert "valueIncomplete" not in langschwert
+
+
+def test_tiered_prices_match_catalog_descriptions() -> None:
+    """Every catalog row with a "Preis: 2.000 GM (+1), ..." list has exactly
+    those tiers in `TIERED_PRICES_GP`."""
+    path = Path(__file__).parents[1] / "app/fixtures/seed/base_items.json"
+    expected = {}
+    for row in json.loads(path.read_text()):
+        description = row.get("description") or ""
+        tiers = re.findall(r"([\d.]+) GM \(\+(\d+)\)", description) if description.startswith("Preis:") else []
+        if tiers:
+            expected[row["id"]] = {int(bonus): int(price.replace(".", "")) for price, bonus in tiers}
+    assert expected == {str(item_id): tiers for item_id, tiers in TIERED_PRICES_GP.items()}
+
+
+def test_gear_value_uses_the_price_of_the_bonus_tier(client: TestClient, db_session: Session) -> None:
+    character_id = _create_character(client, db_session)
+
+    def value(name: str, enhancement: int) -> tuple[int, bool]:
+        response = client.patch(
+            f"/api/characters/{character_id}/gear/{item_ids[name]}", json={"enhancement": enhancement}
+        )
+        assert response.status_code == 200
+        entry = _gear(_sheet(client, character_id), name)
+        return entry["unitValueCp"], entry.get("valueIncomplete", False)
+
+    amulet, belt = "Amulett der natürlichen Rüstung", "Gürtel der Körperkraft"
+    item_ids = {name: _item_id(client, db_session, name) for name in (amulet, belt)}
+    for item_id in item_ids.values():
+        client.post(f"/api/characters/{character_id}/gear", json={"item_id": item_id, "quantity": 1})
+
+    assert value(amulet, 1) == (200_000, False)
+    assert value(amulet, 2) == (800_000, False)
+    assert value(amulet, 5) == (5_000_000, False)
+    # No bonus entered, or one the item doesn't come in: a lower bound.
+    assert value(amulet, 0) == (200_000, True)
+    assert value(belt, 4) == (4_000_000, False)
+    assert value(belt, 3) == (1_000_000, True)
 
 
 def test_freetext_properties_mark_value_incomplete(client: TestClient, db_session: Session) -> None:

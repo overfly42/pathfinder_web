@@ -52,7 +52,7 @@ function GearItemRow({ item, onSave, onRemove, onOpenDetail }: GearItemRowProps)
           title={
             [
               item.qty > 1 && item.unitValueCp !== undefined ? `${formatCp(item.unitValueCp)} pro Stück` : '',
-              item.valueIncomplete ? 'Mindestwert: Material/Eigenschaften nicht eingepreist' : '',
+              item.valueIncomplete ? 'Mindestwert: Material, Eigenschaften oder Bonusstufe nicht eingepreist' : '',
             ].filter(Boolean).join(' · ') || undefined
           }
         >
