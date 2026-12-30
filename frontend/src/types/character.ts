@@ -689,6 +689,9 @@ export interface Character {
    * AC bonus) — absent for the two hardcoded mock fixtures, which predate
    * this field. */
   armorClassBreakdown?: BreakdownEntry[];
+  /** Berührungs-RK: `armorClass` without armor, shield and natural armor. */
+  armorClassTouch: number;
+  armorClassTouchBreakdown?: BreakdownEntry[];
   /** RK while denied the Dexterity bonus to AC ("auf dem falschen Fuß") —
    * `armorClass` minus the Dex mod and any dodge-type bonus (both are lost
    * in that case per PF1e RAW). */

@@ -65,7 +65,7 @@
 .char-sub { font-family: 'Spectral', serif; font-style: italic; font-size: 13px; color: var(--ink-soft); margin-top: 3px; }
 .char-alignment { font-family: 'Spectral', serif; font-style: italic; font-size: 13px; color: var(--ink-soft); background: transparent; border: 1px solid var(--parchment-shadow); border-radius: 4px; padding: 1px 4px; }
 
-.vitals { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 20px; }
+.vitals { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; margin-bottom: 20px; }
 .vital { background: rgba(255,255,255,0.35); border: 1px solid var(--parchment-shadow); border-radius: 8px; padding: 8px 10px; position: relative; }
 .vital .k { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 3px; }
 .vital .v { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 17px; color: var(--ink); }
@@ -333,6 +333,7 @@ button.penalty { background: none; border: none; padding: 0 4px; cursor: pointer
 .slot.right::before { left: -20px; }
 .slot.filled.left::after, .slot.filled.right::before { background: var(--brass); }
 @media (max-width: 640px) {
+  .vitals { grid-template-columns: repeat(3,1fr); }
   .paperdoll { grid-template-columns: 1fr; }
   .paperdoll-figure { display: none; }
   .slot.left, .slot.right { grid-column: 1; text-align: left; }

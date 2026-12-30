@@ -20,7 +20,7 @@ from .classes.kampfmagus import ZUSAETZLICHER_ARKANER_VORRAT_FEAT_ID
 from .classes.moench import DRACHENMACHT_ABILITY_ID
 from .context import CharacterContext
 from .effects import DEFENSIV_KAEMPFEN_CONDITION_ID, VOLLE_VERTEIDIGUNG_CONDITION_ID
-from .modifiers import Modifier, ModifierTarget
+from .modifiers import NATURAL_ARMOR_INCREASE, Modifier, ModifierTarget
 from .progression import ability_mod
 
 EINSCHUECHTERNDE_KRAFT = UUID("73238862-9538-590c-b498-0d96e1ae9b43")
@@ -368,11 +368,11 @@ VERBESSERTER_NATUERLICHER_ANGRIFF = UUID("77e13c2b-c21d-5fcb-be2a-a5a54e930504")
 
 def _verbesserte_natuerliche_ruestung(context: CharacterContext) -> list[Modifier]:
     """Raises the creature's existing natural armor bonus by one per pick.
-    Untyped on purpose: a second `"natural"` modifier would be capped
+    Its own type on purpose: a second `"natural"` modifier would be capped
     against the existing natural armor by `stack()` instead of adding to
-    it."""
+    it, an untyped one would wrongly count against touch attacks."""
     picks = context.feat_pick_counts.get(VERBESSERTE_NATUERLICHE_RUESTUNG, 1)
-    return [Modifier(source="Verbesserte Natürliche Rüstung", type="untyped", value=picks, target=ModifierTarget.AC)]
+    return [Modifier(source="Verbesserte Natürliche Rüstung", type=NATURAL_ARMOR_INCREASE, value=picks, target=ModifierTarget.AC)]
 
 
 # `base_feats.json`'s "Fertigkeitsfokus" (Skill Focus) row id,

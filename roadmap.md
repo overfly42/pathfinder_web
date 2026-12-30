@@ -3032,8 +3032,8 @@ changes to characters from the GM view are a later pass.
      (touch/flat-footed), HP incl. temporary, saves, initiative,
      Wahrnehmung, senses, active effects/conditions with remaining
      duration, companions. Values come from the existing sheet calculation —
-     no second computation path. The sheet has no touch AC yet: add it
-     there first or leave it off the card.
+     no second computation path. (Touch AC is on the sheet since
+     2026-12-31: `armorClassTouch`.)
 3. [ ] **Link ID on the state tables**, no visible change.
    - `Character.gear`, `.effects` etc. and the direct queries
      (`rules/daily_limits.py`, `rules/spells.py`) must skip link rows, or a

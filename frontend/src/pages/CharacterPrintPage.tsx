@@ -86,6 +86,7 @@ function PrintableSheet({ character }: { character: Character }) {
       <div className="print-vitals">
         <div><span className="label">TP</span><span className="value">{hp.current}/{hp.max}{hp.temporary > 0 ? ` (+${hp.temporary} temp.)` : ''}</span></div>
         <div><span className="label">RK</span><span className="value">{character.armorClass}</span></div>
+        <div><span className="label">Berührung</span><span className="value">{character.armorClassTouch}</span></div>
         <div><span className="label">Auf dem falschen Fuß</span><span className="value">{character.armorClassFlatFooted}</span></div>
         <div><span className="label">Initiative</span><span className="value">{character.initiative}</span></div>
         <div className="wide"><span className="label">Bewegung</span><span className="value">{movement.join(' · ')}</span></div>
@@ -98,6 +99,10 @@ function PrintableSheet({ character }: { character: Character }) {
       </div>
       {character.armorClassBreakdown && character.armorClassBreakdown.length > 0 && (
         <p className="print-note">RK: {formatBreakdown(character.armorClassBreakdown)?.replace(/\n/g, ', ')}</p>
+      )}
+
+      {character.armorClassTouchBreakdown && character.armorClassTouchBreakdown.length > 0 && (
+        <p className="print-note">Berührung: {formatBreakdown(character.armorClassTouchBreakdown)?.replace(/\n/g, ', ')}</p>
       )}
 
       {character.armorClassFlatFootedBreakdown && character.armorClassFlatFootedBreakdown.length > 0 && (

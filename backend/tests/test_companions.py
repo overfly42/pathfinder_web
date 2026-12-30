@@ -350,6 +350,10 @@ def test_improved_natural_armor_is_repeatable(client: TestClient, db_session: Se
     sheet = client.get(f"/api/characters/{wolf['id']}").json()
     entry = next(e for e in sheet["armorClassBreakdown"] if e["label"] == "Verbesserte Natürliche Rüstung")
     assert entry["value"] == 2
+    # It raises natural armor, so a touch attack ignores it too.
+    assert {"Verbesserte Natürliche Rüstung", "Natürliche Rüstung"}.isdisjoint(
+        e["label"] for e in sheet["armorClassTouchBreakdown"]
+    )
 
 
 def test_improved_natural_attack_and_multiattack(client: TestClient, db_session: Session) -> None:

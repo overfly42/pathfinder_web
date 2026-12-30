@@ -80,6 +80,12 @@ export function VitalsBar({ character, onApplyHp, onSetTempHp, children }: Vital
         </div>
       </div>
       <div className="vital">
+        <div className="k">RK (Berührung)</div>
+        <div className="v" title={formatBreakdown(character.armorClassTouchBreakdown)}>
+          {character.armorClassTouch}
+        </div>
+      </div>
+      <div className="vital">
         <div className="k">RK (auf dem falschen Fuß)</div>
         <div className="v" title={formatBreakdown(character.armorClassFlatFootedBreakdown)}>
           {character.armorClassFlatFooted}

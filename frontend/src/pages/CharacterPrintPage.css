@@ -9,7 +9,7 @@
 .print-header h1 { margin: 0; font-family: 'Cinzel', serif; font-size: 20pt; }
 .print-header p { margin: 2px 0 6px; color: #333; }
 
-.print-vitals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 4px; }
+.print-vitals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px; }
 .print-vitals > div { border: 1px solid #111; padding: 3px 6px; display: flex; flex-direction: column; }
 .print-vitals .wide { grid-column: 1 / -1; flex-direction: row; gap: 8px; align-items: baseline; }
 .label { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: #444; }

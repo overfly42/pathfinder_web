@@ -11,6 +11,7 @@ export function buildSearchIndex(
   index.push(
     { id: 'vital-hp', label: 'Trefferpunkte', value: `${character.hp.current} / ${character.hp.max}`, category: 'Wert' },
     { id: 'vital-ac', label: 'Rüstungsklasse', value: String(character.armorClass), category: 'Wert' },
+    { id: 'vital-ac-touch', label: 'Berührungs-RK', value: String(character.armorClassTouch), category: 'Wert' },
     { id: 'vital-initiative', label: 'Initiative', value: character.initiative, category: 'Wert' },
     { id: 'vital-speed', label: 'Bewegung', value: character.speed, category: 'Wert' },
   );

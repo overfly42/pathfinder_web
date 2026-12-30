@@ -178,7 +178,16 @@ from .rules.handlers import (
     situational_skill_notes,
 )
 from .rules.items import WAFFENLOSER_SCHLAG_ITEM_ID, equipped_item_modifiers
-from .rules.modifiers import Modifier, ModifierTarget, NaturalAttack, SkillNote, contributing, group_by_target, stack
+from .rules.modifiers import (
+    TOUCH_IGNORED_AC_TYPES,
+    Modifier,
+    ModifierTarget,
+    NaturalAttack,
+    SkillNote,
+    contributing,
+    group_by_target,
+    stack,
+)
 from .rules.proficiency import (
     DUAL_NATURE_WEAPON_FEAT_IDS,
     NOT_PROFICIENT_ATTACK_PENALTY,
@@ -553,17 +562,22 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     base_saves = familiar.base_saves if familiar else character.saves
 
     capped_dex_mod = dex_mod if max_dex_bonus is None else min(dex_mod, max_dex_bonus)
-    armor_class = 10 + capped_dex_mod + stacked.get((ModifierTarget.AC, None), 0)
-    armor_class_breakdown = _ac_breakdown(capped_dex_mod, groups)
+    ac_dex_mod = capped_dex_mod
+    ac_modifiers = groups.get((ModifierTarget.AC, None), [])
     non_dodge_ac_modifiers = [m for m in groups.get((ModifierTarget.AC, None), []) if m.type != "dodge"]
     armor_class_flat_footed = 10 + stack(non_dodge_ac_modifiers)
     armor_class_flat_footed_breakdown = _ac_breakdown_flat_footed(groups)
     if any(context.has_active(effect_id) for effect_id in FLAT_FOOTED_EFFECT_IDS):
         # Counts as flat-footed right now, so the regular AC loses the Dex
         # and dodge bonuses too — a Dex penalty stays.
-        dex_penalty = min(capped_dex_mod, 0)
-        armor_class = 10 + dex_penalty + stack(non_dodge_ac_modifiers)
-        armor_class_breakdown = _ac_breakdown(dex_penalty, {(ModifierTarget.AC, None): non_dodge_ac_modifiers})
+        ac_dex_mod = min(capped_dex_mod, 0)
+        ac_modifiers = non_dodge_ac_modifiers
+    armor_class = 10 + ac_dex_mod + stack(ac_modifiers)
+    armor_class_breakdown = _ac_breakdown(ac_dex_mod, ac_modifiers)
+    # Berührungs-RK: what a touch attack has to hit.
+    touch_ac_modifiers = [m for m in ac_modifiers if m.type not in TOUCH_IGNORED_AC_TYPES]
+    armor_class_touch = 10 + ac_dex_mod + stack(touch_ac_modifiers)
+    armor_class_touch_breakdown = _ac_breakdown(ac_dex_mod, touch_ac_modifiers)
     equipment_slots = _build_equipment(character, items, gear_by_slot)
 
     if form is not None:
@@ -688,6 +702,8 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         "hp": {"current": hp_current, "max": hp_max, "temporary": character.temporary_hit_points},
         "armorClass": armor_class,
         "armorClassBreakdown": armor_class_breakdown,
+        "armorClassTouch": armor_class_touch,
+        "armorClassTouchBreakdown": armor_class_touch_breakdown,
         "armorClassFlatFooted": armor_class_flat_footed,
         "armorClassFlatFootedBreakdown": armor_class_flat_footed_breakdown,
         "initiative": _fmt(dex_mod + stacked.get((ModifierTarget.INITIATIVE, None), 0)),
@@ -1276,11 +1292,10 @@ def _build_traits(db: Session, character: Character) -> list[dict]:
     return result
 
 
-def _ac_breakdown(
-    capped_dex_mod: int, groups: dict[tuple[ModifierTarget, str | None], list[Modifier]]
-) -> list[dict]:
-    """Ordered `{label, value}` line items that sum to `armor_class` exactly
-    (`10 + capped_dex_mod + stacked.get((AC, None), 0)`) — the frontend's
+def _ac_breakdown(dex_mod: int, ac_modifiers: list[Modifier]) -> list[dict]:
+    """Ordered `{label, value}` line items that sum to `armor_class` (or the
+    touch AC, given its modifiers) exactly
+    (`10 + dex_mod + stack(ac_modifiers)`) — the frontend's
     value-origin tooltip. Only the `contributing()`-filtered survivors of the
     AC group are listed (`rules/modifiers.py`'s `contributing` docstring):
     PF1e's same-type-doesn't-stack rule means a suppressed same-type
@@ -1288,11 +1303,11 @@ def _ac_breakdown(
     too would make the breakdown sum to more than the displayed total."""
     entries = [
         {"label": "Basis", "value": 10},
-        {"label": "Geschicklichkeit", "value": capped_dex_mod},
+        {"label": "Geschicklichkeit", "value": dex_mod},
     ]
     entries.extend(
         {"label": modifier.source, "value": modifier.value}
-        for modifier in contributing(groups.get((ModifierTarget.AC, None), []))
+        for modifier in contributing(ac_modifiers)
     )
     return entries
 

@@ -90,10 +90,11 @@ export async function exportCharacterPdf(character: Character, language: Languag
     character.flySpeed && `Fliegen ${character.flySpeed}${character.flyManeuverability ? ` (${character.flyManeuverability})` : ''}`,
   ].filter(Boolean) as string[];
   table(
-    ['TP', 'RK', 'Auf dem falschen Fuss', 'Initiative', 'Bewegung'],
+    ['TP', 'RK', 'Beruehrung', 'Auf dem falschen Fuss', 'Initiative', 'Bewegung'],
     [[
       `${hp.current}/${hp.max}${hp.temporary > 0 ? ` (+${hp.temporary} temp.)` : ''}`,
       String(character.armorClass),
+      String(character.armorClassTouch),
       String(character.armorClassFlatFooted),
       character.initiative,
       movement.join(', '),
@@ -103,6 +104,9 @@ export async function exportCharacterPdf(character: Character, language: Languag
   if (character.senses?.length) paragraph(`Sinne: ${character.senses.map(formatSense).join(', ')}`, 8);
   if (character.defenses?.length) paragraph(`Verteidigung: ${character.defenses.map((d) => d.text).join(', ')}`, 8);
   if (character.armorClassBreakdown?.length) paragraph(`RK: ${oneLine(formatBreakdown(character.armorClassBreakdown))}`, 7.5);
+  if (character.armorClassTouchBreakdown?.length) {
+    paragraph(`Beruehrung: ${oneLine(formatBreakdown(character.armorClassTouchBreakdown))}`, 7.5);
+  }
   if (character.armorClassFlatFootedBreakdown?.length) {
     paragraph(`Auf dem falschen Fuss: ${oneLine(formatBreakdown(character.armorClassFlatFootedBreakdown))}`, 7.5);
   }

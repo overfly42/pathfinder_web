@@ -8,7 +8,9 @@ from sqlalchemy.orm import Session
 
 import app.sheet as sheet_module
 from app.models import BaseItem, Character, RaceAbilityGrant
+from app.rules.effects import IM_HALTEGRIFF_CONDITION_ID, VOLLE_VERTEIDIGUNG_CONDITION_ID
 from app.rules.modifiers import NaturalAttack
+from app.seed.condition_seed import seed_conditions
 
 from test_characters import _item_id, _spells_by_class
 from test_items import _create_character
@@ -341,3 +343,34 @@ def test_mighty_fists_items_boost_only_unarmed_and_natural_attacks(
     without = attacks()
     assert with_items["Langschwert"] == without["Langschwert"]
     assert with_items["Biss"] == (without["Biss"][0] + 3, without["Biss"][1] + 3)
+
+
+def test_touch_ac_ignores_armor_shield_and_natural_armor(client: TestClient, db_session: Session) -> None:
+    character_id = _create_character(client, db_session)
+    seed_conditions(db_session)
+
+    def sheet() -> dict:
+        data = client.get(f"/api/characters/{character_id}").json()
+        assert sum(entry["value"] for entry in data["armorClassTouchBreakdown"]) == data["armorClassTouch"]
+        return data
+
+    before = sheet()
+    assert before["armorClassTouch"] == before["armorClass"]
+
+    _equip(client, db_session, character_id, "Lederrüstung", "ruestung", enhancement=1)
+    _equip(client, db_session, character_id, "Leichter Holzschild", "schild", enhancement=0)
+    _equip(client, db_session, character_id, "Amulett der natürlichen Rüstung", "hals", enhancement=2)
+    armored = sheet()
+    assert armored["armorClass"] == before["armorClass"] + 2 + 1 + 1 + 2
+    assert armored["armorClassTouch"] == before["armorClassTouch"]
+
+    # Dodge bonuses count; pinned they don't, and its -4 does.
+    def activate(condition_id: UUID) -> None:
+        effect = {"source_type": "condition", "source_id": str(condition_id)}
+        assert client.post(f"/api/characters/{character_id}/effects", json=effect).status_code == 201
+
+    activate(VOLLE_VERTEIDIGUNG_CONDITION_ID)
+    assert sheet()["armorClassTouch"] == before["armorClassTouch"] + 4
+    activate(IM_HALTEGRIFF_CONDITION_ID)
+    dex_mod = int(next(a["mod"] for a in before["abilities"] if a["key"] == "GE"))
+    assert sheet()["armorClassTouch"] == 10 + min(dex_mod, 0) - 4

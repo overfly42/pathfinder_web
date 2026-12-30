@@ -31,7 +31,17 @@ from dataclasses import dataclass
 from enum import StrEnum
 from uuid import UUID
 
-ALWAYS_STACKS = {"dodge", "circumstance", "untyped"}
+# Raises an existing natural armor bonus (the feat Verbesserte Natürliche
+# Rüstung): adds up like an untyped bonus, but is still natural armor.
+NATURAL_ARMOR_INCREASE = "natural_increase"
+
+ALWAYS_STACKS = {"dodge", "circumstance", "untyped", NATURAL_ARMOR_INCREASE}
+
+# AC modifier types a touch attack ignores: armor, shield and natural armor,
+# each including its enhancement bonus. "enhancement" on `AC` is always one
+# to natural armor (Rindenhaut, Amulett der natürlichen Rüstung); a worn
+# armor's/shield's own is already part of its "armor"/"shield" modifier.
+TOUCH_IGNORED_AC_TYPES = {"armor", "shield", "natural", "enhancement", NATURAL_ARMOR_INCREASE}
 
 
 class ModifierTarget(StrEnum):
