@@ -133,6 +133,7 @@ from .rules.ability_damage import ability_damage_amount
 from .rules.context import CharacterContext
 from .rules.daily_limits import remaining_today
 from .rules.effective_scores import ability_damage_totals, full_effective_ability_scores
+from .rules.effects import FLAT_FOOTED_EFFECT_IDS
 from .rules.equipment_slots import SLOT_CATEGORY, SLOT_DEFINITIONS, SLOT_TO_ITEM_SLOT
 from .rules.favored_class_bonuses import HANDLERS as FAVORED_CLASS_BONUS_HANDLERS
 from .rules.favored_class_bonuses import SHORT_LABELS as FAVORED_CLASS_BONUS_SHORT_LABELS
@@ -557,6 +558,12 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     non_dodge_ac_modifiers = [m for m in groups.get((ModifierTarget.AC, None), []) if m.type != "dodge"]
     armor_class_flat_footed = 10 + stack(non_dodge_ac_modifiers)
     armor_class_flat_footed_breakdown = _ac_breakdown_flat_footed(groups)
+    if any(context.has_active(effect_id) for effect_id in FLAT_FOOTED_EFFECT_IDS):
+        # Counts as flat-footed right now, so the regular AC loses the Dex
+        # and dodge bonuses too — a Dex penalty stays.
+        dex_penalty = min(capped_dex_mod, 0)
+        armor_class = 10 + dex_penalty + stack(non_dodge_ac_modifiers)
+        armor_class_breakdown = _ac_breakdown(dex_penalty, {(ModifierTarget.AC, None): non_dodge_ac_modifiers})
     equipment_slots = _build_equipment(character, items, gear_by_slot)
 
     if form is not None:

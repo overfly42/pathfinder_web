@@ -657,7 +657,11 @@ eigene `[x]`-Einträge unten), der Rest noch offen:
 - [ ] Geblendet
 - [ ] Gelähmt
 - [ ] Hilflos
-- [ ] Im Haltegriff
+- [x] Im Haltegriff (2026-12-30, `rules/effects.py`'s `_im_haltegriff`: -4 RK;
+      über `FLAT_FOOTED_EFFECT_IDS` lässt `sheet.py` zusätzlich GE- und
+      Ausweichboni aus der normalen RK weg. Nicht kumulativ mit Ringend.
+      Offen: Auswirkung auf die KMV, Bewegungs- und Zauberverbote nur als
+      Text.)
 - [ ] In Panik
 - [ ] Kampfunfähig
 - [ ] Kauernd
@@ -665,7 +669,10 @@ eigene `[x]`-Einträge unten), der Rest noch offen:
 - [ ] Körperlos
 - [ ] Lebenskraftverlust
 - [ ] Liegend
-- [ ] Ringend
+- [x] Ringend (2026-12-30, `rules/effects.py`'s `_ringend`: -4 GE, -2 auf
+      alle Angriffe und KMB. Nur als Text: Bewegungsverbot, beidhändige
+      Aktionen, Gelegenheitsangriffe, Konzentrationswurf und die Ausnahme
+      vom -2-Malus für Ringkampf-/Befreiungswürfe.)
 - [ ] Stabilisiert
 - [ ] Sterbend
 - [ ] Taub

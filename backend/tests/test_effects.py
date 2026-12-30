@@ -16,7 +16,12 @@ from app.models import (
     CharacterEffect,
     CharacterSpell,
 )
-from app.rules.effects import DEFENSIV_KAEMPFEN_CONDITION_ID, VOLLE_VERTEIDIGUNG_CONDITION_ID
+from app.rules.effects import (
+    DEFENSIV_KAEMPFEN_CONDITION_ID,
+    IM_HALTEGRIFF_CONDITION_ID,
+    RINGEND_CONDITION_ID,
+    VOLLE_VERTEIDIGUNG_CONDITION_ID,
+)
 from app.rules.feats import KRANICHSTIL
 from app.seed.class_option_seed import seed_class_options
 from app.seed.class_seed import seed_classes
@@ -573,6 +578,67 @@ def test_volle_verteidigung_applies_ac_dodge_only(client: TestClient, db_session
 
     sheet = client.get(f"/api/characters/{character_id}").json()
     assert sheet["armorClass"] == baseline_ac + 4
+
+
+def _activate_condition(client: TestClient, character_id: str, condition_id: UUID) -> dict:
+    response = client.post(
+        f"/api/characters/{character_id}/effects",
+        json={"source_type": "condition", "source_id": str(condition_id)},
+    )
+    assert response.status_code == 201
+    return client.get(f"/api/characters/{character_id}").json()
+
+
+def _combat_value(sheet: dict, key: str) -> int:
+    return int(next(c["value"] for c in sheet["combat"] if c["key"] == key))
+
+
+def _score(sheet: dict, key: str) -> int:
+    return next(a["score"] for a in sheet["abilities"] if a["key"] == key)
+
+
+def test_ringend_applies_dex_attack_and_cmb_penalties_once(client: TestClient, db_session: Session) -> None:
+    character_id = _create_character(client, db_session)
+    seed_conditions(db_session)
+    langschwert_id = _item_id(client, db_session, "Langschwert")
+    client.post(f"/api/characters/{character_id}/gear", json={"item_id": langschwert_id, "quantity": 1})
+    client.put(f"/api/characters/{character_id}/slots/hauptwaffe", json={"item_id": langschwert_id})
+    before = client.get(f"/api/characters/{character_id}").json()
+
+    sheet = _activate_condition(client, character_id, RINGEND_CONDITION_ID)
+    assert _score(sheet, "GE") == _score(before, "GE") - 4
+    assert _combat_value(sheet, "cmb") == _combat_value(before, "cmb") - 2
+    assert _combat_value(sheet, "cmd") == _combat_value(before, "cmd") - 2  # GE modifier
+    assert int(sheet["initiative"]) == int(before["initiative"]) - 2
+    attacks = {w["key"]: int(w["attackBonus"]) for w in before["weaponAttacks"]}
+    assert "hauptwaffe" in attacks
+    after = {w["key"]: int(w["attackBonus"]) for w in sheet["weaponAttacks"]}
+    assert after["hauptwaffe"] == attacks["hauptwaffe"] - 2
+
+    # Grappled twice is still just grappled.
+    again = _activate_condition(client, character_id, RINGEND_CONDITION_ID)
+    assert _score(again, "GE") == _score(sheet, "GE")
+    assert _combat_value(again, "cmb") == _combat_value(sheet, "cmb")
+
+
+def test_im_haltegriff_is_flat_footed_with_ac_penalty_and_replaces_ringend(
+    client: TestClient, db_session: Session
+) -> None:
+    character_id = _create_character(client, db_session)
+    seed_conditions(db_session)
+    before = client.get(f"/api/characters/{character_id}").json()
+    # Dodge bonus that must not count while pinned.
+    _activate_condition(client, character_id, VOLLE_VERTEIDIGUNG_CONDITION_ID)
+    _activate_condition(client, character_id, RINGEND_CONDITION_ID)
+
+    sheet = _activate_condition(client, character_id, IM_HALTEGRIFF_CONDITION_ID)
+    dex_mod = int(next(a["mod"] for a in before["abilities"] if a["key"] == "GE"))
+    assert sheet["armorClassFlatFooted"] == before["armorClassFlatFooted"] - 4
+    assert sheet["armorClass"] == before["armorClassFlatFooted"] - 4 + min(dex_mod, 0)
+    assert sum(e["value"] for e in sheet["armorClassBreakdown"]) == sheet["armorClass"]
+    # Not cumulative: Ringend's own penalties are gone.
+    assert _score(sheet, "GE") == _score(before, "GE")
+    assert _combat_value(sheet, "cmb") == _combat_value(before, "cmb")
 
 
 def test_kranichstil_reduces_defensiv_kaempfen_penalty_and_adds_dodge_bonus(

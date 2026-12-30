@@ -105,6 +105,37 @@ def _volle_verteidigung(context: CharacterContext) -> list[Modifier]:
     return [Modifier(source="Volle Verteidigung", type="dodge", value=4, target=ModifierTarget.AC)]
 
 
+# "Ringend" (Grappled) and its more severe version "Im Haltegriff" (Pinned),
+# `base_conditions.json` ids c7423b72-…/b6561d36-…. The two aren't cumulative
+# ("die beiden Zustände sind nicht kumulativ"), so while both are active only
+# Im Haltegriff counts. Text-only: the movement ban, two-handed actions,
+# attacks of opportunity, the concentration check for casting, and that
+# Ringend's −2 doesn't apply to grappling or escaping the grapple itself.
+RINGEND_CONDITION_ID = UUID("c7423b72-77d2-5c94-9760-8dce3ae14d64")
+IM_HALTEGRIFF_CONDITION_ID = UUID("b6561d36-4032-5c0e-b8e2-ce260c37546a")
+
+# Active effects that make a character count as "auf dem falschen Fuß":
+# `sheet.py` then drops the Dex bonus and dodge bonuses from the AC, which no
+# `Modifier` can express.
+FLAT_FOOTED_EFFECT_IDS = frozenset({IM_HALTEGRIFF_CONDITION_ID})
+
+
+def _ringend(context: CharacterContext) -> list[Modifier]:
+    if not context.has_active(RINGEND_CONDITION_ID) or context.has_active(IM_HALTEGRIFF_CONDITION_ID):
+        return []
+    return [
+        Modifier(source="Ringend", type="untyped", value=-4, target=ModifierTarget.SCORE, target_id="GE"),
+        Modifier(source="Ringend", type="untyped", value=-2, target=ModifierTarget.ANY_ATTACK),
+        Modifier(source="Ringend", type="untyped", value=-2, target=ModifierTarget.CMB),
+    ]
+
+
+def _im_haltegriff(context: CharacterContext) -> list[Modifier]:
+    if not context.has_active(IM_HALTEGRIFF_CONDITION_ID):
+        return []
+    return [Modifier(source="Im Haltegriff", type="untyped", value=-4, target=ModifierTarget.AC)]
+
+
 # Magierrüstung (Mage Armor, `base_spells.json` id b987fa2d-…) — first
 # `BaseSpell` marked `is_persistent_effect`. PRD text: +4 armor bonus to AC;
 # the "legendäre" +6/critical-negation upgrade in the same description is a
@@ -270,6 +301,8 @@ EFFECT_HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     ERSCHOPFT_CONDITION_ID: _erschoepft,
     DEFENSIV_KAEMPFEN_CONDITION_ID: _defensiv_kaempfen,
     VOLLE_VERTEIDIGUNG_CONDITION_ID: _volle_verteidigung,
+    RINGEND_CONDITION_ID: _ringend,
+    IM_HALTEGRIFF_CONDITION_ID: _im_haltegriff,
     MAGIERRUESTUNG_SPELL_ID: _magierruestung,
     SCHILD_SPELL_ID: _schild,
     SCHILD_DES_GLAUBENS_SPELL_ID: _schild_des_glaubens,
