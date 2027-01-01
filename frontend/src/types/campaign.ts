@@ -28,8 +28,28 @@ export interface OverviewCharacter extends OverviewEntry {
   companions: OverviewEntry[];
 }
 
+export type OpponentState = 'prepared' | 'active' | 'done';
+
+/** One NPC or monster in a campaign ("Goblin 2"); `id` is the occurrence's, see `/occurrence/:id`. */
+export interface Opponent extends OverviewEntry {
+  characterId: string;
+  role: 'npc' | 'monster';
+  classLabel: string;
+  state: OpponentState;
+  encounterId: string | null;
+}
+
+/** A fight prepared by the game master. Setting its state also sets its opponents'. */
+export interface Encounter {
+  id: string;
+  name: string;
+  state: OpponentState;
+}
+
 export interface CampaignOverview extends Campaign {
   characters: OverviewCharacter[];
+  opponents: Opponent[];
+  encounters: Encounter[];
   formerCharacters: { id: string; name: string }[];
 }
 

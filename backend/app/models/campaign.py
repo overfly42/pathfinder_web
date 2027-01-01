@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, UniqueConstraint, func, text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, String, UniqueConstraint, func, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -25,6 +25,29 @@ class Campaign(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         passive_deletes=True,
         order_by="CampaignCharacter.started_at, CampaignCharacter.id",
     )
+    encounters: Mapped[list["Encounter"]] = relationship(
+        cascade="all, delete-orphan", passive_deletes=True, order_by="Encounter.created_at, Encounter.id"
+    )
+
+
+def _state_check(name: str) -> CheckConstraint:
+    return CheckConstraint("state IN ('prepared', 'active', 'done')", name=name)
+
+
+class Encounter(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+    """A fight the game master prepares: a name, a state and its opponents
+    (`CampaignCharacter.encounter_id`). At most one per campaign is active."""
+
+    __tablename__ = "encounters"
+    __table_args__ = (
+        Index("ix_encounters_campaign_id", "campaign_id"),
+        Index("uq_encounter_active", "campaign_id", unique=True, postgresql_where=text("state = 'active'")),
+        _state_check("ck_encounter_state"),
+    )
+
+    campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(255))
+    state: Mapped[str] = mapped_column(String(16), default="prepared", server_default="prepared")
 
 
 def _state_rows(**options: str) -> Any:
@@ -56,6 +79,7 @@ class CampaignCharacter(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         ),
         # Target of the state tables' `occurrence_link`.
         UniqueConstraint("id", "character_id", name="uq_campaign_character_id_character"),
+        _state_check("ck_campaign_character_state"),
     )
 
     campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
@@ -66,6 +90,12 @@ class CampaignCharacter(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     damage_taken: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     temporary_hit_points: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+
+    # Of an occurrence only: how far its fight is, and which one it belongs to.
+    state: Mapped[str] = mapped_column(String(16), default="prepared", server_default="prepared")
+    encounter_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("encounters.id", ondelete="SET NULL"), nullable=True
+    )
 
     character: Mapped[Character] = relationship()
     gear: Mapped[list[CharacterGear]] = _state_rows(overlaps="gear")

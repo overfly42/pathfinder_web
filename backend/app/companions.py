@@ -314,13 +314,16 @@ def companion_slots(db: Session, master: Character, context: CharacterContext | 
                 companion=db.get(Character, link.companion_character_id) if link else None,
             )
         slot.level = max(slot.level, level)
-        for allowed in db.scalars(select(BaseCompanionSlotSpecies).where(BaseCompanionSlotSpecies.slot_grant_id == grant.id)):
+        for allowed, race in db.execute(
+            select(BaseCompanionSlotSpecies, BaseRace)
+            .join(BaseRace, BaseRace.id == BaseCompanionSlotSpecies.race_id)
+            .where(BaseCompanionSlotSpecies.slot_grant_id == grant.id)
+        ):
             if allowed.master_sizes and master_size not in allowed.master_sizes:
                 continue
             if allowed.min_level is not None and level < allowed.min_level:
                 continue
-            race = db.get(BaseRace, allowed.race_id)
-            if race is not None and race not in slot.species:
+            if race not in slot.species:
                 slot.species.append(race)
     for slot in slots.values():
         slot.species.sort(key=lambda race: race.name)

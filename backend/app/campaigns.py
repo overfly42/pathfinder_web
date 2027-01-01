@@ -1,10 +1,14 @@
 """Campaigns and the game master's overview (roadmap slice 14). All values
 come from `sheet.py`'s `build_character_sheet`; nothing is computed here."""
 
+import re
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .models import BaseRace, Campaign, CampaignCharacter, Character, CharacterCompanion, User
+from .occurrences import Occurrence
+from .read_once import play_state_options, preload_characters, read_once
 from .rules.companions import WAHRNEHMUNG_SKILL_ID
 from .sheet import build_character_sheet
 
@@ -39,9 +43,40 @@ def _overview_entry(db: Session, character: Character) -> dict:
     }
 
 
+def _name_order(name: str) -> list[tuple[int, int | str]]:
+    """Sorts "Goblin 2" before "Goblin 10"."""
+    return [(0, int(part)) if part.isdigit() else (1, part) for part in re.split(r"(\d+)", name.casefold()) if part]
+
+
+def _opponents(db: Session, links: list[CampaignCharacter]) -> list[dict]:
+    preload_characters(db, [link.character_id for link in links])
+    db.scalars(
+        select(CampaignCharacter)
+        .where(CampaignCharacter.id.in_([link.id for link in links]))
+        .options(*play_state_options(CampaignCharacter))
+    ).all()
+    return [
+        {
+            **_overview_entry(db, Occurrence(link)),
+            "id": str(link.id),
+            "characterId": str(link.character_id),
+            "role": link.character.role,
+            "classLabel": _class_label(link.character),
+            "state": link.state,
+            "encounterId": str(link.encounter_id) if link.encounter_id else None,
+        }
+        for link in sorted(links, key=lambda link: _name_order(link.name))
+    ]
+
+
 def campaign_overview(db: Session, campaign: Campaign) -> dict:
-    """The campaign's current characters with their companions, plus the
-    names of those who no longer take part."""
+    """The campaign's current characters with their companions, the names of
+    those who no longer take part, its opponents and its encounters."""
+    with read_once(db):
+        return _campaign_overview(db, campaign)
+
+
+def _campaign_overview(db: Session, campaign: Campaign) -> dict:
     memberships = [m for m in campaign.memberships if not m.is_occurrence]
     current = [m.character for m in memberships if m.ended_at is None]
     current_ids = {character.id for character in current}
@@ -55,6 +90,7 @@ def campaign_overview(db: Session, campaign: Campaign) -> dict:
         .order_by(Character.name)
     ).all():
         companions.setdefault(master_id, []).append(companion)
+    preload_characters(db, [*current_ids, *(c.id for group in companions.values() for c in group)])
 
     return {
         "id": str(campaign.id),
@@ -67,6 +103,8 @@ def campaign_overview(db: Session, campaign: Campaign) -> dict:
             }
             for character in sorted(current, key=lambda character: character.name.casefold())
         ],
+        "opponents": _opponents(db, [m for m in campaign.memberships if m.is_occurrence]),
+        "encounters": [{"id": str(e.id), "name": e.name, "state": e.state} for e in campaign.encounters],
         "formerCharacters": [
             {"id": str(character_id), "name": name}
             for character_id, name in sorted(former.items(), key=lambda entry: entry[1].casefold())

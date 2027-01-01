@@ -1,15 +1,27 @@
 import { useState } from 'react';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { effectDurationLabel } from '../../lib/effectDuration';
-import type { OverviewCharacter } from '../../types/campaign';
+import { OPPONENT_STATE_LABELS } from '../../lib/opponentStates';
+import type { CampaignOverview, OverviewEntry } from '../../types/campaign';
 
 interface CampaignSearchProps {
-  characters: OverviewCharacter[];
-  onJump: (characterId: string) => void;
+  overview: CampaignOverview;
+  /** With the id of the element on the page that shows the match. */
+  onJump: (elementId: string) => void;
 }
 
-/** Finds characters (also by race, class or companion) and the effects on them. */
-export function CampaignSearch({ characters, onJump }: CampaignSearchProps) {
+const effectMatches = (entry: OverviewEntry, elementId: string) =>
+  (entry.activeEffects ?? []).map((effect) => ({
+    key: `${entry.id}-${effect.id}`,
+    elementId,
+    label: `${effect.name} (${entry.name})`,
+    value: effectDurationLabel(effect),
+    category: 'Effekt',
+    extra: '',
+  }));
+
+/** Finds characters and opponents (also by race, class or companion), the effects on them and fights. */
+export function CampaignSearch({ overview, onJump }: CampaignSearchProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const containerRef = useClickOutside<HTMLDivElement>(() => setOpen(false));
@@ -17,11 +29,11 @@ export function CampaignSearch({ characters, onJump }: CampaignSearchProps) {
   const needle = query.trim().toLowerCase();
   const matches = !needle
     ? []
-    : characters
-        .flatMap((character) => [
+    : [
+        ...overview.characters.flatMap((character) => [
           {
             key: character.id,
-            characterId: character.id,
+            elementId: `gm-character-${character.id}`,
             label: character.name,
             value: `${character.hp.current} / ${character.hp.max}`,
             category: 'Charakter',
@@ -29,23 +41,34 @@ export function CampaignSearch({ characters, onJump }: CampaignSearchProps) {
           },
           ...character.companions.map((companion) => ({
             key: companion.id,
-            characterId: character.id,
+            elementId: `gm-character-${character.id}`,
             label: `${companion.name} (${character.name})`,
             value: `${companion.hp.current} / ${companion.hp.max}`,
             category: 'Gefährte',
             extra: companion.race,
           })),
-          ...[character, ...character.companions].flatMap((entry) =>
-            (entry.activeEffects ?? []).map((effect) => ({
-              key: `${entry.id}-${effect.id}`,
-              characterId: character.id,
-              label: `${effect.name} (${entry.name})`,
-              value: effectDurationLabel(effect),
-              category: 'Effekt',
-              extra: '',
-            })),
-          ),
-        ])
+          ...[character, ...character.companions].flatMap((entry) => effectMatches(entry, `gm-character-${character.id}`)),
+        ]),
+        ...overview.encounters.map((encounter) => ({
+          key: encounter.id,
+          elementId: `gm-encounter-${encounter.id}`,
+          label: encounter.name,
+          value: OPPONENT_STATE_LABELS[encounter.state],
+          category: 'Kampf',
+          extra: '',
+        })),
+        ...overview.opponents.flatMap((opponent) => [
+          {
+            key: opponent.id,
+            elementId: `gm-opponent-${opponent.id}`,
+            label: opponent.name,
+            value: `${opponent.hp.current} / ${opponent.hp.max}`,
+            category: OPPONENT_STATE_LABELS[opponent.state],
+            extra: `${opponent.race} ${opponent.classLabel}`,
+          },
+          ...effectMatches(opponent, `gm-opponent-${opponent.id}`),
+        ]),
+      ]
         .filter((entry) => `${entry.label} ${entry.category} ${entry.extra}`.toLowerCase().includes(needle))
         .slice(0, 8);
 
@@ -72,7 +95,7 @@ export function CampaignSearch({ characters, onJump }: CampaignSearchProps) {
             className="search-result-item"
             key={match.key}
             onClick={() => {
-              onJump(match.characterId);
+              onJump(match.elementId);
               setQuery('');
               setOpen(false);
             }}

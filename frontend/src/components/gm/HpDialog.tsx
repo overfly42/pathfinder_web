@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import type { OverviewCharacter } from '../../types/campaign';
+import type { OverviewEntry } from '../../types/campaign';
 import { GmDialog } from './GmDialog';
 
 interface HpDialogProps {
-  character: OverviewCharacter;
+  character: Pick<OverviewEntry, 'name' | 'hp'>;
   onApply: (change: { delta: number } | { temporary_hit_points: number }) => void;
   onClose: () => void;
 }

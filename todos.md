@@ -58,8 +58,9 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
       Oberfläche) gebaut am 2027-01-01. Schritt 5 (Monster als
       Charaktere): NSC, Goblin und Goblinhund gebaut am 2027-01-01; offen
       sind Kriegssängerin und Elitegoblin (Spielwerteblöcke Abenteuer
-      S. 17/18 fehlen). Vor Schritt 6 die Bogenberechnung beschleunigen
-      (rund 0,3-0,4 s pro Bogen, Messwerte in der Roadmap).
+      S. 17/18 fehlen). Bogenberechnung beschleunigt und Schritt 6 (Gegner und
+      vorbereitete Kämpfe) gebaut am 2027-01-01. Als Nächstes Schritt 7
+      (Initiative und Runden).
       Entscheidungen, Schritte und offene Fragen in `roadmap.md` Slice 14.
 
 ## Architektur- & Anforderungs-Checkliste

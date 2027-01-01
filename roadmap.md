@@ -3141,13 +3141,28 @@ changes to characters from the GM view are a later pass.
    - `scripts/import_creatures.py` so far reads only animals and magical
      beasts, no "oder" attacks, HP, total AC, saves or initiative. Don't
      link abilities by name alone: "Wirbelwind" is also a spell.
-6. [ ] **NPC and monster occurrences and prepared fights** in the overview's
-   opponents panel: search, add with a count, filter by state, assign to a
-   named fight.
+6. [x] **NPC and monster occurrences and prepared fights** in the overview's
+   opponents panel (built 2027-01-01): search, add with a count, filter by
+   state, assign to a named fight.
+   - *First, faster sheets:* a sheet ran 50-270 small queries. Within
+     `app/read_once.py`'s `read_once` each distinct query runs once, and the
+     characters' own rows are loaded together. All 14 sheets in one go: 4.4 s
+     before, 1.5 s after, with identical values; a single sheet only
+     264 -> 226 ms. 3 characters with 30 opponents: about 1.5 s.
+   - *Schema:* `encounters` (campaign, name, state; partial unique index for
+     the one active fight), `campaign_characters.state` and `.encounter_id`.
+   - *Built:* endpoints in `routers/campaigns.py`, copying in
+     `app/occurrences.py` (`new_occurrence`), `components/gm/OpponentsPanel`
+     and `AddOpponentsDialog`, tests in `tests/test_opponents.py`. Opponents
+     put into a fight take over its state.
+   - The name opens the occurrence's own sheet (`/occurrence/{id}`, the
+     normal sheet page) for gear, effects, spells and the stat block. A
+     correction of a printed value there applies to the monster itself.
+   - Not built: companions of an NPC don't come along with its occurrence.
 7. [ ] **Initiative table.**
-   - *Encounter:* belongs to a campaign; name, state, round counter, current
-     turn, ordered combatants. Initiative and turn order live here; an
-     occurrence has a nullable reference to its encounter.
+   - *Encounter:* exists since step 6 (name, state, opponents); still
+     missing: round counter, current turn, ordered combatants with their
+     initiative.
    - *Party:* add the active characters in one step; initiative modifier
      from the sheet, roll entered or rolled by the app.
    - *Enemies:* each row references an occurrence; a player character's row
@@ -3162,13 +3177,6 @@ changes to characters from the GM view are a later pass.
   on purpose (2026-12-27).
 - *Companions:* compact, expandable line under their master; own
   initiative row optional.
-- *Many full sheets per refresh:* measured 2027-01-01 with the real data,
-  about 0.3-0.4 s per sheet; 9 characters with 3 companions take about
-  4.3 s, repeated every 10 s while `/sl` is open. No single cause: 50 to
-  270 small queries per sheet. Options: load levels, feats and catalog
-  rows in fewer queries (speeds up the player sheets too), or recalculate
-  only characters that changed. Worth doing before monsters add more
-  sheets (step 6).
 
 **Later (not this slice):** apply healing/conditions to one or several
 characters from the overview (incl. `todos.md`'s "Zustand/Effekt frei

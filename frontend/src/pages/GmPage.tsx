@@ -2,16 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { apiDelete, apiGet, apiPatch, apiPost } from '../api/client';
 import { AddCharactersDialog } from '../components/gm/AddCharactersDialog';
+import { AddOpponentsDialog, type NewOpponents } from '../components/gm/AddOpponentsDialog';
 import { CampaignPicker } from '../components/gm/CampaignPicker';
 import { CampaignSearch } from '../components/gm/CampaignSearch';
 import { CharacterCard } from '../components/gm/CharacterCard';
 import { ConfirmDialog } from '../components/gm/ConfirmDialog';
-import { GmDialog } from '../components/gm/GmDialog';
 import { HpDialog } from '../components/gm/HpDialog';
+import { NameDialog } from '../components/gm/NameDialog';
 import { OpponentsDialog } from '../components/gm/OpponentsDialog';
+import { OpponentsPanel, type OpponentFilter } from '../components/gm/OpponentsPanel';
 import { RefreshStatus } from '../components/sheet/RefreshStatus';
 import { useRefreshedResource } from '../hooks/useRefreshedResource';
-import type { Campaign, CampaignOverview, OverviewCharacter } from '../types/campaign';
+import type { Campaign, CampaignOverview, Encounter, Opponent, OpponentState, OverviewCharacter, OverviewEntry } from '../types/campaign';
 import './GmPage.css';
 
 type Dialog =
@@ -19,7 +21,11 @@ type Dialog =
   | { kind: 'delete-campaign'; campaign: Campaign }
   | { kind: 'add-characters' }
   | { kind: 'opponents' }
-  | { kind: 'hp' | 'leave'; characterId: string };
+  | { kind: 'hp' | 'leave'; characterId: string }
+  | { kind: 'add-opponents'; encounterId: string | null }
+  | { kind: 'opponent-hp' | 'remove-opponent'; opponentId: string }
+  | { kind: 'new-encounter' }
+  | { kind: 'rename-encounter' | 'delete-encounter'; encounter: Encounter };
 
 /** The game master's view (roadmap slice 14): a campaign's characters at a glance. A plain route
  *  without login, like `/admin`. */
@@ -27,7 +33,7 @@ export function GmPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [campaigns, setCampaigns] = useState<Campaign[] | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
-  const [newName, setNewName] = useState('');
+  const [opponentFilter, setOpponentFilter] = useState<OpponentFilter>('all');
   const [error, setError] = useState<string | null>(null);
 
   const wantedId = searchParams.get('campaign');
@@ -38,6 +44,9 @@ export function GmPage() {
   const data = overview.data?.id === current?.id ? overview.data : null;
   const dialogCharacter =
     dialog && 'characterId' in dialog ? data?.characters.find((character) => character.id === dialog.characterId) : undefined;
+
+  const dialogOpponent =
+    dialog && 'opponentId' in dialog ? data?.opponents.find((opponent) => opponent.id === dialog.opponentId) : undefined;
 
   const loadCampaigns = useCallback(() => apiGet<Campaign[]>('/api/campaigns').then(setCampaigns), []);
   useEffect(() => {
@@ -68,10 +77,9 @@ export function GmPage() {
     }
   }
 
-  const createCampaign = () =>
+  const createCampaign = (name: string) =>
     run(async () => {
-      const created = await apiPost<Campaign>('/api/campaigns', { name: newName.trim() });
-      setNewName('');
+      const created = await apiPost<Campaign>('/api/campaigns', { name });
       await loadCampaigns();
       select(created.id);
     });
@@ -100,40 +108,78 @@ export function GmPage() {
       overview.refetch();
     });
 
-  const changeHp = (character: OverviewCharacter, change: { delta: number } | { temporary_hit_points: number }) =>
+  /** `path`: of the character or the opponent. */
+  const changeHp = (path: string, id: string, change: { delta: number } | { temporary_hit_points: number }) =>
     run(async () => {
-      const saved = await apiPatch<{ damage_taken: number | null; temporary_hit_points: number }>(
-        `/api/characters/${character.id}/hp`,
-        change,
-      );
+      const saved = await apiPatch<{ damage_taken: number | null; temporary_hit_points: number }>(`${path}/hp`, change);
+      const withHp = <T extends OverviewEntry>(entry: T): T =>
+        entry.id === id
+          ? {
+              ...entry,
+              hp: {
+                ...entry.hp,
+                current: entry.hp.max - (saved.damage_taken ?? 0),
+                temporary: saved.temporary_hit_points,
+              },
+            }
+          : entry;
       // Shown at once; the reload of all sheets takes a moment longer.
       overview.setData(
-        (prev) =>
-          prev && {
-            ...prev,
-            characters: prev.characters.map((entry) =>
-              entry.id === character.id
-                ? {
-                    ...entry,
-                    hp: {
-                      ...entry.hp,
-                      current: entry.hp.max - (saved.damage_taken ?? 0),
-                      temporary: saved.temporary_hit_points,
-                    },
-                  }
-                : entry,
-            ),
-          },
+        (prev) => prev && { ...prev, characters: prev.characters.map(withHp), opponents: prev.opponents.map(withHp) },
       );
       overview.refetch();
     });
 
-  function jump(characterId: string) {
-    const element = document.getElementById(`gm-character-${characterId}`);
-    if (!element) return;
-    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    element.classList.add('search-hit');
-    setTimeout(() => element.classList.remove('search-hit'), 1600);
+  const addOpponents = (added: NewOpponents) =>
+    run(async () => {
+      await apiPost(`${base}/opponents`, added);
+      setOpponentFilter('all');
+      overview.refetch();
+    });
+
+  const updateOpponents = (opponentIds: string[], change: { state: OpponentState } | { encounter_id: string | null }) =>
+    run(async () => {
+      await apiPatch(`${base}/opponents`, { opponent_ids: opponentIds, ...change });
+      overview.refetch();
+    });
+
+  const removeOpponent = (opponent: Opponent) =>
+    run(async () => {
+      await apiDelete(`${base}/opponents/${opponent.id}`);
+      overview.refetch();
+    });
+
+  /** The dialog for its first opponents follows right away. */
+  const createEncounter = (name: string) =>
+    run(async () => {
+      const created = await apiPost<Encounter>(`${base}/encounters`, { name });
+      overview.setData((prev) => prev && { ...prev, encounters: [...prev.encounters, created] });
+      overview.refetch();
+      setDialog({ kind: 'add-opponents', encounterId: created.id });
+    });
+
+  const updateEncounter = (encounter: Encounter, change: { name: string } | { state: OpponentState }) =>
+    run(async () => {
+      await apiPatch(`${base}/encounters/${encounter.id}`, change);
+      overview.refetch();
+    });
+
+  const deleteEncounter = (encounter: Encounter) =>
+    run(async () => {
+      await apiDelete(`${base}/encounters/${encounter.id}`);
+      overview.refetch();
+    });
+
+  function jump(elementId: string) {
+    // The opponent's row may be filtered out right now.
+    setOpponentFilter('all');
+    requestAnimationFrame(() => {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      element.classList.add('search-hit');
+      setTimeout(() => element.classList.remove('search-hit'), 1600);
+    });
   }
 
   const addButton = (label: string) => (
@@ -160,7 +206,7 @@ export function GmPage() {
           onRename={renameCampaign}
           onDelete={(campaign) => setDialog({ kind: 'delete-campaign', campaign })}
         />
-        {data && <CampaignSearch characters={data.characters} onJump={jump} />}
+        {data && <CampaignSearch overview={data} onJump={jump} />}
         <div className="spacer" />
         <div className="header-actions">
           <button type="button" className="btn-outline" onClick={() => setDialog({ kind: 'new-campaign' })}>
@@ -223,31 +269,38 @@ export function GmPage() {
             )}
           </div>
         </section>
+        {data && (
+          <OpponentsPanel
+            key={data.id}
+            overview={data}
+            filter={opponentFilter}
+            onFilterChange={setOpponentFilter}
+            onAddOpponents={(encounterId) => setDialog({ kind: 'add-opponents', encounterId })}
+            onAddEncounter={() => setDialog({ kind: 'new-encounter' })}
+            onRenameEncounter={(encounter) => setDialog({ kind: 'rename-encounter', encounter })}
+            onDeleteEncounter={(encounter) => setDialog({ kind: 'delete-encounter', encounter })}
+            onEncounterState={(encounter, state) => updateEncounter(encounter, { state })}
+            onOpponentState={(opponent, state) => updateOpponents([opponent.id], { state })}
+            onAssign={(opponentIds, encounterId) => updateOpponents(opponentIds, { encounter_id: encounterId })}
+            onEditHp={(opponent) => setDialog({ kind: 'opponent-hp', opponentId: opponent.id })}
+            onRemove={(opponent) => setDialog({ kind: 'remove-opponent', opponentId: opponent.id })}
+          />
+        )}
       </main>
 
       {dialog?.kind === 'new-campaign' && (
-        <GmDialog
+        <NameDialog
           title="Neue Kampagne"
+          fieldLabel="Name der Kampagne"
+          confirmLabel="Kampagne anlegen"
+          onConfirm={createCampaign}
           onClose={closeDialog}
-          onSubmit={() => newName.trim() && createCampaign()}
-          footer={<button type="submit" className="hp-btn confirm" disabled={!newName.trim()}>Kampagne anlegen</button>}
-        >
-          <input
-            className="gm-field"
-            placeholder="Name der Kampagne"
-            aria-label="Name der Kampagne"
-            autoComplete="off"
-            maxLength={80}
-            autoFocus
-            value={newName}
-            onChange={(event) => setNewName(event.target.value)}
-          />
-        </GmDialog>
+        />
       )}
       {dialog?.kind === 'delete-campaign' && (
         <ConfirmDialog
           title="Kampagne löschen"
-          text={`„${dialog.campaign.name}“ löschen? Die Charaktere bleiben erhalten, ihre Teilnahmen an dieser Kampagne nicht.`}
+          text={`„${dialog.campaign.name}“ löschen? Ihre Kämpfe und Gegner werden mit gelöscht. Die Charaktere bleiben erhalten, ihre Teilnahmen an dieser Kampagne nicht.`}
           confirmLabel="Löschen"
           onConfirm={() => deleteCampaign(dialog.campaign.id)}
           onClose={closeDialog}
@@ -258,7 +311,56 @@ export function GmPage() {
       )}
       {dialog?.kind === 'opponents' && <OpponentsDialog onClose={closeDialog} />}
       {dialog?.kind === 'hp' && dialogCharacter && (
-        <HpDialog character={dialogCharacter} onApply={(change) => changeHp(dialogCharacter, change)} onClose={closeDialog} />
+        <HpDialog character={dialogCharacter} onApply={(change) => changeHp(`/api/characters/${dialogCharacter.id}`, dialogCharacter.id, change)} onClose={closeDialog} />
+      )}
+      {dialog?.kind === 'opponent-hp' && dialogOpponent && (
+        <HpDialog character={dialogOpponent} onApply={(change) => changeHp(`/api/occurrences/${dialogOpponent.id}`, dialogOpponent.id, change)} onClose={closeDialog} />
+      )}
+      {dialog?.kind === 'add-opponents' && data && (
+        <AddOpponentsDialog
+          key={dialog.encounterId}
+          encounters={data.encounters}
+          encounterId={dialog.encounterId}
+          onAdd={addOpponents}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog?.kind === 'remove-opponent' && dialogOpponent && (
+        <ConfirmDialog
+          title="Gegner entfernen"
+          text={`${dialogOpponent.name} mit Schaden, Zuständen und Ausrüstung entfernen? Besiegte Gegner kannst du stattdessen auf „Erledigt“ setzen.`}
+          confirmLabel="Entfernen"
+          onConfirm={() => removeOpponent(dialogOpponent)}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog?.kind === 'new-encounter' && (
+        <NameDialog
+          title="Neuer Kampf"
+          fieldLabel="Name des Kampfes"
+          confirmLabel="Anlegen"
+          onConfirm={createEncounter}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog?.kind === 'rename-encounter' && (
+        <NameDialog
+          title="Kampf umbenennen"
+          fieldLabel="Name des Kampfes"
+          confirmLabel="Speichern"
+          initialName={dialog.encounter.name}
+          onConfirm={(name) => updateEncounter(dialog.encounter, { name })}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog?.kind === 'delete-encounter' && (
+        <ConfirmDialog
+          title="Kampf löschen"
+          text={`„${dialog.encounter.name}“ löschen? Seine Gegner bleiben ohne Kampf in der Kampagne.`}
+          confirmLabel="Löschen"
+          onConfirm={() => deleteEncounter(dialog.encounter)}
+          onClose={closeDialog}
+        />
       )}
       {dialog?.kind === 'leave' && dialogCharacter && (
         <ConfirmDialog

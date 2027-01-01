@@ -204,14 +204,13 @@ def spells_per_day(db: Session, base_class_id: UUID, level: int, grade: int) -> 
     all (this grade isn't accessible yet at this level, same gate
     `known_grades` reads off row presence) or if the row exists but the
     column hasn't been seeded for this class."""
-    row = db.scalar(
-        select(BaseClassSpellsKnown).where(
-            BaseClassSpellsKnown.base_class_id == base_class_id,
-            BaseClassSpellsKnown.level == level,
-            BaseClassSpellsKnown.grade == grade,
+    # All grades of the level at once: a sheet asks for each of them.
+    rows = db.execute(
+        select(BaseClassSpellsKnown.grade, BaseClassSpellsKnown.spells_per_day).where(
+            BaseClassSpellsKnown.base_class_id == base_class_id, BaseClassSpellsKnown.level == level
         )
     )
-    return row.spells_per_day if row is not None else None
+    return dict(rows.tuples().all()).get(grade)
 
 
 def bonus_spells_from_mod(mod: int, grade: int) -> int:

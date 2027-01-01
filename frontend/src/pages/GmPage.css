@@ -1,7 +1,7 @@
 /* Game master view (`/sl`), after mocks/gm-campaign-mock.html. Made for a tablet: everything that
    can be tapped is at least 40px high. */
 
-.gm-main { flex: 1 1 auto; min-height: 0; display: grid; padding: 16px; }
+.gm-main { flex: 1 1 auto; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
 .gm-main .panel-head { align-items: center; min-height: 62px; }
 .gm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 14px; align-items: start; }
 .gm-card { padding: 14px; border: 1px solid var(--parchment-shadow); border-radius: 8px; background: rgba(255,255,255,0.25); min-width: 0; }
@@ -37,6 +37,38 @@
 .gm-more summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; color: var(--brass-dark); font-weight: 600; }
 .gm-more summary::before { content: "▸"; margin-right: 7px; }
 .gm-more[open] summary::before { content: "▾"; }
+
+.gm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.gm-main .gm-tabs { margin-top: 0; }
+.gm-tab {
+  min-height: 40px; padding: 0 15px; border: 1px solid var(--parchment-shadow); border-radius: 20px;
+  background: rgba(255,255,255,0.3); font: 14px 'Spectral', serif; color: var(--ink-soft); cursor: pointer;
+}
+.gm-tab.active { border-color: var(--brass-dark); background: var(--brass-light); color: var(--ink); font-weight: 600; }
+.gm-state {
+  min-width: 118px; min-height: 44px; padding: 0 8px; border: 1px solid var(--parchment-shadow); border-radius: 6px;
+  background: rgba(255,255,255,0.4); color: var(--ink); font: 14px 'Spectral', serif;
+}
+.gm-state.active { border-color: var(--wax-light); color: var(--wax); font-weight: 600; }
+.gm-state.done { color: var(--ink-soft); }
+.gm-state.gm-grow { min-width: 0; }
+.gm-encounter { margin-bottom: 18px; padding: 8px 12px 6px; border: 1px solid var(--parchment-shadow); border-radius: 8px; background: rgba(255,255,255,0.22); }
+.gm-main h3 { margin: 0; }
+.gm-encounter.active { border-color: var(--wax-light); }
+.gm-encounter-head, .gm-opponent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.gm-encounter-head .gm-grow, .gm-opponent .gm-grow { flex: 1 1 150px; }
+.gm-opponent { padding: 7px 0; border-top: 1px dashed var(--parchment-shadow); border-radius: 4px; }
+.gm-opponent.done .gm-name { color: var(--ink-soft); text-decoration: line-through; }
+.gm-opponent .gm-sheet-link { display: block; }
+.gm-opponent .gm-effects { margin: 0 0 4px; }
+.gm-opponent input[type="checkbox"] { flex: 0 0 auto; width: 24px; height: 24px; accent-color: var(--brass-dark); }
+.gm-opponent-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.gm-head-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.gm-assign { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-top: 1px solid var(--parchment-shadow); }
+.gm-count { display: flex; align-items: center; gap: 4px; }
+.gm-count button { width: 44px; height: 44px; border: 1px solid var(--parchment-shadow); border-radius: 6px; background: rgba(255,255,255,0.45); font: 700 18px 'JetBrains Mono', monospace; color: var(--ink); cursor: pointer; }
+.gm-count button:disabled { opacity: 0.35; cursor: not-allowed; }
+.gm-count output { width: 32px; text-align: center; font: 700 16px 'JetBrains Mono', monospace; }
 
 .gm-icon-btn {
   flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid transparent; border-radius: 50%;
@@ -91,6 +123,15 @@ a.gm-head-btn { display: inline-flex; align-items: center; text-decoration: none
   .gm .brand { border: 0; }
   .gm .global-search { flex: 2 1 260px; max-width: none; }
   .gm header .spacer { display: none; }
+}
+/* Portrait tablet: one below the other, the page scrolls as a whole. */
+@media (max-width: 1000px) {
+  .gm-main { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; }
+  .app.gm { height: auto; min-height: 100dvh; }
+  .gm-main { align-content: start; }
+  .gm-main .panel-body { overflow: visible; }
+  .gm-assign { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--parchment); box-shadow: 0 -10px 24px rgba(0,0,0,0.45); }
+  .gm-main:has(.gm-assign) { padding-bottom: 90px; }
 }
 @media (max-width: 560px) {
   .gm-stats { grid-template-columns: repeat(4, 1fr); row-gap: 8px; }

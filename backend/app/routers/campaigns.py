@@ -11,8 +11,18 @@ from sqlalchemy.orm import Session
 
 from ..campaigns import campaign_overview, opponent_choices, player_character_choices
 from ..db import get_db
-from ..models import Campaign, CampaignCharacter, Character
-from ..schemas.campaign import CampaignCharactersAdd, CampaignRead, CampaignWrite
+from ..models import Campaign, CampaignCharacter, Character, Encounter
+from ..occurrences import new_occurrence, numbered_names
+from ..schemas.campaign import (
+    CampaignCharactersAdd,
+    CampaignRead,
+    CampaignWrite,
+    EncounterRead,
+    EncounterUpdate,
+    EncounterWrite,
+    OpponentsAdd,
+    OpponentsUpdate,
+)
 
 router = APIRouter(prefix="/api/campaigns", tags=["campaigns"])
 
@@ -63,7 +73,8 @@ def rename_campaign(
 def delete_campaign(
     campaign: Annotated[Campaign, Depends(_campaign)], db: Annotated[Session, Depends(get_db)]
 ) -> None:
-    """Also removes its memberships; the characters themselves stay."""
+    """Also removes its memberships, opponents and encounters; the characters
+    themselves stay."""
     db.delete(campaign)
     db.commit()
 
@@ -128,4 +139,129 @@ def end_campaign_membership(
     if membership is None:
         raise HTTPException(status_code=404, detail="Character doesn't take part in this campaign")
     membership.ended_at = datetime.now(UTC)
+    db.commit()
+
+
+def _encounter(
+    encounter_id: UUID, campaign: Annotated[Campaign, Depends(_campaign)], db: Annotated[Session, Depends(get_db)]
+) -> Encounter:
+    encounter = db.get(Encounter, encounter_id)
+    if encounter is None or encounter.campaign_id != campaign.id:
+        raise HTTPException(status_code=404, detail="Encounter not found")
+    return encounter
+
+
+def _opponents(db: Session, campaign: Campaign, *conditions) -> list[CampaignCharacter]:
+    return list(
+        db.scalars(
+            select(CampaignCharacter).where(
+                CampaignCharacter.campaign_id == campaign.id, CampaignCharacter.name.is_not(None), *conditions
+            )
+        )
+    )
+
+
+@router.post("/{campaign_id}/opponents", status_code=204)
+def add_opponents(
+    body: OpponentsAdd, campaign: Annotated[Campaign, Depends(_campaign)], db: Annotated[Session, Depends(get_db)]
+) -> None:
+    """All or none. They take over the state of their encounter."""
+    encounter = _encounter(body.encounter_id, campaign, db) if body.encounter_id else None
+    names = [opponent.name for opponent in _opponents(db, campaign)]
+    for selection in body.opponents:
+        character = db.get(Character, selection.character_id)
+        if character is None:
+            raise HTTPException(status_code=422, detail="Unknown character")
+        if character.role == "player" or character.master_character_id is not None:
+            raise HTTPException(status_code=422, detail=f"{character.name} ist kein NSC oder Monster")
+        for name in numbered_names(character.name, names, selection.count):
+            names.append(name)
+            occurrence = new_occurrence(character, name)
+            occurrence.campaign_id = campaign.id
+            if encounter is not None:
+                occurrence.encounter_id = encounter.id
+                occurrence.state = encounter.state
+            db.add(occurrence)
+    db.commit()
+
+
+@router.patch("/{campaign_id}/opponents", status_code=204)
+def update_opponents(
+    body: OpponentsUpdate, campaign: Annotated[Campaign, Depends(_campaign)], db: Annotated[Session, Depends(get_db)]
+) -> None:
+    """All or none. Put into another encounter they take over its state,
+    unless the body sets one."""
+    opponents = _opponents(db, campaign, CampaignCharacter.id.in_(body.opponent_ids))
+    if len(opponents) != len(set(body.opponent_ids)):
+        raise HTTPException(status_code=404, detail="Opponent not found")
+    state = body.state
+    if "encounter_id" in body.model_fields_set:
+        encounter = _encounter(body.encounter_id, campaign, db) if body.encounter_id else None
+        for opponent in opponents:
+            opponent.encounter_id = body.encounter_id
+        if encounter is not None:
+            state = state or encounter.state
+    if state is not None:
+        for opponent in opponents:
+            opponent.state = state
+    db.commit()
+
+
+@router.delete("/{campaign_id}/opponents/{opponent_id}", status_code=204)
+def remove_opponent(
+    opponent_id: UUID, campaign: Annotated[Campaign, Depends(_campaign)], db: Annotated[Session, Depends(get_db)]
+) -> None:
+    """With its gear, effects etc.; the NPC or monster itself stays."""
+    opponents = _opponents(db, campaign, CampaignCharacter.id == opponent_id)
+    if not opponents:
+        raise HTTPException(status_code=404, detail="Opponent not found")
+    db.delete(opponents[0])
+    db.commit()
+
+
+@router.post("/{campaign_id}/encounters", response_model=EncounterRead, status_code=201)
+def create_encounter(
+    body: EncounterWrite, campaign: Annotated[Campaign, Depends(_campaign)], db: Annotated[Session, Depends(get_db)]
+) -> Encounter:
+    encounter = Encounter(campaign_id=campaign.id, name=body.name)
+    db.add(encounter)
+    db.commit()
+    return encounter
+
+
+@router.patch("/{campaign_id}/encounters/{encounter_id}", response_model=EncounterRead)
+def update_encounter(
+    body: EncounterUpdate,
+    encounter: Annotated[Encounter, Depends(_encounter)],
+    campaign: Annotated[Campaign, Depends(_campaign)],
+    db: Annotated[Session, Depends(get_db)],
+) -> Encounter:
+    """A new state goes to all its opponents; each can be changed on its own
+    afterwards."""
+    if body.state is not None and body.state != encounter.state:
+        running = body.state == "active" and db.scalar(
+            select(Encounter.name).where(Encounter.campaign_id == campaign.id, Encounter.state == "active")
+        )
+        if running:
+            raise HTTPException(status_code=409, detail=f"Es läuft schon ein Kampf: „{running}“. Beende ihn zuerst.")
+        encounter.state = body.state
+        for opponent in _opponents(db, campaign, CampaignCharacter.encounter_id == encounter.id):
+            opponent.state = body.state
+    if body.name is not None:
+        encounter.name = body.name
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        # The partial unique index: another one became active just now.
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Es läuft schon ein Kampf") from exc
+    return encounter
+
+
+@router.delete("/{campaign_id}/encounters/{encounter_id}", status_code=204)
+def delete_encounter(
+    encounter: Annotated[Encounter, Depends(_encounter)], db: Annotated[Session, Depends(get_db)]
+) -> None:
+    """Its opponents stay in the campaign, without an encounter."""
+    db.delete(encounter)
     db.commit()

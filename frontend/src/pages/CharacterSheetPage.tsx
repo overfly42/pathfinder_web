@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { createId } from '../lib/id';
 import { apiDelete, apiPatch, apiPost, apiPut } from '../api/client';
 import { useAppState } from '../state/AppStateContext';
-import { useCharacter } from '../hooks/useCharacter';
+import { useRefreshedResource } from '../hooks/useRefreshedResource';
 import { useEffectsCatalog } from '../hooks/useEffectsCatalog';
 import { useConditionsCatalog } from '../hooks/useConditionsCatalog';
 import { useItemsCatalog } from '../hooks/useItemsCatalog';
@@ -33,7 +33,7 @@ import { UseAbilityModal } from '../components/sheet/UseAbilityModal';
 import { CastSpellModal } from '../components/sheet/CastSpellModal';
 import { RestoreSpellModal } from '../components/sheet/RestoreSpellModal';
 import { ItemDetailModal } from '../components/sheet/ItemDetailModal';
-import type { AbilityScore, ActionOption, ActivatableRef, Coins, ConditionType, Effect, EffectsView, PreparedSpellRef } from '../types/character';
+import type { AbilityScore, ActionOption, ActivatableRef, Character, Coins, ConditionType, Effect, EffectsView, PreparedSpellRef } from '../types/character';
 import type { SearchEntry } from '../search/types';
 import { ROUNDS_PER_UNIT } from '../lib/time';
 import { needsDamageRoll } from '../lib/affliction';
@@ -54,13 +54,17 @@ const ACTIVATABLE_ACTION_TAGS: Record<NonNullable<ActionOption['sourceType']>, s
   gear: '',
 };
 
+/** A character's sheet, or at `/occurrence/:occurrenceId` the one of an NPC or monster in a campaign
+ *  ("Goblin 2"), which has its own hit points, gear and effects. */
 export function CharacterSheetPage() {
+  const { occurrenceId } = useParams();
   const { currentCharacterId, setCurrentCharacterId, nameOverrides, reloadCharacters } = useAppState();
-  const isRealCharacter = !FIXTURE_CHARACTER_IDS.has(currentCharacterId);
+  const isRealCharacter = occurrenceId !== undefined || !FIXTURE_CHARACTER_IDS.has(currentCharacterId);
+  const sheetPath = occurrenceId ? `/api/occurrences/${occurrenceId}` : `/api/characters/${currentCharacterId}`;
   const {
-    character: rawCharacter, setCharacter, loading, error, refetch, refreshing, refreshFailed, lastUpdated,
-  } = useCharacter(currentCharacterId, { autoRefresh: isRealCharacter });
-  const nameOverride = nameOverrides[currentCharacterId];
+    data: rawCharacter, setData: setCharacter, loading, error, refetch, refreshing, refreshFailed, lastUpdated,
+  } = useRefreshedResource<Character>(occurrenceId || currentCharacterId ? sheetPath : null, { autoRefresh: isRealCharacter });
+  const nameOverride = occurrenceId ? undefined : nameOverrides[currentCharacterId];
   const character = rawCharacter && nameOverride ? { ...rawCharacter, name: nameOverride } : rawCharacter;
   const { catalog: effectsCatalog, loading: catalogLoading, error: catalogError } = useEffectsCatalog();
   const { catalog: conditionsCatalog, loading: conditionsLoading, error: conditionsError } = useConditionsCatalog();
@@ -130,7 +134,7 @@ export function CharacterSheetPage() {
     return () => cancelAnimationFrame(frame);
   }, [pendingReveal]);
 
-  if (!currentCharacterId) {
+  if (!currentCharacterId && !occurrenceId) {
     return (
       <div className="app">
         <AppHeader character={null} effects={null} conditionsCatalog={null} onJump={() => {}} />
@@ -214,7 +218,7 @@ export function CharacterSheetPage() {
     }
     setHpError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/hp`, { delta: signedAmount });
+      await apiPatch(`${sheetPath}/hp`, { delta: signedAmount });
       refetch();
     } catch {
       setHpError('Trefferpunkte konnten nicht aktualisiert werden.');
@@ -228,7 +232,7 @@ export function CharacterSheetPage() {
     }
     setHpError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/hp`, { temporary_hit_points: amount });
+      await apiPatch(`${sheetPath}/hp`, { temporary_hit_points: amount });
       refetch();
     } catch {
       setHpError('Temporäre Trefferpunkte konnten nicht aktualisiert werden.');
@@ -245,7 +249,7 @@ export function CharacterSheetPage() {
   async function handleChangeAlignment(alignment: string | null) {
     setHpError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/alignment`, { alignment });
+      await apiPatch(`${sheetPath}/alignment`, { alignment });
       refetch();
     } catch {
       setHpError('Diese Gesinnung ist für die Klassen des Charakters nicht erlaubt.');
@@ -261,7 +265,7 @@ export function CharacterSheetPage() {
     }
     setGearError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/gear`, { item_id: itemId, quantity: qty });
+      await apiPost(`${sheetPath}/gear`, { item_id: itemId, quantity: qty });
       refetch();
     } catch {
       setGearError('Gegenstand konnte nicht hinzugefügt werden.');
@@ -277,7 +281,7 @@ export function CharacterSheetPage() {
     }
     setGearError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/gear/${id}`, { quantity: qty });
+      await apiPatch(`${sheetPath}/gear/${id}`, { quantity: qty });
       refetch();
     } catch {
       setGearError('Gegenstand konnte nicht gespeichert werden.');
@@ -291,7 +295,7 @@ export function CharacterSheetPage() {
     }
     setGearError(null);
     try {
-      await apiDelete(`/api/characters/${currentCharacterId}/gear/${id}`);
+      await apiDelete(`${sheetPath}/gear/${id}`);
       refetch();
     } catch {
       setGearError('Gegenstand konnte nicht entfernt werden.');
@@ -302,7 +306,7 @@ export function CharacterSheetPage() {
     if (!isRealCharacter) return;
     setGearError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/coins`, coins);
+      await apiPatch(`${sheetPath}/coins`, coins);
       refetch();
     } catch {
       setGearError('Münzen konnten nicht gespeichert werden.');
@@ -322,17 +326,17 @@ export function CharacterSheetPage() {
 
   const handleAddWand = (spellId: string) =>
     handleWandRequest(
-      () => apiPost(`/api/characters/${currentCharacterId}/wands`, { spell_id: spellId }),
+      () => apiPost(`${sheetPath}/wands`, { spell_id: spellId }),
       'Zauberstab konnte nicht hinzugefügt werden.',
     );
   const handleUseWand = (id: string) =>
     handleWandRequest(
-      () => apiPatch(`/api/characters/${currentCharacterId}/wands/${id}/use`),
+      () => apiPatch(`${sheetPath}/wands/${id}/use`),
       'Ladung konnte nicht verbraucht werden.',
     );
   const handleRemoveWand = (id: string) =>
     handleWandRequest(
-      () => apiDelete(`/api/characters/${currentCharacterId}/wands/${id}`),
+      () => apiDelete(`${sheetPath}/wands/${id}`),
       'Zauberstab konnte nicht entfernt werden.',
     );
 
@@ -347,7 +351,7 @@ export function CharacterSheetPage() {
     }
     setGearError(null);
     try {
-      await apiPut(`/api/characters/${currentCharacterId}/slots/${key}`, { item_id: value || null });
+      await apiPut(`${sheetPath}/slots/${key}`, { item_id: value || null });
       refetch();
     } catch {
       setGearError('Ausrüstungsplatz konnte nicht geändert werden.');
@@ -381,7 +385,7 @@ export function CharacterSheetPage() {
     }
     setSpellError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/spells/${spell.key}/cast`, {
+      await apiPost(`${sheetPath}/spells/${spell.key}/cast`, {
         base_class_id: spell.baseClassId,
         slot_grade: grade,
       });
@@ -420,7 +424,7 @@ export function CharacterSheetPage() {
     }
     setSpellError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/spells/${spell.key}/restore`, {
+      await apiPost(`${sheetPath}/spells/${spell.key}/restore`, {
         base_class_id: spell.baseClassId,
         slot_grade: grade,
       });
@@ -449,7 +453,7 @@ export function CharacterSheetPage() {
     }
     setSpellError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/spells/${spellKey}/prepare`, {
+      await apiPost(`${sheetPath}/spells/${spellKey}/prepare`, {
         base_class_id: baseClassId,
         slot_grade: grade,
       });
@@ -479,7 +483,7 @@ export function CharacterSheetPage() {
     setSpellError(null);
     try {
       await apiDelete(
-        `/api/characters/${currentCharacterId}/spells/${spellKey}/prepare?base_class_id=${baseClassId}&slot_grade=${grade}`,
+        `${sheetPath}/spells/${spellKey}/prepare?base_class_id=${baseClassId}&slot_grade=${grade}`,
       );
       refetch();
     } catch {
@@ -620,7 +624,7 @@ export function CharacterSheetPage() {
     }
     setSpellError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/spellbook`, { base_class_id: baseClassId, spell_id: spellId });
+      await apiPost(`${sheetPath}/spellbook`, { base_class_id: baseClassId, spell_id: spellId });
       refetch();
     } catch {
       setSpellError('Zauber konnte nicht ins Zauberbuch aufgenommen werden.');
@@ -640,7 +644,7 @@ export function CharacterSheetPage() {
     }
     setSpellError(null);
     try {
-      await apiDelete(`/api/characters/${currentCharacterId}/spellbook/${spellKey}`);
+      await apiDelete(`${sheetPath}/spellbook/${spellKey}`);
       refetch();
     } catch {
       setSpellError('Zauber konnte nicht aus dem Zauberbuch entfernt werden.');
@@ -650,7 +654,7 @@ export function CharacterSheetPage() {
   async function handleActivateRealEffect(input: ActivateEffectInput) {
     setEffectError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/effects`, {
+      await apiPost(`${sheetPath}/effects`, {
         source_type: input.sourceType,
         source_id: input.sourceId,
         level: input.level,
@@ -726,7 +730,7 @@ export function CharacterSheetPage() {
     if (!isRealCharacter) return;
     setEffectError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/gear/${itemId}/${kind}`);
+      await apiPatch(`${sheetPath}/gear/${itemId}/${kind}`);
       refetch();
     } catch {
       setEffectError('Aktion konnte nicht ausgeführt werden.');
@@ -739,7 +743,7 @@ export function CharacterSheetPage() {
     if (!action?.sourceId || !isRealCharacter) return;
     setEffectError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/class-abilities/${action.sourceId}/use`);
+      await apiPatch(`${sheetPath}/class-abilities/${action.sourceId}/use`);
       refetch();
     } catch {
       setEffectError('Aktion konnte nicht ausgeführt werden.');
@@ -749,7 +753,7 @@ export function CharacterSheetPage() {
   async function handleRemoveRealEffect(effectId: string) {
     setEffectError(null);
     try {
-      await apiDelete(`/api/characters/${currentCharacterId}/effects/${effectId}`);
+      await apiDelete(`${sheetPath}/effects/${effectId}`);
       refetch();
     } catch {
       setEffectError('Effekt konnte nicht entfernt werden.');
@@ -765,7 +769,7 @@ export function CharacterSheetPage() {
     setFailedSaveEffectId(null);
     setEffectError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/effects/${effectId}/save-result`, {
+      await apiPost(`${sheetPath}/effects/${effectId}/save-result`, {
         success,
         damage_amount: damageAmount ?? null,
       });
@@ -779,7 +783,7 @@ export function CharacterSheetPage() {
     setAddingAffliction(false);
     setEffectError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/afflictions`, input);
+      await apiPost(`${sheetPath}/afflictions`, input);
       refetch();
     } catch {
       setEffectError('Gift/Krankheit konnte nicht hinzugefügt werden.');
@@ -792,7 +796,7 @@ export function CharacterSheetPage() {
     try {
       for (const kind of ['damage', 'drain'] as const) {
         if (totals[kind] === (ability.damageByKind?.[kind] ?? 0)) continue;
-        await apiPut(`/api/characters/${currentCharacterId}/ability-damage`, {
+        await apiPut(`${sheetPath}/ability-damage`, {
           ability: ability.key,
           kind,
           amount: totals[kind],
@@ -807,7 +811,7 @@ export function CharacterSheetPage() {
   async function handleAdvanceRealTime(unit: TimeUnit) {
     setEffectError(null);
     try {
-      await apiPost(`/api/characters/${currentCharacterId}/advance-time`, { unit });
+      await apiPost(`${sheetPath}/advance-time`, { unit });
       refetch();
     } catch {
       setEffectError('Zeit konnte nicht vorangeschritten werden.');
@@ -831,7 +835,7 @@ export function CharacterSheetPage() {
     }
     setGearError(null);
     try {
-      await apiPatch(`/api/characters/${currentCharacterId}/gear/${id}`, {
+      await apiPatch(`${sheetPath}/gear/${id}`, {
         enhancement: parseInt(enhancement, 10) || 0,
         is_masterwork: isMasterwork,
         properties,
@@ -848,18 +852,18 @@ export function CharacterSheetPage() {
   return (
     <div className="app">
       <RefreshStatus refreshing={refreshing} failed={refreshFailed} lastUpdated={lastUpdated} />
-      <AppHeader character={character} effects={effectsView} conditionsCatalog={conditionsCatalog} onJump={handleJump} />
+      <AppHeader character={character} effects={effectsView} conditionsCatalog={conditionsCatalog} onJump={handleJump} isOccurrence={occurrenceId !== undefined} />
 
       <div className="main">
         <Panel title="Charakter" hint={`Stufe ${character.level} · ${character.className}${lastUpdated ? ` · Stand: ${formatClock(lastUpdated)}` : ''}`}>
           <CompanionSwitcher character={character} onOpen={setCurrentCharacterId} />
           <CharacterHeader
             character={character}
-            onChangeAlignment={isRealCharacter && character.kind !== 'companion' ? handleChangeAlignment : undefined}
+            onChangeAlignment={isRealCharacter && !occurrenceId && character.kind !== 'companion' ? handleChangeAlignment : undefined}
           />
           <CompanionBanner character={character} onChanged={refetch} />
           <VitalsBar character={character} onApplyHp={handleApplyHp} onSetTempHp={handleSetTempHp}>
-            {isRealCharacter && character.kind !== 'companion' && (
+            {isRealCharacter && !occurrenceId && character.kind !== 'companion' && (
               <LanguagesLine characterId={currentCharacterId} refreshKey={lastUpdated} />
             )}
           </VitalsBar>

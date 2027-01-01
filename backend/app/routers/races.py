@@ -55,13 +55,14 @@ def race_ability_score_mods(db: Session, race_id: UUID) -> dict[str, int]:
     else. Used wherever a *total* (not base) ability score is needed before
     item/effect modifiers exist yet, e.g. `routers/characters.py`'s
     skill-point budget check (skill points depend on total INT, not base)."""
-    grants = db.scalars(
-        select(RaceAbilityGrant).where(RaceAbilityGrant.race_id == race_id, RaceAbilityGrant.is_alternate.is_(False))
+    ability_ids = db.scalars(
+        select(RaceAbilityGrant.ability_id).where(
+            RaceAbilityGrant.race_id == race_id, RaceAbilityGrant.is_alternate.is_(False)
+        )
     ).all()
     mods: dict[str, int] = {}
-    for grant in grants:
-        ability = db.get(BaseRaceAbility, grant.ability_id)
-        handler = HANDLERS.get(ability.id)
+    for ability_id in ability_ids:
+        handler = HANDLERS.get(ability_id)
         if handler is None:
             continue
         modifier = handler(_NO_CHARACTER_CONTEXT)[0]

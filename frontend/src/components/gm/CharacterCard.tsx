@@ -1,6 +1,6 @@
-import { effectDurationLabel } from '../../lib/effectDuration';
 import { formatSense } from '../../lib/senses';
 import type { OverviewCharacter, OverviewEntry } from '../../types/campaign';
+import { EffectChips, HpButton } from './EntryParts';
 
 function Stats({ entry }: { entry: OverviewEntry }) {
   const save = (key: string) => entry.saves.find((stat) => stat.key === key)?.value ?? '–';
@@ -31,15 +31,7 @@ function Details({ entry }: { entry: OverviewEntry }) {
   return (
     <>
       <Stats entry={entry} />
-      {entry.activeEffects && entry.activeEffects.length > 0 && (
-        <div className="gm-effects">
-          {entry.activeEffects.map((effect) => (
-            <span className={`gm-effect${effect.conditionType ? ' bad' : ''}`} key={effect.id}>
-              {effect.name} · {effectDurationLabel(effect)}
-            </span>
-          ))}
-        </div>
-      )}
+      <EffectChips entry={entry} />
       {entry.senses && entry.senses.length > 0 && <div className="gm-senses">{entry.senses.map(formatSense).join(', ')}</div>}
     </>
   );
@@ -52,8 +44,6 @@ interface CharacterCardProps {
 }
 
 export function CharacterCard({ character, onEditHp, onLeave }: CharacterCardProps) {
-  const { hp } = character;
-  const percent = hp.max > 0 ? Math.max(0, Math.min(100, (hp.current / hp.max) * 100)) : 0;
   return (
     <article className="gm-card" id={`gm-character-${character.id}`}>
       <div className="gm-row">
@@ -61,16 +51,7 @@ export function CharacterCard({ character, onEditHp, onLeave }: CharacterCardPro
           <div className="gm-name">{character.name}</div>
           <div className="gm-sub">{character.race} · {character.classLabel}</div>
         </div>
-        <button
-          type="button"
-          className={`gm-hp${percent <= 35 ? ' low' : ''}`}
-          aria-label={`Trefferpunkte von ${character.name} ändern`}
-          onClick={onEditHp}
-        >
-          {hp.current} / {hp.max}
-          {hp.temporary > 0 && <small> +{hp.temporary}</small>}
-          <span className="gm-hp-bar"><i style={{ width: `${percent}%` }} /></span>
-        </button>
+        <HpButton entry={character} onClick={onEditHp} />
         <button
           type="button"
           className="gm-icon-btn"

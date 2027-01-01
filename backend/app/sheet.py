@@ -44,7 +44,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, tuple_
 from sqlalchemy.orm import Session
 
 from .models import (
@@ -86,6 +86,7 @@ from .routers.races import (
 from .rules.class_options import favored_class_bonus_race_choices
 from .forms import active_form, form_choices
 from .rules.forms import FormState
+from .read_once import preload_characters, read_once
 from .creatures import creature_state
 from .stat_blocks import correction_modifiers, stat_block_of
 from .companions import (
@@ -248,6 +249,16 @@ def _fmt(mod: int) -> str:
 
 
 def build_character_sheet(character: Character, db: Session) -> dict:
+    with read_once(db) as results:
+        # A familiar's sheet needs its master's, which an overview shows too.
+        key = ("sheet", character.id, character.occurrence_id)
+        if key not in results:
+            preload_characters(db, [character.id, character.master_character_id])
+            results[key] = _character_sheet(character, db)
+        return results[key]
+
+
+def _character_sheet(character: Character, db: Session) -> dict:
     race = db.get(BaseRace, character.race_id)
     classes = character.classes
     favored = next((c for c in classes if c["is_favored"]), classes[0] if classes else None)
@@ -1564,18 +1575,19 @@ def granted_class_ability_ids_with_roots(
             archetype_ids.add(base_class.id)
 
     chosen_option_ids: set[UUID] = set()
-    for option in character.class_options:
-        choice_row = db.scalar(
-            select(BaseClassOptionChoice)
-            .join(BaseClassOptionGroup, BaseClassOptionGroup.id == BaseClassOptionChoice.group_id)
-            .where(
-                BaseClassOptionGroup.base_class_id == option.base_class_id,
-                BaseClassOptionGroup.key == option.group_key,
-                BaseClassOptionChoice.name == option.choice,
+    picks = {(option.base_class_id, option.group_key, option.choice) for option in character.class_options}
+    if picks:
+        chosen_option_ids = set(
+            db.scalars(
+                select(BaseClassOptionChoice.id)
+                .join(BaseClassOptionGroup, BaseClassOptionGroup.id == BaseClassOptionChoice.group_id)
+                .where(
+                    tuple_(
+                        BaseClassOptionGroup.base_class_id, BaseClassOptionGroup.key, BaseClassOptionChoice.name
+                    ).in_(sorted(picks))
+                )
             )
         )
-        if choice_row is not None:
-            chosen_option_ids.add(choice_row.id)
 
     grants = db.scalars(
         select(BaseClassAbilityGrant).where(BaseClassAbilityGrant.base_class_id.in_(root_id_by_class_id))

@@ -10,6 +10,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<CharacterSheetPage />} />
+      <Route path="/occurrence/:occurrenceId" element={<CharacterSheetPage />} />
       <Route path="/print" element={<CharacterPrintPage />} />
       <Route path="/create" element={<CreationWizardPage />} />
       <Route path="/levelup/:characterId" element={<LevelUpWizardPage />} />

@@ -1,14 +1,17 @@
 """An occurrence of an NPC or monster in a campaign ("Goblin 2", roadmap
 slice 14), played as if it were a character of its own."""
 
+import re
+from collections.abc import Iterable
 from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import Depends, HTTPException, Request
+from sqlalchemy import inspect
 from sqlalchemy.orm import Session
 
 from .db import get_db
-from .models import CampaignCharacter, Character
+from .models import Base, CampaignCharacter, Character
 
 # What an occurrence has for itself (columns and relationships of
 # `CampaignCharacter`); everything else is the character's.
@@ -50,6 +53,37 @@ class Occurrence:
         if name not in _OWN_STATE:
             raise AttributeError(f"'{name}' belongs to the character, an occurrence can't change it")
         setattr(self.link, name, value)
+
+
+def _copy(row: Base, **changes: Any) -> Any:
+    """A new row with the same values, apart from its identity and links."""
+    left_out = {"id", "created_at", "updated_at", "campaign_character_id", "gear_id"}
+    values = {c.key: getattr(row, c.key) for c in inspect(type(row)).column_attrs if c.key not in left_out}
+    return type(row)(**values | changes)
+
+
+def new_occurrence(character: Character, name: str) -> CampaignCharacter:
+    """Starts unhurt, with a copy of the character's gear, wands and prepared
+    spells; without effects, used-up abilities or ability damage."""
+    return CampaignCharacter(
+        character=character,
+        name=name,
+        gear=[_copy(g, special_abilities=[_copy(a) for a in g.special_abilities]) for g in character.gear],
+        wands=[_copy(wand) for wand in character.wands],
+        spell_preparations=[_copy(row, used_count=0) for row in character.spell_preparations],
+    )
+
+
+def numbered_names(character_name: str, existing: Iterable[str], count: int) -> list[str]:
+    """Names for `count` new occurrences in a campaign with the `existing`
+    names: a single one keeps the plain name, several are numbered on
+    ("Goblin 3")."""
+    pattern = re.compile(re.escape(character_name) + r"(?: (\d+))?")
+    taken = [int(match[1] or 1) for name in existing if (match := pattern.fullmatch(name))]
+    if count == 1 and not taken:
+        return [character_name]
+    first = max(taken, default=0) + 1
+    return [f"{character_name} {number}" for number in range(first, first + count)]
 
 
 def get_occurrence(occurrence_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Occurrence:

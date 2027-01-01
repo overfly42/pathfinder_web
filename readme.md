@@ -351,7 +351,15 @@ An NPC or monster can be in a campaign several times ("Goblin 1", "Goblin 2"). E
 daily usages: those tables carry a nullable `campaign_character_id` (empty = the character's own row).
 `backend/app/occurrences.py` lets such an occurrence stand in for a character. `GET /api/occurrences/{id}` is
 its sheet, and every play endpoint of a character (`hp`, `gear`, `slots`, `wands`, `effects`, `afflictions`,
-`ability-damage`, `spells`, `class-abilities`, `rest`, `advance-time`) also exists below it.
+`ability-damage`, `spells`, `class-abilities`, `rest`, `advance-time`) also exists below it. The page
+`/occurrence/{id}` shows that sheet. Adding one copies the character's gear, wands and prepared spells.
+
+A prepared fight is an `encounters` row (name, state prepared / active / done, at most one active per
+campaign); its opponents point to it with `campaign_characters.encounter_id` and have a state of their own.
+
+`backend/app/read_once.py` keeps sheet calculation fast: within `read_once`, every distinct query runs once,
+and `preload_characters` loads the rows of several characters together. It must only wrap code that writes
+nothing.
 
 `characters.role` says who plays a character: `player` (belongs to a user), `npc` or `monster` (belong to
 nobody). `PATCH /api/characters/{id}/role` switches between player character and NPC. Monsters are imported:
@@ -367,9 +375,13 @@ movement and natural attacks from `base_creatures` (`backend/app/creatures.py`).
 | PATCH, DELETE | `/api/campaigns/{campaign_id}` | rename / delete (the characters stay) |
 | GET | `/api/campaigns/character-choices` | all player characters with the campaign they take part in now |
 | GET | `/api/campaigns/opponent-choices` | all NPCs and monsters |
-| GET | `/api/campaigns/{campaign_id}/overview` | current characters with companions, names of former ones |
+| GET | `/api/campaigns/{campaign_id}/overview` | current characters with companions, names of former ones, opponents, encounters |
 | POST | `/api/campaigns/{campaign_id}/characters` | add characters, all or none; 409 if one takes part elsewhere |
 | DELETE | `/api/campaigns/{campaign_id}/characters/{character_id}` | end the membership, kept as history |
+| POST, PATCH | `/api/campaigns/{campaign_id}/opponents` | add NPCs/monsters with a count / set state or encounter of several |
+| DELETE | `/api/campaigns/{campaign_id}/opponents/{occurrence_id}` | remove one with its gear, effects etc. |
+| POST | `/api/campaigns/{campaign_id}/encounters` | prepare a fight |
+| PATCH, DELETE | `/api/campaigns/{campaign_id}/encounters/{encounter_id}` | rename or set the state (also of its opponents) / delete (opponents stay) |
 
 ## Character management (implemented — database-backed, roadmap slice 2)
 

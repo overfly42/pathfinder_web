@@ -13,6 +13,8 @@ interface AppHeaderProps {
   effects: EffectsView | null;
   conditionsCatalog: ConditionCatalogEntry[] | null;
   onJump: (entry: SearchEntry) => void;
+  /** An NPC or monster in a campaign ("Goblin 2"): no picker, level-up or print. */
+  isOccurrence?: boolean;
 }
 
 function UserPicker() {
@@ -179,7 +181,7 @@ function AddUserButton() {
   );
 }
 
-export function AppHeader({ character, effects, conditionsCatalog, onJump }: AppHeaderProps) {
+export function AppHeader({ character, effects, conditionsCatalog, onJump, isOccurrence = false }: AppHeaderProps) {
   const { language, setLanguage, currentUserId } = useAppState();
   return (
     <header>
@@ -191,8 +193,12 @@ export function AppHeader({ character, effects, conditionsCatalog, onJump }: App
         </div>
       </div>
 
-      <UserPicker />
-      <CharacterPicker currentCharacterName={character?.name ?? '— kein Charakter —'} />
+      {!isOccurrence && (
+        <>
+          <UserPicker />
+          <CharacterPicker currentCharacterName={character?.name ?? '— kein Charakter —'} />
+        </>
+      )}
 
       {character && effects && (
         <GlobalSearch character={character} effects={effects} conditionsCatalog={conditionsCatalog ?? []} onJump={onJump} />
@@ -201,12 +207,16 @@ export function AppHeader({ character, effects, conditionsCatalog, onJump }: App
       <div className="spacer" />
 
       <div className="header-actions">
-        <AddUserButton />
-        <Link className="btn-outline" to="/create">
-          <span className="plus">+</span>
-          Neuer Charakter
-        </Link>
-        {character && (
+        {!isOccurrence && (
+          <>
+            <AddUserButton />
+            <Link className="btn-outline" to="/create">
+              <span className="plus">+</span>
+              Neuer Charakter
+            </Link>
+          </>
+        )}
+        {character && !isOccurrence && (
           <Link className="btn-outline" to={`/print?${currentUserId ? `user=${currentUserId}&` : ''}character=${character.id}`}>
             Drucken
           </Link>
@@ -216,7 +226,7 @@ export function AppHeader({ character, effects, conditionsCatalog, onJump }: App
         {character?.role && character.role !== 'player' && (
           <Link className="btn-outline" to="/sl">Spielleitung</Link>
         )}
-        {character && character.kind !== 'companion' && !character.racialHitDice && (
+        {character && !isOccurrence && character.kind !== 'companion' && !character.racialHitDice && (
           <Link className="btn-levelup" to={`/levelup/${character.id}`}>
             <span className="star">✦</span>
             Stufenaufstieg
