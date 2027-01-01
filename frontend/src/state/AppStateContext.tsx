@@ -27,6 +27,9 @@ interface AppStateValue {
   /** '' means the current user owns no characters yet. */
   currentCharacterId: string;
   setCurrentCharacterId: (id: string) => void;
+  /** Names of the current user's characters by id, from the character list — so the picker
+   *  doesn't need any character's (expensively calculated) sheet. */
+  characterNames: Record<string, string>;
   nameOverrides: Record<string, string>;
   renameCharacter: (id: string, name: string) => void;
   removeCharacter: (id: string) => void;
@@ -74,6 +77,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   // (roadmap slice 2's follow-up) — kept separate from the fixture bookkeeping above since
   // ownership here is server-authoritative, not locally assigned.
   const [dbCharacterIds, setDbCharacterIds] = useState<string[]>([]);
+  const [characterNames, setCharacterNames] = useState<Record<string, string>>({});
   const [companionIds, setCompanionIds] = useState<Set<string>>(new Set());
   const [charactersReloadKey, setCharactersReloadKey] = useState(0);
   // Whether dbCharacterIds reflects currentUserId yet — the "keep selection
@@ -105,10 +109,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       return;
     }
     setCharactersLoaded(false);
-    apiGet<{ id: string; master_character_id: string | null }[]>(`/api/users/${currentUserId}/characters`)
+    apiGet<{ id: string; name: string; master_character_id: string | null }[]>(`/api/users/${currentUserId}/characters`)
       .then((data) => {
         if (!cancelled) {
           setDbCharacterIds(data.map((c) => c.id));
+          setCharacterNames(Object.fromEntries(data.map((c) => [c.id, c.name])));
           setCompanionIds(new Set(data.filter((c) => c.master_character_id).map((c) => c.id)));
           setCharactersLoaded(true);
         }
@@ -199,6 +204,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       reloadCharacters,
       currentCharacterId,
       setCurrentCharacterId,
+      characterNames,
       nameOverrides,
       renameCharacter,
       removeCharacter,
@@ -214,6 +220,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       pickerCharacterIds,
       reloadCharacters,
       currentCharacterId,
+      characterNames,
       nameOverrides,
       renameCharacter,
       removeCharacter,

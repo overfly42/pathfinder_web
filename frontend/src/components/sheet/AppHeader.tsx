@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import type { Character, ConditionCatalogEntry, EffectsView } from '../../types/character';
 import type { SearchEntry } from '../../search/types';
 import { useAppState } from '../../state/AppStateContext';
-import { useCharacterNames } from '../../hooks/useCharacterNames';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { GlobalSearch } from './GlobalSearch';
 import type { Language } from '../../lib/spellComponents';
@@ -51,9 +50,9 @@ function UserPicker() {
 function CharacterPicker({ currentCharacterName }: { currentCharacterName: string }) {
   const {
     pickerCharacterIds,
-    visibleCharacterIds,
     currentCharacterId,
     setCurrentCharacterId,
+    characterNames,
     nameOverrides,
     renameCharacter,
     removeCharacter,
@@ -62,10 +61,9 @@ function CharacterPicker({ currentCharacterName }: { currentCharacterName: strin
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState('');
   const containerRef = useClickOutside<HTMLDivElement>(() => setOpen(false));
-  const names = useCharacterNames(visibleCharacterIds);
 
   function displayName(id: string) {
-    return nameOverrides[id] ?? names[id] ?? id;
+    return nameOverrides[id] ?? characterNames[id] ?? id;
   }
 
   function startRename(id: string) {

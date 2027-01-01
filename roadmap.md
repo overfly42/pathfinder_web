@@ -3014,7 +3014,7 @@ changes to characters from the GM view are a later pass.
   being saved. A thin bar at the top runs during a refresh and turns red
   with "Keine Verbindung, Stand von …" when it fails; the last state stays.
   Built for the player sheet (`useCharacter`'s `autoRefresh`,
-  `RefreshStatus.tsx`); `/sl` takes it over in step 2.
+  `RefreshStatus.tsx`); `/sl` takes it over in step 3.
 
 **Steps:**
 1. [x] **Mock UI** (tablet), agreed 2026-12-27:
@@ -3031,7 +3031,15 @@ changes to characters from the GM view are a later pass.
      details and by tapping the name in the overview.
    - Still missing in the mock's data: the stat blocks of Kriegssängerin and
      Elitegoblin and the Goblin's attack values (adventure p. 17/18).
-2. [ ] **Campaigns and overview** (player characters).
+2. [x] **Faster loading of character names** (done 2027-01-01), before
+   `/sl` shows many characters at once.
+   - The header's character picker used to load the complete sheet of every
+     character of the user just to show its name: about 30 sheet requests
+     when opening one sheet in dev mode.
+   - The names now come from the user's character list
+     (`AppStateContext`'s `characterNames`). Checked in the browser: opening
+     a sheet requests only that one sheet (twice in dev mode, StrictMode).
+3. [ ] **Campaigns and overview** (player characters).
    - *Schema:* `campaigns` (name) and `campaign_characters` (campaign,
      character, start/end of the membership; at most one open membership
      per player character). Ended memberships stay as history. Later home
@@ -3043,7 +3051,7 @@ changes to characters from the GM view are a later pass.
      duration, companions. Values come from the existing sheet calculation —
      no second computation path. (Touch AC is on the sheet since
      2026-12-31: `armorClassTouch`.)
-3. [ ] **Link ID on the state tables**, no visible change.
+4. [ ] **Link ID on the state tables**, no visible change.
    - `Character.gear`, `.effects` etc. and the direct queries
      (`rules/daily_limits.py`, `rules/spells.py`) must skip link rows, or a
      character's own sheet counts its occurrences' items.
@@ -3052,7 +3060,7 @@ changes to characters from the GM view are a later pass.
    - Sheet calculation and the HP, effect, time, spell and gear endpoints
      accept an occurrence.
    - Tests: player sheets unchanged; occurrences don't affect each other.
-4. [ ] **Monsters as characters**, starting with the four first opponents;
+5. [ ] **Monsters as characters**, starting with the four first opponents;
    the Dschinn (HG 5) comes later as the test for complex monsters.
    - Goblin, Kriegssängerin and Elitegoblin are race + class, not racial
      hit dice. Missing in the catalog: the race Goblin and the NPC class
@@ -3070,10 +3078,10 @@ changes to characters from the GM view are a later pass.
    - `scripts/import_creatures.py` so far reads only animals and magical
      beasts, no "oder" attacks, HP, total AC, saves or initiative. Don't
      link abilities by name alone: "Wirbelwind" is also a spell.
-5. [ ] **NPC and monster occurrences and prepared fights** in the overview's
+6. [ ] **NPC and monster occurrences and prepared fights** in the overview's
    opponents panel: search, add with a count, filter by state, assign to a
    named fight.
-6. [ ] **Initiative table.**
+7. [ ] **Initiative table.**
    - *Encounter:* belongs to a campaign; name, state, round counter, current
      turn, ordered combatants. Initiative and turn order live here; an
      occurrence has a nullable reference to its encounter.
@@ -3082,7 +3090,7 @@ changes to characters from the GM view are a later pass.
    - *Enemies:* each row references an occurrence; a player character's row
      references the character itself, so its HP and effects are the real
      ones.
-7. [ ] **More monsters** as needed, from a chosen list.
+8. [ ] **More monsters** as needed, from a chosen list.
 
 **Open — suggestions, not decided yet:**
 - *Undo for "next turn":* `advance-time` can only count down, so a mistaken
