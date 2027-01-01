@@ -7,7 +7,7 @@ import type {
 } from '../../types/character';
 import { CONDITION_TYPE_ICONS, SOURCE_TYPE_ICONS, iconForActiveEffect } from '../../lib/effectIcons';
 import { DAMAGE_KIND_LABELS, SAVE_TYPE_LABELS } from '../../lib/affliction';
-import { formatRounds } from '../../lib/time';
+import { effectDurationLabel } from '../../lib/effectDuration';
 import { Panel } from '../primitives/Panel';
 import type { TimeUnit } from './EffectsPanel';
 import type { AvailableEntry } from './ActivateEffectModal';
@@ -38,27 +38,6 @@ function ActiveEffectSeal({ effect, onRemove, onSaveResult }: ActiveEffectSealPr
   const isIncubating = isFrequencyTracked && (effect.incubationRemaining ?? 0) > 0;
   const { affliction } = effect;
 
-  let ribbon: string;
-  if (!effect.removable) {
-    // Item-granted (`_build_item_granted_effects` on the backend): stays on for as long as the
-    // gear is equipped, no duration to count down and nothing here to remove independently.
-    ribbon = 'Solange ausgerüstet';
-  } else if (isIncubating) {
-    ribbon = `Inkubation: noch ${formatRounds(effect.incubationRemaining ?? 0)}`;
-  } else if (isFrequencyTracked) {
-    ribbon = effect.nextCheckIn ? `Nächster Wurf: ${formatRounds(effect.nextCheckIn)}` : 'Rettungswurf fällig';
-  } else if (effect.durationRemaining != null) {
-    ribbon = `${effect.durationRemaining} ${effect.durationRemaining === 1 ? 'Runde' : 'Runden'}`;
-  } else if (effect.incubationRemaining != null) {
-    ribbon = `Inkubation ${effect.incubationRemaining}`;
-  } else if (effect.dailyLimitRemaining != null) {
-    // Kampfrausch-shaped abilities: no fixed duration on the effect itself (see `dailyLimitRemaining`'s
-    // own docstring on the backend) — the daily pool is the only "how much longer" info there is.
-    ribbon = `${effect.dailyLimitRemaining} von ${effect.dailyLimitTotal} Runden heute`;
-  } else {
-    ribbon = 'bis Entfernen';
-  }
-
   return (
     <div className="seal" id={`effect-active-${effect.id}`}>
       {effect.removable && (
@@ -69,7 +48,7 @@ function ActiveEffectSeal({ effect, onRemove, onSaveResult }: ActiveEffectSealPr
         {effect.level != null && <div className="amount">Stf {effect.level}</div>}
       </div>
       <div className="seal-name">{effect.name}</div>
-      <div className="seal-ribbon">{ribbon}</div>
+      <div className="seal-ribbon">{effectDurationLabel(effect)}</div>
       {affliction && (
         <div className="seal-affliction">
           <div>{SAVE_TYPE_LABELS[affliction.saveType]} SG {affliction.saveDc}</div>

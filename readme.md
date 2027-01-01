@@ -175,6 +175,19 @@ erDiagram
     Character ||--o{ BaseClasses : has
     Character ||--o{ BaseRace : has
     Character ||--o{ User:has
+    Campaign {
+        uuid id
+        string name
+    }
+    CampaignCharacter {
+        uuid id
+        uuid campaign_id
+        uuid character_id
+        datetime started_at
+        datetime ended_at
+    }
+    Campaign ||--o{ CampaignCharacter : has
+    Character ||--o{ CampaignCharacter : "takes part (one open at a time)"
     CharacterAttribute {
         uuid attribute_id
         uuid character_level_id
@@ -323,6 +336,21 @@ form call these instead of local state:
 | GET | `/api/users` | list users, for the user picker |
 | GET | `/api/users/{user_id}/characters` | list a user's characters, for the header's character picker |
 | PATCH | `/api/users/{user_id}` | rename a user (no frontend UI wired to this yet) |
+
+## Campaigns (implemented — database-backed, roadmap slice 14)
+
+`backend/app/models/campaign.py`, `backend/app/campaigns.py`, `backend/app/routers/campaigns.py`; used by
+the game master's page `/sl`. Campaigns never hold character state: the overview takes its values from the
+sheet calculation, hit points are changed with `PATCH /api/characters/{id}/hp`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET, POST | `/api/campaigns` | list (newest first) / create |
+| PATCH, DELETE | `/api/campaigns/{campaign_id}` | rename / delete (the characters stay) |
+| GET | `/api/campaigns/character-choices` | all player characters with the campaign they take part in now |
+| GET | `/api/campaigns/{campaign_id}/overview` | current characters with companions, names of former ones |
+| POST | `/api/campaigns/{campaign_id}/characters` | add characters, all or none; 409 if one takes part elsewhere |
+| DELETE | `/api/campaigns/{campaign_id}/characters/{character_id}` | end the membership, kept as history |
 
 ## Character management (implemented — database-backed, roadmap slice 2)
 

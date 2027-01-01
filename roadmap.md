@@ -3039,7 +3039,7 @@ changes to characters from the GM view are a later pass.
    - The names now come from the user's character list
      (`AppStateContext`'s `characterNames`). Checked in the browser: opening
      a sheet requests only that one sheet (twice in dev mode, StrictMode).
-3. [ ] **Campaigns and overview** (player characters).
+3. [x] **Campaigns and overview** (player characters, built 2027-01-01).
    - *Schema:* `campaigns` (name) and `campaign_characters` (campaign,
      character, start/end of the membership; at most one open membership
      per player character). Ended memberships stay as history. Later home
@@ -3051,6 +3051,16 @@ changes to characters from the GM view are a later pass.
      duration, companions. Values come from the existing sheet calculation —
      no second computation path. (Touch AC is on the sheet since
      2026-12-31: `armorClassTouch`.)
+   - *Built:* `app/campaigns.py`, `routers/campaigns.py`
+     (`/api/campaigns/...`), `frontend/src/pages/GmPage.tsx` with
+     `components/gm/`, tests in `tests/test_campaigns.py`. Also create,
+     rename and delete campaigns, search, end a membership, change hit
+     points. The background refresh moved from `useCharacter` into
+     `useRefreshedResource`, which both pages use. `/sl` is linked from
+     the no-character start page ("Spielleitung").
+   - Companions come with their master and can't join on their own.
+   - The opponents panel of the mock follows in step 6, the fight mode in
+     step 7.
 4. [ ] **Link ID on the state tables**, no visible change.
    - `Character.gear`, `.effects` etc. and the direct queries
      (`rules/daily_limits.py`, `rules/spells.py`) must skip link rows, or a
@@ -3099,7 +3109,13 @@ changes to characters from the GM view are a later pass.
   on purpose (2026-12-27).
 - *Companions:* compact, expandable line under their master; own
   initiative row optional.
-- *Many full sheets per refresh* may be slow: measure early.
+- *Many full sheets per refresh:* measured 2027-01-01 with the real data,
+  about 0.3-0.4 s per sheet; 9 characters with 3 companions take about
+  4.3 s, repeated every 10 s while `/sl` is open. No single cause: 50 to
+  270 small queries per sheet. Options: load levels, feats and catalog
+  rows in fewer queries (speeds up the player sheets too), or recalculate
+  only characters that changed. Worth doing before monsters add more
+  sheets (step 6).
 
 **Later (not this slice):** apply healing/conditions to one or several
 characters from the overview (incl. `todos.md`'s "Zustand/Effekt frei

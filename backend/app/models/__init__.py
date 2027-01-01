@@ -12,6 +12,7 @@ from .base_class import (
     BaseClassOptionGroup,
     BaseSecondaryClassAbilityGrant,
 )
+from .campaign import Campaign, CampaignCharacter
 from .character import (
     Character,
     CharacterAbilityDamage,
@@ -81,6 +82,8 @@ from .user import User
 
 __all__ = [
     "Base",
+    "Campaign",
+    "CampaignCharacter",
     "BaseCreature",
     "BaseCreatureAbility",
     "BaseFormSpellSize",

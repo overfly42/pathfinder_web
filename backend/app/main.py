@@ -23,6 +23,7 @@ from .models import (
 )
 from .routers import (
     admin,
+    campaigns,
     characters,
     companion_tricks,
     conditions,
@@ -88,6 +89,7 @@ app.include_router(conditions.router)
 app.include_router(companion_tricks.router)
 app.include_router(languages.router)
 app.include_router(characters.router)
+app.include_router(campaigns.router)
 
 
 def load_fixture(filename: str) -> Any:

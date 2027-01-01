@@ -52,8 +52,10 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
       abgestimmt am 2026-12-27 (`mocks/gm-campaign-mock.html`: Übersicht,
       vorbereitete Kämpfe, Kampfmodus, Statblöcke). Schritt 2 (Namen in
       der Charakterauswahl ohne komplette Bögen laden) erledigt am
-      2027-01-01. Als Nächstes Schritt 3: Tabellen für Kampagnen und die
-      Übersicht `/sl`.
+      2027-01-01. Schritt 3 (Kampagnen und Übersicht `/sl`)
+      gebaut am 2027-01-01. Als Nächstes Schritt 4: Verknüpfungs-ID an den
+      Zustandstabellen. Vor Schritt 6 die Bogenberechnung beschleunigen
+      (rund 0,3-0,4 s pro Bogen, Messwerte in der Roadmap).
       Entscheidungen, Schritte und offene Fragen in `roadmap.md` Slice 14.
 
 ## Architektur- & Anforderungs-Checkliste
@@ -63,7 +65,7 @@ Aus der Checkliste in `requirements_v2.md` (§8), Stand dort noch offen:
 - [x] **Datenmodelle**: Teilweise definiert (siehe `readme.md`: Charakter, Charakterstufen, Klassen, Skills, Attribute, Rassen, Feats). Es fehlen noch Archetypen, Ausrüstung, Wesenszüge, aktive Effekte/Zustände, Session-Logik und Verlaufshistorie.
       **2026-12-25 am Code geprüft:** Archetypen, Ausrüstung, Wesenszüge,
       aktive Effekte/Zustände und Stufenhistorie sind modelliert
-      (`backend/app/models/`). Gruppe/Kampagne kommt mit Slice 14.
+      (`backend/app/models/`). Gruppe/Kampagne: seit 2027-01-01 `campaigns`/`campaign_characters` (Slice 14).
 - [x] **Anwendungslogik für Fähigkeiten, Effekte und Zustände**: Noch nicht festgelegt.
       **2026-12-25 am Code geprüft:** festgelegt: Handler pro UUID mit
       `CharacterContext` und `Modifier`/`stack()` (CLAUDE.md,

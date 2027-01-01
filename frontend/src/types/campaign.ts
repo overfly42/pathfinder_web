@@ -1,0 +1,44 @@
+import type { Character } from './character';
+
+export interface Campaign {
+  id: string;
+  name: string;
+}
+
+/** What `/sl` shows of one sheet — the same values as on the sheet itself. */
+export type OverviewEntry = Pick<
+  Character,
+  | 'id'
+  | 'name'
+  | 'race'
+  | 'level'
+  | 'hp'
+  | 'armorClass'
+  | 'armorClassTouch'
+  | 'armorClassFlatFooted'
+  | 'initiative'
+  | 'saves'
+  | 'senses'
+  | 'activeEffects'
+> & { perception: string | null };
+
+export interface OverviewCharacter extends OverviewEntry {
+  /** "Kämpfer 2 / Magier 1" */
+  classLabel: string;
+  companions: OverviewEntry[];
+}
+
+export interface CampaignOverview extends Campaign {
+  characters: OverviewCharacter[];
+  formerCharacters: { id: string; name: string }[];
+}
+
+export interface CharacterChoice {
+  id: string;
+  name: string;
+  race: string;
+  classLabel: string;
+  userName: string;
+  /** The campaign it takes part in right now. */
+  campaign: Campaign | null;
+}

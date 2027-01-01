@@ -139,6 +139,7 @@ export function CharacterSheetPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <Link className="btn-levelup" to="/create">+ Neuer Charakter</Link>
               <Link className="btn-levelup" to="/admin">Verwaltung</Link>
+              <Link className="btn-levelup" to="/sl">Spielleitung</Link>
             </div>
           </Panel>
         </div>
