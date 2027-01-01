@@ -46,6 +46,9 @@ AUSWEICHEN = UUID("2249f151-0809-4c55-80cc-76920111782e")
 # +4 auf Initiativewürfe." — no bonus type named, so untyped.
 VERBESSERTE_INITIATIVE = UUID("7b13b13a-dc99-46ec-8949-129287074a70")
 
+# "Abhärtung": 3 hit points, plus one for every hit die beyond the third.
+ABHAERTUNG = UUID("83419823-fd94-4ef4-b44e-e3645cc88bbc")
+
 # `base_feats.json`'s "Waffenfinesse" (Weapon Finesse) row id. Not a
 # `HANDLERS` entry: it doesn't add a modifier, it swaps which ability score
 # (`Dex` instead of `Str`) an attack roll uses, and only for weapons the
@@ -414,6 +417,11 @@ HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     AUSWEICHEN: _ausweichen,
     VERBESSERTE_INITIATIVE: lambda context: [
         Modifier(source="Verbesserte Initiative", type="untyped", value=4, target=ModifierTarget.INITIATIVE)
+    ],
+    ABHAERTUNG: lambda context: [
+        Modifier(
+            source="Abhärtung", type="untyped", value=max(3, context.character_level), target=ModifierTarget.HIT_POINTS
+        )
     ],
     KRANICHSTIL: _kranichstil,
     VERBESSERTE_NATUERLICHE_RUESTUNG: _verbesserte_natuerliche_ruestung,

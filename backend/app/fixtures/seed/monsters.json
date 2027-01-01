@@ -1,0 +1,339 @@
+[
+  {
+    "id": "2bf251d2-bce0-5b8c-95e8-d42f119d6a52",
+    "name": "Goblin",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "alignment": "NE",
+    "ability_scores": {
+      "ST": 13,
+      "GE": 11,
+      "KO": 12,
+      "IN": 10,
+      "WE": 9,
+      "CH": 8
+    },
+    "hit_points": [
+      5
+    ],
+    "skill_ranks": {
+      "ea28d7f8-2b92-42aa-93c9-89dd78987f09": 1,
+      "e5fa3283-96aa-49ee-8836-ba3062bae32d": 1
+    },
+    "feat_ids": [
+      "7b13b13a-dc99-46ec-8949-129287074a70"
+    ],
+    "gear": [
+      {
+        "item_id": "80f55a62-a017-498c-9586-c89489c78bbc",
+        "quantity": 1,
+        "equipped_slot": "ruestung"
+      },
+      {
+        "item_id": "b6c79061-253e-5c07-b7ea-c71d5bbf2712",
+        "quantity": 1,
+        "equipped_slot": "schild"
+      },
+      {
+        "item_id": "a07a2cfa-e0e6-4848-bdc5-960e79d28a79",
+        "quantity": 1,
+        "equipped_slot": "hauptwaffe"
+      },
+      {
+        "item_id": "834292ec-52a3-4b4d-b315-ed8158c85ea5",
+        "quantity": 1,
+        "equipped_slot": null
+      },
+      {
+        "item_id": "ec2aa57c-05d8-4be5-aa5b-35edaadd3ec0",
+        "quantity": 1,
+        "equipped_slot": null
+      }
+    ],
+    "stat_block": {
+      "challenge_rating": "1/3",
+      "experience": 135,
+      "environment": "Gemäßigte Ebenen und Wälder (gewöhnlich Küstenregionen)",
+      "organization": "Gruppe (4–9), Kriegstrupp (10–16 auf Goblinhunden) oder Stamm (17 + 100% nicht Kämpfende, 1 Feldwebel der 3. Stufe pro 20 Erwachsene, 1 oder 2 Leutnants der 4. oder 5. Stufe, 1 Anführer der 6. bis 8. Stufe und 10–40 Goblinhunde, Wölfe oder Worgs)",
+      "treasure": "NSC-Ausrüstung (Lederrüstung, Leichter Holzschild, Kurzschwert, Kurzbogen mit 20 Pfeilen, andere Schätze)",
+      "special_abilities": [],
+      "printed": [
+        {
+          "key": "initiative",
+          "label": "Initiative",
+          "value": 6
+        },
+        {
+          "key": "ac",
+          "label": "RK",
+          "value": 16
+        },
+        {
+          "key": "touch",
+          "label": "Berührung",
+          "value": 13
+        },
+        {
+          "key": "flatFooted",
+          "label": "Auf dem falschen Fuß",
+          "value": 14
+        },
+        {
+          "key": "hp",
+          "label": "TP",
+          "value": 6
+        },
+        {
+          "key": "ref",
+          "label": "Reflex",
+          "value": 2
+        },
+        {
+          "key": "will",
+          "label": "Willen",
+          "value": -1
+        },
+        {
+          "key": "fort",
+          "label": "Zähigkeit",
+          "value": 3
+        },
+        {
+          "key": "speed",
+          "label": "Bewegungsrate",
+          "value": "9 m"
+        },
+        {
+          "key": "attack:Kurzschwert",
+          "label": "Kurzschwert",
+          "value": "+2 (1W4)"
+        },
+        {
+          "key": "attack:Kurzbogen",
+          "label": "Kurzbogen",
+          "value": "+4 (1W4)"
+        },
+        {
+          "key": "ST",
+          "label": "ST",
+          "value": 11
+        },
+        {
+          "key": "GE",
+          "label": "GE",
+          "value": 15
+        },
+        {
+          "key": "KO",
+          "label": "KO",
+          "value": 12
+        },
+        {
+          "key": "IN",
+          "label": "IN",
+          "value": 10
+        },
+        {
+          "key": "WE",
+          "label": "WE",
+          "value": 9
+        },
+        {
+          "key": "CH",
+          "label": "CH",
+          "value": 6
+        },
+        {
+          "key": "bab",
+          "label": "GAB",
+          "value": 1
+        },
+        {
+          "key": "cmb",
+          "label": "KMB",
+          "value": 0
+        },
+        {
+          "key": "cmd",
+          "label": "KMV",
+          "value": 12
+        },
+        {
+          "key": "skill:432bdbaa-0286-4203-a117-1dbc4d68056b",
+          "label": "Heimlichkeit",
+          "value": 10
+        },
+        {
+          "key": "skill:ea28d7f8-2b92-42aa-93c9-89dd78987f09",
+          "label": "Reiten",
+          "value": 10
+        },
+        {
+          "key": "skill:e5fa3283-96aa-49ee-8836-ba3062bae32d",
+          "label": "Schwimmen",
+          "value": 4
+        },
+        {
+          "key": "skill:3d5d4e5f-c749-4346-a53b-2006bca05abb",
+          "label": "Wahrnehmung",
+          "value": -1
+        }
+      ],
+      "text": "Goblin HG 1/3\nEP 135\nGoblin Krieger 1\nNB Kleiner Humanoider (Goblinoid)\nINI +6; Sinne Dunkelsicht 18 m; Wahrnehmung -1\nVERTEIDIGUNG\nRK 16, Berührung 13, auf dem falschen Fuß 14 (+2 GE, +1 Größe, +2 Rüstung, +1 Schild)\nTP 6 (1W10+1)\nREF +2, WIL -1, ZÄH +3\nANGRIFF\nBewegungsrate 9 m\nNahkampf Kurzschwert +2 (1W4/19–20)\nFernkampf Kurzbogen +4 (1W4/x3)\nSPIELWERTE\nST 11, GE 15, KO 12, IN 10, WE 9, CH 6,\nGAB +1; KMB +0; KMV 12\nTalente Verbesserte Initiative\nFertigkeiten Heimlichkeit +10, Reiten +10, Schwimmen +4, Volksmodifikatoren Heimlichkeit +4, Reiten +4\nSprachen Goblinisch\nLEBENSWEISE\nUmgebung Gemäßigte Ebenen und Wälder (gewöhnlich Küstenregionen)\nOrganisation Gruppe (4–9), Kriegstrupp (10–16 auf Goblinhunden) oder Stamm (17 + 100% nicht Kämpfende, 1 Feldwebel der 3. Stufe pro 20 Erwachsene, 1 oder 2 Leutnants der 4. oder 5. Stufe, 1 Anführer der 6. bis 8. Stufe und 10–40 Goblinhunde, Wölfe oder Worgs)\nSchätze NSC-Ausrüstung (Lederrüstung, Leichter Holzschild, Kurzschwert, Kurzbogen mit 20 Pfeilen, andere Schätze)",
+      "source": "Monsterhandbuch",
+      "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Goblin"
+    }
+  },
+  {
+    "id": "32a071bd-8351-554f-9447-d39b3e5b5022",
+    "name": "Goblinhund",
+    "race_id": "1630e79c-132f-5546-8f55-a05ae7cb520f",
+    "base_class_id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "alignment": "N",
+    "ability_scores": {
+      "ST": 15,
+      "GE": 14,
+      "KO": 15,
+      "IN": 2,
+      "WE": 12,
+      "CH": 8
+    },
+    "hit_points": [
+      4
+    ],
+    "skill_ranks": {
+      "432bdbaa-0286-4203-a117-1dbc4d68056b": 1
+    },
+    "feat_ids": [
+      "83419823-fd94-4ef4-b44e-e3645cc88bbc"
+    ],
+    "gear": [],
+    "stat_block": {
+      "challenge_rating": "1",
+      "experience": 400,
+      "environment": "Gemäßigte Wälder, Sümpfe und Unterirdisch",
+      "organization": "Einzelgänger oder Meute (2–12)",
+      "treasure": "Keine",
+      "special_abilities": [
+        {
+          "name": "Immunitäten",
+          "text": "Krankheiten"
+        },
+        {
+          "name": "Allergische Reaktion (AF)",
+          "text": "Die Hautschuppen eines Goblinhundes verursachen bei allen Kreaturen (ausgenommen Goblinoide) einen reizenden Ausschlag. Wird ein Nicht- Goblinoid vom Biss eines Goblinhundes getroffen, verursacht ein Gegner bei der Kreatur mit einem natürlichen oder unbewaffneten Angriff Schaden, oder kommt auf andere Weise mit ihr in Kontakt (Reiten, Ringkampf usw.), muss ihr ein Zähigkeitswurf gegen SG 12 gelingen. Bei einem Fehlschlag bildet sich beim Opfer ein Ausschlag, der für 1 Tag (mehrfache allergische Ansteckungen verlängern dies nicht) einen Malus von -2 auf Geschicklichkeit und Charisma verursacht. Magische Heilung oder Krankheiten kurierenbeenden den Effekt augenblicklich. Dies ist eine Krankheit und der SG des Rettungswurfs basiert auf Konstitution."
+        }
+      ],
+      "printed": [
+        {
+          "key": "initiative",
+          "label": "Initiative",
+          "value": 2
+        },
+        {
+          "key": "ac",
+          "label": "RK",
+          "value": 13
+        },
+        {
+          "key": "touch",
+          "label": "Berührung",
+          "value": 12
+        },
+        {
+          "key": "flatFooted",
+          "label": "Auf dem falschen Fuß",
+          "value": 11
+        },
+        {
+          "key": "hp",
+          "label": "TP",
+          "value": 9
+        },
+        {
+          "key": "ref",
+          "label": "Reflex",
+          "value": 4
+        },
+        {
+          "key": "will",
+          "label": "Willen",
+          "value": 1
+        },
+        {
+          "key": "fort",
+          "label": "Zähigkeit",
+          "value": 4
+        },
+        {
+          "key": "speed",
+          "label": "Bewegungsrate",
+          "value": "15 m"
+        },
+        {
+          "key": "attack:Biss",
+          "label": "Biss",
+          "value": "+2 (1W6+3)"
+        },
+        {
+          "key": "ST",
+          "label": "ST",
+          "value": 15
+        },
+        {
+          "key": "GE",
+          "label": "GE",
+          "value": 14
+        },
+        {
+          "key": "KO",
+          "label": "KO",
+          "value": 15
+        },
+        {
+          "key": "IN",
+          "label": "IN",
+          "value": 2
+        },
+        {
+          "key": "WE",
+          "label": "WE",
+          "value": 12
+        },
+        {
+          "key": "CH",
+          "label": "CH",
+          "value": 8
+        },
+        {
+          "key": "bab",
+          "label": "GAB",
+          "value": 0
+        },
+        {
+          "key": "cmb",
+          "label": "KMB",
+          "value": 2
+        },
+        {
+          "key": "cmd",
+          "label": "KMV",
+          "value": 14
+        },
+        {
+          "key": "skill:432bdbaa-0286-4203-a117-1dbc4d68056b",
+          "label": "Heimlichkeit",
+          "value": 6
+        },
+        {
+          "key": "skill:3d5d4e5f-c749-4346-a53b-2006bca05abb",
+          "label": "Wahrnehmung",
+          "value": 1
+        }
+      ],
+      "text": "Goblinhund HG 1\nEP 400\nN Mittelgroßes Tier\nINI +2; Sinne Dämmersicht, Geruchssinn; Wahrnehmung +1\nVERTEIDIGUNG\nRK 13, Berührung 12, auf dem falschen Fuß 11 (+2 GE, +1 natürlich)\nTP 9 (1W8+5)\nREF +4, WIL +1, ZÄH +4\nImmunitäten Krankheiten\nANGRIFF\nBewegungsrate 15 m\nNahkampf Biss +2 (1W6+3 plus allergische Reaktion)\nSPIELWERTE\nST 15, GE 14, KO 15, IN 2, WE 12, CH 8,\nGAB +0; KMB +2; KMV 14\nTalente Abhärtung\nFertigkeiten Heimlichkeit +6\nLEBENSWEISE\nUmgebung Gemäßigte Wälder, Sümpfe und Unterirdisch\nOrganisation Einzelgänger oder Meute (2–12)\nSchätze Keine\nBESONDERE FÄHIGKEITEN\nAllergische Reaktion (AF) Die Hautschuppen eines Goblinhundes verursachen bei allen Kreaturen (ausgenommen Goblinoide) einen reizenden Ausschlag. Wird ein Nicht- Goblinoid vom Biss eines Goblinhundes getroffen, verursacht ein Gegner bei der Kreatur mit einem natürlichen oder unbewaffneten Angriff Schaden, oder kommt auf andere Weise mit ihr in Kontakt (Reiten, Ringkampf usw.), muss ihr ein Zähigkeitswurf gegen SG 12 gelingen. Bei einem Fehlschlag bildet sich beim Opfer ein Ausschlag, der für 1 Tag (mehrfache allergische Ansteckungen verlängern dies nicht) einen Malus von -2 auf Geschicklichkeit und Charisma verursacht. Magische Heilung oder Krankheiten kurierenbeenden den Effekt augenblicklich. Dies ist eine Krankheit und der SG des Rettungswurfs basiert auf Konstitution.",
+      "source": "Monsterhandbuch",
+      "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Goblinhund"
+    }
+  }
+]

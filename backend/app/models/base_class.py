@@ -110,6 +110,13 @@ class BaseClass(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     # from a player (`routers/characters.py`'s `resolve_root_class`), and its
     # first level isn't maxed for HP.
     is_companion_class: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # An NPC class (Krieger): on `/api/classes` with `npcClass`, only for an
+    # NPC or monster (`routers/characters.py`'s `resolve_root_class`).
+    is_npc_class: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # Set on a pseudo class for racial hit dice, one level per HD ("Tier"):
+    # the creature type it belongs to. Never offered to or accepted from
+    # anyone; only an imported monster has it (`app/seed/monster_seed.py`).
+    creature_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
     # Companion class only (step 3): the skills a member may put ranks into
     # while its IN is below 3 ("Tierfertigkeiten" — the class skills plus a
     # few non-class ones), and the feats the PRD recommends ("Tiertalente",

@@ -334,5 +334,13 @@
     "label": "Element der Blutlinie",
     "max_choices": 1,
     "is_secondary_class_initial_pick": true
+  },
+  {
+    "id": "2102ad5a-0ce7-5695-8d9f-84674af804e8",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "key": "favored_class_bonus",
+    "label": "Bevorzugte Klasse",
+    "max_choices": 20,
+    "is_secondary_class_initial_pick": false
   }
 ]

@@ -559,5 +559,33 @@
     "ref_save": null,
     "wil_save": null,
     "skill_points_base": null
+  },
+  {
+    "id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "name": "Krieger",
+    "hit_dice": 10,
+    "arch_class_of": null,
+    "casting_ability": null,
+    "spell_tradition": null,
+    "bab_progression": 1.0,
+    "fort_save": true,
+    "ref_save": false,
+    "wil_save": false,
+    "skill_points_base": 2,
+    "is_npc_class": true
+  },
+  {
+    "id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "name": "Tier",
+    "hit_dice": 8,
+    "arch_class_of": null,
+    "casting_ability": null,
+    "spell_tradition": null,
+    "bab_progression": 0.75,
+    "fort_save": true,
+    "ref_save": true,
+    "wil_save": false,
+    "skill_points_base": 2,
+    "creature_type": "Tier"
   }
 ]

@@ -1,3 +1,4 @@
+import type { CharacterRole } from './character';
 import type { ClassDef } from './creationOptions';
 import type { AbilityKey } from './abilities';
 
@@ -29,6 +30,7 @@ export interface HistoryEntry {
 
 export interface CharacterProgression {
   name: string;
+  role: CharacterRole;
   race: string;
   classes: ClassProgressionEntry[];
   /** Full effective score (race/flex/equipped-gear/ability-damage), not the

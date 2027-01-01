@@ -500,5 +500,6 @@
     "spellType": "spontaneous",
     "classSkills": [],
     "optionGroups": []
-  }
+  },
+  {"name": "Krieger", "spellType": "none"}
 ]

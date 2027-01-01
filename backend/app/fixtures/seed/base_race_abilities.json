@@ -828,5 +828,25 @@
     "id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b11",
     "name": "Unerschütterlicher Glaube",
     "description": "Erhält einen Volksbonus von +2 auf alle Rettungswürfe gegen Symbol der Furcht und Verzweiflungseffekte. Einmal pro Tag kann er bei einer gewürfelten 1 auf einem W20 den Wurf wiederholen und das neue Ergebnis benutzen. Dieses Volksmerkmal ersetzt Hass und Verteidigungsschulung."
+  },
+  {
+    "id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a01",
+    "name": "+4 auf Geschicklichkeit",
+    "description": "+4 auf Geschicklichkeit."
+  },
+  {
+    "id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a02",
+    "name": "Volksmodifikatoren (Goblins)",
+    "description": "Erhält einen Volksbonus von +4 auf Fertigkeitswürfe für Heimlichkeit und Reiten."
+  },
+  {
+    "id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a03",
+    "name": "Goblinoid (Unterart)",
+    "description": "Goblins sind Humanoide der Unterart Goblinoid. Goblinoide behandeln Heimlichkeit als Klassenfertigkeit."
+  },
+  {
+    "id": "71ae3383-34f8-5573-884a-4ffb559b95e4",
+    "name": "Allergische Reaktion",
+    "description": "(AF) Die Hautschuppen eines Goblinhundes verursachen bei allen Kreaturen (ausgenommen Goblinoide) einen reizenden Ausschlag. Wird ein Nicht- Goblinoid vom Biss eines Goblinhundes getroffen, verursacht ein Gegner bei der Kreatur mit einem natürlichen oder unbewaffneten Angriff Schaden, oder kommt auf andere Weise mit ihr in Kontakt (Reiten, Ringkampf usw.), muss ihr ein Zähigkeitswurf gegen SG 12 gelingen. Bei einem Fehlschlag bildet sich beim Opfer ein Ausschlag, der für 1 Tag (mehrfache allergische Ansteckungen verlängern dies nicht) einen Malus von -2 auf Geschicklichkeit und Charisma verursacht. Magische Heilung oder Krankheiten kurierenbeenden den Effekt augenblicklich. Dies ist eine Krankheit und der SG des Rettungswurfs basiert auf Konstitution."
   }
 ]

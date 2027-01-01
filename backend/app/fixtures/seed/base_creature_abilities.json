@@ -215,5 +215,26 @@
     "ability_id": "f5a4bb9b-3c0f-50e5-984d-10e627305523",
     "range_m": null,
     "detail": null
+  },
+  {
+    "id": "9885620c-43fd-55ff-b48c-5b1d79ff5100",
+    "creature_id": "5e204e1e-aa64-583c-a4bd-619da397df1b",
+    "ability_id": "753a04ab-cabf-4bcc-9377-f5da1d737ac5",
+    "range_m": null,
+    "detail": null
+  },
+  {
+    "id": "a9e935a5-8d50-5e8c-bbcb-608af0f18ae3",
+    "creature_id": "5e204e1e-aa64-583c-a4bd-619da397df1b",
+    "ability_id": "f5a4bb9b-3c0f-50e5-984d-10e627305523",
+    "range_m": null,
+    "detail": null
+  },
+  {
+    "id": "920c080c-e4ca-53fc-bcff-52fa6c234834",
+    "creature_id": "5e204e1e-aa64-583c-a4bd-619da397df1b",
+    "ability_id": "71ae3383-34f8-5573-884a-4ffb559b95e4",
+    "range_m": null,
+    "detail": null
   }
 ]

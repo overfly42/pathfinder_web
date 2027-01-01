@@ -86,6 +86,8 @@ from .routers.races import (
 from .rules.class_options import favored_class_bonus_race_choices
 from .forms import active_form, form_choices
 from .rules.forms import FormState
+from .creatures import creature_state
+from .stat_blocks import correction_modifiers, stat_block_of
 from .companions import (
     allowed_skill_ids,
     companion_class,
@@ -290,8 +292,13 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     # class abilities join the granted ones, and size/speeds/natural armor/
     # ability deltas/natural attacks come from the species and progression.
     companion = companion_state(db, character)
+    # A monster with racial hit dice (`app/creatures.py`) takes the same from
+    # its creature.
+    creature = creature_state(db, character) if companion is None else None
+    species = companion or creature
+    if species is not None:
+        race_ability_ids = set(race_ability_ids) | species.species_ability_ids
     if companion is not None:
-        race_ability_ids = set(race_ability_ids) | companion.species_ability_ids
         granted_ability_ids.update(companion.progression_ability_ids)
     class_granted_weapon_feat_ids = class_granted_proficiency_feat_ids(db, granted_ability_ids)
     # Weapon a class ability's own one-off choice named (`CharacterClassAbilityWeaponChoice`,
@@ -422,6 +429,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         kensai_chosen_weapon_id=weapon_choice_by_ability_id.get(KENSAI_WEAPON_CHOICE_ABILITY_ID),
         # A companion's master/species inputs (roadmap slice 10 step 3).
         **(companion_context_fields(companion) if companion else {}),
+        **({"natural_attack_count": creature.natural_attack_count} if creature else {}),
         # A master's familiars (step 4) — what they give the master.
         familiar_species_ids=frozenset() if companion else familiar_species_ids(db, character),
     )
@@ -455,11 +463,12 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     # Dex, armor check penalty and slowing), weapons can't be wielded —
     # items with constant bonuses keep working.
     form = active_form(db, context)
+    stat_block = stat_block_of(db, character)
     melded = form is not None and form.melds_gear
     ac_gear_by_slot = (
         {slot: row for slot, row in gear_by_slot.items() if slot not in ("ruestung", "schild")} if melded else gear_by_slot
     )
-    size = form.size if form else resolve_size(companion.size if companion else base_size(race_ability_ids), context)
+    size = form.size if form else resolve_size(species.size if species else base_size(race_ability_ids), context)
     gear_ac_modifiers, max_dex_bonus = _gear_ac_modifiers(items, ac_gear_by_slot, size)
     gear_ac_modifiers += equipped_item_modifiers(list(gear_by_slot.values()))
     # Rüstungsmalus on ST/GE skills, and on attacks with armor/shield the
@@ -498,7 +507,8 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         + granted_ability_modifiers(context, target=ModifierTarget.ENERGY_RESISTANCE)
         + size_modifiers(size)
         + familiar_master_modifiers(context)
-        + (companion.modifiers if companion else [])
+        + (species.modifiers if species else [])
+        + correction_modifiers(stat_block)
         # What the master gives its animal companion/mount (favored class
         # bonuses, Tieraspekt, ...) — never a familiar, which has its own rules.
         + (master_companion_modifiers(context) if companion and companion.link.track == "animal_companion" else [])
@@ -559,7 +569,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
     str_mod = ability_mods["ST"]
     dex_mod = ability_mods["GE"]
     bab = familiar.bab if familiar else character.bab
-    base_saves = familiar.base_saves if familiar else character.saves
+    base_saves = familiar.base_saves if familiar else creature.base_saves if creature else character.saves
 
     capped_dex_mod = dex_mod if max_dex_bonus is None else min(dex_mod, max_dex_bonus)
     ac_dex_mod = capped_dex_mod
@@ -585,7 +595,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         # without a land speed (Hai).
         base_speed = form.speeds["land"]
     else:
-        base_speed = (companion.land_speed if companion else None) or race_speed(db, character.race_id) or 9
+        base_speed = (species.land_speed if species else None) or race_speed(db, character.race_id) or 9
     # Medium/heavy armor slows its wearer (`rules/armor.py`); a companion's
     # armor is barding, which also grounds a flyer.
     slowed_by_armor = (
@@ -672,7 +682,7 @@ def build_character_sheet(character: Character, db: Session) -> dict:
             melee_attack_bonus + any_attack_bonus + natural_enhancement,
             melee_damage_bonus + any_damage_bonus + natural_enhancement,
             size=size,
-            extra_attacks=form.natural_attacks if form else companion.natural_attacks if companion else (),
+            extra_attacks=form.natural_attacks if form else species.natural_attacks if species else (),
             natural_damage_bonus=stacked.get((ModifierTarget.NATURAL_DAMAGE, None), 0),
             melee_attack_notes=melee_attack_notes,
         )
@@ -789,6 +799,10 @@ def build_character_sheet(character: Character, db: Session) -> dict:
         # "character" | "companion" — the frontend hides what a companion
         # doesn't have (spells, favored class, level-up) by this.
         "kind": "companion" if companion else "character",
+        # "player" | "npc" | "monster" (`Character.role`).
+        "role": character.role,
+        # Its hit dice aren't class levels, so it has no level-up.
+        "racialHitDice": creature is not None,
         "companion": (
             {
                 **companion_payload(companion, character, context),
@@ -1007,6 +1021,8 @@ def build_character_progression(character: Character, db: Session) -> dict:
         # check creation's own skillPointsTotal does.
         "altTraits": character.alt_traits,
         "useBackgroundSkills": character.use_background_skills,
+        # The level-up wizard offers NPC classes only to an NPC or monster.
+        "role": character.role,
         "skillRanks": character.skill_ranks,
         # Per-(skill, specialization) breakdown, so the level-up wizard can
         # pre-seed an existing Handwerk/Beruf/Auftreten specialization

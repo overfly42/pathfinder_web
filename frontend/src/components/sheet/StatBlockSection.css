@@ -1,0 +1,9 @@
+.stat-block { margin-top: 18px; }
+.stat-block-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  min-height: 44px; padding: 6px 0; border-bottom: 1px dashed var(--parchment-shadow);
+}
+.stat-block-name { flex: 1 1 120px; font-weight: 600; }
+.stat-block-text { margin-top: 12px; }
+.stat-block-text summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.stat-block-text p { white-space: pre-line; }

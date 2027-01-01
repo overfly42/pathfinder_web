@@ -6645,5 +6645,21 @@
     "min_level": null,
     "requires_choice_id": "0ff7a434-282c-5824-8ef5-bb834cb80e0b",
     "race_id": null
+  },
+  {
+    "id": "aa179c20-85b9-5438-b48a-a2454c8b0c16",
+    "group_id": "2102ad5a-0ce7-5695-8d9f-84674af804e8",
+    "name": "hp",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": null
+  },
+  {
+    "id": "7bc7e1b9-5cf1-5566-9e62-f49bc9bf8717",
+    "group_id": "2102ad5a-0ce7-5695-8d9f-84674af804e8",
+    "name": "skill",
+    "min_level": null,
+    "requires_choice_id": null,
+    "race_id": null
   }
 ]

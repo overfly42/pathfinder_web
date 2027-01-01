@@ -362,5 +362,38 @@
     },
     "source": "Monsterhandbuch",
     "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Vertraute"
+  },
+  {
+    "id": "5e204e1e-aa64-583c-a4bd-619da397df1b",
+    "name": "Goblinhund",
+    "creature_type": "Tier",
+    "size": "Mittelgroß",
+    "speeds": {
+      "land": 15
+    },
+    "fly_maneuverability": null,
+    "natural_attacks": [
+      {
+        "name": "Biss",
+        "count": 1,
+        "dice": "1W6",
+        "damage_type": "H/S/W",
+        "secondary": false,
+        "note": "allergische Reaktion",
+        "alternative": false
+      }
+    ],
+    "natural_armor": 1,
+    "ability_scores": {
+      "ST": 15,
+      "GE": 14,
+      "KO": 15,
+      "IN": 2,
+      "WE": 12,
+      "CH": 8
+    },
+    "source": "Monsterhandbuch",
+    "prd_url": "https://prd.5footstep.de/Monsterhandbuch/Goblinhund",
+    "race_id": "1630e79c-132f-5546-8f55-a05ae7cb520f"
   }
 ]

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { apiPost } from '../api/client';
 import { alignmentConflicts } from '../lib/alignment';
 import {
@@ -48,7 +48,10 @@ const STEPS: StepDef[] = [
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
+/** Also creates NPCs: `/create?npc=1`, linked from `/sl`. */
 export function CreationWizardPage() {
+  const [searchParams] = useSearchParams();
+  const isNpc = searchParams.has('npc');
   const { options, loading, error } = useCreationOptions();
   const { currentUserId } = useAppState();
   const [draft, setDraft] = useState(createInitialDraft);
@@ -72,7 +75,7 @@ export function CreationWizardPage() {
     );
   }
 
-  const opts = options;
+  const opts = isNpc ? options : { ...options, classes: options.classes.filter((c) => !c.npcClass) };
 
   function goToStep(n: number) {
     if (n < 0 || n > STEPS.length - 1) return;
@@ -81,7 +84,7 @@ export function CreationWizardPage() {
 
   async function nextStep() {
     if (stepIndex === STEPS.length - 1) {
-      if (!currentUserId) {
+      if (!isNpc && !currentUserId) {
         setSubmitState('error');
         setSubmitErrorMessage('Bitte zuerst oben im Header einen Nutzer auswählen.');
         return;
@@ -165,7 +168,8 @@ export function CreationWizardPage() {
       try {
         await apiPost('/api/characters', {
           name: draft.name.trim(),
-          user_id: currentUserId,
+          role: isNpc ? 'npc' : 'player',
+          user_id: isNpc ? null : currentUserId,
           race_id: draft.raceId,
           classes: draft.classRows.map((row) => ({
             class_name: row.className,
@@ -246,11 +250,15 @@ export function CreationWizardPage() {
           <div className="sigil">P</div>
           <div>
             <div className="title">GEFÄHRTENBUCH</div>
-            <span className="subtitle">Neuen Charakter erschaffen</span>
+            <span className="subtitle">{isNpc ? 'Neuen NSC erschaffen' : 'Neuen Charakter erschaffen'}</span>
           </div>
         </div>
         <div className="spacer" />
-        <Link className="btn-outline" to="/">← Zurück zum Charakterbogen</Link>
+        {isNpc ? (
+          <Link className="btn-outline" to="/sl">← Zurück zur Spielleitung</Link>
+        ) : (
+          <Link className="btn-outline" to="/">← Zurück zum Charakterbogen</Link>
+        )}
       </header>
 
       <div className="wizard-wrap">

@@ -35,6 +35,7 @@ from .routers import (
     races,
     skills,
     spells,
+    stat_blocks,
     traits,
     users,
     weapon_abilities,
@@ -92,6 +93,7 @@ app.include_router(languages.router)
 app.include_router(characters.router)
 app.include_router(campaigns.router)
 app.include_router(occurrences.router)
+app.include_router(stat_blocks.router)
 
 
 def load_fixture(filename: str) -> Any:
@@ -611,6 +613,8 @@ def get_classes(db: Annotated[Session, Depends(get_db)]) -> list:
         # narrows its Gesinnung picker with it; `routers/characters.py`'s
         # `_check_alignment` is what enforces it.
         class_def["allowedAlignments"] = root.allowed_alignments if root else None
+        # Offered only when creating or leveling an NPC or monster.
+        class_def["npcClass"] = root.is_npc_class if root else False
         # archetype name -> its own list where it replaces the root's
         # (`rules/alignment.py`'s `alignment_conflicts`) — sparse.
         class_def["archetypeAllowedAlignments"] = {
@@ -652,7 +656,8 @@ def get_favored_class_bonus_options(
     every later level, for the character's 1st-level favored-class bonus
     (`base_class_name` is always `classRows[0]`, the favored class per
     `create_character`'s `favored_root_id` rule)."""
-    root = characters.resolve_root_class(db, base_class_name)
+    # Reference data only, so NPC classes too; creation checks the role.
+    root = characters.resolve_root_class(db, base_class_name, role="npc")
     return build_favored_class_bonus_options(db, root.id, race_id)
 
 

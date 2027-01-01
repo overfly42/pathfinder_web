@@ -353,11 +353,20 @@ daily usages: those tables carry a nullable `campaign_character_id` (empty = the
 its sheet, and every play endpoint of a character (`hp`, `gear`, `slots`, `wands`, `effects`, `afflictions`,
 `ability-damage`, `spells`, `class-abilities`, `rest`, `advance-time`) also exists below it.
 
+`characters.role` says who plays a character: `player` (belongs to a user), `npc` or `monster` (belong to
+nobody). `PATCH /api/characters/{id}/role` switches between player character and NPC. Monsters are imported:
+`backend/scripts/import_monsters.py` writes `monsters.json` from the PRD stat blocks, `python -m
+app.seed.monster_seed` creates the characters that don't exist yet. `GET /api/characters/{id}/stat-block`
+compares the printed values with the calculated sheet, `PUT .../stat-block/corrections` corrects one of them.
+A monster with racial hit dice has levels in its creature type's pseudo class ("Tier") and takes size,
+movement and natural attacks from `base_creatures` (`backend/app/creatures.py`).
+
 | Method | Path | Purpose |
 |---|---|---|
 | GET, POST | `/api/campaigns` | list (newest first) / create |
 | PATCH, DELETE | `/api/campaigns/{campaign_id}` | rename / delete (the characters stay) |
 | GET | `/api/campaigns/character-choices` | all player characters with the campaign they take part in now |
+| GET | `/api/campaigns/opponent-choices` | all NPCs and monsters |
 | GET | `/api/campaigns/{campaign_id}/overview` | current characters with companions, names of former ones |
 | POST | `/api/campaigns/{campaign_id}/characters` | add characters, all or none; 409 if one takes part elsewhere |
 | DELETE | `/api/campaigns/{campaign_id}/characters/{character_id}` | end the membership, kept as history |

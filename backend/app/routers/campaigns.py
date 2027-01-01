@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from ..campaigns import campaign_overview, player_character_choices
+from ..campaigns import campaign_overview, opponent_choices, player_character_choices
 from ..db import get_db
 from ..models import Campaign, CampaignCharacter, Character
 from ..schemas.campaign import CampaignCharactersAdd, CampaignRead, CampaignWrite
@@ -42,6 +42,11 @@ def create_campaign(body: CampaignWrite, db: Annotated[Session, Depends(get_db)]
 @router.get("/character-choices")
 def list_character_choices(db: Annotated[Session, Depends(get_db)]) -> list[dict]:
     return player_character_choices(db)
+
+
+@router.get("/opponent-choices")
+def list_opponent_choices(db: Annotated[Session, Depends(get_db)]) -> list[dict]:
+    return opponent_choices(db)
 
 
 @router.patch("/{campaign_id}", response_model=CampaignRead)
@@ -83,6 +88,8 @@ def add_campaign_characters(
             raise HTTPException(status_code=422, detail="Unknown character")
         if character.master_character_id is not None:
             raise HTTPException(status_code=422, detail=f"{character.name} ist ein Gefährte und kommt mit seinem Meister")
+        if character.role != "player":
+            raise HTTPException(status_code=422, detail=f"{character.name} ist kein Spielercharakter")
         other = db.scalar(
             select(Campaign.name)
             .join(CampaignCharacter, CampaignCharacter.campaign_id == Campaign.id)

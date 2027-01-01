@@ -77,6 +77,7 @@ from .spell import (
     CharacterSpellPreparation,
     CharacterSpellSlotUsage,
 )
+from .stat_block import CharacterStatBlock
 from .trait import BaseTrait, CharacterTrait
 from .user import User
 
@@ -104,6 +105,7 @@ __all__ = [
     "BaseFamiliarProgression",
     "BaseFamiliarProgressionAbility",
     "CharacterCompanion",
+    "CharacterStatBlock",
     "CharacterCompanionTrick",
     "TimestampMixin",
     "UUIDPrimaryKeyMixin",

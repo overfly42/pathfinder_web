@@ -6710,5 +6710,10 @@
     "id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a04",
     "name": "Element: Wasser",
     "description": "Das Element, von dem die Kräfte der Blutlinie abstammen. Energieart: Kälte. Elementarbewegung (ab der 15. Stufe): Schwimmen 18 m. Diese Wahl ist endgültig."
+  },
+  {
+    "id": "c8f3e924-1781-527f-b737-d1ebe6cd35a6",
+    "name": "Umgang mit Waffen und Rüstungen",
+    "description": "Der Krieger ist im Umgang mit allen einfachen und allen Kriegswaffen geübt sowie mit allen Arten von Rüstungen und Schilden."
   }
 ]

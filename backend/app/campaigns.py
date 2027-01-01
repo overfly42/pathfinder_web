@@ -102,3 +102,22 @@ def player_character_choices(db: Session) -> list[dict]:
             .order_by(Character.name)
         ).all()
     ]
+
+
+def opponent_choices(db: Session) -> list[dict]:
+    """Every NPC and monster, companions left out."""
+    return [
+        {
+            "id": str(character.id),
+            "name": character.name,
+            "role": character.role,
+            "race": race_name,
+            "classLabel": _class_label(character),
+        }
+        for character, race_name in db.execute(
+            select(Character, BaseRace.name)
+            .join(BaseRace, BaseRace.id == Character.race_id)
+            .where(Character.role != "player", Character.master_character_id.is_(None))
+            .order_by(Character.name)
+        ).all()
+    ]

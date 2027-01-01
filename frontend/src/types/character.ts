@@ -667,6 +667,8 @@ export interface TrickCatalog {
   }[];
 }
 
+export type CharacterRole = 'player' | 'npc' | 'monster';
+
 export interface Character {
   id: string;
   name: string;
@@ -733,6 +735,10 @@ export interface Character {
   companionLevels?: CompanionLevel[];
   /** "companion" for an animal companion's own sheet. Absent for the two mock fixtures. */
   kind?: 'character' | 'companion';
+  /** NPCs and monsters belong to the game master. Absent for the two mock fixtures. */
+  role?: CharacterRole;
+  /** A monster whose hit dice aren't class levels: it has no level-up. */
+  racialHitDice?: boolean;
   companion?: CompanionInfo | null;
   raceAbilities: DescribedEntry[];
   /** The active form (Gestalt, roadmap slice 13), `null` outside one. Absent for the two mock

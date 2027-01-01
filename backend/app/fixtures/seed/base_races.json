@@ -320,5 +320,22 @@
     "name": "Gnom",
     "short_description": "+2 KON, +2 CHA, −2 STÄ; Klein; Dämmersicht; Eifrig; Geschärfte Sinne; Gnomenmagie; Illusionsresistenz; Verteidigungsschulung.",
     "source": "Ausbauregeln III: Völker"
+  },
+  {
+    "id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "code": "goblin",
+    "name": "Goblin",
+    "short_description": "+4 GES, −2 STÄ, −2 CHA; Klein; schnell (9 m); Dunkelsicht; +4 auf Heimlichkeit und Reiten.",
+    "creature_type": "Humanoider",
+    "source": "Monsterhandbuch"
+  },
+  {
+    "id": "1630e79c-132f-5546-8f55-a05ae7cb520f",
+    "code": "creature-goblinhund",
+    "name": "Goblinhund",
+    "short_description": "Tier (Monsterhandbuch)",
+    "companion_kind": "creature",
+    "creature_type": "Tier",
+    "source": "Monsterhandbuch"
   }
 ]

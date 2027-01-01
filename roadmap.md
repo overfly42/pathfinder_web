@@ -3093,6 +3093,38 @@ changes to characters from the GM view are a later pass.
      occurrences including the copies of gear, wands and prepared spells.
 5. [ ] **Monsters as characters**, starting with the four first opponents;
    the Dschinn (HG 5) comes later as the test for complex monsters.
+   Goblin and Goblinhund built 2027-01-01.
+   - *Still open:* Kriegssängerin and Elitegoblin, and the Goblin's attack
+     values in the adventure — waiting for the printed stat blocks (p.
+     17/18). Spell-like abilities as data and "oder" attacks: no monster so
+     far has any, so they come with the first one that does.
+   - *Built, who plays it:* `characters.role` (player / npc / monster);
+     `user_id` is empty for the last two (check constraint).
+     `PATCH /api/characters/{id}/role` switches player <-> NPC, companions
+     included, and refuses during a campaign or with levels in an NPC class.
+     `/create?npc=1` is the creation wizard for an NPC. `/sl` has
+     a list "NSC und Monster" (opens sheets, hands an NPC to a user, "+
+     NSC") and
+     "Zum NSC machen" in the character picker.
+   - *Built, catalog:* race Goblin (playable by everyone, like Ork), NPC
+     class Krieger (`base_classes.is_npc_class`, offered only to NPCs and
+     monsters), pseudo class Tier (`base_classes.creature_type`), creature
+     Goblinhund. Being in `base_creatures`, the Goblinhund is also a
+     Tiergestalt form.
+   - *Built, racial hit dice:* `app/creatures.py` takes size, movement,
+     natural attacks, natural armor and abilities from `BaseCreature`
+     (linked by `race_id`), `good_saves` overrides the type's good saves.
+   - *Built, import:* `scripts/import_monsters.py` reads the whole stat
+     block into `monsters.json`; `app/seed/monster_seed.py` creates the
+     characters, and never overwrites an existing one.
+     `character_stat_blocks` keeps the printed values, text and corrections.
+     The sheet's "Spielwerteblock" section lists the differences; "Buchwert
+     übernehmen" corrects one (`app/stat_blocks.py`).
+   - *Result:* Goblinhund matches in all values. Goblin: Heimlichkeit,
+     Reiten and Schwimmen are 1 lower than printed, since the book leaves
+     out the light shield's armor check penalty.
+   - The comparison showed that the feat Abhärtung had no effect on any
+     sheet; fixed (3 hit points, +1 per hit die beyond the third).
    - Goblin, Kriegssängerin and Elitegoblin are race + class, not racial
      hit dice. Missing in the catalog: the race Goblin and the NPC class
      Krieger (Barde and Waldläufer exist). The two adventure stat blocks

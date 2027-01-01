@@ -8,6 +8,7 @@ import { CharacterCard } from '../components/gm/CharacterCard';
 import { ConfirmDialog } from '../components/gm/ConfirmDialog';
 import { GmDialog } from '../components/gm/GmDialog';
 import { HpDialog } from '../components/gm/HpDialog';
+import { OpponentsDialog } from '../components/gm/OpponentsDialog';
 import { RefreshStatus } from '../components/sheet/RefreshStatus';
 import { useRefreshedResource } from '../hooks/useRefreshedResource';
 import type { Campaign, CampaignOverview, OverviewCharacter } from '../types/campaign';
@@ -17,6 +18,7 @@ type Dialog =
   | { kind: 'new-campaign' }
   | { kind: 'delete-campaign'; campaign: Campaign }
   | { kind: 'add-characters' }
+  | { kind: 'opponents' }
   | { kind: 'hp' | 'leave'; characterId: string };
 
 /** The game master's view (roadmap slice 14): a campaign's characters at a glance. A plain route
@@ -165,6 +167,7 @@ export function GmPage() {
             <span className="plus">+</span>
             Kampagne
           </button>
+          <button type="button" className="btn-outline" onClick={() => setDialog({ kind: 'opponents' })}>NSC und Monster</button>
           <Link className="btn-outline" to="/">Charakterbogen</Link>
         </div>
       </header>
@@ -253,6 +256,7 @@ export function GmPage() {
       {dialog?.kind === 'add-characters' && current && (
         <AddCharactersDialog campaignId={current.id} onAdd={addCharacters} onClose={closeDialog} />
       )}
+      {dialog?.kind === 'opponents' && <OpponentsDialog onClose={closeDialog} />}
       {dialog?.kind === 'hp' && dialogCharacter && (
         <HpDialog character={dialogCharacter} onApply={(change) => changeHp(dialogCharacter, change)} onClose={closeDialog} />
       )}

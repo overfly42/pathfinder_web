@@ -1,7 +1,7 @@
 import uuid
 from typing import ClassVar
 
-from sqlalchemy import JSON, Boolean, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, JSON, Boolean, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -40,9 +40,17 @@ class Character(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     composition-vs-computation split CLAUDE.md uses for everything else."""
 
     __tablename__ = "characters"
+    __table_args__ = (
+        CheckConstraint("role IN ('player', 'npc', 'monster')", name="ck_character_role"),
+        CheckConstraint("(role = 'player') = (user_id IS NOT NULL)", name="ck_character_user_only_for_players"),
+    )
 
     name: Mapped[str] = mapped_column(String(255))
-    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"))
+    # Who plays it (roadmap slice 14 step 5): "player" belongs to a user, "npc"
+    # and "monster" are the game master's and belong to nobody. A companion
+    # has its master's role and user.
+    role: Mapped[str] = mapped_column(String(16), default="player", server_default="player")
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
     race_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_races.id"))
     # Damage taken so far, not remaining HP — see readme.md's ER diagram,
     # where max HP is derived from per-level CharacterLevel.hit_points rows,

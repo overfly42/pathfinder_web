@@ -1042,5 +1042,53 @@
     "race_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b00",
     "ability_id": "4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b11",
     "is_alternate": true
+  },
+  {
+    "id": "9ecbb134-ec8b-5bb2-b16e-9e93efe101e6",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "8ccc99e8-00c5-4245-8fb0-73d7fcd5bbdb",
+    "is_alternate": false
+  },
+  {
+    "id": "f0d87b34-e04e-507f-98b8-6919270bd2b3",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a01",
+    "is_alternate": false
+  },
+  {
+    "id": "273877f1-6a61-5f24-9246-d0c646a977d8",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "15891f93-77b5-4ee2-85c2-3486fc7365e5",
+    "is_alternate": false
+  },
+  {
+    "id": "f626d319-ef67-5da6-b6f6-f19ebc6c32b2",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "fa596c0c-5e34-48f7-ac77-c2d979d53738",
+    "is_alternate": false
+  },
+  {
+    "id": "d10396b9-166d-5c7d-a9d9-965ad94a85e9",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "2e0186d5-e532-4532-b7f7-b4c6f4834bde",
+    "is_alternate": false
+  },
+  {
+    "id": "fe699e67-cb02-5a30-bfea-08d586cc8c1f",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "6670c6fd-ac89-468b-8072-3f6c68d43a35",
+    "is_alternate": false
+  },
+  {
+    "id": "6bc451b0-0e30-555d-84bc-dcd05475b559",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a02",
+    "is_alternate": false
+  },
+  {
+    "id": "bec69175-ff24-57ed-ba33-c69c22052ebd",
+    "race_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a00",
+    "ability_id": "7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a03",
+    "is_alternate": false
   }
 ]

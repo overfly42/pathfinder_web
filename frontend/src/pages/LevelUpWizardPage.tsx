@@ -106,7 +106,8 @@ export function LevelUpWizardPage() {
   const prog = progression;
   const companion = prog.companion;
   // The companion's pseudo class isn't on `/api/classes` — the progression carries it.
-  const opts = companion ? { ...options, classes: [...options.classes, companion.classDef] } : options;
+  const offeredClasses = prog.role === 'player' ? options.classes.filter((c) => !c.npcClass) : options.classes;
+  const opts = { ...options, classes: companion ? [...offeredClasses, companion.classDef] : offeredClasses };
   const currentDraft = draft;
   const steps = companion
     ? STEPS.filter((s) => COMPANION_STEP_KEYS.has(s.key) && (s.key !== 'hitPoints' || askHitPoints))

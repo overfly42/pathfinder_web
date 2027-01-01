@@ -57,6 +57,15 @@ class BaseCreature(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     ability_scores: Mapped[dict] = mapped_column(JSON)
     source: Mapped[str] = mapped_column(String(255))
     prd_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    # Set for a creature that can be played as a monster: a `Character` of
+    # this race gets its size, movement, natural attacks, natural armor and
+    # abilities from here (`app/creatures.py`).
+    race_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("base_races.id"), nullable=True, unique=True
+    )
+    # The good saves of its racial hit dice (`["fort", "ref"]`) where they
+    # differ from its creature type's; `None` = as its type.
+    good_saves: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
 
     abilities: Mapped[list["BaseCreatureAbility"]] = relationship(lazy="selectin", cascade="all, delete-orphan")
 

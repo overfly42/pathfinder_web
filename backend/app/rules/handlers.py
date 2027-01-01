@@ -143,6 +143,7 @@ from .feats import HANDLERS as _FEAT_HANDLERS
 from .feats import SAVE_DC_HANDLERS as _FEAT_SAVE_DC_HANDLERS
 from .modifiers import Modifier, ModifierTarget, NaturalAttack, SkillNote
 from .race_abilities import APPLIED_OUTSIDE_HANDLERS_IDS as _RACE_APPLIED_OUTSIDE_HANDLERS_IDS
+from .race_abilities import CLASS_SKILL_GRANTS as _RACE_CLASS_SKILL_GRANTS
 from .race_abilities import HANDLERS as _RACE_ABILITY_HANDLERS
 from .race_abilities import NATURAL_ATTACK_HANDLERS as _RACE_NATURAL_ATTACK_HANDLERS
 from .race_abilities import PARTIAL_EFFECT_NOTES as _RACE_PARTIAL_EFFECT_NOTES
@@ -179,6 +180,7 @@ SITUATIONAL_SKILL_HANDLERS: dict[UUID, Callable[[CharacterContext], list[SkillNo
 CLASS_SKILL_GRANTS: dict[UUID, frozenset[UUID]] = {
     **_TRAIT_CLASS_SKILL_GRANTS,
     **_CLASS_CLASS_SKILL_GRANTS,
+    **_RACE_CLASS_SKILL_GRANTS,
 }
 
 
@@ -189,13 +191,13 @@ def granted_class_skill_ids(context: CharacterContext) -> frozenset[UUID]:
     `context.feat_ids | context.trait_ids` trigger-id scan
     `situational_skill_notes` already uses, plus granted class abilities
     (`context.granted_ability_ids` — the Göttlicher Jäger's
-    "Klassenfertigkeiten", 2026-10-26).
+    "Klassenfertigkeiten", 2026-10-26) and race abilities (Goblinoid).
 
     Also unions in feats whose grant is the player's own choice rather than
     a fixed set (`DYNAMIC_CLASS_SKILL_GRANT_FEAT_IDS`, e.g. Kosmopolit) —
     read straight off `context.feat_skill_pair_choices` instead of this
     registry, since the granted ids differ per character."""
-    trigger_ids = context.feat_ids | context.trait_ids | set(context.granted_ability_ids)
+    trigger_ids = context.feat_ids | context.trait_ids | set(context.granted_ability_ids) | context.race_ability_ids
     granted: set[UUID] = set()
     for trigger_id in trigger_ids:
         granted.update(CLASS_SKILL_GRANTS.get(trigger_id, frozenset()))

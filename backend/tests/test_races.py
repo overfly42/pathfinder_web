@@ -21,7 +21,7 @@ def test_list_races_reconstructs_fixture_shape(client: TestClient, db_session: S
     # reference race used throughout the character-creation test suite. Ork
     # was added straight from the source (`import_ork.py`), never a guessed
     # placeholder. Aasimar likewise (`import_aasimar.py`).
-    assert set(races) == {"Mensch", "Elf", "Halbling", "Halb-Ork", "Ork", "Katzenvolk", "Aasimar", "Gnom"}
+    assert set(races) == {"Mensch", "Elf", "Halbling", "Halb-Ork", "Ork", "Katzenvolk", "Aasimar", "Gnom", "Goblin"}
 
     elf = races["Elf"]
     assert elf["flex"] is False

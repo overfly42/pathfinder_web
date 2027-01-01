@@ -26,6 +26,7 @@ from ..companions import (
 from ..db import get_db
 from ..forms import validate_form_pick
 from ..models import (
+    Campaign,
     CampaignCharacter,
     BaseClass,
     BaseClassAbility,
@@ -144,6 +145,7 @@ from ..schemas.character import (
     GearUpdate,
     HpAdjust,
     LevelUp,
+    RoleUpdate,
     SkillRankSelection,
     SlotUpdate,
     WandCreate,
@@ -188,14 +190,15 @@ def _choice_ids_by_name(db: Session, base_class_id: UUID, choice_names: Iterable
     )
 
 
-def resolve_root_class(db: Session, class_name: str) -> BaseClass:
+def resolve_root_class(db: Session, class_name: str, *, role: str = "player") -> BaseClass:
     """Resolves a submitted class_name to its root `BaseClass` row — what
-    every `CharacterLevel` for this class-taken points at. Written as its own
+    every `CharacterLevel` for this class-taken points at. An NPC class
+    (Krieger) only resolves for a `role` other than "player". Written as its own
     function (not inlined in `create_character`) so a future level-up
     endpoint can reuse it per new level, not just at creation."""
     root = db.scalar(select(BaseClass).where(BaseClass.name == class_name, BaseClass.arch_class_of.is_(None)))
     # The companion pseudo class ("Tiergefährte") is never a player's class.
-    if root is None or root.is_companion_class:
+    if root is None or root.is_companion_class or root.creature_type is not None or (root.is_npc_class and role == "player"):
         raise HTTPException(status_code=422, detail="Unknown class_name")
     return root
 
@@ -662,15 +665,22 @@ def _check_alignment(
         raise HTTPException(status_code=422, detail=detail)
 
 
+def _check_user(db: Session, role: str, user_id: UUID | None) -> None:
+    """A player character belongs to an existing user, an NPC to nobody."""
+    if role == "player" and (user_id is None or db.get(User, user_id) is None):
+        raise HTTPException(status_code=422, detail="Unknown user_id")
+    if role != "player" and user_id is not None:
+        raise HTTPException(status_code=422, detail="An NPC doesn't belong to a user")
+
+
 @router.post("", response_model=CharacterRead, status_code=201)
 def create_character(body: CharacterCreate, db: Annotated[Session, Depends(get_db)]) -> Character:
-    if db.get(User, body.user_id) is None:
-        raise HTTPException(status_code=422, detail="Unknown user_id")
+    _check_user(db, body.role, body.user_id)
     race = db.get(BaseRace, body.race_id)
     if race is None or race.companion_kind is not None:
         raise HTTPException(status_code=422, detail="Unknown race_id")
 
-    roots = [resolve_root_class(db, selection.class_name) for selection in body.classes]
+    roots = [resolve_root_class(db, selection.class_name, role=body.role) for selection in body.classes]
     chosen_archetypes_by_root_id: dict[UUID, list[BaseClass]] = {}
     for selection, root in zip(body.classes, roots):
         chosen_archetypes_by_root_id.setdefault(root.id, []).extend(
@@ -1056,6 +1066,7 @@ def create_character(body: CharacterCreate, db: Annotated[Session, Depends(get_d
 
     character = Character(
         name=body.name,
+        role=body.role,
         user_id=body.user_id,
         race_id=body.race_id,
         ability_score_st=body.ability_scores["ST"],
@@ -2529,6 +2540,38 @@ def update_slot(
     return character
 
 
+@router.patch("/{character_id}/role", response_model=CharacterRead)
+def change_role(character_id: UUID, body: RoleUpdate, db: Annotated[Session, Depends(get_db)]) -> Character:
+    """Turns a player character into an NPC or back, its companions along
+    with it. Not while it takes part in a campaign, in either role."""
+    character = db.get(Character, character_id)
+    if character is None:
+        raise HTTPException(status_code=404, detail="Character not found")
+    if character.master_character_id is not None:
+        raise HTTPException(status_code=422, detail="Ein Gefährte wechselt zusammen mit seinem Meister")
+    if character.role == "monster":
+        raise HTTPException(status_code=422, detail="Ein Monster kann kein Spielercharakter werden")
+    _check_user(db, body.role, body.user_id)
+    campaign_name = db.scalar(
+        select(Campaign.name)
+        .join(CampaignCharacter, CampaignCharacter.campaign_id == Campaign.id)
+        .where(CampaignCharacter.character_id == character.id, CampaignCharacter.ended_at.is_(None))
+    )
+    if campaign_name is not None:
+        raise HTTPException(status_code=409, detail=f"{character.name} nimmt noch an „{campaign_name}“ teil")
+    if body.role == "player" and (npc_class := next((c for c in character.class_memberships if c.base_class.is_npc_class), None)):
+        raise HTTPException(
+            status_code=422, detail=f"{npc_class.base_class.name} ist eine NSC-Klasse, kein Spielercharakter"
+        )
+    companions = db.scalars(select(Character).where(Character.master_character_id == character.id)).all()
+    for changed in (character, *companions):
+        changed.role = body.role
+        changed.user_id = body.user_id
+    db.commit()
+    db.refresh(character)
+    return character
+
+
 @router.delete("/{character_id}", status_code=204)
 def delete_character(character_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
     character = db.get(Character, character_id)
@@ -2635,6 +2678,8 @@ def level_up_character(character_id: UUID, body: LevelUp, db: Annotated[Session,
         raise HTTPException(status_code=404, detail="Character not found")
     if character.master_character_id is not None:
         return _complete_companion_level(db, character, body)
+    if any(level.base_class.creature_type is not None for level in character.levels):
+        raise HTTPException(status_code=422, detail="A monster with racial hit dice has no level-up")
     if body.hit_points is None:
         raise HTTPException(status_code=422, detail="hit_points is required")
 
@@ -2650,7 +2695,7 @@ def level_up_character(character_id: UUID, body: LevelUp, db: Annotated[Session,
         is_new_class = False
         new_archetypes: list[BaseClass] = []
     else:
-        receiving_root = resolve_root_class(db, body.target.class_name)
+        receiving_root = resolve_root_class(db, body.target.class_name, role=character.role)
         if any(root.id == receiving_root.id for root in roots_before):
             raise HTTPException(
                 status_code=422,

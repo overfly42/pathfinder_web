@@ -213,7 +213,10 @@ export function AppHeader({ character, effects, conditionsCatalog, onJump }: App
         )}
         {/* A companion gets its HD with its master's level-up (roadmap slice 10 step 3); the
             wizard only fills in the choices of HD still open. */}
-        {character && character.kind !== 'companion' && (
+        {character?.role && character.role !== 'player' && (
+          <Link className="btn-outline" to="/sl">Spielleitung</Link>
+        )}
+        {character && character.kind !== 'companion' && !character.racialHitDice && (
           <Link className="btn-levelup" to={`/levelup/${character.id}`}>
             <span className="star">✦</span>
             Stufenaufstieg

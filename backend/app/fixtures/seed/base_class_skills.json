@@ -1848,5 +1848,70 @@
     "base_class_id": "022e365e-1869-506f-8c77-88e85910b35f",
     "skill_id": "8532ffd7-4849-4b27-b10b-1fd0c84b7ebe",
     "option_choice_id": null
+  },
+  {
+    "id": "f808111a-0598-5002-9247-5516276cba9c",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "skill_id": "7cf08043-8422-400c-88de-960f094fe9e6"
+  },
+  {
+    "id": "adec5b7b-9530-5f92-87ad-9a5f18c22904",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "skill_id": "3c60b6e1-8c58-4ed0-9c3a-5e003b9da1cf"
+  },
+  {
+    "id": "5169a423-a77b-5348-b15a-ff2fd90c8472",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "skill_id": "f5624a2e-59b2-400b-84e6-a0310daba26b"
+  },
+  {
+    "id": "06329649-c838-5733-b9a0-b69b6851a519",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "skill_id": "bf8d0e63-8a96-4a0e-baf9-06a1cac4e4c7"
+  },
+  {
+    "id": "9b08d277-4d2a-5b68-949c-bbfcb41b2489",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "skill_id": "2e44f1b6-401d-4aab-b185-2e06f4e7eba8"
+  },
+  {
+    "id": "78555035-8253-50ca-bf96-9976296f8f8b",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "skill_id": "ea28d7f8-2b92-42aa-93c9-89dd78987f09"
+  },
+  {
+    "id": "76690d24-ab5e-54b5-b461-8ebd5b7b6d66",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "skill_id": "e5fa3283-96aa-49ee-8836-ba3062bae32d"
+  },
+  {
+    "id": "64412a37-3210-5563-9cde-aedcc8bae2e2",
+    "base_class_id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "skill_id": "61a2cb21-fcda-4a2d-8fb5-8ed12133c648"
+  },
+  {
+    "id": "65722459-5f46-5837-914b-cc701814bfb2",
+    "base_class_id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "skill_id": "a71cd8ed-15b2-4594-9819-0e320071513c"
+  },
+  {
+    "id": "07ad3cb9-6a49-534e-b2e2-338f896ad4d4",
+    "base_class_id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "skill_id": "432bdbaa-0286-4203-a117-1dbc4d68056b"
+  },
+  {
+    "id": "b29eaf4a-b22e-52d4-b47f-5f1b5ebf911c",
+    "base_class_id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "skill_id": "bf8d0e63-8a96-4a0e-baf9-06a1cac4e4c7"
+  },
+  {
+    "id": "2c5a8d7b-619c-5258-81b3-4cdbb199a000",
+    "base_class_id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "skill_id": "e5fa3283-96aa-49ee-8836-ba3062bae32d"
+  },
+  {
+    "id": "c9c6044d-e6bc-5cc1-af56-59c98c6ddd14",
+    "base_class_id": "4cca9f47-a947-520b-a986-da7826be32e7",
+    "skill_id": "3d5d4e5f-c749-4346-a53b-2006bca05abb"
   }
 ]

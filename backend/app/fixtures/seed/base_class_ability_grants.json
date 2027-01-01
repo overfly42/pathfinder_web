@@ -15405,5 +15405,12 @@
     "ability_id": "c2a0b1d4-52c7-4f0e-9a43-1f6f0f3f7a04",
     "option_choice_id": "f084bf85-3f44-5d6d-9af9-9ff551ab926e",
     "level": 1
+  },
+  {
+    "id": "13351732-a4d6-5469-873a-bafb287db8fe",
+    "base_class_id": "e19e2547-06cb-51eb-b21c-0f6e9580f55b",
+    "ability_id": "c8f3e924-1781-527f-b737-d1ebe6cd35a6",
+    "option_choice_id": null,
+    "level": 1
   }
 ]

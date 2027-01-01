@@ -62,8 +62,13 @@ def test_race_languages_follow_the_prd(db_session: Session) -> None:
     assert not elf_race.any_bonus_language
 
 
-def test_every_player_race_speaks_gemeinsprache(db_session: Session) -> None:
-    for race in db_session.scalars(select(BaseRace).where(BaseRace.companion_kind.is_(None))):
+def test_every_player_race_but_goblin_speaks_gemeinsprache(db_session: Session) -> None:
+    goblin = _race_languages(db_session, "Goblin")
+    assert goblin["standard"] == {"Goblinisch"}
+    assert "Gemeinsprache" in goblin["bonus_option"]
+    for race in db_session.scalars(
+        select(BaseRace).where(BaseRace.companion_kind.is_(None), BaseRace.name != "Goblin")
+    ):
         assert "Gemeinsprache" in _race_languages(db_session, race.name)["standard"], race.name
 
 

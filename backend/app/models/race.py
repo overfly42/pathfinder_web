@@ -15,7 +15,8 @@ class BaseRace(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     short_description: Mapped[str] = mapped_column(Text)
     # Roadmap slice 10 step 2b: a companion species is a race row too, so a
     # companion `Character` reuses everything race-shaped. `companion_kind`
-    # ("animal_companion" | "familiar", `None` for a player race) keeps it out
+    # ("animal_companion" | "familiar" | "creature" for a monster with racial
+    # hit dice, `None` for a player race) keeps it out
     # of the character-creation race picker (`routers/races.py`);
     # `creature_type` ("Tier") matters for which spells affect it; `source`
     # names where the statblock comes from ("Grundregelwerk: Druide") so

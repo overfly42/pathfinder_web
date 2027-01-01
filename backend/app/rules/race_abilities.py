@@ -72,6 +72,7 @@ ABILITY_CH_PLUS2 = UUID("1dfff0e2-95a6-4635-a76e-639a2dab82af")
 ABILITY_ST_MINUS2 = UUID("8ccc99e8-00c5-4245-8fb0-73d7fcd5bbdb")
 ABILITY_ST_PLUS2 = UUID("04d2de62-ece9-4345-be84-cf8bf00d94dd")
 ABILITY_ST_PLUS4 = UUID("c73e6c2e-6d66-459e-8789-bd5510d2a155")
+ABILITY_GE_PLUS4 = UUID("7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a01")
 ABILITY_ANY_PLUS2 = UUID("2756eef0-10f0-42d4-a6d4-10f0b44ec4be")
 
 EINSCHUECHTERND = UUID("342e6626-6d77-47d5-a129-3a3ccc017088")
@@ -136,6 +137,11 @@ _WISSEN_BAUKUNST_SKILL_ID = "cf1d814d-0811-4a88-b5d2-bca393c2fb74"
 # +1 level for the fire bloodline's powers — read by `rules/classes/
 # hexenmeister.py` through `CharacterContext.race_ability_ids`.
 GNOM_PYROMANE = UUID("4d9e7a10-3c5b-4b8e-9f21-6a7c0e5d1b0f")
+
+# Goblin (Monsterhandbuch, "Goblins als Charaktere").
+GOBLIN_HEIMLICH_UND_BERITTEN = UUID("7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a02")
+GOBLINOID = UUID("7d1f0c52-3b6a-4e0e-9a55-6f0b1c9e2a03")
+_REITEN_SKILL_ID = "ea28d7f8-2b92-42aa-93c9-89dd78987f09"
 
 # Katzenvolk's "Katzenkrallen" alternate racial trait (`race_ability_grants.json`,
 # `is_alternate=True`; replaces "Natürlicher Jäger" per
@@ -277,6 +283,7 @@ HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
     ABILITY_ST_MINUS2: functools.partial(_attribute_bonus, attribute="ST", value=-2),
     ABILITY_ST_PLUS2: functools.partial(_attribute_bonus, attribute="ST", value=2),
     ABILITY_ST_PLUS4: functools.partial(_attribute_bonus, attribute="ST", value=4),
+    ABILITY_GE_PLUS4: functools.partial(_attribute_bonus, attribute="GE", value=4),
     ABILITY_ANY_PLUS2: functools.partial(_attribute_bonus, attribute=None, value=2),
     EINSCHUECHTERND: functools.partial(
         _skill_bonus, source="Einschüchternd", skill_id=_EINSCHUECHTERN_SKILL_ID, value=2
@@ -299,6 +306,12 @@ HANDLERS: dict[UUID, Callable[[CharacterContext], list[Modifier]]] = {
         source="Natürlicher Jäger",
         skill_ids=(_HEIMLICHKEIT_SKILL_ID, _UEBERLEBENSKUNST_SKILL_ID, _WAHRNEHMUNG_SKILL_ID),
         value=2,
+    ),
+    GOBLIN_HEIMLICH_UND_BERITTEN: functools.partial(
+        _multi_skill_bonus,
+        source="Volksmodifikatoren (Goblins)",
+        skill_ids=(_HEIMLICHKEIT_SKILL_ID, _REITEN_SKILL_ID),
+        value=4,
     ),
     KATZENVOLK_KLUGE_KATZE: functools.partial(
         _multi_skill_bonus,
@@ -433,4 +446,11 @@ PARTIAL_EFFECT_NOTES: dict[UUID, str] = {
     GNOM_MEISTERBASTLER: "Umgang mit selbst hergestellten Waffen wird nicht berechnet.",
     GNOM_PYROMANE: "Berechnet wird nur die Elementare Blutlinie des Feuers; ZS +1 für Feuerzauber, Flammenmysterium "
     "und Bomben sowie die zauberähnlichen Fähigkeiten (1/Tag) werden nicht berechnet.",
+}
+
+# This module's own slice of `rules/handlers.py`'s merged
+# `CLASS_SKILL_GRANTS`: "Goblinoide behandeln Heimlichkeit als
+# Klassenfertigkeit."
+CLASS_SKILL_GRANTS: dict[UUID, frozenset[UUID]] = {
+    GOBLINOID: frozenset({UUID(_HEIMLICHKEIT_SKILL_ID)}),
 }

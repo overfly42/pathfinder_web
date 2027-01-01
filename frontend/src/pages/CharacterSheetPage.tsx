@@ -21,6 +21,7 @@ import { SavesAndCombat } from '../components/sheet/SavesAndCombat';
 import { SheetTabs } from '../components/sheet/SheetTabs';
 import { useWandSpellsCatalog } from '../hooks/useWandSpellsCatalog';
 import { InventoryTabs } from '../components/sheet/InventoryTabs';
+import { StatBlockSection } from '../components/sheet/StatBlockSection';
 import { ActionsPanel } from '../components/sheet/ActionsPanel';
 import { EffectsPanel, type TimeUnit } from '../components/sheet/EffectsPanel';
 import { RealEffectsPanel, type ActivateEffectInput } from '../components/sheet/RealEffectsPanel';
@@ -871,6 +872,8 @@ export function CharacterSheetPage() {
           />
 
           <SavesAndCombat saves={character.saves} combat={character.combat} weaponAttacks={character.weaponAttacks} />
+
+          {character.role === 'monster' && <StatBlockSection key={character.id} characterId={character.id} onChanged={refetch} />}
 
           <SheetTabs
             character={character}

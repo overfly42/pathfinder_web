@@ -158,7 +158,9 @@ class GearSelection(BaseModel):
 
 class CharacterCreate(BaseModel):
     name: str
-    user_id: UUID
+    # Only a player character belongs to a user. A monster comes from the import.
+    role: Literal["player", "npc"] = "player"
+    user_id: UUID | None = None
     race_id: UUID
     classes: list[ClassSelection]
     # Player-entered HP roll for every level *except* the character's very
@@ -862,12 +864,29 @@ class AlignmentUpdate(BaseModel):
     alignment: Alignment | None
 
 
+class RoleUpdate(BaseModel):
+    """`PATCH /api/characters/{id}/role` — player character <-> NPC; a player
+    character needs the user it then belongs to."""
+
+    role: Literal["player", "npc"]
+    user_id: UUID | None = None
+
+
+class StatBlockCorrection(BaseModel):
+    """`PUT /api/characters/{id}/stat-block/corrections` — the delta added to
+    one calculated value; 0 removes it."""
+
+    key: str
+    value: int
+
+
 class CharacterRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
     name: str
-    user_id: UUID
+    role: str
+    user_id: UUID | None
     race_id: UUID
     classes: list[ClassSelection]
     level: int

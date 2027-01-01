@@ -93,6 +93,8 @@ export interface ClassDef {
   archetypes: string[];
   skillPointsBase: number;
   spellType: SpellType;
+  /** An NPC class (Krieger), offered only when creating or leveling an NPC or monster. */
+  npcClass?: boolean;
   /** Alignment codes this class requires (`BaseClass.allowed_alignments` — Paladin ["LG"],
    *  Druide any neutral component); `null` = any. Enforced server-side on creation. */
   allowedAlignments: Alignment[] | null;

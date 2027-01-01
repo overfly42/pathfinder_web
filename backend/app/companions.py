@@ -83,6 +83,7 @@ from .models import (
     BaseCompanionTrick,
     BaseCompanionTrickPurpose,
     BaseCompanionTrickPurposeTrick,
+    BaseCreature,
     BaseFamiliarProgression,
     BaseFamiliarProgressionAbility,
     BaseRace,
@@ -352,7 +353,7 @@ def _stages(db: Session, race_id: UUID) -> list[BaseCompanionSpeciesStage]:
     )
 
 
-def _natural_attacks(rows: list[dict], size: str) -> list[NaturalAttack]:
+def natural_attack_list(rows: list[dict], size: str) -> list[NaturalAttack]:
     return [
         NaturalAttack(
             name=row["name"],
@@ -368,7 +369,7 @@ def _natural_attacks(rows: list[dict], size: str) -> list[NaturalAttack]:
     ]
 
 
-def _speed_modifiers(stage: BaseCompanionSpeciesStage | None) -> list[Modifier]:
+def movement_modifiers(stage: BaseCompanionSpeciesStage | BaseCreature | None) -> list[Modifier]:
     """The species' climb/swim/fly/burrow speeds (land speed is read
     directly as the sheet's base speed)."""
     speeds = (stage.speeds or {}) if stage else {}
@@ -453,7 +454,7 @@ def companion_state(db: Session, companion: Character) -> CompanionState | None:
         # table's "zusätzlich" natural armor all add up.
         modifiers.append(Modifier(source="Natürliche Rüstung", type="natural", value=natural_armor, target=ModifierTarget.AC))
     speeds = (base.speeds or {}) if base else {}
-    modifiers += _speed_modifiers(base)
+    modifiers += movement_modifiers(base)
 
     progression_ability_ids: Counter[UUID] = Counter(
         db.scalars(
@@ -488,7 +489,7 @@ def companion_state(db: Session, companion: Character) -> CompanionState | None:
         size=size,
         land_speed=speeds.get("land"),
         modifiers=modifiers,
-        natural_attacks=_natural_attacks(attacks, size),
+        natural_attacks=natural_attack_list(attacks, size),
         species_ability_ids=species_ability_ids,
         progression_ability_ids=progression_ability_ids,
         advanced=advanced,
@@ -519,7 +520,7 @@ def _familiar_state(
     level_for_stats = min(effective_level or 1, 20)
     row = db.scalar(select(BaseFamiliarProgression).where(BaseFamiliarProgression.level == level_for_stats))
     stage = _stages(db, familiar.race_id)[0]
-    modifiers = _speed_modifiers(stage)
+    modifiers = movement_modifiers(stage)
     natural_armor = stage.natural_armor + (row.natural_armor if row else 0)
     if natural_armor:
         modifiers.append(Modifier(source="Natürliche Rüstung", type="natural", value=natural_armor, target=ModifierTarget.AC))
@@ -569,7 +570,7 @@ def _familiar_state(
         size=stage.size or "Mittelgroß",
         land_speed=(stage.speeds or {}).get("land"),
         modifiers=modifiers,
-        natural_attacks=_natural_attacks(attacks, stage.size or "Mittelgroß"),
+        natural_attacks=natural_attack_list(attacks, stage.size or "Mittelgroß"),
         species_ability_ids=species_ability_ids,
         progression_ability_ids=progression_ability_ids,
         master_context=master_ctx,
@@ -690,6 +691,7 @@ def create_companion(
 
     companion = Character(
         name=name,
+        role=master.role,
         user_id=master.user_id,
         race_id=species.id,
         ability_score_st=base.ability_scores["ST"],

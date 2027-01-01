@@ -24,7 +24,7 @@ def _ids(row: dict, *columns: str) -> dict:
 
 def seed_creatures(db: Session) -> None:
     for row in _load("base_creatures.json"):
-        _upsert(db, BaseCreature, row)
+        _upsert(db, BaseCreature, _ids(row, "race_id"))
     db.flush()
     for row in _load("base_creature_abilities.json"):
         _upsert(db, BaseCreatureAbility, _ids(row, "creature_id", "ability_id"))

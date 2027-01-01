@@ -30,7 +30,7 @@
   {
     "id": "83419823-fd94-4ef4-b44e-e3645cc88bbc",
     "name": "Abhärtung",
-    "description": "Du bist widerstandsfähiger als andere. Du erhältst zusätzliche Trefferpunkte in Höhe deiner Charakterstufe und einen weiteren Trefferpunkt bei jeder künftigen Stufe.",
+    "description": "Du erhältst 3 Trefferpunkte sowie einen Trefferpunkt für jeden Trefferwürfel über 3. Wenn du mehr als 3 Trefferwürfel besitzt, erhältst du einen Trefferpunkt für jeden neuen Trefferwürfel (z. B. bei einem Stufenaufstieg).",
     "type": "general",
     "prerequisite_text": null
   },

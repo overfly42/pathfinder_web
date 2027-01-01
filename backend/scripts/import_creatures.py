@@ -49,7 +49,12 @@ WANTED: dict[str, list[str]] = {
     "Bär": ["Grizzlybär", "Schreckensbär"],
     "Katze": ["Gepard", "Leopard"],
     "Vertraute": ["Katze"],
+    "Goblinhund": ["Goblinhund"],
 }
+# Statblocks that are also played as monsters: they get a `base_races` row
+# (`companion_kind` "creature"), which their `Character` uses as its race.
+# The characters themselves come from `import_monsters.py`.
+PLAYED_AS_MONSTER = {"Goblinhund"}
 
 SIZES = {
     "mini": "Mini",
@@ -93,7 +98,7 @@ ABILITY_IDS: dict[str, str] = {
 }
 # Abilities no companion species had: new `BaseRaceAbility` rows, text from
 # the statblock's "BESONDERE FÄHIGKEITEN" entry.
-NEW_ABILITIES = ("Wasserstoß", "Tintenwolke", "Scharfe Sinne")
+NEW_ABILITIES = ("Wasserstoß", "Tintenwolke", "Scharfe Sinne", "Allergische Reaktion")
 # Statblock entries deliberately not linked (not part of any form spell's
 # list, no catalog row): Verschlingen, Entrinnen of magical beasts.
 IGNORED_ABILITIES = {"Entrinnen", "Verschlingen"}
@@ -185,7 +190,8 @@ def parse_block(block: list[str]) -> dict:
             }
         )
         if rider:
-            abilities.setdefault(rider, (None, None))
+            # "plus allergische Reaktion" — the ability is capitalized.
+            abilities.setdefault(rider[0].upper() + rider[1:], (None, None))
 
     for prefix in ("Besondere Angriffe", "Verteidigungsfähigkeiten"):
         for part, _sep in split_top_level(_after(_line(block, prefix), prefix), (", ",)):
@@ -248,6 +254,7 @@ def main() -> None:
                     **{k: v for k, v in block.items() if k != "abilities"},
                     "source": SOURCE_LABEL,
                     "prd_url": url,
+                    **({"race_id": uid("race", name)} if name in PLAYED_AS_MONSTER else {}),
                 }
             )
             for ability, (range_m, detail) in block["abilities"].items():
@@ -265,6 +272,22 @@ def main() -> None:
                     }
                 )
 
+    monster_races = [
+        {
+            "id": uid("race", creature["name"]),
+            "code": f"creature-{creature['name'].lower()}",
+            "name": creature["name"],
+            "short_description": f"{creature['creature_type']} ({SOURCE_LABEL})",
+            "companion_kind": "creature",
+            "creature_type": creature["creature_type"],
+            "source": SOURCE_LABEL,
+        }
+        for creature in creatures
+        if creature["name"] in PLAYED_AS_MONSTER
+    ]
+    monster_race_ids = {race["id"] for race in monster_races}
+    races = [race for race in load("base_races.json") if race["id"] not in monster_race_ids]
+
     existing = {row["id"] for row in race_abilities}
     for name, description in new_ability_texts.items():
         row = {"id": ability_ids[name], "name": name, "description": description}
@@ -274,6 +297,7 @@ def main() -> None:
             race_abilities.append(row)
 
     save("base_race_abilities.json", race_abilities)
+    save("base_races.json", races + monster_races)
     save("base_creatures.json", creatures)
     save("base_creature_abilities.json", links)
     print(f"{len(creatures)} creatures, {len(links)} ability links, {len(new_ability_texts)} new abilities")

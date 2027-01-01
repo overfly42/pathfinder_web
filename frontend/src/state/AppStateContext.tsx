@@ -141,11 +141,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   // Keeps the current selection valid whenever the visible set changes (user switch, a character
   // getting removed, the db-characters fetch resolving, ...) — defaults to the first visible
   // character, or none. Skipped while `charactersLoaded` is still false so a URL-supplied
-  // currentCharacterId survives the moment between mount and that fetch resolving.
+  // currentCharacterId survives the moment between mount and that fetch resolving. Without a
+  // user, a character named by the URL stays: an NPC or monster opened from `/sl` has none.
   useEffect(() => {
-    if (!charactersLoaded) return;
+    if (!charactersLoaded || !currentUserId) return;
     setCurrentCharacterId((current) => (visibleCharacterIds.includes(current) ? current : pickerCharacterIds[0] ?? ''));
-  }, [visibleCharacterIds, pickerCharacterIds, charactersLoaded]);
+  }, [visibleCharacterIds, pickerCharacterIds, charactersLoaded, currentUserId]);
 
   // Mirrors the current selection into the URL (replacing, not pushing, so
   // switching users/characters doesn't fill up the back-button history).

@@ -42,3 +42,12 @@ export interface CharacterChoice {
   /** The campaign it takes part in right now. */
   campaign: Campaign | null;
 }
+
+/** An NPC or monster (`GET /api/campaigns/opponent-choices`). */
+export interface OpponentChoice {
+  id: string;
+  name: string;
+  role: 'npc' | 'monster';
+  race: string;
+  classLabel: string;
+}
