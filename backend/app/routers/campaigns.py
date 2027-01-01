@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .. import combat
 from ..campaigns import campaign_overview, opponent_choices, player_character_choices
 from ..db import get_db
 from ..models import Campaign, CampaignCharacter, Character, Encounter
@@ -17,7 +18,6 @@ from ..schemas.campaign import (
     CampaignCharactersAdd,
     CampaignRead,
     CampaignWrite,
-    EncounterRead,
     EncounterUpdate,
     EncounterWrite,
     OpponentsAdd,
@@ -138,6 +138,7 @@ def end_campaign_membership(
     )
     if membership is None:
         raise HTTPException(status_code=404, detail="Character doesn't take part in this campaign")
+    combat.leave(db, membership)
     membership.ended_at = datetime.now(UTC)
     db.commit()
 
@@ -198,6 +199,8 @@ def update_opponents(
     if "encounter_id" in body.model_fields_set:
         encounter = _encounter(body.encounter_id, campaign, db) if body.encounter_id else None
         for opponent in opponents:
+            if opponent.encounter_id != body.encounter_id:
+                combat.leave(db, opponent)
             opponent.encounter_id = body.encounter_id
         if encounter is not None:
             state = state or encounter.state
@@ -215,35 +218,39 @@ def remove_opponent(
     opponents = _opponents(db, campaign, CampaignCharacter.id == opponent_id)
     if not opponents:
         raise HTTPException(status_code=404, detail="Opponent not found")
+    combat.leave(db, opponents[0])
     db.delete(opponents[0])
     db.commit()
 
 
-@router.post("/{campaign_id}/encounters", response_model=EncounterRead, status_code=201)
+@router.post("/{campaign_id}/encounters", status_code=201)
 def create_encounter(
     body: EncounterWrite, campaign: Annotated[Campaign, Depends(_campaign)], db: Annotated[Session, Depends(get_db)]
-) -> Encounter:
+) -> dict:
     encounter = Encounter(campaign_id=campaign.id, name=body.name)
     db.add(encounter)
     db.commit()
-    return encounter
+    return combat.encounter_payload(encounter)
 
 
-@router.patch("/{campaign_id}/encounters/{encounter_id}", response_model=EncounterRead)
+@router.patch("/{campaign_id}/encounters/{encounter_id}")
 def update_encounter(
     body: EncounterUpdate,
     encounter: Annotated[Encounter, Depends(_encounter)],
     campaign: Annotated[Campaign, Depends(_campaign)],
     db: Annotated[Session, Depends(get_db)],
-) -> Encounter:
+) -> dict:
     """A new state goes to all its opponents; each can be changed on its own
-    afterwards."""
+    afterwards. Leaving "active" ends a running fight."""
     if body.state is not None and body.state != encounter.state:
         running = body.state == "active" and db.scalar(
             select(Encounter.name).where(Encounter.campaign_id == campaign.id, Encounter.state == "active")
         )
         if running:
             raise HTTPException(status_code=409, detail=f"Es läuft schon ein Kampf: „{running}“. Beende ihn zuerst.")
+        if encounter.state == "active":
+            combat.lock(db, encounter)
+            combat.stop(encounter)
         encounter.state = body.state
         for opponent in _opponents(db, campaign, CampaignCharacter.encounter_id == encounter.id):
             opponent.state = body.state
@@ -255,7 +262,7 @@ def update_encounter(
         # The partial unique index: another one became active just now.
         db.rollback()
         raise HTTPException(status_code=409, detail="Es läuft schon ein Kampf") from exc
-    return encounter
+    return combat.encounter_payload(encounter)
 
 
 @router.delete("/{campaign_id}/encounters/{encounter_id}", status_code=204)

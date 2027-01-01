@@ -59,8 +59,10 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
       Charaktere): NSC, Goblin und Goblinhund gebaut am 2027-01-01; offen
       sind Kriegssängerin und Elitegoblin (Spielwerteblöcke Abenteuer
       S. 17/18 fehlen). Bogenberechnung beschleunigt und Schritt 6 (Gegner und
-      vorbereitete Kämpfe) gebaut am 2027-01-01. Als Nächstes Schritt 7
-      (Initiative und Runden).
+      vorbereitete Kämpfe) gebaut am 2027-01-01. Schritt 7 (Kampfmodus
+      mit Initiative und Runden) gebaut am 2027-01-01; „Nächster Zug“
+      rückgängig machen ist zurückgestellt. Danach Schritt 8 (weitere
+      Monster).
       Entscheidungen, Schritte und offene Fragen in `roadmap.md` Slice 14.
 
 ## Architektur- & Anforderungs-Checkliste

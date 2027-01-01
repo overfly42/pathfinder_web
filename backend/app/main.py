@@ -25,6 +25,7 @@ from .routers import (
     admin,
     campaigns,
     characters,
+    combat,
     companion_tricks,
     conditions,
     feats,
@@ -92,6 +93,7 @@ app.include_router(companion_tricks.router)
 app.include_router(languages.router)
 app.include_router(characters.router)
 app.include_router(campaigns.router)
+app.include_router(combat.router)
 app.include_router(occurrences.router)
 app.include_router(stat_blocks.router)
 

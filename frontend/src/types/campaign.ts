@@ -26,12 +26,14 @@ export interface OverviewCharacter extends OverviewEntry {
   /** "Kämpfer 2 / Magier 1" */
   classLabel: string;
   companions: OverviewEntry[];
+  /** Identifies it in a fight (`Combatant.id`). */
+  membershipId: string;
 }
 
 export type OpponentState = 'prepared' | 'active' | 'done';
 
 /** One NPC or monster in a campaign ("Goblin 2"); `id` is the occurrence's, see `/occurrence/:id`. */
-export interface Opponent extends OverviewEntry {
+export interface Opponent extends OverviewEntry, Pick<Character, 'speed' | 'weaponAttacks'> {
   characterId: string;
   role: 'npc' | 'monster';
   classLabel: string;
@@ -44,6 +46,18 @@ export interface Encounter {
   id: string;
   name: string;
   state: OpponentState;
+  /** 0 = the fight hasn't begun. */
+  round: number;
+  /** In turn order. */
+  combatants: Combatant[];
+  /** Whose turn it is. */
+  currentId: string | null;
+}
+
+/** `id`: a player character's `membershipId` or an opponent's `id`. */
+export interface Combatant {
+  id: string;
+  initiative: number;
 }
 
 export interface CampaignOverview extends Campaign {

@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, String, UniqueConstraint, func, text
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, String, UniqueConstraint, func, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -48,6 +48,34 @@ class Encounter(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     campaign_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("campaigns.id", ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(String(255))
     state: Mapped[str] = mapped_column(String(16), default="prepared", server_default="prepared")
+    # 0 = the fight hasn't begun.
+    round: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+
+    combatants: Mapped[list["EncounterCombatant"]] = relationship(cascade="all, delete-orphan", passive_deletes=True)
+
+
+class EncounterCombatant(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+    """One row of the turn order (`app/combat.py`): a player character's
+    membership or an opponent's occurrence. Exists only while the fight runs."""
+
+    __tablename__ = "encounter_combatants"
+    __table_args__ = (
+        Index("ix_encounter_combatants_encounter_id", "encounter_id"),
+        UniqueConstraint("campaign_character_id", name="uq_encounter_combatant"),
+    )
+
+    encounter_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("encounters.id", ondelete="CASCADE"))
+    campaign_character_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("campaign_characters.id", ondelete="CASCADE")
+    )
+    initiative: Mapped[int] = mapped_column(Integer)
+    # When joining; decides ties.
+    initiative_bonus: Mapped[int] = mapped_column(Integer)
+    # The turn order, which can be changed by hand.
+    position: Mapped[int] = mapped_column(Integer)
+    is_current: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+
+    link: Mapped["CampaignCharacter"] = relationship()
 
 
 def _state_rows(**options: str) -> Any:

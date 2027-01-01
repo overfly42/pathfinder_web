@@ -3159,22 +3159,31 @@ changes to characters from the GM view are a later pass.
      normal sheet page) for gear, effects, spells and the stat block. A
      correction of a printed value there applies to the monster itself.
    - Not built: companions of an NPC don't come along with its occurrence.
-7. [ ] **Initiative table.**
-   - *Encounter:* exists since step 6 (name, state, opponents); still
-     missing: round counter, current turn, ordered combatants with their
-     initiative.
-   - *Party:* add the active characters in one step; initiative modifier
-     from the sheet, roll entered or rolled by the app.
-   - *Enemies:* each row references an occurrence; a player character's row
-     references the character itself, so its HP and effects are the real
+7. [x] **Initiative table**, the fight mode of `/sl` (built 2027-01-01):
+   choose a prepared fight, enter or roll initiatives (1W20 + INI), then
+   turns and rounds with player characters and opponents in one list.
+   - *Schema:* `encounters.round` (0 = not begun) and
+     `encounter_combatants` (initiative, bonus, position, whose turn). A row
+     points to the membership or occurrence, so HP and effects are the real
      ones.
+   - *Turn handling:* on a tie the higher initiative bonus goes first; the
+     order can be changed by hand at any time, which also covers delaying
+     and readying (no rules of their own). Joining and leaving mid-fight
+     work. Opponents that are done are skipped.
+   - *New round:* the effects of everyone in the fight count down, and those
+     of the player characters' companions. Players must not tap "+1 Runde"
+     on their sheets meanwhile, or the round counts twice.
+   - "Nächster Zug" sends the turn it ends, so a second tap or another
+     device can't count a round twice (409).
+   - Ending a fight forgets round and order; damage and effects stay.
+   - *Built:* `app/combat.py`, `routers/combat.py`, `components/gm/FightView`
+     with `FightSetup` and `FighterDetail`, tests in `tests/test_combat.py`.
+   - Not built: undo (see below), an own row for companions.
 8. [ ] **More monsters** as needed, from a chosen list.
 
 **Open — suggestions, not decided yet:**
-- *Undo for "next turn":* `advance-time` can only count down, so a mistaken
-  tap can't be taken back today.
-- *Turn handling* (ties, delaying, readying, joining mid-fight): left open
-  on purpose (2026-12-27).
+- *Undo for "next turn":* postponed (2027-01-01). `advance-time` can only
+  count down, so a mistaken tap can't be taken back today.
 - *Companions:* compact, expandable line under their master; own
   initiative row optional.
 

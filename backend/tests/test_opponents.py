@@ -144,7 +144,9 @@ def test_encounter_sets_its_opponents_state(client: TestClient, db_session: Sess
     _add(client, campaign, goblin, 2, encounter_id)
     assert _call(client, "PATCH", path, 200, state="active")["state"] == "active"
     view = _view(client, db_session, campaign)
-    assert view["encounters"] == [{"id": encounter_id, "name": "Angriff auf den Marktplatz", "state": "active"}]
+    assert [(e["id"], e["name"], e["state"]) for e in view["encounters"]] == [
+        (encounter_id, "Angriff auf den Marktplatz", "active")
+    ]
     assert _states(view) == {"Goblin": "prepared", "Goblin 2": "active", "Goblin 3": "active"}
 
     # One on its own; renaming the encounter leaves it alone.

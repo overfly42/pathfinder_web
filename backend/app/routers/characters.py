@@ -2353,10 +2353,7 @@ def record_effect_save_result(
     return result
 
 
-@play_router.post("/advance-time", response_model=list[EffectRead])
-def advance_time(
-    character: PlayedCharacter, body: AdvanceTime, db: Annotated[Session, Depends(get_db)]
-) -> list[CharacterEffect]:
+def advance_effects(db: Session, character: Character, unit: str) -> list[CharacterEffect]:
     """Ticks every active effect's countdowns forward by one unit (roadmap
     slice 5) — round=1/minute=10/hour=600, same conversion the mock's time
     buttons already use. "day" is a full rest: plain-duration effects (no
@@ -2378,7 +2375,7 @@ def advance_time(
     Erschöpft) is included in the response so the frontend sees it without
     a separate fetch."""
     remaining: list[CharacterEffect] = []
-    if body.unit == "day":
+    if unit == "day":
         _reset_gear_daily_uses(db, character)
         reset_daily_limits(db, character)
         reset_spell_preparations(db, character)
@@ -2392,8 +2389,8 @@ def advance_time(
                 if effect.frequency_rounds is not None:
                     _tick_effect(effect, ROUNDS_PER_DAY)
                 remaining.append(effect)
-    else:
-        rounds = ROUND_CONVERSION[body.unit]
+    elif character.effects:
+        rounds = ROUND_CONVERSION[unit]
         context = _ability_context(db, character)
         for effect in character.effects:
             _tick_effect(effect, rounds)
@@ -2418,7 +2415,15 @@ def advance_time(
                     remaining.append(follow_up)
             else:
                 remaining.append(effect)
+    return remaining
 
+
+@play_router.post("/advance-time", response_model=list[EffectRead])
+def advance_time(
+    character: PlayedCharacter, body: AdvanceTime, db: Annotated[Session, Depends(get_db)]
+) -> list[CharacterEffect]:
+    """See `advance_effects`."""
+    remaining = advance_effects(db, character, body.unit)
     db.commit()
     for effect in remaining:
         db.refresh(effect)

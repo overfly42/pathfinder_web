@@ -55,9 +55,23 @@ class EncounterUpdate(BaseModel):
     state: OpponentState | None = None
 
 
-class EncounterRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
+class CombatantAdd(BaseModel):
     id: UUID
-    name: str
-    state: OpponentState
+    initiative: int = Field(ge=-50, le=100)
+
+
+class CombatantsAdd(BaseModel):
+    """`id`: of a player character's membership or an opponent's occurrence."""
+
+    combatants: list[CombatantAdd] = Field(min_length=1)
+
+
+class CombatantsOrder(BaseModel):
+    combatant_ids: list[UUID]
+
+
+class NextTurn(BaseModel):
+    """The turn that ends."""
+
+    round: int
+    current_id: UUID

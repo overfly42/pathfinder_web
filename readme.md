@@ -356,6 +356,9 @@ its sheet, and every play endpoint of a character (`hp`, `gear`, `slots`, `wands
 
 A prepared fight is an `encounters` row (name, state prepared / active / done, at most one active per
 campaign); its opponents point to it with `campaign_characters.encounter_id` and have a state of their own.
+Once the fight begins, `encounters.round` counts its rounds and `encounter_combatants` holds the turn order
+(`backend/app/combat.py`, `backend/app/routers/combat.py`). A new round counts down the effects of everyone in
+it and of the player characters' companions.
 
 `backend/app/read_once.py` keeps sheet calculation fast: within `read_once`, every distinct query runs once,
 and `preload_characters` loads the rows of several characters together. It must only wrap code that writes
@@ -382,6 +385,10 @@ movement and natural attacks from `base_creatures` (`backend/app/creatures.py`).
 | DELETE | `/api/campaigns/{campaign_id}/opponents/{occurrence_id}` | remove one with its gear, effects etc. |
 | POST | `/api/campaigns/{campaign_id}/encounters` | prepare a fight |
 | PATCH, DELETE | `/api/campaigns/{campaign_id}/encounters/{encounter_id}` | rename or set the state (also of its opponents) / delete (opponents stay) |
+| POST | `/api/campaigns/{campaign_id}/encounters/{encounter_id}/combatants` | begin the active fight, or join it, with an initiative each |
+| DELETE | `/api/campaigns/{campaign_id}/encounters/{encounter_id}/combatants/{id}` | leave the turn order |
+| PUT | `/api/campaigns/{campaign_id}/encounters/{encounter_id}/order` | change the turn order by hand |
+| POST | `/api/campaigns/{campaign_id}/encounters/{encounter_id}/next-turn` | pass the turn on; 409 if that turn has already ended |
 
 ## Character management (implemented — database-backed, roadmap slice 2)
 

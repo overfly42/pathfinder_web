@@ -6,6 +6,7 @@ import re
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .combat import encounter_payload
 from .models import BaseRace, Campaign, CampaignCharacter, Character, CharacterCompanion, User
 from .occurrences import Occurrence
 from .read_once import play_state_options, preload_characters, read_once
@@ -27,16 +28,18 @@ _SHEET_KEYS = (
     "senses",
     "activeEffects",
 )
+# The game master also plays these.
+_OPPONENT_KEYS = (*_SHEET_KEYS, "speed", "weaponAttacks")
 
 
 def _class_label(character: Character) -> str:
     return " / ".join(f"{entry['class_name']} {entry['level']}" for entry in character.classes)
 
 
-def _overview_entry(db: Session, character: Character) -> dict:
+def _overview_entry(db: Session, character: Character, keys: tuple[str, ...] = _SHEET_KEYS) -> dict:
     sheet = build_character_sheet(character, db)
     return {
-        **{key: sheet[key] for key in _SHEET_KEYS},
+        **{key: sheet[key] for key in keys},
         "perception": next(
             (skill["value"] for skill in sheet["skills"] if skill["key"] == str(WAHRNEHMUNG_SKILL_ID)), None
         ),
@@ -57,7 +60,7 @@ def _opponents(db: Session, links: list[CampaignCharacter]) -> list[dict]:
     ).all()
     return [
         {
-            **_overview_entry(db, Occurrence(link)),
+            **_overview_entry(db, Occurrence(link), _OPPONENT_KEYS),
             "id": str(link.id),
             "characterId": str(link.character_id),
             "role": link.character.role,
@@ -78,6 +81,7 @@ def campaign_overview(db: Session, campaign: Campaign) -> dict:
 
 def _campaign_overview(db: Session, campaign: Campaign) -> dict:
     memberships = [m for m in campaign.memberships if not m.is_occurrence]
+    membership_ids = {m.character_id: m.id for m in memberships if m.ended_at is None}
     current = [m.character for m in memberships if m.ended_at is None]
     current_ids = {character.id for character in current}
     former = {m.character_id: m.character.name for m in memberships if m.character_id not in current_ids}
@@ -98,13 +102,14 @@ def _campaign_overview(db: Session, campaign: Campaign) -> dict:
         "characters": [
             {
                 **_overview_entry(db, character),
+                "membershipId": str(membership_ids[character.id]),
                 "classLabel": _class_label(character),
                 "companions": [_overview_entry(db, companion) for companion in companions.get(character.id, [])],
             }
             for character in sorted(current, key=lambda character: character.name.casefold())
         ],
         "opponents": _opponents(db, [m for m in campaign.memberships if m.is_occurrence]),
-        "encounters": [{"id": str(e.id), "name": e.name, "state": e.state} for e in campaign.encounters],
+        "encounters": [encounter_payload(encounter) for encounter in campaign.encounters],
         "formerCharacters": [
             {"id": str(character_id), "name": name}
             for character_id, name in sorted(former.items(), key=lambda entry: entry[1].casefold())
