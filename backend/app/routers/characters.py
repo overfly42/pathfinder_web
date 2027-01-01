@@ -6,7 +6,7 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from ..companions import (
@@ -26,6 +26,7 @@ from ..companions import (
 from ..db import get_db
 from ..forms import validate_form_pick
 from ..models import (
+    CampaignCharacter,
     BaseClass,
     BaseClassAbility,
     BaseClassAbilityEffectOption,
@@ -62,6 +63,7 @@ from ..models import (
     CharacterWand,
     User,
 )
+from ..occurrences import PlayedCharacter, refresh_played
 from ..rules.ability_damage import add_ability_damage, heal_ability_damage_for_day, set_ability_damage
 from ..rules.alignment import alignment_conflicts
 from ..rules.companions import TrickPick
@@ -151,6 +153,10 @@ from ..schemas.character import (
 from .races import race_ability_score_mods, race_has_flex, resolve_alt_trait, resolve_flex_ability_id
 
 router = APIRouter(prefix="/api/characters", tags=["characters"])
+# Everything that happens in play. Mounted below for characters and in
+# `occurrences.py` for a campaign's NPCs and monsters, so these endpoints may
+# only change state an `Occurrence` has for itself.
+play_router = APIRouter()
 
 FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures"
 
@@ -1342,8 +1348,8 @@ def update_coins(character_id: UUID, body: CoinsUpdate, db: Annotated[Session, D
     return character
 
 
-@router.patch("/{character_id}/hp", response_model=CharacterRead)
-def adjust_hp(character_id: UUID, body: HpAdjust, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.patch("/hp", response_model=CharacterRead)
+def adjust_hp(character: PlayedCharacter, body: HpAdjust, db: Annotated[Session, Depends(get_db)]) -> Character:
     """Applies damage (negative `delta`) or healing (positive `delta`) to a
     character's current HP, and/or sets the temporary-HP pool (see
     `HpAdjust`'s docstring). Only `Character.damage_taken`/
@@ -1370,10 +1376,6 @@ def adjust_hp(character_id: UUID, body: HpAdjust, db: Annotated[Session, Depends
     to read only base/race/flex scores, silently under-computing `hp_max`
     (by the item's CON-mod bonus per level) and the death floor (by the raw
     bonus) for anyone wearing one."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     if body.temporary_hit_points is not None:
         character.temporary_hit_points = max(0, body.temporary_hit_points)
 
@@ -1396,7 +1398,7 @@ def adjust_hp(character_id: UUID, body: HpAdjust, db: Annotated[Session, Depends
         character.damage_taken = max(0, min(new_damage_taken, hp_max + con_score))
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
@@ -1553,9 +1555,9 @@ def _find_prep_row(
     return min(matches, key=lambda row: row.slot_grade, default=None)
 
 
-@router.post("/{character_id}/spells/{spell_id}/prepare", response_model=CharacterRead)
+@play_router.post("/spells/{spell_id}/prepare", response_model=CharacterRead)
 def prepare_spell(
-    character_id: UUID, spell_id: UUID, body: SpellPrepare, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, spell_id: UUID, body: SpellPrepare, db: Annotated[Session, Depends(get_db)]
 ) -> Character:
     """In-play "prepare a spell for today" (`requirements_v2.md` §2.2) —
     arcane- and divine-prepared classes only (spontaneous casters have no
@@ -1571,10 +1573,6 @@ def prepare_spell(
     spell's own — PF1e RAW allows this for prepared casters, never the
     reverse. Defaults to the spell's own grade (`spell_grade`) when
     omitted, the ordinary case."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     root, class_level, spell_grade = _resolve_prepared_class_spell(db, character, body.base_class_id, spell_id)
     class_def = _class_def(root.name) or {}
     spell_type = class_def.get("spellType")
@@ -1627,6 +1625,7 @@ def prepare_spell(
     if row is None:
         row = CharacterSpellPreparation(
             character_id=character.id,
+            campaign_character_id=character.occurrence_id,
             base_class_id=root.id,
             spell_id=spell_id,
             slot_grade=slot_grade,
@@ -1637,13 +1636,13 @@ def prepare_spell(
     row.prepared_count += 1
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.delete("/{character_id}/spells/{spell_id}/prepare", status_code=204)
+@play_router.delete("/spells/{spell_id}/prepare", status_code=204)
 def unprepare_spell(
-    character_id: UUID,
+    character: PlayedCharacter,
     spell_id: UUID,
     base_class_id: UUID,
     db: Annotated[Session, Depends(get_db)],
@@ -1654,10 +1653,6 @@ def unprepare_spell(
     `CharacterSpellPreparation` rows to release — omitted defaults to the
     lowest slot grade among them, always the spell's own grade's row (see
     `_find_prep_row`)."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     prep_rows = [row for row in character.spell_preparations if row.base_class_id == base_class_id]
     row = _find_prep_row(prep_rows, spell_id, slot_grade)
     if row is None:
@@ -1671,9 +1666,9 @@ def unprepare_spell(
     db.commit()
 
 
-@router.post("/{character_id}/spells/{spell_id}/cast", response_model=CharacterRead)
+@play_router.post("/spells/{spell_id}/cast", response_model=CharacterRead)
 def cast_spell(
-    character_id: UUID, spell_id: UUID, body: SpellPrepare, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, spell_id: UUID, body: SpellPrepare, db: Annotated[Session, Depends(get_db)]
 ) -> Character:
     """Consumes one prepared copy of a spell (`requirements_v2.md` §2.2's
     "gewirkt/verbraucht" state) — 422 once every prepared copy of this spell
@@ -1708,10 +1703,6 @@ def cast_spell(
     when that's set (e.g. Magierrüstung), `None` otherwise (the player
     manages the effect's end manually, same as every other persistent-effect
     spell today)."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     root, class_level, spell_grade = _resolve_prepared_class_spell(db, character, body.base_class_id, spell_id)
     class_def = _class_def(root.name) or {}
     if class_def.get("spellType") == "spontaneous":
@@ -1753,7 +1744,8 @@ def cast_spell(
         )
         db.add(
             CharacterEffect(
-                character_id=character_id,
+                character_id=character.id,
+                campaign_character_id=character.occurrence_id,
                 source_type="spell",
                 source_id=spell_id,
                 level=class_level,
@@ -1762,13 +1754,13 @@ def cast_spell(
         )
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.post("/{character_id}/spells/{spell_id}/restore", response_model=CharacterRead)
+@play_router.post("/spells/{spell_id}/restore", response_model=CharacterRead)
 def restore_spell(
-    character_id: UUID, spell_id: UUID, body: SpellPrepare, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, spell_id: UUID, body: SpellPrepare, db: Annotated[Session, Depends(get_db)]
 ) -> Character:
     """Perle der Macht (`BaseItem.restores_spell_grade`, see its docstring):
     un-expends one already-cast copy of a spell — the mirror image of
@@ -1781,10 +1773,6 @@ def restore_spell(
     today (nothing to restore) or if no matching pearl has a use left —
     `sheet.py`'s `pearlsAvailable` should already keep the frontend from
     offering this when neither holds, this is the server-side backstop."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     prep_rows = [row for row in character.spell_preparations if row.base_class_id == body.base_class_id]
     row = _find_prep_row(prep_rows, spell_id, body.slot_grade)
     if row is None or row.used_count == 0:
@@ -1815,19 +1803,16 @@ def restore_spell(
     row.used_count -= 1
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.post("/{character_id}/gear", response_model=CharacterRead, status_code=201)
-def add_gear(character_id: UUID, body: GearSelection, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.post("/gear", response_model=CharacterRead, status_code=201)
+def add_gear(character: PlayedCharacter, body: GearSelection, db: Annotated[Session, Depends(get_db)]) -> Character:
     """In-play "add to inventory" (roadmap slice 4) — unlike creation's
     `gear` validator, which rejects duplicate item_ids within one
     submission, adding an already-owned item here just increases its
     quantity (picking up another torch), rather than erroring."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     item = db.get(BaseItem, body.item_id)
     if item is None:
         raise HTTPException(status_code=422, detail="Unknown item_id")
@@ -1862,17 +1847,14 @@ def add_gear(character_id: UUID, body: GearSelection, db: Annotated[Session, Dep
             )
         )
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.patch("/{character_id}/gear/{item_id}", response_model=CharacterRead)
+@play_router.patch("/gear/{item_id}", response_model=CharacterRead)
 def update_gear(
-    character_id: UUID, item_id: UUID, body: GearUpdate, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, item_id: UUID, body: GearUpdate, db: Annotated[Session, Depends(get_db)]
 ) -> Character:
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     gear_row = next((g for g in character.gear if g.item_id == item_id), None)
     if gear_row is None:
         raise HTTPException(status_code=404, detail="Item not found in inventory")
@@ -1924,12 +1906,12 @@ def update_gear(
                 raise HTTPException(status_code=422, detail=f"{material.name} can't be used for this item")
         gear_row.material_id = body.material_id
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.patch("/{character_id}/gear/{item_id}/use", response_model=CharacterRead)
-def use_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.patch("/gear/{item_id}/use", response_model=CharacterRead)
+def use_gear(character: PlayedCharacter, item_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
     """Consume one use of an item's trackable counter (roadmap.md's
     "Wondrous-Item-Katalog mit echter Attributsboni-Wirkung", decided
     2026-08-04) — a wand's `charges_remaining` if it has one (never resets on
@@ -1937,9 +1919,6 @@ def use_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depends(g
     `POST /{character_id}/rest`). Items with neither (permanent, or
     unlimited-use "aktivierbar" items — see `toggle_gear` for those) have
     nothing to consume."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     gear_row = next((g for g in character.gear if g.item_id == item_id), None)
     if gear_row is None:
         raise HTTPException(status_code=404, detail="Item not found in inventory")
@@ -1956,12 +1935,12 @@ def use_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depends(g
         raise HTTPException(status_code=422, detail="This item has no trackable charges/uses")
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.patch("/{character_id}/gear/{item_id}/toggle", response_model=CharacterRead)
-def toggle_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.patch("/gear/{item_id}/toggle", response_model=CharacterRead)
+def toggle_gear(character: PlayedCharacter, item_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
     """Flip `is_active` for an unlimited-use "aktivierbar" item whose effect
     is toggled rather than consumed (e.g. Energieschildring: +2 RK only
     while active) — see roadmap.md's "Wondrous-Item-Katalog mit echter
@@ -1971,9 +1950,6 @@ def toggle_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depend
     .is_togglable`), even though weapon rows never have `BaseItem.activation
     == "activatable"` (that field is only ever set for wondrous/ring/wand
     catalog rows) — `sheet.py`'s attack/damage readout reads this same flag."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     gear_row = next((g for g in character.gear if g.item_id == item_id), None)
     if gear_row is None:
         raise HTTPException(status_code=404, detail="Item not found in inventory")
@@ -1984,12 +1960,12 @@ def toggle_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depend
 
     gear_row.is_active = not gear_row.is_active
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.patch("/{character_id}/class-abilities/{ability_id}/use", response_model=CharacterRead)
-def use_class_ability(character_id: UUID, ability_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.patch("/class-abilities/{ability_id}/use", response_model=CharacterRead)
+def use_class_ability(character: PlayedCharacter, ability_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
     """Consumes one use of a discrete N/day class ability or feat registered
     in `DAILY_LIMITS` that has no duration to track as a `CharacterEffect`
     (e.g. Entfesselter Barbar's Erneuerte Lebenskraft, an instantaneous
@@ -2011,10 +1987,6 @@ def use_class_ability(character_id: UUID, ability_id: UUID, db: Annotated[Sessio
     costs when that's more than 1 — e.g. the Paladin's Positive Energie
     fokussieren spends two Handauflegen uses (`POOL_SOURCE_ID` points it at
     that pool), Aura der Gerechtigkeit two Böses-niederstrecken uses."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     context = _ability_context(db, character)
     source_type = "feat" if ability_id in FEAT_DAILY_LIMITS else "class_ability"
     remaining = remaining_today(db, character, context, ability_id, source_type=source_type)
@@ -2026,7 +1998,7 @@ def use_class_ability(character_id: UUID, ability_id: UUID, db: Annotated[Sessio
     record_usage(db, character, ability_id, cost, context, source_type=source_type)
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
@@ -2055,23 +2027,19 @@ def _reset_gear_daily_uses(db: Session, character: Character) -> None:
             gear_row.uses_remaining_today = item.uses_per_day * gear_row.quantity
 
 
-@router.post("/{character_id}/rest", response_model=CharacterRead)
-def rest(character_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.post("/rest", response_model=CharacterRead)
+def rest(character: PlayedCharacter, db: Annotated[Session, Depends(get_db)]) -> Character:
     """Deliberately narrow pull-forward of roadmap slice 5's "rest" concept
     (decided 2026-08-04, see roadmap.md's "Wondrous-Item-Katalog mit echter
     Attributsboni-Wirkung") — resets gear's daily uses (`_reset_gear_daily_uses`)
     and (2026-08-12) any `DAILY_LIMITS` class/race-ability pool
     (`rules/daily_limits.py`) back to nothing used."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     _reset_gear_daily_uses(db, character)
     reset_daily_limits(db, character)
     reset_spell_preparations(db, character)
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
@@ -2148,6 +2116,7 @@ def _expire_effect(db: Session, character: Character, effect: CharacterEffect) -
         condition_id, duration_rounds = on_end(_ability_context(db, character))
         follow_up = CharacterEffect(
             character_id=character.id,
+            campaign_character_id=character.occurrence_id,
             source_type="condition",
             source_id=condition_id,
             duration_remaining=duration_rounds,
@@ -2157,9 +2126,9 @@ def _expire_effect(db: Session, character: Character, effect: CharacterEffect) -
     return follow_up
 
 
-@router.post("/{character_id}/effects", response_model=EffectRead, status_code=201)
+@play_router.post("/effects", response_model=EffectRead, status_code=201)
 def activate_effect(
-    character_id: UUID, body: EffectActivate, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, body: EffectActivate, db: Annotated[Session, Depends(get_db)]
 ) -> CharacterEffect:
     """Activates a persistent effect (roadmap slice 5) — whether this
     specific character actually knows/has the referenced spell/ability/feat
@@ -2200,10 +2169,6 @@ def activate_effect(
     Bestiengestalt) needs `form_spell_id` + `creature_id` from what it offers
     right now (`app/forms.py`); the new form replaces any active one. A
     Tiergestalt activation pays one daily use (`POOL_COST_AT_ACTIVATION`)."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     if body.source_type == "spell":
         spell = db.get(BaseSpell, body.source_id)
         if spell is None or not spell.is_persistent_effect:
@@ -2259,7 +2224,8 @@ def activate_effect(
         raise HTTPException(status_code=422, detail="No uses/rounds of this ability left today")
 
     effect = CharacterEffect(
-        character_id=character_id,
+        character_id=character.id,
+        campaign_character_id=character.occurrence_id,
         source_type=body.source_type,
         source_id=body.source_id,
         level=body.level,
@@ -2297,16 +2263,13 @@ def activate_effect(
     return effect
 
 
-@router.post("/{character_id}/afflictions", response_model=EffectRead, status_code=201)
+@play_router.post("/afflictions", response_model=EffectRead, status_code=201)
 def add_custom_affliction(
-    character_id: UUID, body: CustomAfflictionCreate, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, body: CustomAfflictionCreate, db: Annotated[Session, Depends(get_db)]
 ) -> CharacterEffect:
     """A poison/disease the player describes themselves, for this character
     only. From here on it is an ordinary active effect: `advance-time`,
     `save-result` and `DELETE .../effects/{id}` all apply to it."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     effect = CharacterEffect(
         source_type="custom",
         source_id=uuid4(),
@@ -2329,34 +2292,25 @@ def add_custom_affliction(
     return effect
 
 
-@router.put("/{character_id}/ability-damage", status_code=204)
+@play_router.put("/ability-damage", status_code=204)
 def update_ability_damage(
-    character_id: UUID, body: AbilityDamageUpdate, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, body: AbilityDamageUpdate, db: Annotated[Session, Depends(get_db)]
 ) -> None:
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     set_ability_damage(character, body.ability, body.kind, body.amount)
     db.commit()
 
 
-@router.delete("/{character_id}/effects/{effect_id}", status_code=204)
-def remove_effect(character_id: UUID, effect_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
+@play_router.delete("/effects/{effect_id}", status_code=204)
+def remove_effect(character: PlayedCharacter, effect_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
     effect = _get_character_effect(character, effect_id)
     _expire_effect(db, character, effect)
     db.commit()
 
 
-@router.post("/{character_id}/effects/{effect_id}/save-result", response_model=EffectRead)
+@play_router.post("/effects/{effect_id}/save-result", response_model=EffectRead)
 def record_effect_save_result(
-    character_id: UUID, effect_id: UUID, body: EffectSaveResult, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, effect_id: UUID, body: EffectSaveResult, db: Annotated[Session, Depends(get_db)]
 ) -> EffectRead:
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     effect = _get_character_effect(character, effect_id)
     if effect.frequency_rounds is None:
         raise HTTPException(status_code=422, detail="This effect has no periodic save to record")
@@ -2388,9 +2342,9 @@ def record_effect_save_result(
     return result
 
 
-@router.post("/{character_id}/advance-time", response_model=list[EffectRead])
+@play_router.post("/advance-time", response_model=list[EffectRead])
 def advance_time(
-    character_id: UUID, body: AdvanceTime, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, body: AdvanceTime, db: Annotated[Session, Depends(get_db)]
 ) -> list[CharacterEffect]:
     """Ticks every active effect's countdowns forward by one unit (roadmap
     slice 5) — round=1/minute=10/hour=600, same conversion the mock's time
@@ -2412,10 +2366,6 @@ def advance_time(
     through `_expire_effect`, whose own follow-up effect (if any, e.g.
     Erschöpft) is included in the response so the frontend sees it without
     a separate fetch."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
-
     remaining: list[CharacterEffect] = []
     if body.unit == "day":
         _reset_gear_daily_uses(db, character)
@@ -2464,11 +2414,8 @@ def advance_time(
     return remaining
 
 
-@router.delete("/{character_id}/gear/{item_id}", status_code=204)
-def remove_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
+@play_router.delete("/gear/{item_id}", status_code=204)
+def remove_gear(character: PlayedCharacter, item_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
     gear_row = next((g for g in character.gear if g.item_id == item_id), None)
     if gear_row is None:
         raise HTTPException(status_code=404, detail="Item not found in inventory")
@@ -2476,16 +2423,13 @@ def remove_gear(character_id: UUID, item_id: UUID, db: Annotated[Session, Depend
     db.commit()
 
 
-@router.post("/{character_id}/wands", response_model=CharacterRead, status_code=201)
-def add_wand(character_id: UUID, body: WandCreate, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.post("/wands", response_model=CharacterRead, status_code=201)
+def add_wand(character: PlayedCharacter, body: WandCreate, db: Annotated[Session, Depends(get_db)]) -> Character:
     """Give a character a new wand storing `spell_id`, with a full charge
     counter. Each call creates a separate wand (see `CharacterWand`), so two
     wands — even of the same spell — count their charges independently. Only
     a spell some class actually has on its list can be stored (a wand holds a
     spell of grade 4 or lower, PF1e RAW)."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     if db.get(BaseSpell, body.spell_id) is None:
         raise HTTPException(status_code=422, detail="Unknown spell_id")
     min_grade = db.scalar(select(func.min(BaseClassSpell.grade)).where(BaseClassSpell.spell_id == body.spell_id))
@@ -2495,16 +2439,13 @@ def add_wand(character_id: UUID, body: WandCreate, db: Annotated[Session, Depend
         raise HTTPException(status_code=422, detail="A wand can only store a spell of grade 4 or lower")
     character.wands.append(CharacterWand(spell_id=body.spell_id))
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.patch("/{character_id}/wands/{wand_id}/use", response_model=CharacterRead)
-def use_wand(character_id: UUID, wand_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
+@play_router.patch("/wands/{wand_id}/use", response_model=CharacterRead)
+def use_wand(character: PlayedCharacter, wand_id: UUID, db: Annotated[Session, Depends(get_db)]) -> Character:
     """Spend one charge of this wand — never resets on its own."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     wand = next((w for w in character.wands if w.id == wand_id), None)
     if wand is None:
         raise HTTPException(status_code=404, detail="Wand not found")
@@ -2512,15 +2453,12 @@ def use_wand(character_id: UUID, wand_id: UUID, db: Annotated[Session, Depends(g
         raise HTTPException(status_code=422, detail="No charges remaining")
     wand.charges_remaining -= 1
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
-@router.delete("/{character_id}/wands/{wand_id}", status_code=204)
-def remove_wand(character_id: UUID, wand_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
+@play_router.delete("/wands/{wand_id}", status_code=204)
+def remove_wand(character: PlayedCharacter, wand_id: UUID, db: Annotated[Session, Depends(get_db)]) -> None:
     wand = next((w for w in character.wands if w.id == wand_id), None)
     if wand is None:
         raise HTTPException(status_code=404, detail="Wand not found")
@@ -2528,9 +2466,9 @@ def remove_wand(character_id: UUID, wand_id: UUID, db: Annotated[Session, Depend
     db.commit()
 
 
-@router.put("/{character_id}/slots/{slot_key}", response_model=CharacterRead)
+@play_router.put("/slots/{slot_key}", response_model=CharacterRead)
 def update_slot(
-    character_id: UUID, slot_key: str, body: SlotUpdate, db: Annotated[Session, Depends(get_db)]
+    character: PlayedCharacter, slot_key: str, body: SlotUpdate, db: Annotated[Session, Depends(get_db)]
 ) -> Character:
     """Equip/unequip into one of the paperdoll slots. `rules/equipment_slots.py`'s
     `SLOT_CATEGORY` gives the required `BaseItem.category`; for the 12
@@ -2544,9 +2482,6 @@ def update_slot(
     whatever "nebenwaffe" held, equipping into "nebenwaffe" is rejected
     outright while "hauptwaffe" holds a two-handed weapon, and "nebenwaffe"/
     "schild" clear each other since both claim the off hand."""
-    character = db.get(Character, character_id)
-    if character is None:
-        raise HTTPException(status_code=404, detail="Character not found")
     required_category = SLOT_CATEGORY.get(slot_key)
     if required_category is None:
         raise HTTPException(status_code=422, detail=f"Unknown or unsupported slot '{slot_key}'")
@@ -2590,7 +2525,7 @@ def update_slot(
                     other.equipped_slot = None
 
     db.commit()
-    db.refresh(character)
+    refresh_played(db, character)
     return character
 
 
@@ -2614,6 +2549,8 @@ def delete_character(character_id: UUID, db: Annotated[Session, Depends(get_db)]
         if companion is not None:
             db.delete(companion)
             db.flush()
+    # Its occurrences first: their rows also reference the character.
+    db.execute(delete(CampaignCharacter).where(CampaignCharacter.character_id == character.id))
     db.delete(character)
     db.commit()
 
@@ -3329,3 +3266,6 @@ def _complete_companion_level(db: Session, companion: Character, body: LevelUp) 
     db.commit()
     db.refresh(companion)
     return companion
+
+
+router.include_router(play_router, prefix="/{character_id}")

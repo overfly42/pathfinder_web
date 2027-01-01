@@ -267,7 +267,7 @@ class CharacterGearSpecialAbility(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     __tablename__ = "character_gear_special_abilities"
     __table_args__ = (UniqueConstraint("gear_id", "ability_id"),)
 
-    gear_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("character_gear.id"))
+    gear_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("character_gear.id", ondelete="CASCADE"))
     ability_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("base_weapon_special_abilities.id")
     )

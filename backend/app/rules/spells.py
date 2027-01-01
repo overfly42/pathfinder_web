@@ -424,6 +424,7 @@ def remaining_spontaneous_slots_by_grade(
         for row in db.scalars(
             select(CharacterSpellSlotUsage).where(
                 CharacterSpellSlotUsage.character_id == character.id,
+                CharacterSpellSlotUsage.campaign_character_id == character.occurrence_id,
                 CharacterSpellSlotUsage.base_class_id == base_class_id,
             )
         ).all()
@@ -465,11 +466,18 @@ def consume_spontaneous_slot(db: Session, character: Character, base_class_id: U
     row = db.scalar(
         select(CharacterSpellSlotUsage).where(
             CharacterSpellSlotUsage.character_id == character.id,
+            CharacterSpellSlotUsage.campaign_character_id == character.occurrence_id,
             CharacterSpellSlotUsage.base_class_id == base_class_id,
             CharacterSpellSlotUsage.grade == grade,
         )
     )
     if row is None:
-        row = CharacterSpellSlotUsage(character_id=character.id, base_class_id=base_class_id, grade=grade, used_today=0)
+        row = CharacterSpellSlotUsage(
+            character_id=character.id,
+            campaign_character_id=character.occurrence_id,
+            base_class_id=base_class_id,
+            grade=grade,
+            used_today=0,
+        )
         db.add(row)
     row.used_today += 1

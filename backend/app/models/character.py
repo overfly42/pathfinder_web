@@ -1,4 +1,5 @@
 import uuid
+from typing import ClassVar
 
 from sqlalchemy import JSON, Boolean, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
@@ -8,12 +9,17 @@ from ..rules.context import CharacterContext
 from ..rules.handlers import HANDLERS
 from ..rules.modifiers import ModifierTarget
 from ..rules.progression import class_bab, class_save_bonus
-from .base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+from .base import Base, OccurrenceStateMixin, TimestampMixin, UUIDPrimaryKeyMixin, occurrence_link, unique_per_played
 from .base_class import BaseClass
 from .effect import CharacterAbilityUsage, CharacterEffect
 from .item import BaseMaterial, CharacterGearSpecialAbility
 from .race import BaseRaceAbility
 from .spell import CharacterSpellPreparation, CharacterSpellSlotUsage
+
+
+def _own_rows(model: str) -> str:
+    """Joins a character to its own state rows, leaving out its occurrences'."""
+    return f"and_(Character.id == {model}.character_id, {model}.campaign_character_id.is_(None))"
 
 
 class Character(Base, UUIDPrimaryKeyMixin, TimestampMixin):
@@ -136,13 +142,30 @@ class Character(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     )
     class_options: Mapped[list["CharacterClassOption"]] = relationship(cascade="all, delete-orphan")
     class_memberships: Mapped[list["CharacterClass"]] = relationship(cascade="all, delete-orphan")
-    gear: Mapped[list["CharacterGear"]] = relationship(cascade="all, delete-orphan")
-    wands: Mapped[list["CharacterWand"]] = relationship(cascade="all, delete-orphan", order_by="CharacterWand.created_at")
-    effects: Mapped[list["CharacterEffect"]] = relationship(cascade="all, delete-orphan")
-    ability_usages: Mapped[list["CharacterAbilityUsage"]] = relationship(cascade="all, delete-orphan")
-    ability_damage: Mapped[list["CharacterAbilityDamage"]] = relationship(cascade="all, delete-orphan")
-    spell_preparations: Mapped[list["CharacterSpellPreparation"]] = relationship(cascade="all, delete-orphan")
-    spell_slot_usages: Mapped[list["CharacterSpellSlotUsage"]] = relationship(cascade="all, delete-orphan")
+    # What changes in play. Only the character's own rows — an occurrence of it
+    # in a campaign has its own (`OccurrenceStateMixin`, `app/occurrences.py`).
+    occurrence_id: ClassVar[None] = None
+    gear: Mapped[list["CharacterGear"]] = relationship(
+        primaryjoin=_own_rows("CharacterGear"), cascade="all, delete-orphan"
+    )
+    wands: Mapped[list["CharacterWand"]] = relationship(
+        primaryjoin=_own_rows("CharacterWand"), cascade="all, delete-orphan", order_by="CharacterWand.created_at"
+    )
+    effects: Mapped[list["CharacterEffect"]] = relationship(
+        primaryjoin=_own_rows("CharacterEffect"), cascade="all, delete-orphan"
+    )
+    ability_usages: Mapped[list["CharacterAbilityUsage"]] = relationship(
+        primaryjoin=_own_rows("CharacterAbilityUsage"), cascade="all, delete-orphan"
+    )
+    ability_damage: Mapped[list["CharacterAbilityDamage"]] = relationship(
+        primaryjoin=_own_rows("CharacterAbilityDamage"), cascade="all, delete-orphan"
+    )
+    spell_preparations: Mapped[list["CharacterSpellPreparation"]] = relationship(
+        primaryjoin=_own_rows("CharacterSpellPreparation"), cascade="all, delete-orphan"
+    )
+    spell_slot_usages: Mapped[list["CharacterSpellSlotUsage"]] = relationship(
+        primaryjoin=_own_rows("CharacterSpellSlotUsage"), cascade="all, delete-orphan"
+    )
     # Animal companions only (roadmap slice 10 step 5).
     companion_tricks: Mapped[list["CharacterCompanionTrick"]] = relationship(cascade="all, delete-orphan")
     languages: Mapped[list["CharacterLanguage"]] = relationship(cascade="all, delete-orphan")
@@ -633,7 +656,7 @@ class CharacterClass(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     base_class: Mapped[BaseClass] = relationship()
 
 
-class CharacterGear(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class CharacterGear(Base, UUIDPrimaryKeyMixin, TimestampMixin, OccurrenceStateMixin):
     """A character's current inventory: one row per distinct `BaseItem` held,
     with a quantity — not a per-`CharacterLevel` audit trail like
     `CharacterFeat`/`CharacterTrait` (gear is bought/found/dropped during
@@ -697,7 +720,10 @@ class CharacterGear(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     computed bonus still has to know whether the item is currently on."""
 
     __tablename__ = "character_gear"
-    __table_args__ = (UniqueConstraint("character_id", "item_id"),)
+    __table_args__ = (
+        unique_per_played("item_id", name="uq_character_gear"),
+        occurrence_link("character_gear"),
+    )
 
     character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
     item_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_items.id"))
@@ -724,7 +750,7 @@ class CharacterGear(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     material: Mapped["BaseMaterial | None"] = relationship()
 
 
-class CharacterWand(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class CharacterWand(Base, UUIDPrimaryKeyMixin, TimestampMixin, OccurrenceStateMixin):
     """One physical wand a character owns — its stored spell and its own
     depleting charge counter. Deliberately *not* a `CharacterGear` row:
     that table is unique per `(character_id, item_id)` (a pooled `quantity`
@@ -738,6 +764,7 @@ class CharacterWand(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     `spell_id` when the sheet is built (`sheet._build_wands`)."""
 
     __tablename__ = "character_wands"
+    __table_args__ = (occurrence_link("character_wands"),)
 
     character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
     spell_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_spells.id"))
@@ -745,7 +772,7 @@ class CharacterWand(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     max_charges: Mapped[int] = mapped_column(Integer, default=50)
 
 
-class CharacterAbilityDamage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class CharacterAbilityDamage(Base, UUIDPrimaryKeyMixin, TimestampMixin, OccurrenceStateMixin):
     """Running total of non-drain-from-score ability penalties per ability
     (roadmap.md §5). Written by a failed save against a custom poison/
     disease, the manual correction on the sheet and the day tick's natural
@@ -767,7 +794,10 @@ class CharacterAbilityDamage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     current total, not a delta log."""
 
     __tablename__ = "character_ability_damage"
-    __table_args__ = (UniqueConstraint("character_id", "ability", "kind"),)
+    __table_args__ = (
+        unique_per_played("ability", "kind", name="uq_character_ability_damage"),
+        occurrence_link("character_ability_damage"),
+    )
 
     character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
     # "ST"/"GE"/"KO"/"IN"/"WE"/"CH" — same short codes as `Character.ability_scores`'s dict keys.

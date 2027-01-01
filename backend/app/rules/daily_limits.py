@@ -43,6 +43,7 @@ def _get_usage(
     return db.scalar(
         select(CharacterAbilityUsage).where(
             CharacterAbilityUsage.character_id == character.id,
+            CharacterAbilityUsage.campaign_character_id == character.occurrence_id,
             CharacterAbilityUsage.source_type == source_type,
             CharacterAbilityUsage.source_id == source_id,
         )
@@ -104,7 +105,11 @@ def record_usage(
     usage = _get_usage(db, character, pool_id, source_type)
     if usage is None:
         usage = CharacterAbilityUsage(
-            character_id=character.id, source_type=source_type, source_id=pool_id, used_today=0
+            character_id=character.id,
+            campaign_character_id=character.occurrence_id,
+            source_type=source_type,
+            source_id=pool_id,
+            used_today=0,
         )
         db.add(usage)
     usage.used_today += amount

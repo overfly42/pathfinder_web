@@ -53,8 +53,10 @@ Reihenfolge und Details in `roadmap.md` Slices 11–14 (11 → 12 → 13 dünn �
       vorbereitete Kämpfe, Kampfmodus, Statblöcke). Schritt 2 (Namen in
       der Charakterauswahl ohne komplette Bögen laden) erledigt am
       2027-01-01. Schritt 3 (Kampagnen und Übersicht `/sl`)
-      gebaut am 2027-01-01. Als Nächstes Schritt 4: Verknüpfungs-ID an den
-      Zustandstabellen. Vor Schritt 6 die Bogenberechnung beschleunigen
+      gebaut am 2027-01-01. Schritt 4 (eigene Trefferpunkte,
+      Ausrüstung, Effekte usw. pro Vorkommen eines Gegners, noch ohne
+      Oberfläche) gebaut am 2027-01-01. Als Nächstes Schritt 5: Monster als
+      Charaktere. Vor Schritt 6 die Bogenberechnung beschleunigen
       (rund 0,3-0,4 s pro Bogen, Messwerte in der Roadmap).
       Entscheidungen, Schritte und offene Fragen in `roadmap.md` Slice 14.
 

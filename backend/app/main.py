@@ -31,6 +31,7 @@ from .routers import (
     items,
     languages,
     materials,
+    occurrences,
     races,
     skills,
     spells,
@@ -90,6 +91,7 @@ app.include_router(companion_tricks.router)
 app.include_router(languages.router)
 app.include_router(characters.router)
 app.include_router(campaigns.router)
+app.include_router(occurrences.router)
 
 
 def load_fixture(filename: str) -> Any:

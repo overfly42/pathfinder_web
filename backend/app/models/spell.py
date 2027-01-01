@@ -4,7 +4,7 @@ from sqlalchemy import Boolean, ForeignKey, Integer, String, Text, UniqueConstra
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from .base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+from .base import Base, OccurrenceStateMixin, TimestampMixin, UUIDPrimaryKeyMixin, occurrence_link, unique_per_played
 
 
 class BaseSpell(Base, UUIDPrimaryKeyMixin, TimestampMixin):
@@ -184,7 +184,7 @@ class CharacterSpell(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     spell: Mapped["BaseSpell"] = relationship()
 
 
-class CharacterSpellPreparation(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class CharacterSpellPreparation(Base, UUIDPrimaryKeyMixin, TimestampMixin, OccurrenceStateMixin):
     """How many copies of a spell a character has prepared *today*, and how
     many of those have been cast today — the roadmap-slice-6 piece
     `CharacterSpell` can't cover itself, since that table's own
@@ -228,7 +228,10 @@ class CharacterSpellPreparation(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     for its own daily reset."""
 
     __tablename__ = "character_spell_preparations"
-    __table_args__ = (UniqueConstraint("character_id", "base_class_id", "spell_id", "slot_grade"),)
+    __table_args__ = (
+        unique_per_played("base_class_id", "spell_id", "slot_grade", name="uq_character_spell_preparation"),
+        occurrence_link("character_spell_preparations"),
+    )
 
     character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
     base_class_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_classes.id"))
@@ -238,7 +241,7 @@ class CharacterSpellPreparation(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     used_count: Mapped[int] = mapped_column(Integer, default=0)
 
 
-class CharacterSpellSlotUsage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class CharacterSpellSlotUsage(Base, UUIDPrimaryKeyMixin, TimestampMixin, OccurrenceStateMixin):
     """Per-day spell-slot consumption for spontaneous casters (Barde/
     Hexenmeister/Mystiker) — the counterpart to `CharacterSpellPreparation`
     for the caster type that has no per-spell preparation step at all,
@@ -266,7 +269,10 @@ class CharacterSpellSlotUsage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     (there's nothing per-spell to reset)."""
 
     __tablename__ = "character_spell_slot_usages"
-    __table_args__ = (UniqueConstraint("character_id", "base_class_id", "grade"),)
+    __table_args__ = (
+        unique_per_played("base_class_id", "grade", name="uq_character_spell_slot_usage"),
+        occurrence_link("character_spell_slot_usages"),
+    )
 
     character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
     base_class_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("base_classes.id"))

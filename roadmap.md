@@ -3016,6 +3016,16 @@ changes to characters from the GM view are a later pass.
   Built for the player sheet (`useCharacter`'s `autoRefresh`,
   `RefreshStatus.tsx`); `/sl` takes it over in step 3.
 
+**Decided 2027-01-01 (who is a player character):**
+- A field on the character says player, NPC or monster; all existing
+  characters are players. The monster import sets it itself.
+- "+ NSC" on `/sl` opens the normal creation wizard and creates an NPC.
+- `/sl` can turn a player character into an NPC and back, only while it
+  takes part in no campaign.
+- "+ Charaktere" offers only player characters, "+ Gegner" only NPCs and
+  monsters.
+- NPCs and monsters belong to no user (`characters.user_id` empty).
+
 **Steps:**
 1. [x] **Mock UI** (tablet), agreed 2026-12-27:
    `mocks/gm-campaign-mock.html`. Design aid only; the three frozen root
@@ -3061,7 +3071,7 @@ changes to characters from the GM view are a later pass.
    - Companions come with their master and can't join on their own.
    - The opponents panel of the mock follows in step 6, the fight mode in
      step 7.
-4. [ ] **Link ID on the state tables**, no visible change.
+4. [x] **Link ID on the state tables**, no visible change (built 2027-01-01).
    - `Character.gear`, `.effects` etc. and the direct queries
      (`rules/daily_limits.py`, `rules/spells.py`) must skip link rows, or a
      character's own sheet counts its occurrences' items.
@@ -3070,6 +3080,17 @@ changes to characters from the GM view are a later pass.
    - Sheet calculation and the HP, effect, time, spell and gear endpoints
      accept an occurrence.
    - Tests: player sheets unchanged; occurrences don't affect each other.
+   - *Built:* `campaign_characters` got `name`, `damage_taken` and
+     `temporary_hit_points`; a row with a name is an occurrence, one without
+     a player character's membership. `app/occurrences.py`'s `Occurrence`
+     stands in for a `Character` in the sheet calculation and the play
+     endpoints. These now exist twice, under `/api/characters/{id}/...` and
+     `/api/occurrences/{id}/...` (`play_router` in `routers/characters.py`);
+     level-up, coins and the like only for characters. Tests in
+     `tests/test_occurrences.py`; the 12 sheets in the real database came
+     out identical before and after.
+   - Left for step 6: the state (prepared / active / done) and creating
+     occurrences including the copies of gear, wands and prepared spells.
 5. [ ] **Monsters as characters**, starting with the four first opponents;
    the Dschinn (HG 5) comes later as the test for complex monsters.
    - Goblin, Kriegssängerin and Elitegoblin are race + class, not racial

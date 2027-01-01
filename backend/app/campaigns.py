@@ -42,9 +42,10 @@ def _overview_entry(db: Session, character: Character) -> dict:
 def campaign_overview(db: Session, campaign: Campaign) -> dict:
     """The campaign's current characters with their companions, plus the
     names of those who no longer take part."""
-    current = [m.character for m in campaign.memberships if m.ended_at is None]
+    memberships = [m for m in campaign.memberships if not m.is_occurrence]
+    current = [m.character for m in memberships if m.ended_at is None]
     current_ids = {character.id for character in current}
-    former = {m.character_id: m.character.name for m in campaign.memberships if m.character_id not in current_ids}
+    former = {m.character_id: m.character.name for m in memberships if m.character_id not in current_ids}
 
     companions: dict = {}
     for master_id, companion in db.execute(
@@ -81,7 +82,7 @@ def player_character_choices(db: Session) -> list[dict]:
         for character_id, campaign_id, name in db.execute(
             select(CampaignCharacter.character_id, Campaign.id, Campaign.name)
             .join(Campaign, Campaign.id == CampaignCharacter.campaign_id)
-            .where(CampaignCharacter.ended_at.is_(None))
+            .where(CampaignCharacter.ended_at.is_(None), CampaignCharacter.name.is_(None))
         ).all()
     }
     return [

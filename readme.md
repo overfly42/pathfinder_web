@@ -185,6 +185,9 @@ erDiagram
         uuid character_id
         datetime started_at
         datetime ended_at
+        string name "set = occurrence of an NPC or monster"
+        int damage_taken
+        int temporary_hit_points
     }
     Campaign ||--o{ CampaignCharacter : has
     Character ||--o{ CampaignCharacter : "takes part (one open at a time)"
@@ -342,6 +345,13 @@ form call these instead of local state:
 `backend/app/models/campaign.py`, `backend/app/campaigns.py`, `backend/app/routers/campaigns.py`; used by
 the game master's page `/sl`. Campaigns never hold character state: the overview takes its values from the
 sheet calculation, hit points are changed with `PATCH /api/characters/{id}/hp`.
+
+An NPC or monster can be in a campaign several times ("Goblin 1", "Goblin 2"). Each occurrence is a
+`campaign_characters` row with a `name` and has its own hit points, gear, wands, effects, ability damage and
+daily usages: those tables carry a nullable `campaign_character_id` (empty = the character's own row).
+`backend/app/occurrences.py` lets such an occurrence stand in for a character. `GET /api/occurrences/{id}` is
+its sheet, and every play endpoint of a character (`hp`, `gear`, `slots`, `wands`, `effects`, `afflictions`,
+`ability-damage`, `spells`, `class-abilities`, `rest`, `advance-time`) also exists below it.
 
 | Method | Path | Purpose |
 |---|---|---|

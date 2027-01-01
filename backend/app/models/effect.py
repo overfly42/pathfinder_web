@@ -5,7 +5,7 @@ from sqlalchemy import ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from .base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+from .base import Base, OccurrenceStateMixin, TimestampMixin, UUIDPrimaryKeyMixin, occurrence_link, unique_per_played
 
 if TYPE_CHECKING:
     from .base_class import BaseClassAbility
@@ -46,7 +46,7 @@ class BaseCondition(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     default_successes_required: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
-class CharacterEffect(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class CharacterEffect(Base, UUIDPrimaryKeyMixin, TimestampMixin, OccurrenceStateMixin):
     """One applied instance of an effect on a character (roadmap slice 5) —
     a row per instance, not per character+effect, since the same effect can
     be active from two independent sources with two independent countdowns.
@@ -106,6 +106,7 @@ class CharacterEffect(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     ends the effect at 0; `None` means no cap."""
 
     __tablename__ = "character_effects"
+    __table_args__ = (occurrence_link("character_effects"),)
 
     character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
     source_type: Mapped[str] = mapped_column(String(32))
@@ -166,7 +167,7 @@ class CharacterEffectOption(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     option: Mapped["BaseClassAbility"] = relationship(lazy="selectin")
 
 
-class CharacterAbilityUsage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+class CharacterAbilityUsage(Base, UUIDPrimaryKeyMixin, TimestampMixin, OccurrenceStateMixin):
     """Per-day resource consumption for a class/race ability whose total
     uses (or, for round-based resources like Kampfrausch, total rounds) per
     day is itself computed rather than fixed (`rules/daily_limits.py`'s
@@ -190,7 +191,10 @@ class CharacterAbilityUsage(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     instead increment by 1 at activation time, reusing this same table."""
 
     __tablename__ = "character_ability_usages"
-    __table_args__ = (UniqueConstraint("character_id", "source_type", "source_id"),)
+    __table_args__ = (
+        unique_per_played("source_type", "source_id", name="uq_character_ability_usage"),
+        occurrence_link("character_ability_usages"),
+    )
 
     character_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("characters.id"))
     source_type: Mapped[str] = mapped_column(String(32))

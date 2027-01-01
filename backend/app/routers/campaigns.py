@@ -86,7 +86,11 @@ def add_campaign_characters(
         other = db.scalar(
             select(Campaign.name)
             .join(CampaignCharacter, CampaignCharacter.campaign_id == Campaign.id)
-            .where(CampaignCharacter.character_id == character_id, CampaignCharacter.ended_at.is_(None))
+            .where(
+                CampaignCharacter.character_id == character_id,
+                CampaignCharacter.ended_at.is_(None),
+                CampaignCharacter.name.is_(None),
+            )
         )
         if other is not None:
             raise HTTPException(status_code=409, detail=f"{character.name} nimmt bereits an „{other}“ teil")
@@ -111,6 +115,7 @@ def end_campaign_membership(
             CampaignCharacter.campaign_id == campaign.id,
             CampaignCharacter.character_id == character_id,
             CampaignCharacter.ended_at.is_(None),
+            CampaignCharacter.name.is_(None),
         )
     )
     if membership is None:
